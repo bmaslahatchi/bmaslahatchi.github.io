@@ -19,15 +19,15 @@ var BM = (function(){
     cyr:{ latest:'Сўнгги мақолалар', latestLead:'Банк, кредит ва бизнес бўйича батафсил мақолалар.', all:'Барча мақолалар →', more:'Яна юклаш', home:'← Бош саҳифа', allR:'Ҳаммаси',
       share:'Telegram\'да улашиш', related:'Бошқа мақолалар', notfound:'Мақола топилмади ёки ўчирилган.', err:'Мақолаларни юклаб бўлмади. Интернетни текшириб, саҳифани янгиланг.',
       empty:'Ҳали мақолалар йўқ.', articles:'Мақолалар', articlesLead:'Банкчивойдан батафсил маслаҳатлар ва таҳлиллар.', loading:'Юкланмоқда…', views:'кўришлар', channel:'Каналга обуна бўлинг', brandTag:'Шахсий молия ва банк маслаҳатлари', privacy:'Махфийлик сиёсати',
-      r:{ yangilik:'Янгиликлар', kredit:'Кредитлар', omonat:'Омонатлар', tadbirkor:'Тадбиркорлик', ipoteka:'Уй-жой ва ипотека', xavfsizlik:'Молиявий хавфсизлик', mba:'Бепул MBA', tahlil:'Таҳлил' } },
+      r:{ yangilik:'Янгиликлар', jahon:'Жаҳон янгиликлари', kredit:'Кредитлар', omonat:'Омонатлар', tadbirkor:'Тадбиркорлик', ipoteka:'Уй-жой ва ипотека', xavfsizlik:'Молиявий хавфсизлик', mba:'Бепул MBA', tahlil:'Таҳлил' } },
     ru:{ latest:'Свежие статьи', latestLead:'Подробные статьи о банках, кредитах и бизнесе.', all:'Все статьи →', more:'Загрузить ещё', home:'← Главная', allR:'Все',
       share:'Поделиться в Telegram', related:'Другие статьи', notfound:'Статья не найдена или удалена.', err:'Не удалось загрузить статьи. Проверьте интернет и обновите страницу.',
       empty:'Статей пока нет.', articles:'Статьи', articlesLead:'Подробные советы и разборы от Банкчивоя.', loading:'Загрузка…', views:'просмотров', channel:'Подписаться на канал', brandTag:'Личные финансы и банковские советы', privacy:'Политика конфиденциальности',
-      r:{ yangilik:'Новости', kredit:'Кредиты', omonat:'Вклады', tadbirkor:'Предпринимательство', ipoteka:'Жильё и ипотека', xavfsizlik:'Финансовая безопасность', mba:'Бесплатный MBA', tahlil:'Аналитика' } },
+      r:{ yangilik:'Новости', jahon:'Мировые новости', kredit:'Кредиты', omonat:'Вклады', tadbirkor:'Предпринимательство', ipoteka:'Жильё и ипотека', xavfsizlik:'Финансовая безопасность', mba:'Бесплатный MBA', tahlil:'Аналитика' } },
     en:{ latest:'Latest articles', latestLead:'In-depth articles on banking, loans and business.', all:'All articles →', more:'Load more', home:'← Home', allR:'All',
       share:'Share on Telegram', related:'More articles', notfound:'Article not found or removed.', err:'Could not load articles. Check your connection and refresh.',
       empty:'No articles yet.', articles:'Articles', articlesLead:'In-depth tips and analysis from Bankchivoy.', loading:'Loading…', views:'views', channel:'Subscribe', brandTag:'Personal finance and banking advice', privacy:'Privacy policy',
-      r:{ yangilik:'News', kredit:'Loans', omonat:'Deposits', tadbirkor:'Business', ipoteka:'Housing and mortgage', xavfsizlik:'Financial safety', mba:'Free MBA', tahlil:'Analysis' } }
+      r:{ yangilik:'News', jahon:'World news', kredit:'Loans', omonat:'Deposits', tadbirkor:'Business', ipoteka:'Housing and mortgage', xavfsizlik:'Financial safety', mba:'Free MBA', tahlil:'Analysis' } }
   };
   function lang(){ var l = null; try { l = localStorage.getItem('bm_lang'); } catch(e){} if (!l){ var n = (navigator.language || '').toLowerCase(); l = n.indexOf('ru') === 0 ? 'ru' : n.indexOf('en') === 0 ? 'en' : 'cyr'; } return l; }
   function setLang(l){ try { localStorage.setItem('bm_lang', l); } catch(e){} }
