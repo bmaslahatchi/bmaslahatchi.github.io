@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мақолалар — bmaslahatchi.uz</title>
+<meta name="description" content="Банкчивойдан банк, кредит, омонат ва бизнес бўйича батафсил мақолалар.">
+<meta name="theme-color" content="#1A56C4">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/news.css">
+</head>
+<body class="pg">
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#2F7BEA"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#22A447"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#7EE081"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
+  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
+  <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="/" data-t="home"></a>
+<h1 class="pt" data-t="articles"></h1>
+<p class="lead" data-t="articlesLead"></p>
+<div class="chips" id="chips" role="group" aria-label="Рукнлар"></div>
+<div class="ngrid" id="grid" aria-live="polite"></div>
+<p class="nmsg" id="msg" hidden></p>
+<button class="morebtn" id="more" type="button" hidden data-t="more"></button>
+</main>
+<footer><div class="wrap"><span>© 2026 bmaslahatchi.uz</span><a href="/privacy.html" data-t="privacy"></a></div></footer>
+<script src="/assets/news.js"></script>
+<script>
+(function(){
+function ui(){ document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = BM.t(el.getAttribute('data-t')); });
+  var l = BM.lang(); document.documentElement.lang = { cyr:'uz-Cyrl', lat:'uz-Latn', ru:'ru', en:'en' }[l] || 'uz';
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); }); }
+document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); ui(); render(); }); });
+var items = [], rubrics = [], cur = new URLSearchParams(location.search).get('r') || '', more = false;
+function chips(){ var all = [['', BM.t('allR')]].concat(rubrics.map(function(r){ return [r[0], BM.rub(r[0])]; }));
+  document.getElementById('chips').innerHTML = all.map(function(r){ return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (r[0] === cur) + '">' + BM.esc(r[1]) + '</button>'; }).join(''); }
+function render(){ chips(); document.getElementById('grid').innerHTML = items.map(BM.card).join('');
+  var m = document.getElementById('msg'); if (!items.length && !m.dataset.err){ m.hidden = false; m.textContent = BM.t('empty'); } else if (!m.dataset.err) m.hidden = true;
+  document.getElementById('more').hidden = !more; }
+function load(append){ var m = document.getElementById('msg'); if (!append){ items = []; m.hidden = false; m.textContent = BM.t('loading'); }
+  BM.get('/api/news?limit=12&offset=' + (append ? items.length : 0) + (cur ? '&rubric=' + cur : '')).then(function(j){ rubrics = j.rubrics || []; items = items.concat(j.items); more = j.more; delete m.dataset.err; render(); })
+  .catch(function(){ m.dataset.err = 1; m.hidden = false; m.textContent = BM.t('err'); }); }
+document.getElementById('chips').addEventListener('click', function(e){ var b = e.target.closest('[data-r]'); if (!b) return; cur = b.getAttribute('data-r');
+  history.replaceState(null, '', cur ? '?r=' + cur : location.pathname); load(); });
+document.getElementById('more').addEventListener('click', function(){ load(true); });
+ui(); load();
+})();
+</script>
+</body>
+</html>
