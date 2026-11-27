@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Банк ставкалари — bmaslahatchi.uz</title>
+<meta name="description" content="Ўзбекистон банкларининг омонат ва кредит ставкалари бир жойда: сўмда ва валютада омонатлар, жисмоний ва юридик шахслар учун кредитлар.">
+<meta name="theme-color" content="#1A56C4">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/news.css">
+</head>
+<body class="pg">
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#2F7BEA"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#22A447"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#7EE081"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
+  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
+  <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="/" data-t="home"></a>
+<h1 class="pt" data-r="title"></h1>
+<p class="lead" data-r="lead"></p>
+<div class="rtabs" id="tabs" role="group"></div>
+<div class="rbar" id="bar"></div>
+<div class="rlist" id="list" aria-live="polite"></div>
+<p class="nmsg" id="msg" hidden></p>
+<p class="rnote" id="note" hidden></p>
+<a class="rcta" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener" data-r="bot"></a>
+</main>
+<footer><div class="wrap"><span>© 2026 bmaslahatchi.uz</span><a href="/privacy.html" data-t="privacy"></a></div></footer>
+<script src="/assets/news.js"></script>
+<script>
+(function(){
+var R = {
+  cyr:{ title:'Банк ставкалари', lead:'Омонат ва кредитлар бўйича барча таклифлар бир жойда. Рақамлар банкларнинг расмий сайтлари ва Марказий банк маълумотларидан олинган.',
+    dep:'Сўмда омонатлар', val:'Валютада омонатлар', cr:'Кредитлар', fiz:'Жисмоний шахслар', yur:'Юридик шахслар', all:'Ҳаммаси', t1:'12 ойгача', t2:'13–18 ой', t3:'19 ой ва кўп',
+    usd:'АҚШ доллари', eur:'Евро', type:'Кредит тури:', min:'Минимал', topup:'Тўлдириш', part:'Қисман ечиш', site:'Банк сайти →', closed:'Ҳамма учун эмас',
+    noteDep:'Фоиз энг юқорисидан бошлаб. Омонат очишдан олдин шартларни банкдан аниқлаштиринг.', noteMb:'Бу Марказий банк эълон қилган, амалда берилган кредитлар бўйича ўртача фоиз. Аниқ таклифни банкдан сўранг.',
+    noteBank:'Банкларнинг расмий сайтларидан. «…дан» — энг паст фоиз; кредитнинг тўлиқ қийматини (суғурта ва комиссия билан) банкдан сўранг.', at:'{d} ҳолатига', empty:'Бу бўлимда ҳали маълумот йўқ.', bot:'Telegram ботда солиштириш →' },
+  ru:{ title:'Ставки банков', lead:'Все предложения по вкладам и кредитам в одном месте. Данные — с официальных сайтов банков и Центрального банка.',
+    dep:'Вклады в сумах', val:'Вклады в валюте', cr:'Кредиты', fiz:'Физлица', yur:'Юрлица', all:'Все', t1:'До 12 мес.', t2:'13–18 мес.', t3:'От 19 мес.',
+    usd:'Доллар США', eur:'Евро', type:'Вид кредита:', min:'Минимум', topup:'Пополнение', part:'Частичное снятие', site:'Сайт банка →', closed:'Не для всех',
+    noteDep:'Сначала самые высокие ставки. Перед открытием вклада уточните условия в банке.', noteMb:'Средняя ставка по фактически выданным кредитам по данным ЦБ. Точное предложение уточняйте в банке.',
+    noteBank:'С официальных сайтов банков. «от» — минимальная ставка; узнайте полную стоимость кредита (со страховкой и комиссиями).', at:'на {d}', empty:'В этом разделе пока нет данных.', bot:'Сравнить в Telegram-боте →' },
+  en:{ title:'Bank rates', lead:'All deposit and loan offers in one place, from banks’ official websites and Central Bank data.',
+    dep:'UZS deposits', val:'FX deposits', cr:'Loans', fiz:'Individuals', yur:'Businesses', all:'All', t1:'Up to 12 mo', t2:'13–18 mo', t3:'19+ mo',
+    usd:'US dollar', eur:'Euro', type:'Loan type:', min:'Minimum', topup:'Top-up', part:'Partial withdrawal', site:'Bank website →', closed:'Not open to all',
+    noteDep:'Highest rates first. Check the terms with the bank before opening a deposit.', noteMb:'Average rate on loans actually issued, per the Central Bank. Ask the bank for an exact offer.',
+    noteBank:'From banks’ official websites. “from” means the lowest rate; ask for the full cost of the loan (insurance and fees included).', at:'as of {d}', empty:'No data in this section yet.', bot:'Compare in the Telegram bot →' }
+};
+function r(k){ var l = BM.lang(), v = (R[l === 'lat' ? 'cyr' : l] || R.cyr)[k]; return l === 'lat' ? BM.toLat(v) : v; }
+var e = BM.esc, data = null, q = new URLSearchParams(location.search);
+var st = { tab: q.get('t') || 'dep', term: 'all', cur: 'USD', kind: 'jismoniy', prod: q.get('p') || '' };
+var TERMS = { all:[null,null], t1:[0,12], t2:[13,18], t3:[19,999] };
+function ui(){ document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = BM.t(el.getAttribute('data-t')); });
+  document.querySelectorAll('[data-r]').forEach(function(el){ el.textContent = r(el.getAttribute('data-r')); });
+  var l = BM.lang(); document.documentElement.lang = { cyr:'uz-Cyrl', lat:'uz-Latn', ru:'ru', en:'en' }[l] || 'uz'; document.title = r('title') + ' — bmaslahatchi.uz';
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); }); }
+document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); ui(); render(); }); });
+function pct(x){ return x.rate_text || (Math.round(x.rate * 100) / 100 + '%'); }
+function money(v, cur){ if (v == null) return ''; var s = Number(v).toLocaleString('ru-RU').replace(/ /g, ' '); return cur === 'USD' ? s + ' $' : cur === 'EUR' ? s + ' €' : s + ' ' + (BM.lang() === 'ru' ? 'сум' : BM.lang() === 'en' ? 'UZS' : BM.lang() === 'lat' ? 'soʻm' : 'сўм'); }
+function chips(items, cur, attr){ return '<div class="chips" role="group">' + items.map(function(i){ return '<button type="button" ' + attr + '="' + i[0] + '" aria-pressed="' + (i[0] === cur) + '">' + e(i[1]) + '</button>'; }).join('') + '</div>'; }
+function depCard(x, i, cur, green){
+  var d = [];
+  if (x.term && x.term !== '—') d.push(e(x.term));
+  if (x.min) d.push(e(r('min')) + ': ' + e(money(x.min, cur)));
+  if (x.topup && x.topup !== '—') d.push(e(r('topup')) + ': ' + e(x.topup));
+  if (x.partial && x.partial !== '—') d.push(e(r('part')) + ': ' + e(x.partial));
+  var dd = d.map(function(s){ return '<span>' + s + '</span>'; }).join('') + (x.restricted ? '<span class="w">⚠️ ' + e(r('closed')) + '</span>' : '');
+  return '<div class="rcard' + (i < 3 ? ' top' : '') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.bank) + '</b><span>«' + e(x.name) + '»</span></span><span class="r ' + (green ? 'g' : 'b') + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
+    (dd ? '<div class="d">' + dd + '</div>' : '') + ((x.note || x.url) ? '<p class="x">' + e(x.note || '') + (x.url ? ' <a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(r('site')) + '</a>' : '') + '</p>' : '') + '</div>';
+}
+function crCard(x, i){
+  return '<div class="rcard' + (i < 3 ? ' top' : '') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.bank) + '</b>' + (x.name ? '<span>«' + e(x.name) + '»</span>' : '') + '</span><span class="r b' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
+    (x.cond ? '<p class="x">' + e(x.cond) + '</p>' : '') + '</div>';
+}
+function lastDate(a){ var d = a.map(function(x){ return x.date; }).filter(Boolean).sort(); return d.length ? d[d.length - 1] : ''; }
+function render(){
+  if (!data) return;
+  document.getElementById('tabs').innerHTML = [['dep', r('dep')], ['val', r('val')], ['cr', r('cr')]].map(function(t){ return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === st.tab) + '">' + e(t[1]) + '</button>'; }).join('');
+  var bar = '', items = [], html = '', note = '';
+  if (st.tab === 'dep'){
+    bar = chips([['all', r('all')], ['t1', r('t1')], ['t2', r('t2')], ['t3', r('t3')]], st.term, 'data-term');
+    var lo = TERMS[st.term][0], hi = TERMS[st.term][1];
+    items = data.deposits.filter(function(x){ return lo == null || (x.months != null && x.months >= lo && x.months <= hi); })
+      .sort(function(a, b){ return (a.restricted - b.restricted) || (b.rate - a.rate); });
+    html = items.map(function(x, i){ return depCard(x, i, 'UZS', true); }).join(''); note = r('noteDep');
+  } else if (st.tab === 'val'){
+    var curs = ['USD', 'EUR'].filter(function(c){ return data.valyuta.some(function(x){ return x.cur === c; }); });
+    if (curs.indexOf(st.cur) < 0) st.cur = curs[0] || 'USD';
+    bar = chips(curs.map(function(c){ return [c, c === 'USD' ? r('usd') : r('eur')]; }), st.cur, 'data-cur');
+    items = data.valyuta.filter(function(x){ return x.cur === st.cur; }).sort(function(a, b){ return (a.restricted - b.restricted) || (b.rate - a.rate); });
+    html = items.map(function(x, i){ return depCard(x, i, st.cur, true); }).join(''); note = r('noteDep');
+  } else {
+    var mine = data.credits.filter(function(x){ return x.kind === st.kind; }), prods = [];
+    mine.forEach(function(x){ if (prods.indexOf(x.product) < 0) prods.push(x.product); });
+    prods.sort(function(a, b){ function mn(p){ return Math.min.apply(null, mine.filter(function(x){ return x.product === p; }).map(function(x){ return x.rate; })); } return mn(a) - mn(b); });
+    if (prods.indexOf(st.prod) < 0) st.prod = prods[0] || '';
+    bar = chips([['jismoniy', r('fiz')], ['yuridik', r('yur')]], st.kind, 'data-kind') +
+      (prods.length ? '<label class="rsel">' + e(r('type')) + '<select id="prod">' + prods.map(function(p){ return '<option' + (p === st.prod ? ' selected' : '') + '>' + e(p) + '</option>'; }).join('') + '</select></label>' : '');
+    items = mine.filter(function(x){ return x.product === st.prod; }).sort(function(a, b){ return a.rate - b.rate; });
+    html = items.map(crCard).join(''); note = items.length && items[0].mb ? r('noteMb') : r('noteBank');
+  }
+  document.getElementById('bar').innerHTML = bar;
+  document.getElementById('list').innerHTML = html;
+  var m = document.getElementById('msg'); m.hidden = !!items.length; m.textContent = r('empty');
+  var d = lastDate(items), n = document.getElementById('note');
+  n.hidden = !items.length; n.textContent = 'ℹ️ ' + note + (d ? ' ' + r('at').replace('{d}', d) + '.' : '');
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest('[data-tab],[data-term],[data-cur],[data-kind]'); if (!b) return;
+  if (b.dataset.tab){ st.tab = b.dataset.tab; history.replaceState(null, '', '?t=' + st.tab); }
+  if (b.dataset.term) st.term = b.dataset.term;
+  if (b.dataset.cur) st.cur = b.dataset.cur;
+  if (b.dataset.kind){ st.kind = b.dataset.kind; st.prod = ''; }
+  render();
+});
+document.addEventListener('change', function(ev){ if (ev.target.id === 'prod'){ st.prod = ev.target.value; render(); } });
+ui();
+var m = document.getElementById('msg'); m.hidden = false; m.textContent = BM.t('loading');
+BM.get('/api/rates').then(function(j){ data = j; render(); }).catch(function(){ m.textContent = BM.t('err'); });
+})();
+</script>
+</body>
+</html>

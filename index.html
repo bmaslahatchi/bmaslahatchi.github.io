@@ -204,6 +204,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     <a href="/yangiliklar/" data-i="sY">Янгиликлар</a>
     <a href="/yangiliklar/?r=jahon" data-i="sJ">Жаҳон</a>
     <a href="/yangiliklar/?r=bank" data-i="sB">Банклар ва молия</a>
+    <a href="/stavkalar/" data-i="sR">Ставкалар</a>
     <a href="/maqolalar/" data-i="sA">Мақолалар</a>
     <a href="/maqolalar/?r=tahlil" data-i="sT">Таҳлил</a>
     <a href="/maqolalar/?r=kredit" data-i="d1">Кредитлар</a>
@@ -250,7 +251,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 
 <main class="wrap">
   <section id="market" aria-labelledby="t-market" hidden>
-    <div class="sec-head"><div><h2 id="t-market" data-i="mkt">Бугун</h2><p class="lead" data-i="mktLead">Валюта курслари ва банклардаги энг яхши ставкалар.</p></div><a class="more" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener" data-i="mktMore">Барча ставкалар →</a></div>
+    <div class="sec-head"><div><h2 id="t-market" data-i="mkt">Бугун</h2><p class="lead" data-i="mktLead">Валюта курслари ва банклардаги энг яхши ставкалар.</p></div><a class="more" href="/stavkalar/" data-i="mktMore">Барча ставкалар →</a></div>
     <div class="mgrid" id="mktGrid"></div>
   </section>
 
@@ -347,7 +348,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 (function(){
 'use strict';
 var T = {
-  cyr:{ sY:'Янгиликлар', sJ:'Жаҳон', sB:'Банклар ва молия', sA:'Мақолалар', sT:'Таҳлил', arts:'Мақолалар', artsLead:'Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.', allArts:'Барча мақолалар →', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар', newsLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNews:'Барча янгиликлар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
+  cyr:{ sR:'Ставкалар', sY:'Янгиликлар', sJ:'Жаҳон', sB:'Банклар ва молия', sA:'Мақолалар', sT:'Таҳлил', arts:'Мақолалар', artsLead:'Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.', allArts:'Барча мақолалар →', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар', newsLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNews:'Барча янгиликлар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
     sub:'Кредит, омонат, карта ва тадбиркорлик — молиявий қарорларингизда ишончли йўлкўрсаткич. Бепул ҳисоблагичлар ва банк ставкаларини солиштириш.',
     c1:'Тушунарли изоҳлар', c2:'Реал мисоллар', c3:'Амалий тавсиялар', cta1:'Кредитни ҳисоблаш', cta2:'Ставкаларни солиштириш',
     hello:'Ассалому алайкум! Мен — Банкчивой!', helloTxt:'Сизга шахсий молия ва банк хизматлари бўйича ишончли маслаҳатлар бераман.', bvAlt:'Банкчивой',
@@ -363,7 +364,7 @@ var T = {
     contact:'Алоқа', contactLead:'Савол, таклиф ёки ҳамкорлик бўйича ёзинг.', email:'Электрон почта', channel:'Telegram канал',
     bandT:'Каналимизга обуна бўлинг!', bandD:'Янги маслаҳатлар, таҳлиллар ва фойдали материалларни биринчилардан бўлиб олинг.', bandBtn:'Telegram каналга ўтиш →',
     disclaimer:'Ҳисоб-китоблар тахминий ва маълумот учун. Кредит ёки омонат бўйича якуний шартларни банкнинг ўзидан аниқланг.', brand:'Банкчи маслаҳатчи', privacy:'Махфийлик сиёсати' },
-  ru:{ sY:'Новости', sJ:'В мире', sB:'Банки и финансы', sA:'Статьи', sT:'Аналитика', arts:'Статьи', artsLead:'Подробные советы, разборы и переводные статьи.', allArts:'Все статьи →', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости', newsLead:'Оперативные новости о банках, финансах и экономике.', allNews:'Все новости →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
+  ru:{ sR:'Ставки', sY:'Новости', sJ:'В мире', sB:'Банки и финансы', sA:'Статьи', sT:'Аналитика', arts:'Статьи', artsLead:'Подробные советы, разборы и переводные статьи.', allArts:'Все статьи →', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости', newsLead:'Оперативные новости о банках, финансах и экономике.', allNews:'Все новости →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
     sub:'Кредиты, вклады, карты и предпринимательство — надёжный ориентир для ваших финансовых решений. Бесплатные калькуляторы и сравнение банковских ставок.',
     c1:'Понятные объяснения', c2:'Реальные примеры', c3:'Практические советы', cta1:'Рассчитать кредит', cta2:'Сравнить ставки',
     hello:'Ассалому алайкум! Я — Банкчивой!', helloTxt:'Даю надёжные советы по личным финансам и банковским услугам.', bvAlt:'Банкчивой',
@@ -379,7 +380,7 @@ var T = {
     contact:'Контакты', contactLead:'Пишите по вопросам, предложениям и сотрудничеству.', email:'Электронная почта', channel:'Telegram-канал',
     bandT:'Подписывайтесь на наш канал!', bandD:'Получайте новые советы, разборы и полезные материалы первыми.', bandBtn:'Перейти в Telegram-канал →',
     disclaimer:'Расчёты носят ориентировочный и информационный характер. Окончательные условия по кредиту или вкладу уточняйте в банке.', brand:'Банкчи маслахатчи', privacy:'Политика конфиденциальности' },
-  en:{ sY:'News', sJ:'World', sB:'Banks & finance', sA:'Articles', sT:'Analysis', arts:'Articles', artsLead:'In-depth tips, analysis and translated articles.', allArts:'All articles →', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News', newsLead:'Latest news on banking, finance and the economy.', allNews:'All news →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
+  en:{ sR:'Rates', sY:'News', sJ:'World', sB:'Banks & finance', sA:'Articles', sT:'Analysis', arts:'Articles', artsLead:'In-depth tips, analysis and translated articles.', allArts:'All articles →', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News', newsLead:'Latest news on banking, finance and the economy.', allNews:'All news →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
     sub:'Loans, deposits, cards and entrepreneurship — a reliable guide for your financial decisions in Uzbekistan. Free calculators and bank rate comparison.',
     c1:'Clear explanations', c2:'Real examples', c3:'Practical tips', cta1:'Calculate a loan', cta2:'Compare rates',
     hello:'Assalomu alaykum! I’m Bankchivoy!', helloTxt:'I give trustworthy advice on personal finance and banking services.', bvAlt:'Bankchivoy',
@@ -424,16 +425,16 @@ function setLang(l){
   if (typeof renderMarket === 'function') renderMarket();
 }
 var MK = {
-  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ўртача фоиз, Марказий банк маълумоти', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', bot:'Ботда солиштириш →' },
-  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'Средняя ставка, данные ЦБ', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →' },
-  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'Average rate, Central Bank data', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →' }
+  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ҳар бир тур бўйича энг арзон 3 та банк', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', bot:'Ботда солиштириш →', all:'Барча таклифлар →', pick:'Кредит тури' },
+  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'3 самых дешёвых банка по каждому виду', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →', all:'Все предложения →', pick:'Вид кредита' },
+  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'3 cheapest banks for each loan type', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →', all:'All offers →', pick:'Loan type' }
 };
-var market = null, crKind = 'jismoniy';
+var market = null, crKind = 'jismoniy', crProd = {};
 function mt(k){ var l = get('bm_lang') || 'cyr', v = (MK[l === 'lat' ? 'cyr' : l] || MK.cyr)[k]; return l === 'lat' ? toLat(v) : v; }
 function fmt(n, d){ return Number(n).toLocaleString('ru-RU', { minimumFractionDigits:d, maximumFractionDigits:d }).replace(',', '.'); }
 function renderMarket(){
   if (!market || !window.BM) return;
-  var e = BM.esc, html = '', BOT = '<a class="mbot" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">' + e(mt('bot')) + '</a>';
+  var e = BM.esc, html = '', BOT = '<span class="mlinks"><a class="mbot" href="/stavkalar/">' + e(mt('all')) + '</a><a class="mbot" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">' + e(mt('bot')) + '</a></span>';
   function when(d){ return d ? '<small>' + e(mt('at').replace('{d}', d)) + '</small>' : ''; }
   if (market.rates){
     html += '<div class="mcard"><div class="mh"><b>' + e(mt('fx')) + '</b><span>' + e(mt('fxSrc')) + '</span></div><ul class="fx">' +
@@ -452,12 +453,18 @@ function renderMarket(){
     if (kinds.indexOf(crKind) < 0) crKind = kinds[0];
     html += '<div class="mcard"><div class="mh"><b>' + e(mt('cr')) + '</b><span>' + e(mt('crSrc')) + '</span></div>' +
       (kinds.length > 1 ? '<div class="mtabs" role="group">' + kinds.map(function(k){ return '<button type="button" data-kind="' + k + '" aria-pressed="' + (k === crKind) + '">' + e(mt(k === 'jismoniy' ? 'fiz' : 'yur')) + '</button>'; }).join('') + '</div>' : '') +
-      '<ol class="rk">' + c[crKind].map(function(r){ return '<li><span class="bn">' + e(r.product) + '<small>' + e(r.bank) + '</small></span><b class="b">' + fmt(r.rate, r.rate % 1 ? 1 : 0) + '%</b></li>'; }).join('') +
-      '</ol>' + when(c.date) + BOT + '</div>';
+      (function(){
+        var list = c[crKind], cur = 0;
+        for (var i = 0; i < list.length; i++) if (list[i].product === crProd[crKind]) cur = i;
+        var p = list[cur], top = p.top || [{ bank:p.bank, rate:p.rate }];
+        return '<label class="msel"><span>' + e(mt('pick')) + '</span><select id="crSel">' + list.map(function(x, i){ return '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + e(x.product) + '</option>'; }).join('') + '</select></label>' +
+          '<ol class="rk">' + top.map(function(r){ return '<li><span class="bn">' + e(r.bank) + (r.name ? '<small>' + e(r.name) + (r.cond ? ' · ' + e(r.cond) : '') + '</small>' : '') + '</span><b class="b' + ((r.rate_text || '').length > 10 ? ' lng' : '') + '">' + e(r.rate_text || fmt(r.rate, r.rate % 1 ? 1 : 0) + '%') + '</b></li>'; }).join('') + '</ol>';
+      })() + when(c.date) + BOT + '</div>';
   }
   if (!html) return;
   var g = document.getElementById('mktGrid'); g.innerHTML = html;
   g.querySelectorAll('[data-kind]').forEach(function(b){ b.onclick = function(){ crKind = b.getAttribute('data-kind'); renderMarket(); }; });
+  var sel = document.getElementById('crSel'); if (sel) sel.onchange = function(){ crProd[crKind] = market.credits[crKind][+sel.value].product; renderMarket(); };
   document.getElementById('market').hidden = false;
 }
 if (window.BM) BM.get('/api/market').then(function(j){ market = j; renderMarket(); }).catch(function(){});
