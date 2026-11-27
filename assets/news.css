@@ -60,3 +60,28 @@
 .art .share a{ display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 18px; border-radius:13px; background:#2AABEE; color:#fff; font-weight:700; text-decoration:none; }
 .art .share a.sub{ background:#22A447; }
 .pg h2.rt{ font-size:22px; margin:40px 0 14px; }
+
+/* «Бугун» блоки: валюта ва ставкалар */
+#market{ margin-bottom:8px; }
+.mgrid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+@media (max-width:900px){ .mgrid{ grid-template-columns:minmax(0,1fr); } }
+.mcard{ background:#fff; border:1px solid #E2E9F3; border-radius:20px; padding:16px 18px; display:flex; flex-direction:column; gap:10px; color:#0F2346; }
+.mh b{ display:block; font-size:17px; }
+.mh span{ font-size:13px; color:#55657C; }
+.mcard small{ color:#55657C; font-size:12.5px; }
+.mcard ul, .mcard ol{ list-style:none; margin:0; padding:0; }
+.fx li{ display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:8px; padding:9px 0; border-top:1px solid #EEF2F7; }
+.fx li:first-child{ border-top:0; }
+.fx .cc{ font-weight:700; color:#2E4462; }
+.fx b{ font-size:17px; font-variant-numeric:tabular-nums; }
+.df{ font-size:13px; font-variant-numeric:tabular-nums; color:#55657C; }
+.df.up{ color:#1E8E3E; } .df.dn{ color:#C62828; }
+.rk{ counter-reset:rk; }
+.rk li{ display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid #EEF2F7; counter-increment:rk; }
+.rk li:first-child{ border-top:0; }
+.rk li::before{ content:counter(rk); flex:0 0 24px; height:24px; border-radius:8px; background:#EEF4FC; color:#1A56C4; font-weight:700; font-size:12.5px; display:grid; place-items:center; }
+.rk .bn{ flex:1; min-width:0; font-weight:600; font-size:14.5px; }
+.rk .bn small{ display:block; font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rk b{ font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rk b.g{ color:#1E8E3E; } .rk b.b{ color:#1A56C4; }
+.mbot{ margin-top:auto; font-weight:700; font-size:14px; color:#1A56C4; text-decoration:none; }
