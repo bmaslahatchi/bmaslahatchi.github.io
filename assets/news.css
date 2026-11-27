@@ -112,3 +112,20 @@
 .ncard.nbig .nimg{ position:relative; }
 .ncard.nbig .nimg img{ position:absolute; inset:0; width:100%; height:100%; }
 @media (max-width:700px){ .ncard.nbig .nimg img{ position:static; } }
+
+[hidden]{ display:none !important; }
+
+/* янгиликлар тасмаси */
+.nlist{ background:#fff; border:1px solid #E2E9F3; border-radius:20px; padding:4px 18px; }
+.nrow{ display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"t i" "b i"; gap:4px 14px; align-items:center; padding:14px 0; border-top:1px solid #EEF2F7; text-decoration:none; color:#0F2346; }
+.nrow:first-child{ border-top:0; }
+.nrow .nt{ grid-area:t; display:flex; gap:8px; align-items:center; font-size:13px; color:#55657C; }
+.nrow .nt time{ font-variant-numeric:tabular-nums; font-weight:600; }
+.nrow .npill{ font-size:11.5px; padding:2px 8px; }
+.nrow b{ grid-area:b; font-size:16.5px; line-height:1.4; }
+.nrow img{ grid-area:i; width:120px; height:80px; object-fit:cover; border-radius:12px; }
+.nrow:hover b{ color:#1A56C4; }
+@media (max-width:560px){ .nrow img{ width:88px; height:64px; } .nrow b{ font-size:15.5px; } }
+#rel.ngrid{ grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); }
+.art .src{ margin:22px 0 0; padding-top:14px; border-top:1px solid #EEF2F7; font-size:15px; color:#55657C; }
+.art .meta b{ color:#2E4462; }

@@ -16,18 +16,18 @@ var BM = (function(){
     return out;
   }
   var UI = {
-    cyr:{ latest:'Сўнгги мақолалар', latestLead:'Банк, кредит ва бизнес бўйича батафсил мақолалар.', all:'Барча мақолалар →', more:'Яна юклаш', home:'← Бош саҳифа', allR:'Ҳаммаси',
+    cyr:{ relNews:'Бошқа янгиликлар', newsT:'Янгиликлар', newsTLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNewsL:'Барча янгиликлар →', backNews:'← Янгиликлар', backArt:'← Мақолалар', author:'Муаллиф', source:'Манба', translated:'Таржима', bv:'Банкчивой', today:'Бугун', popular:'Энг кўп ўқилган', emptyNews:'Ҳали янгиликлар йўқ.', latest:'Сўнгги мақолалар', latestLead:'Банк, кредит ва бизнес бўйича батафсил мақолалар.', all:'Барча мақолалар →', more:'Яна юклаш', home:'← Бош саҳифа', allR:'Ҳаммаси',
       share:'Telegram\'да улашиш', related:'Бошқа мақолалар', notfound:'Мақола топилмади ёки ўчирилган.', err:'Мақолаларни юклаб бўлмади. Интернетни текшириб, саҳифани янгиланг.',
       empty:'Ҳали мақолалар йўқ.', articles:'Мақолалар', articlesLead:'Банкчивойдан батафсил маслаҳатлар ва таҳлиллар.', loading:'Юкланмоқда…', views:'кўришлар', channel:'Каналга обуна бўлинг', brandTag:'Шахсий молия ва банк маслаҳатлари', privacy:'Махфийлик сиёсати',
-      r:{ yangilik:'Янгиликлар', jahon:'Жаҳон янгиликлари', kredit:'Кредитлар', omonat:'Омонатлар', tadbirkor:'Тадбиркорлик', ipoteka:'Уй-жой ва ипотека', xavfsizlik:'Молиявий хавфсизлик', mba:'Бепул MBA', tahlil:'Таҳлил' } },
-    ru:{ latest:'Свежие статьи', latestLead:'Подробные статьи о банках, кредитах и бизнесе.', all:'Все статьи →', more:'Загрузить ещё', home:'← Главная', allR:'Все',
+      r:{ yangilik:'Ўзбекистон', jahon:'Жаҳон', bank:'Банклар ва молия', kredit:'Кредитлар', omonat:'Омонатлар', tadbirkor:'Тадбиркорлик', ipoteka:'Уй-жой ва ипотека', xavfsizlik:'Молиявий хавфсизлик', mba:'Бепул MBA', tahlil:'Таҳлил' } },
+    ru:{ relNews:'Другие новости', newsT:'Новости', newsTLead:'Оперативные новости о банках, финансах и экономике.', allNewsL:'Все новости →', backNews:'← Новости', backArt:'← Статьи', author:'Автор', source:'Источник', translated:'Перевод', bv:'Банкчивой', today:'Сегодня', popular:'Самое читаемое', emptyNews:'Новостей пока нет.', latest:'Свежие статьи', latestLead:'Подробные статьи о банках, кредитах и бизнесе.', all:'Все статьи →', more:'Загрузить ещё', home:'← Главная', allR:'Все',
       share:'Поделиться в Telegram', related:'Другие статьи', notfound:'Статья не найдена или удалена.', err:'Не удалось загрузить статьи. Проверьте интернет и обновите страницу.',
       empty:'Статей пока нет.', articles:'Статьи', articlesLead:'Подробные советы и разборы от Банкчивоя.', loading:'Загрузка…', views:'просмотров', channel:'Подписаться на канал', brandTag:'Личные финансы и банковские советы', privacy:'Политика конфиденциальности',
-      r:{ yangilik:'Новости', jahon:'Мировые новости', kredit:'Кредиты', omonat:'Вклады', tadbirkor:'Предпринимательство', ipoteka:'Жильё и ипотека', xavfsizlik:'Финансовая безопасность', mba:'Бесплатный MBA', tahlil:'Аналитика' } },
-    en:{ latest:'Latest articles', latestLead:'In-depth articles on banking, loans and business.', all:'All articles →', more:'Load more', home:'← Home', allR:'All',
+      r:{ yangilik:'Узбекистан', jahon:'В мире', bank:'Банки и финансы', kredit:'Кредиты', omonat:'Вклады', tadbirkor:'Предпринимательство', ipoteka:'Жильё и ипотека', xavfsizlik:'Финансовая безопасность', mba:'Бесплатный MBA', tahlil:'Аналитика' } },
+    en:{ relNews:'More news', newsT:'News', newsTLead:'Latest news on banking, finance and the economy.', allNewsL:'All news →', backNews:'← News', backArt:'← Articles', author:'Author', source:'Source', translated:'Translation', bv:'Bankchivoy', today:'Today', popular:'Most read', emptyNews:'No news yet.', latest:'Latest articles', latestLead:'In-depth articles on banking, loans and business.', all:'All articles →', more:'Load more', home:'← Home', allR:'All',
       share:'Share on Telegram', related:'More articles', notfound:'Article not found or removed.', err:'Could not load articles. Check your connection and refresh.',
       empty:'No articles yet.', articles:'Articles', articlesLead:'In-depth tips and analysis from Bankchivoy.', loading:'Loading…', views:'views', channel:'Subscribe', brandTag:'Personal finance and banking advice', privacy:'Privacy policy',
-      r:{ yangilik:'News', jahon:'World news', kredit:'Loans', omonat:'Deposits', tadbirkor:'Business', ipoteka:'Housing and mortgage', xavfsizlik:'Financial safety', mba:'Free MBA', tahlil:'Analysis' } }
+      r:{ yangilik:'Uzbekistan', jahon:'World', bank:'Banks & finance', kredit:'Loans', omonat:'Deposits', tadbirkor:'Business', ipoteka:'Housing and mortgage', xavfsizlik:'Financial safety', mba:'Free MBA', tahlil:'Analysis' } }
   };
   function lang(){ var l = null; try { l = localStorage.getItem('bm_lang'); } catch(e){} if (!l){ var n = (navigator.language || '').toLowerCase(); l = n.indexOf('ru') === 0 ? 'ru' : n.indexOf('en') === 0 ? 'en' : 'cyr'; } return l; }
   function setLang(l){ try { localStorage.setItem('bm_lang', l); } catch(e){} }
@@ -44,6 +44,12 @@ var BM = (function(){
       '<span class="nbody"><span class="npill">' + esc(rub(a.rubric)) + '</span><b>' + esc(tx(a.title)) + '</b><span class="nsum">' + esc(tx(a.summary)) + '</span>' +
       '<span class="nmeta"><span>' + date(a.created) + '</span><span>' + EYE + ' ' + a.views + '</span></span></span></a>';
   }
+  function hm(d){ return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function when(ms){ var d = new Date(ms), n = new Date(); return d.toDateString() === n.toDateString() ? hm(d) : date(ms) + ' ' + hm(d); }
+  function row(a){
+    return '<a class="nrow" href="/maqola/?id=' + a.id + '"><span class="nt"><time>' + when(a.created) + '</time><span class="npill">' + esc(rub(a.rubric)) + '</span></span>' +
+      '<b>' + esc(tx(a.title)) + '</b>' + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : '') + '</a>';
+  }
   function get(path){ return fetch(API + path).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
-  return { API:API, toLat:toLat, lang:lang, setLang:setLang, t:t, rub:rub, tx:tx, esc:esc, date:date, latHtml:latHtml, card:card, get:get };
+  return { row:row, when:when, API:API, toLat:toLat, lang:lang, setLang:setLang, t:t, rub:rub, tx:tx, esc:esc, date:date, latHtml:latHtml, card:card, get:get };
 })();

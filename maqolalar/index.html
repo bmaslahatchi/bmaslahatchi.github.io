@@ -43,7 +43,7 @@ function render(){ chips(); document.getElementById('grid').innerHTML = items.ma
   var m = document.getElementById('msg'); if (!items.length && !m.dataset.err){ m.hidden = false; m.textContent = BM.t('empty'); } else if (!m.dataset.err) m.hidden = true;
   document.getElementById('more').hidden = !more; }
 function load(append){ var m = document.getElementById('msg'); if (!append){ items = []; m.hidden = false; m.textContent = BM.t('loading'); }
-  BM.get('/api/news?limit=12&offset=' + (append ? items.length : 0) + (cur ? '&rubric=' + cur : '')).then(function(j){ rubrics = j.rubrics || []; items = items.concat(j.items); more = j.more; delete m.dataset.err; render(); })
+  BM.get('/api/news?type=article&limit=12&offset=' + (append ? items.length : 0) + (cur ? '&rubric=' + cur : '')).then(function(j){ rubrics = j.article_rubrics || []; items = items.concat(j.items); more = j.more; delete m.dataset.err; render(); })
   .catch(function(){ m.dataset.err = 1; m.hidden = false; m.textContent = BM.t('err'); }); }
 document.getElementById('chips').addEventListener('click', function(e){ var b = e.target.closest('[data-r]'); if (!b) return; cur = b.getAttribute('data-r');
   history.replaceState(null, '', cur ? '?r=' + cur : location.pathname); load(); });
