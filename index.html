@@ -39,13 +39,20 @@ img{ max-width:100%; height:auto; display:block; }
 .brand b{ display:block; font-size:19px; font-weight:800; letter-spacing:-.01em; color:var(--navy); }
 .brand small{ display:block; font-size:11.5px; color:var(--muted); white-space:nowrap; }
 nav.menu{ display:flex; gap:2px; }
-nav.menu a{ text-decoration:none; font-size:14px; font-weight:600; color:var(--ink-2); padding:8px 10px; border-radius:9px; }
+nav.menu a{ white-space:nowrap; text-decoration:none; font-size:14px; font-weight:600; color:var(--ink-2); padding:8px 10px; border-radius:9px; }
 nav.menu a:hover{ color:var(--blue); background:var(--soft); }
 .langs{ display:flex; gap:3px; background:var(--soft); border-radius:11px; padding:3px; }
 .langs button{ min-width:40px; height:34px; border:0; border-radius:8px; background:transparent; color:var(--muted); font:600 12.5px var(--font); cursor:pointer; padding:0 6px; }
 .langs button[aria-pressed="true"]{ background:var(--blue); color:#fff; }
 .tg{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:12px; background:var(--green); color:#fff; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:0 6px 16px rgba(34,164,71,.25); }
 @media (max-width:1040px){ nav.menu{ display:none; } }
+.sub{ border-top:1px solid var(--line); }
+.sub .wrap{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding-top:6px; padding-bottom:6px; }
+.sub .wrap::-webkit-scrollbar{ display:none; }
+.sub a{ flex:0 0 auto; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--ink-2); padding:7px 12px; border-radius:9px; white-space:nowrap; }
+.sub a:hover{ background:var(--soft); color:var(--blue); }
+.sub a:first-child{ color:var(--blue); }
+
 @media (max-width:640px){ .tg{ display:none; } .brand small{ display:none; } }
 @media (max-width:420px){ .brand b{ font-size:16px; } .langs button{ min-width:34px; font-size:12px; } .bar{ gap:8px; } }
 
@@ -180,7 +187,6 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
       <span><b>bmaslahatchi.uz</b><small data-i="tagline">Шахсий молия ва банк маслаҳатлари</small></span>
     </a>
     <nav class="menu" aria-label="Меню">
-      <a href="/maqolalar/" data-i="nNews">Мақолалар</a>
       <a href="#dirs" data-i="nDirs">Йўналишлар</a>
       <a href="#tools" data-i="nTools">Ҳисоб-китоблар</a>
       <a href="#bankchivoy" data-i="nBv">Банкчивой</a>
@@ -194,6 +200,15 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     </div>
     <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.5 1 12c-1.1-.3-1.1-1.1.2-1.6L20.6 3c.9-.3 1.7.2 1.3 1.3z"/></svg><span data-i="tgBtn">Каналга обуна бўлинг</span></a>
   </div>
+  <nav class="sub" aria-label="Рукнлар"><div class="wrap">
+    <a href="/maqolalar/?r=yangilik" data-i="sY">Янгиликлар</a>
+    <a href="/maqolalar/?r=jahon" data-i="sJ">Жаҳон янгиликлари</a>
+    <a href="/maqolalar/?r=tahlil" data-i="sT">Таҳлиллар</a>
+    <a href="/maqolalar/?r=kredit" data-i="d1">Кредитлар</a>
+    <a href="/maqolalar/?r=omonat" data-i="d2">Омонатлар</a>
+    <a href="/maqolalar/?r=tadbirkor" data-i="d3">Тадбиркорлик</a>
+    <a href="/maqolalar/" data-i="sAll">Барча мақолалар</a>
+  </div></nav>
 </header>
 
 <section class="hero" aria-labelledby="h1">
@@ -238,8 +253,11 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
   </section>
 
   <section id="news" aria-labelledby="t-news" hidden>
-    <div class="sec-head"><div><h2 id="t-news" data-i="news">Сўнгги мақолалар</h2><p class="lead" data-i="newsLead">Банк, кредит ва бизнес бўйича батафсил мақолалар.</p></div><a class="more" href="/maqolalar/" data-i="allNews">Барча мақолалар →</a></div>
-    <div class="ngrid" id="newsGrid"></div>
+    <div class="sec-head"><div><h2 id="t-news" data-i="news">Янгиликлар ва мақолалар</h2><p class="lead" data-i="newsLead">Банк, кредит ва бизнес бўйича батафсил мақолалар.</p></div><a class="more" href="/maqolalar/" data-i="allNews">Барча мақолалар →</a></div>
+    <div class="nlay">
+      <div class="nmain"><div id="newsTop"></div><div class="ngrid n2" id="newsGrid"></div></div>
+      <aside class="npop" id="newsPop" hidden><b data-i="pop">Энг кўп ўқилган</b><ol id="popList"></ol></aside>
+    </div>
   </section>
 
   <section id="dirs" aria-labelledby="t-dirs">
@@ -322,7 +340,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 (function(){
 'use strict';
 var T = {
-  cyr:{ mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Сўнгги мақолалар', newsLead:'Банк, кредит ва бизнес бўйича батафсил мақолалар.', allNews:'Барча мақолалар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
+  cyr:{ sY:'Янгиликлар', sJ:'Жаҳон янгиликлари', sT:'Таҳлиллар', sAll:'Барча мақолалар', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар ва мақолалар', newsLead:'Банк, кредит ва бизнес бўйича батафсил мақолалар.', allNews:'Барча мақолалар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
     sub:'Кредит, омонат, карта ва тадбиркорлик — молиявий қарорларингизда ишончли йўлкўрсаткич. Бепул ҳисоблагичлар ва банк ставкаларини солиштириш.',
     c1:'Тушунарли изоҳлар', c2:'Реал мисоллар', c3:'Амалий тавсиялар', cta1:'Кредитни ҳисоблаш', cta2:'Ставкаларни солиштириш',
     hello:'Ассалому алайкум! Мен — Банкчивой!', helloTxt:'Сизга шахсий молия ва банк хизматлари бўйича ишончли маслаҳатлар бераман.', bvAlt:'Банкчивой',
@@ -338,7 +356,7 @@ var T = {
     contact:'Алоқа', contactLead:'Савол, таклиф ёки ҳамкорлик бўйича ёзинг.', email:'Электрон почта', channel:'Telegram канал',
     bandT:'Каналимизга обуна бўлинг!', bandD:'Янги маслаҳатлар, таҳлиллар ва фойдали материалларни биринчилардан бўлиб олинг.', bandBtn:'Telegram каналга ўтиш →',
     disclaimer:'Ҳисоб-китоблар тахминий ва маълумот учун. Кредит ёки омонат бўйича якуний шартларни банкнинг ўзидан аниқланг.', brand:'Банкчи маслаҳатчи', privacy:'Махфийлик сиёсати' },
-  ru:{ mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Свежие статьи', newsLead:'Подробные статьи о банках, кредитах и бизнесе.', allNews:'Все статьи →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
+  ru:{ sY:'Новости', sJ:'Мировые новости', sT:'Аналитика', sAll:'Все статьи', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости и статьи', newsLead:'Подробные статьи о банках, кредитах и бизнесе.', allNews:'Все статьи →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
     sub:'Кредиты, вклады, карты и предпринимательство — надёжный ориентир для ваших финансовых решений. Бесплатные калькуляторы и сравнение банковских ставок.',
     c1:'Понятные объяснения', c2:'Реальные примеры', c3:'Практические советы', cta1:'Рассчитать кредит', cta2:'Сравнить ставки',
     hello:'Ассалому алайкум! Я — Банкчивой!', helloTxt:'Даю надёжные советы по личным финансам и банковским услугам.', bvAlt:'Банкчивой',
@@ -354,7 +372,7 @@ var T = {
     contact:'Контакты', contactLead:'Пишите по вопросам, предложениям и сотрудничеству.', email:'Электронная почта', channel:'Telegram-канал',
     bandT:'Подписывайтесь на наш канал!', bandD:'Получайте новые советы, разборы и полезные материалы первыми.', bandBtn:'Перейти в Telegram-канал →',
     disclaimer:'Расчёты носят ориентировочный и информационный характер. Окончательные условия по кредиту или вкладу уточняйте в банке.', brand:'Банкчи маслахатчи', privacy:'Политика конфиденциальности' },
-  en:{ mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'Latest articles', newsLead:'In-depth articles on banking, loans and business.', allNews:'All articles →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
+  en:{ sY:'News', sJ:'World news', sT:'Analysis', sAll:'All articles', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News and articles', newsLead:'In-depth articles on banking, loans and business.', allNews:'All articles →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
     sub:'Loans, deposits, cards and entrepreneurship — a reliable guide for your financial decisions in Uzbekistan. Free calculators and bank rate comparison.',
     c1:'Clear explanations', c2:'Real examples', c3:'Practical tips', cta1:'Calculate a loan', cta2:'Compare rates',
     hello:'Assalomu alaykum! I’m Bankchivoy!', helloTxt:'I give trustworthy advice on personal finance and banking services.', bvAlt:'Bankchivoy',
@@ -399,11 +417,11 @@ function setLang(l){
   if (typeof renderMarket === 'function') renderMarket();
 }
 var MK = {
-  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Жисмоний шахслар учун, ўртача', at:'{d} ҳолатига', bot:'Ботда солиштириш →' },
-  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'Для физлиц, в среднем', at:'на {d}', bot:'Сравнить в боте →' },
-  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'Individuals, average', at:'as of {d}', bot:'Compare in the bot →' }
+  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ўртача фоиз, Марказий банк маълумоти', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', bot:'Ботда солиштириш →' },
+  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'Средняя ставка, данные ЦБ', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →' },
+  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'Average rate, Central Bank data', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →' }
 };
-var market = null;
+var market = null, crKind = 'jismoniy';
 function mt(k){ var l = get('bm_lang') || 'cyr', v = (MK[l === 'lat' ? 'cyr' : l] || MK.cyr)[k]; return l === 'lat' ? toLat(v) : v; }
 function fmt(n, d){ return Number(n).toLocaleString('ru-RU', { minimumFractionDigits:d, maximumFractionDigits:d }).replace(',', '.'); }
 function renderMarket(){
@@ -423,18 +441,35 @@ function renderMarket(){
       '</ol>' + when(market.deposits.date) + BOT + '</div>';
   }
   if (market.credits){
-    html += '<div class="mcard"><div class="mh"><b>' + e(mt('cr')) + '</b><span>' + e(mt('crSrc')) + '</span></div><ol class="rk">' +
-      market.credits.items.map(function(r){ return '<li><span class="bn">' + e(r.product) + '<small>' + e(r.bank) + '</small></span><b class="b">' + fmt(r.rate, r.rate % 1 ? 1 : 0) + '%</b></li>'; }).join('') +
-      '</ol>' + when(market.credits.date) + BOT + '</div>';
+    var c = market.credits, kinds = ['jismoniy', 'yuridik'].filter(function(k){ return c[k] && c[k].length; });
+    if (kinds.indexOf(crKind) < 0) crKind = kinds[0];
+    html += '<div class="mcard"><div class="mh"><b>' + e(mt('cr')) + '</b><span>' + e(mt('crSrc')) + '</span></div>' +
+      (kinds.length > 1 ? '<div class="mtabs" role="group">' + kinds.map(function(k){ return '<button type="button" data-kind="' + k + '" aria-pressed="' + (k === crKind) + '">' + e(mt(k === 'jismoniy' ? 'fiz' : 'yur')) + '</button>'; }).join('') + '</div>' : '') +
+      '<ol class="rk">' + c[crKind].map(function(r){ return '<li><span class="bn">' + e(r.product) + '<small>' + e(r.bank) + '</small></span><b class="b">' + fmt(r.rate, r.rate % 1 ? 1 : 0) + '%</b></li>'; }).join('') +
+      '</ol>' + when(c.date) + BOT + '</div>';
   }
   if (!html) return;
-  document.getElementById('mktGrid').innerHTML = html;
+  var g = document.getElementById('mktGrid'); g.innerHTML = html;
+  g.querySelectorAll('[data-kind]').forEach(function(b){ b.onclick = function(){ crKind = b.getAttribute('data-kind'); renderMarket(); }; });
   document.getElementById('market').hidden = false;
 }
 if (window.BM) BM.get('/api/market').then(function(j){ market = j; renderMarket(); }).catch(function(){});
-var newsItems = [];
-function renderNews(){ if (!newsItems.length || !window.BM) return; document.getElementById('newsGrid').innerHTML = newsItems.map(BM.card).join(''); document.getElementById('news').hidden = false; }
-if (window.BM) BM.get('/api/news?limit=3').then(function(j){ newsItems = j.items || []; renderNews(); }).catch(function(){});
+var newsItems = [], popItems = [];
+function renderNews(){
+  if (!newsItems.length || !window.BM) return;
+  document.getElementById('newsTop').innerHTML = BM.card(newsItems[0]).replace('class="ncard"', 'class="ncard nbig"');
+  document.getElementById('newsGrid').innerHTML = newsItems.slice(1, 5).map(BM.card).join('');
+  document.getElementById('news').hidden = false;
+  var pop = document.getElementById('newsPop');
+  if (popItems.length > 1){
+    document.getElementById('popList').innerHTML = popItems.map(function(a){ return '<li><a href="/maqola/?id=' + a.id + '">' + BM.esc(BM.tx(a.title)) + '</a><small>' + BM.esc(BM.rub(a.rubric)) + ' · ' + a.views + ' 👁</small></li>'; }).join('');
+    pop.hidden = false;
+  } else pop.hidden = true;
+}
+if (window.BM){
+  BM.get('/api/news?limit=5').then(function(j){ newsItems = j.items || []; renderNews(); }).catch(function(){});
+  BM.get('/api/news?limit=5&sort=popular').then(function(j){ popItems = j.items || []; renderNews(); }).catch(function(){});
+}
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
 var saved = get('bm_lang'), nav = (navigator.language || '').toLowerCase();
 setLang(saved && HTML_LANG[saved] ? saved : nav.indexOf('ru') === 0 ? 'ru' : nav.indexOf('en') === 0 ? 'en' : 'cyr');
