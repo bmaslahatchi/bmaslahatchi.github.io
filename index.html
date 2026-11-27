@@ -469,7 +469,7 @@ function renderNews(){
     var nl = document.getElementById('newsList'); nl.innerHTML = newsItems.slice(1).map(BM.row).join(''); nl.hidden = newsItems.length < 2;
     var pop = document.getElementById('newsPop');
     if (popItems.length > 1){
-      document.getElementById('popList').innerHTML = popItems.map(function(a){ return '<li><a href="/maqola/?id=' + a.id + '">' + BM.esc(BM.tx(a.title)) + '</a><small>' + BM.esc(BM.rub(a.rubric)) + ' · ' + a.views + ' 👁</small></li>'; }).join('');
+      document.getElementById('popList').innerHTML = popItems.map(function(a){ return '<li><a href="/maqola/?id=' + a.id + '">' + BM.esc(BM.title(a)) + '</a><small>' + BM.esc(BM.rub(a.rubric)) + ' · ' + a.views + ' 👁</small></li>'; }).join('');
       pop.hidden = false;
     } else pop.hidden = true;
     document.getElementById('news').hidden = false;
