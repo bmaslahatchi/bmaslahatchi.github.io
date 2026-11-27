@@ -124,5 +124,6 @@ var m = document.getElementById('msg'); m.hidden = false; m.textContent = BM.t('
 BM.get('/api/rates').then(function(j){ data = j; render(); }).catch(function(){ m.textContent = BM.t('err'); });
 })();
 </script>
+<script src="/assets/stat.js" defer></script>
 </body>
 </html>
