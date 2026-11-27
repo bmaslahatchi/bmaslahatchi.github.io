@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Банкчи ҳисоблагичи</title>
+<meta name="description" content="Кредит тўлови, қарз юки, кредитнинг ҳақиқий қиймати ва уй-машина учун ҳисоблагич.">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Банкчи">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2A4A; --navy-2:#1A3A61; --navy-3:#2B4A70; --gold:#C9A24D; --gold-soft:#E6C77E;
+  --bg:#F3F5F9; --card:#FFFFFF; --line:#E3E8EF; --field:#FFFFFF; --field-line:#D5DDE8;
+  --ink:#0F2A4A; --ink-2:#2E4462; --muted:#4A5D75; --soft:#E7EDF5;
+  --tip-bg:#FFF9EC; --tip-ink:#5C4510; --gold-ink:#8A6516; --good:#1D6B45; --good-bg:#EAF6EF; --warn-ink:#7A5A12; --warn-bg:#FFF4DA;
+  --bad:#B4400B; --bad-bg:#FDEDE4; --bad-ink:#7A2A06;
+  --on-navy:#FFFFFF; --on-navy-2:#AFC0D6;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1626; --card:#13233A; --line:#22364F; --field:#0F1E33; --field-line:#2C4566;
+    --ink:#E8EEF6; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46;
+    --tip-bg:#2A2412; --tip-ink:#EBD9A8; --gold-ink:#E6C77E; --good:#6BD19C; --good-bg:#12301F; --warn-ink:#F0CF7E; --warn-bg:#33290F;
+    --bad:#FF9466; --bad-bg:#3A1C10; --bad-ink:#FFC4A6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1626; --card:#13233A; --line:#22364F; --field:#0F1E33; --field-line:#2C4566;
+  --ink:#E8EEF6; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46;
+  --tip-bg:#2A2412; --tip-ink:#EBD9A8; --gold-ink:#E6C77E; --good:#6BD19C; --good-bg:#12301F; --warn-ink:#F0CF7E; --warn-bg:#33290F;
+  --bad:#FF9466; --bad-bg:#3A1C10; --bad-ink:#FFC4A6;
+  color-scheme: dark;
+}
+html{ scroll-padding-top: env(safe-area-inset-top, 0px); }
+*{ box-sizing: border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy); }
+.app{ max-width: 520px; margin: 0 auto; min-height: 100vh; display:flex; flex-direction:column; }
+button, input, select{ font: inherit; color: inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* шапка */
+.top{ background:var(--navy); color:var(--on-navy); padding:16px 18px 20px; border-radius:0 0 26px 26px; }
+.top-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark{ width:40px; height:40px; border-radius:12px; background:var(--gold); display:grid; place-items:center; flex-shrink:0; }
+.brand-name{ font-weight:800; font-size:17px; letter-spacing:-.2px; }
+.brand-sub{ color:var(--on-navy-2); font-size:12px; }
+.script-btn{ height:44px; min-width:72px; border-radius:12px; border:1px solid var(--navy-3); background:transparent; color:#fff; font-weight:600; font-size:13px; }
+.hero{ margin-top:18px; display:flex; flex-direction:column; gap:4px; }
+.hero-label{ color:var(--on-navy-2); font-size:13px; }
+.hero-value{ font-size:36px; font-weight:800; letter-spacing:-1px; line-height:1.1; }
+.hero-value small{ font-size:18px; color:var(--gold); font-weight:700; letter-spacing:0; }
+.hero-meta{ color:var(--on-navy-2); font-size:13px; }
+
+main{ flex:1; padding:18px 16px 110px; display:flex; flex-direction:column; gap:14px; }
+.view{ display:none; flex-direction:column; gap:14px; }
+.view.on{ display:flex; }
+
+.card{ background:var(--card); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+.card h2{ margin:0; font-size:15px; font-weight:700; }
+.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.field label, .lbl{ font-size:12.5px; font-weight:600; color:var(--muted); }
+.input{ display:flex; align-items:center; gap:6px; height:52px; background:var(--field); border:1.5px solid var(--field-line); border-radius:13px; padding:0 14px; }
+.input:focus-within{ border-color:var(--gold); }
+.input input{ border:none; outline:none; background:transparent; flex:1; min-width:0; font-size:18px; font-weight:700; color:var(--ink); }
+.input span{ color:var(--muted); font-size:14px; font-weight:600; }
+.grid2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.chips{ display:flex; gap:8px; flex-wrap:wrap; }
+.chip{ height:40px; padding:0 15px; border-radius:20px; border:1.5px solid var(--field-line); background:var(--field); font-size:13px; font-weight:600; }
+.chip[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.seg{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.seg button{ min-height:60px; border-radius:13px; border:1.5px solid var(--field-line); background:var(--field); text-align:left; padding:9px 13px; display:flex; flex-direction:column; gap:2px; }
+.seg button b{ font-size:14px; }
+.seg button span{ font-size:12px; color:var(--muted); }
+.seg button[aria-pressed="true"]{ border:2px solid var(--gold); background:var(--tip-bg); }
+
+.split{ display:flex; height:14px; border-radius:7px; overflow:hidden; background:var(--soft); }
+.split i{ display:block; height:100%; }
+.legend{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:600; }
+.stat{ background:var(--soft); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:3px; }
+.stat span{ font-size:12px; color:var(--muted); }
+.stat b{ font-size:16px; }
+.rows{ display:flex; flex-direction:column; }
+.row{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; font-size:13.5px; border-top:1px solid var(--line); }
+.row:first-child{ border-top:none; }
+.row span:first-child{ color:var(--muted); }
+.row b{ text-align:right; }
+.cmp{ display:grid; grid-template-columns: minmax(0,1.1fr) repeat(2, minmax(0,1fr)); gap:6px; font-size:13px; padding:9px 0; border-top:1px solid var(--line); }
+.cmp.head{ border-top:none; font-size:12px; color:var(--muted); font-weight:600; padding-top:0; }
+.cmp span:first-child{ color:var(--muted); }
+.cmp b.best{ color:var(--good); }
+.note{ border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.5; }
+.note.tip{ background:var(--tip-bg); color:var(--tip-ink); }
+.note.good{ background:var(--good-bg); color:var(--good); }
+.note.bad{ background:var(--bad-bg); color:var(--bad-ink); }
+.note.warn{ background:var(--warn-bg); color:var(--warn-ink); }
+.note.info{ background:var(--soft); color:var(--ink-2); }
+
+.btn{ height:52px; border-radius:14px; border:none; background:var(--navy); color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; padding:0 16px; }
+.btn.ghost{ background:var(--card); color:var(--ink); border:1.5px solid var(--field-line); }
+.btn.gold{ background:var(--gold); color:var(--navy); }
+.btn.small{ height:44px; font-size:14px; border-radius:12px; }
+
+details.acc{ background:var(--card); border-radius:18px; overflow:hidden; }
+details.acc > summary{ list-style:none; cursor:pointer; padding:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-weight:700; font-size:15px; min-height:56px; }
+details.acc > summary::-webkit-details-marker{ display:none; }
+details.acc > summary .chev{ transition: transform .2s; }
+details.acc[open] > summary .chev{ transform: rotate(180deg); }
+.acc-body{ padding:0 16px 16px; display:flex; flex-direction:column; gap:12px; }
+
+.sched{ max-height:420px; overflow:auto; border-radius:12px; border:1px solid var(--line); }
+.sched table{ width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric: tabular-nums; }
+.sched th{ position:sticky; top:0; background:var(--soft); color:var(--muted); font-weight:700; text-align:right; padding:9px 8px; }
+.sched th:first-child, .sched td:first-child{ text-align:left; }
+.sched td{ padding:8px; text-align:right; border-top:1px solid var(--line); }
+.sched tr.total td{ font-weight:800; background:var(--soft); }
+
+.big-pair{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; background:var(--navy); border-radius:16px; padding:16px; color:#fff; }
+.big-pair span{ font-size:12px; color:var(--on-navy-2); }
+.big-pair b{ display:block; font-size:28px; font-weight:800; margin-top:2px; }
+.big-pair b.gold{ color:var(--gold-soft); }
+
+.gauge{ position:relative; height:12px; border-radius:6px; background:linear-gradient(90deg,#2F8F5B 0 30%,#E3B341 30% 50%,#C2410C 50% 100%); }
+.gauge i{ position:absolute; top:-5px; width:4px; height:22px; border-radius:2px; background:var(--ink); transform:translateX(-2px); }
+.gauge-scale{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); font-weight:600; }
+.ratio{ font-size:34px; font-weight:800; letter-spacing:-1px; }
+
+.navy-card{ background:var(--navy); color:#fff; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:8px; }
+.navy-card .k{ font-size:12.5px; color:var(--on-navy-2); }
+.navy-card .v{ font-size:26px; font-weight:800; color:var(--gold-soft); letter-spacing:-.5px; }
+.navy-card .sub{ font-size:12.5px; color:#DCE5F0; line-height:1.45; }
+.ok-card{ border:2px solid #2F8F5B; }
+
+.loan{ border-radius:18px; background:var(--card); padding:16px; display:flex; flex-direction:column; gap:10px; }
+.loan.soon{ border:2px solid var(--gold); }
+.loan-head{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+.loan-name{ font-size:15px; font-weight:700; }
+.badge{ font-size:12px; font-weight:700; padding:6px 10px; border-radius:10px; white-space:nowrap; background:var(--soft); color:var(--ink-2); }
+.badge.soon{ background:var(--warn-bg); color:var(--warn-ink); }
+.bar{ height:8px; border-radius:4px; background:var(--line); overflow:hidden; }
+.bar i{ display:block; height:100%; background:var(--navy); }
+.loan-actions{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+.loan-actions button, .loan-actions a{ height:44px; border-radius:12px; font-size:13px; font-weight:700; border:1.5px solid var(--field-line); background:var(--field); display:flex; align-items:center; justify-content:center; text-decoration:none; color:var(--ink); }
+.loan-actions .primary{ background:var(--navy); border-color:var(--navy); color:#fff; }
+.empty{ text-align:center; padding:26px 16px; color:var(--muted); font-size:14px; line-height:1.5; }
+
+.links{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.links a{ background:var(--soft); border-radius:14px; padding:12px 14px; text-decoration:none; color:var(--ink-2); font-size:12.5px; line-height:1.4; }
+.links a b{ display:block; color:var(--ink); font-size:13.5px; }
+
+/* пастки меню */
+.tabs{ position:fixed; left:0; right:0; bottom:0; z-index:20; background:var(--card); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom, 0px); }
+.tabs-in{ max-width:520px; margin:0 auto; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); }
+.tabs a{ min-height:62px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-decoration:none; color:var(--muted); font-size:11.5px; font-weight:600; }
+.tabs a[aria-current="page"]{ color:var(--ink); }
+.tabs a[aria-current="page"] svg{ stroke:var(--gold); }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 13v6M15 13v6M3 21h18"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Банкчи ҳисоблагичи</div>
+          <div class="brand-sub">@bankchimaslahati</div>
+        </div>
+      </div>
+      <button class="script-btn" id="scriptBtn" type="button" aria-label="Ёзувни алмаштириш" data-keep>Lotin</button>
+    </div>
+    <div class="hero" id="hero" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <!-- КРЕДИТ -->
+    <section class="view" id="v-kredit" aria-labelledby="t-kredit">
+      <h1 class="sr" id="t-kredit">Кредит ҳисоблагичи</h1>
+      <div class="card">
+        <div class="field">
+          <label for="k-sum">Кредит суммаси</label>
+          <div class="input"><input id="k-sum" inputmode="numeric" autocomplete="off" value="50 000 000"><span>сўм</span></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="k-rate">Йиллик фоиз</label>
+            <div class="input"><input id="k-rate" inputmode="decimal" autocomplete="off" value="24"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="k-term">Муддат</label>
+            <div class="input"><input id="k-term" inputmode="numeric" autocomplete="off" value="24"><span>ой</span></div>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Тез танлаш">
+          <button class="chip" type="button" data-term="12">12 ой</button>
+          <button class="chip" type="button" data-term="24">24 ой</button>
+          <button class="chip" type="button" data-term="36">36 ой</button>
+          <button class="chip" type="button" data-term="60">5 йил</button>
+        </div>
+        <div class="field">
+          <span class="lbl">Тўлов усули</span>
+          <div class="seg" role="group" aria-label="Тўлов усули">
+            <button type="button" data-method="ann" aria-pressed="true"><b>Аннуитет</b><span>Ҳар ой тенг тўлов</span></button>
+            <button type="button" data-method="diff" aria-pressed="false"><b>Дифференциал</b><span>Тўлов камайиб боради</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="k-result"></div>
+
+      <details class="acc" id="acc-sched">
+        <summary>Тўлов жадвали <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="acc-body">
+          <div class="sched" id="k-sched"></div>
+          <button class="btn ghost small" type="button" id="csvBtn">Жадвални юклаб олиш (CSV)</button>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Муддатидан олдин тўласам? <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="acc-body">
+          <div class="grid2">
+            <div class="field">
+              <label for="e-sum">Қўшимча сумма</label>
+              <div class="input"><input id="e-sum" inputmode="numeric" autocomplete="off" value="10 000 000"><span>сўм</span></div>
+            </div>
+            <div class="field">
+              <label for="e-month">Қайси ойда</label>
+              <div class="input"><input id="e-month" inputmode="numeric" autocomplete="off" value="6"><span>-ой</span></div>
+            </div>
+          </div>
+          <div class="seg" role="group" aria-label="Нима ўзгарсин">
+            <button type="button" data-early="term" aria-pressed="true"><b>Муддат қисқарсин</b><span>Тўлов ўзгармайди</span></button>
+            <button type="button" data-early="pay" aria-pressed="false"><b>Тўлов камайсин</b><span>Муддат ўзгармайди</span></button>
+          </div>
+          <div id="e-result"></div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Кредитнинг ҳақиқий қиймати <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="acc-body">
+          <p class="note info" style="margin:0">Банк фоиздан ташқари комиссия ва суғурта олса, кредит аслида қимматроқ тушади. Уларни киритинг.</p>
+          <div class="grid2">
+            <div class="field">
+              <label for="c-fee">Бир марталик комиссия</label>
+              <div class="input"><input id="c-fee" inputmode="decimal" autocomplete="off" value="2"><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="c-ins">Суғурта, йилига</label>
+              <div class="input"><input id="c-ins" inputmode="decimal" autocomplete="off" value="1"><span>%</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-month">Ойлик хизмат ҳақи</label>
+            <div class="input"><input id="c-month" inputmode="numeric" autocomplete="off" value="0"><span>сўм</span></div>
+          </div>
+          <div id="c-result"></div>
+        </div>
+      </details>
+
+      <button class="btn gold" type="button" id="toDebt">Шу кредит билан қарз юкини текшириш</button>
+    </section>
+
+    <!-- ҚАРЗ ЮКИ -->
+    <section class="view" id="v-qarz" aria-labelledby="t-qarz">
+      <h1 class="sr" id="t-qarz">Қарз юки</h1>
+      <div class="card">
+        <div class="grid2">
+          <div class="field">
+            <label for="q-inc">Ойлик даромад</label>
+            <div class="input"><input id="q-inc" inputmode="numeric" autocomplete="off" value="8 000 000"><span>сўм</span></div>
+          </div>
+          <div class="field">
+            <label for="q-ex">Ҳозирги тўловлар</label>
+            <div class="input"><input id="q-ex" inputmode="numeric" autocomplete="off" value="1 500 000"><span>сўм</span></div>
+          </div>
+        </div>
+        <span class="lbl">Олмоқчи бўлган кредит</span>
+        <div class="field">
+          <label for="q-sum" class="sr">Кредит суммаси</label>
+          <div class="input"><input id="q-sum" inputmode="numeric" autocomplete="off" value="50 000 000"><span>сўм</span></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="q-rate">Йиллик фоиз</label>
+            <div class="input"><input id="q-rate" inputmode="decimal" autocomplete="off" value="24"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="q-term">Муддат</label>
+            <div class="input"><input id="q-term" inputmode="numeric" autocomplete="off" value="24"><span>ой</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="q-result" style="display:flex; flex-direction:column; gap:14px"></div>
+    </section>
+
+    <!-- УЙ / МАШИНА -->
+    <section class="view" id="v-uy" aria-labelledby="t-uy">
+      <h1 class="sr" id="t-uy">Қанча нархлисини ола оламан</h1>
+      <div class="card">
+        <div class="seg" role="group" aria-label="Нима оласиз">
+          <button type="button" data-asset="home" aria-pressed="true"><b>Уй</b><span>Ипотека</span></button>
+          <button type="button" data-asset="car" aria-pressed="false"><b>Машина</b><span>Автокредит</span></button>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="u-inc">Ойлик даромад</label>
+            <div class="input"><input id="u-inc" inputmode="numeric" autocomplete="off" value="12 000 000"><span>сўм</span></div>
+          </div>
+          <div class="field">
+            <label for="u-ex">Ҳозирги тўловлар</label>
+            <div class="input"><input id="u-ex" inputmode="numeric" autocomplete="off" value="0"><span>сўм</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="u-own">Ўз маблағингиз (бошланғич тўлов учун)</label>
+          <div class="input"><input id="u-own" inputmode="numeric" autocomplete="off" value="100 000 000"><span>сўм</span></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label for="u-rate">Йиллик фоиз</label>
+            <div class="input"><input id="u-rate" inputmode="decimal" autocomplete="off" value="20"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="u-term">Муддат</label>
+            <div class="input"><input id="u-term" inputmode="numeric" autocomplete="off" value="20"><span>йил</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="u-result" style="display:flex; flex-direction:column; gap:14px"></div>
+    </section>
+
+    <!-- ЭСЛАТМА -->
+    <section class="view" id="v-eslatma" aria-labelledby="t-esl">
+      <h1 class="sr" id="t-esl">Тўлов эслатмаси</h1>
+      <div id="r-list" style="display:flex; flex-direction:column; gap:12px"></div>
+
+      <details class="acc" id="r-add">
+        <summary>Кредит қўшиш <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="acc-body">
+          <div class="field">
+            <label for="r-name">Номи</label>
+            <div class="input"><input id="r-name" autocomplete="off" placeholder="Масалан: Автокредит"></div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label for="r-pay">Ойлик тўлов</label>
+              <div class="input"><input id="r-pay" inputmode="numeric" autocomplete="off" placeholder="2 643 555"><span>сўм</span></div>
+            </div>
+            <div class="field">
+              <label for="r-day">Тўлов куни</label>
+              <div class="input"><input id="r-day" inputmode="numeric" autocomplete="off" placeholder="15"><span>-сана</span></div>
+            </div>
+            <div class="field">
+              <label for="r-total">Жами ойлар</label>
+              <div class="input"><input id="r-total" inputmode="numeric" autocomplete="off" placeholder="24"></div>
+            </div>
+            <div class="field">
+              <label for="r-done">Тўлаб бўлинган</label>
+              <div class="input"><input id="r-done" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+            </div>
+          </div>
+          <p class="note bad" id="r-err" style="margin:0; display:none"></p>
+          <button class="btn" type="button" id="r-save">Сақлаш</button>
+        </div>
+      </details>
+
+      <p class="note info" style="margin:0">Маълумотлар фақат шу телефонда сақланади, ҳеч қаерга юборилмайди. Эслатма олиш учун «Календарга» тугмасини босинг: тўлов саналари телефон календарига тушади ва 3 кун олдин эслатади.</p>
+    </section>
+
+    <div class="links">
+      <a href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener"><b>@BankchiTanlovBot</b>Энг арзон кредит ва юқори омонат қайси банкда?</a>
+      <a href="https://t.me/bankchimaslahati" target="_blank" rel="noopener"><b>@bankchimaslahati</b>Ҳар куни молиявий маслаҳатлар</a>
+    </div>
+    <p style="margin:0; font-size:12px; color:var(--muted); line-height:1.5">Ҳисоблар тахминий. Банкдаги аниқ шартлар фарқ қилиши мумкин.</p>
+  </main>
+
+  <nav class="tabs" aria-label="Бўлимлар">
+    <div class="tabs-in">
+      <a href="#kredit" data-tab="kredit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Кредит</a>
+      <a href="#qarz" data-tab="qarz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 8h14M5 8l-3 7h6zM19 8l-3 7h6z"/></svg>Қарз юки</a>
+      <a href="#uy" data-tab="uy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Уй · машина</a>
+      <a href="#eslatma" data-tab="eslatma"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/></svg>Эслатма</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DSTI = 50, DTI_X = 8;
+
+/* ---------- ёрдамчилар ---------- */
+function $(id){ return document.getElementById(id); }
+function num(v){ var s = String(v||'').replace(/\s|\u00a0/g,'').replace(',', '.').replace(/[^0-9.]/g,''); var n = parseFloat(s); return isFinite(n) ? n : 0; }
+function fmt(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function som(v){ return fmt(v) + ' сўм'; }
+function mln(v){ var m = v/1e6; return (m >= 100 ? m.toFixed(0) : m.toFixed(1)).replace('.', ',') + ' млн'; }
+function pct(v, d){ var t = v.toFixed(d == null ? 1 : d); if (t.indexOf('.') >= 0) t = t.replace(/0+$/,'').replace(/\.$/,''); return t.replace('.', ',') + '%'; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var store = {
+  get: function(k, d){ try { var v = localStorage.getItem('bh_' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set: function(k, v){ try { localStorage.setItem('bh_' + k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* рақамли майдонларда бўш жой билан гуруҳлаш */
+document.querySelectorAll('input[inputmode="numeric"]').forEach(function(el){
+  el.addEventListener('input', function(){
+    var digits = el.value.replace(/\D/g, '');
+    var pos = el.selectionStart, before = el.value.length;
+    el.value = digits ? fmt(+digits) : '';
+    var after = el.value.length;
+    try { el.setSelectionRange(Math.max(0, pos + after - before), Math.max(0, pos + after - before)); } catch(e){}
+  });
+});
+
+/* ---------- ҳисоб формулалари ---------- */
+function annuity(s, rate, n){ var r = rate/1200; return r === 0 ? s/n : s*r/(1 - Math.pow(1+r, -n)); }
+function factor(rate, n){ var r = rate/1200; return r === 0 ? n : (1 - Math.pow(1+r, -n))/r; }
+function schedule(s, rate, n, method){
+  var r = rate/1200, bal = s, out = [], a = annuity(s, rate, n);
+  for (var m = 1; m <= n; m++){
+    var i = bal*r, p = method === 'ann' ? a - i : s/n;
+    if (m === n) p = bal;
+    bal -= p;
+    out.push({ m:m, pay:p+i, princ:p, int:i, bal:Math.max(bal,0) });
+  }
+  return out;
+}
+function sum(arr, k){ return arr.reduce(function(t, x){ return t + x[k]; }, 0); }
+function irrMonthly(flows){
+  var lo = 0, hi = 0.2;
+  for (var k = 0; k < 200; k++){
+    var mid = (lo+hi)/2, npv = 0;
+    for (var t = 0; t < flows.length; t++) npv += flows[t]/Math.pow(1+mid, t);
+    if (npv > 0) hi = mid; else lo = mid;
+  }
+  return (lo+hi)/2;
+}
+
+/* ---------- ҳолат ---------- */
+var st = { method:'ann', early:'term', asset:'home', tab:'kredit' };
+
+function kVals(){
+  return { s:num($('k-sum').value), rate:num($('k-rate').value), n:Math.round(num($('k-term').value)) };
+}
+function valid(v){ return v.s >= 1e5 && v.rate >= 0 && v.rate <= 150 && v.n >= 1 && v.n <= 360; }
+
+function setHero(label, value, meta){
+  $('hero').innerHTML = '<span class="hero-label">' + label + '</span><span class="hero-value">' + value + '</span>' + (meta ? '<span class="hero-meta">' + meta + '</span>' : '');
+}
+
+/* ---------- КРЕДИТ ---------- */
+function renderKredit(){
+  var v = kVals();
+  document.querySelectorAll('.chip').forEach(function(c){ c.setAttribute('aria-pressed', String(+c.dataset.term === v.n)); });
+  if (!valid(v)){
+    $('k-result').innerHTML = '<p class="note warn" style="margin:0">Суммани (камида 100 000 сўм), фоизни ва муддатни (1–360 ой) киритинг.</p>';
+    setHero('Ойлик тўлов', '—', '');
+    $('k-sched').innerHTML = ''; $('e-result').innerHTML = ''; $('c-result').innerHTML = '';
+    applyScript($('k-result')); applyScript($('hero'));
+    return;
+  }
+  var A = schedule(v.s, v.rate, v.n, 'ann'), D = schedule(v.s, v.rate, v.n, 'diff');
+  var cur = st.method === 'ann' ? A : D;
+  var iA = sum(A,'int'), iD = sum(D,'int'), iC = sum(cur,'int');
+  var meta = som(v.s) + ', ' + pct(v.rate, 2) + ', ' + v.n + ' ой';
+  if (st.method === 'ann') setHero('Ойлик тўлов, аннуитет', fmt(A[0].pay) + ' <small>сўм</small>', meta);
+  else setHero('Биринчи ой тўлови, дифференциал', fmt(D[0].pay) + ' <small>сўм</small>', 'охирги ой: ' + som(D[D.length-1].pay) + ' · ' + meta);
+
+  var share = v.s/(v.s+iC)*100;
+  var save = iA - iD;
+  $('k-result').innerHTML =
+    '<div class="legend"><span>Асосий қарз ' + pct(share,0) + '</span><span style="color:var(--gold-ink)">Фоиз ' + pct(100-share,0) + '</span></div>' +
+    '<div class="split" aria-hidden="true"><i style="width:' + share + '%;background:var(--navy)"></i><i style="width:' + (100-share) + '%;background:var(--gold)"></i></div>' +
+    '<div class="grid2"><div class="stat"><span>Жами фоиз</span><b>' + som(iC) + '</b></div><div class="stat"><span>Жами тўлайсиз</span><b>' + som(v.s+iC) + '</b></div></div>' +
+    '<div><div class="cmp head"><span></span><span>Аннуитет</span><span>Дифференциал</span></div>' +
+    '<div class="cmp"><span>1-ой</span><b>' + fmt(A[0].pay) + '</b><b>' + fmt(D[0].pay) + '</b></div>' +
+    '<div class="cmp"><span>Охирги ой</span><b>' + fmt(A[A.length-1].pay) + '</b><b>' + fmt(D[D.length-1].pay) + '</b></div>' +
+    '<div class="cmp"><span>Жами фоиз</span><b>' + mln(iA) + '</b><b class="best">' + mln(iD) + '</b></div></div>' +
+    (save > 1 ? '<p class="note tip" style="margin:0">Дифференциал усулда <b>' + som(save) + '</b> кам фоиз тўлайсиз, лекин биринчи ойда тўлов ' + som(D[0].pay - A[0].pay) + ' кўпроқ бўлади.</p>' : '');
+
+  /* жадвал */
+  if ($('acc-sched').open) renderSched(cur);
+  renderEarly(v);
+  renderCost(v, cur);
+  applyScript($('k-result')); applyScript($('hero'));
+}
+function renderSched(rows){
+  var h = '<table><thead><tr><th>Ой</th><th>Тўлов</th><th>Асосий қарз</th><th>Фоиз</th><th>Қолдиқ</th></tr></thead><tbody>';
+  rows.forEach(function(r){ h += '<tr><td>' + r.m + '</td><td>' + fmt(r.pay) + '</td><td>' + fmt(r.princ) + '</td><td>' + fmt(r.int) + '</td><td>' + fmt(r.bal) + '</td></tr>'; });
+  h += '<tr class="total"><td>Жами</td><td>' + fmt(sum(rows,'pay')) + '</td><td>' + fmt(sum(rows,'princ')) + '</td><td>' + fmt(sum(rows,'int')) + '</td><td></td></tr></tbody></table>';
+  $('k-sched').innerHTML = h; applyScript($('k-sched'));
+}
+$('acc-sched').addEventListener('toggle', function(){ if (this.open){ var v = kVals(); if (valid(v)) renderSched(schedule(v.s, v.rate, v.n, st.method)); } });
+
+function renderEarly(v){
+  var extra = num($('e-sum').value), at = Math.round(num($('e-month').value));
+  var box = $('e-result');
+  if (!extra || at < 1 || at >= v.n){ box.innerHTML = '<p class="note warn" style="margin:0">Суммани ва 1 дан ' + (v.n-1) + ' гача бўлган ойни киритинг.</p>'; applyScript(box); return; }
+  var r = v.rate/1200, ann = st.method === 'ann';
+  var baseRows = schedule(v.s, v.rate, v.n, st.method), base = sum(baseRows, 'int');
+  var bal = v.s, interest = 0, months = 0, closed = false;
+  var pay = annuity(v.s, v.rate, v.n), princ = v.s/v.n, nextAfter = 0, nextBefore = 0;
+  for (var m = 1; m <= 600 && bal > 0.5; m++){
+    var i = bal*r; interest += i;
+    var p = Math.min(ann ? pay - i : princ, bal); bal -= p; months = m;
+    if (m === at){
+      if (extra >= bal){ bal = 0; closed = true; break; }
+      bal -= extra;
+      if (st.early === 'pay'){ var left = v.n - at; if (ann) pay = annuity(bal, v.rate, left); else princ = bal/left; }
+      nextAfter = ann ? pay : Math.min(princ, bal) + bal*r;
+      nextBefore = baseRows[at] ? baseRows[at].pay : 0;
+    }
+  }
+  var saved = base - interest;
+  var html = '<div class="note good" style="margin:0">Тежайсиз: <b style="font-size:16px">' + som(Math.max(saved,0)) + '</b> фоиз<br>';
+  if (closed) html += 'Кредит ' + at + '-ойда тўлиқ ёпилади.';
+  else if (st.early === 'term') html += 'Кредит <b>' + (v.n - months) + ' ой</b> олдин ёпилади (' + months + '-ойда).' + (ann ? '' : ' Ойлик тўлов ҳам бироз камаяди: ' + (at+1) + '-ойда ' + som(nextAfter) + ' (аввал ' + som(nextBefore) + ').');
+  else html += (at+1) + '-ойдан бошлаб тўлов <b>' + som(nextAfter) + '</b> бўлади (аввал ' + som(nextBefore) + ')' + (ann ? '.' : ', кейин ҳар ой камайиб боради.');
+  box.innerHTML = html + '</div><p class="note tip" style="margin:0"><b>Банкчи маслаҳати:</b> муддатидан олдин тўлашда «муддат қисқарсин» вариантида кўпроқ тежалади. Шартномада бунга жарима йўқлигини текширинг.</p>';
+  applyScript(box);
+}
+
+function renderCost(v, rows){
+  var fee = num($('c-fee').value), ins = num($('c-ins').value), mfee = num($('c-month').value);
+  var feeSum = v.s*fee/100, insYear = v.s*ins/100;
+  var flows = [ v.s - feeSum - insYear ];
+  var insTotal = insYear;
+  rows.forEach(function(r){
+    var out = r.pay + mfee;
+    if (r.m % 12 === 0 && r.m < v.n){ out += insYear; insTotal += insYear; }
+    flows.push(-out);
+  });
+  var real = irrMonthly(flows)*12*100;
+  var extraCost = feeSum + insTotal + mfee*v.n;
+  var intr = sum(rows,'int');
+  var box = $('c-result');
+  box.innerHTML =
+    '<div class="big-pair"><div><span>Эълон қилинган</span><b>' + pct(v.rate) + '</b></div><div><span>Ҳақиқий фоиз</span><b class="gold">' + pct(real) + '</b></div></div>' +
+    '<div class="rows">' +
+    '<div class="row"><span>Қўлингизга тегади</span><b>' + som(v.s - feeSum - insYear) + '</b></div>' +
+    '<div class="row"><span>Фоиз</span><b>' + som(intr) + '</b></div>' +
+    '<div class="row"><span>Комиссия, суғурта, хизмат ҳақи</span><b>' + som(extraCost) + '</b></div>' +
+    '<div class="row"><span><b style="color:var(--ink)">Жами ортиқча тўлов</b></span><b style="color:var(--bad)">' + som(intr + extraCost) + '</b></div></div>' +
+    '<p class="note tip" style="margin:0"><b>Банкчи маслаҳати:</b> банкдан кредитнинг тўлиқ қийматини ёзма сўранг ва банкларни фақат шу рақам бўйича солиштиринг.</p>';
+  applyScript(box);
+}
+
+/* ---------- ҚАРЗ ЮКИ ---------- */
+function renderQarz(){
+  var inc = num($('q-inc').value), ex = num($('q-ex').value), s = num($('q-sum').value), rate = num($('q-rate').value), n = Math.round(num($('q-term').value));
+  var box = $('q-result');
+  if (inc < 1e5 || n < 1 || n > 360){ box.innerHTML = '<p class="note warn" style="margin:0">Даромадни ва кредит шартларини киритинг.</p>'; setHero('Қарз юки', '—', ''); applyScript(box); return; }
+  var pay = s > 0 ? annuity(s, rate, n) : 0, ratio = (ex + pay)/inc*100;
+  var cls = ratio <= 30 ? 'good' : ratio <= DSTI ? 'warn' : 'bad';
+  var verdict = ratio <= 30 ? '<b>Яхши.</b> Тўловлар даромадингизга оғирлик қилмайди.'
+    : ratio <= DSTI ? '<b>Чегарада.</b> Банк кредит бериши мумкин, лекин кутилмаган харажат чиқса, тўлаш қийинлашади.'
+    : '<b>Меъёрдан юқори.</b> Марказий банк талабига кўра, қарз юки ' + DSTI + '% дан ошса, банк бу кредитни бера олмаслиги мумкин.';
+  var room = inc*DSTI/100 - ex, maxS = room > 0 ? room*factor(rate, n) : 0;
+  setHero('Қарз юкингиз', pct(ratio, 0), 'жами ойлик тўлов: ' + som(ex + pay));
+  box.innerHTML =
+    '<div class="card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Қарз юки</h2><span class="ratio" style="color:' + (cls==='bad'?'var(--bad)':cls==='warn'?'var(--warn-ink)':'var(--good)') + '">' + pct(ratio,0) + '</span></div>' +
+      '<div class="gauge" aria-hidden="true"><i style="left:' + Math.min(ratio,100) + '%"></i></div>' +
+      '<div class="gauge-scale"><span>0%</span><span>30%</span><span>50%, МБ меъёри</span><span>100%</span></div>' +
+      '<p class="note ' + cls + '" style="margin:0">' + verdict + '</p>' +
+      '<div class="rows"><div class="row"><span>Ҳозирги тўловлар</span><b>' + som(ex) + '</b></div><div class="row"><span>Янги кредит тўлови</span><b>' + som(pay) + '</b></div></div>' +
+    '</div>' +
+    '<div class="navy-card"><span class="k">Шу фоиз ва муддатда олиш мумкин бўлган энг катта кредит</span>' +
+      '<span class="v">' + (maxS > 0 ? som(maxS) : 'Жой қолмаган') + '</span>' +
+      '<span class="sub">Истеъмол кредити ва микроқарз учун қўшимча чеклов бор: жами асосий қарз ойлик даромаднинг ' + DTI_X + ' баробаридан ошмаслиги керак, яъни <b style="color:#fff">' + som(inc*DTI_X) + '</b> гача. Бошқа истеъмол кредитларингиз қолдиғи ҳам шунга киради.</span></div>' +
+    '<p class="note tip" style="margin:0"><b>Банкчи маслаҳати:</b> қарз юкини 30% дан оширманг. Шунда касаллик ёки ишдан бўшаш каби кутилмаган ҳолатларда ҳам тўловни кечиктирмайсиз.</p>' +
+    '<p class="note info" style="margin:0">Банк даромадингизни расмий тасдиқланган маълумот асосида ҳисоблайди, натижа фарқ қилиши мумкин.</p>';
+  applyScript(box); applyScript($('hero'));
+}
+
+/* ---------- УЙ / МАШИНА ---------- */
+function renderUy(){
+  var inc = num($('u-inc').value), ex = num($('u-ex').value), own = num($('u-own').value), rate = num($('u-rate').value), years = num($('u-term').value);
+  var n = Math.round(years*12), box = $('u-result');
+  var home = st.asset === 'home', ltv = home ? 0.8 : 0.75, word = home ? 'уй' : 'машина';
+  if (inc < 1e5 || n < 1 || n > 360){ box.innerHTML = '<p class="note warn" style="margin:0">Даромадни, фоизни ва муддатни (30 йилгача) киритинг.</p>'; setHero('Энг кўпи билан', '—', ''); applyScript(box); return; }
+  var k = factor(rate, n), byOwn = own*ltv/(1-ltv);
+  function calc(share){
+    var cap = inc*share - ex; if (cap <= 0) return null;
+    var byInc = cap*k, loan = Math.min(byInc, byOwn);
+    return { loan:loan, price:loan + own, pay:annuity(loan, rate, n), limit: byInc <= byOwn ? 'inc' : 'own' };
+  }
+  var mx = calc(0.5), ok = calc(0.3);
+  if (!mx){ box.innerHTML = '<p class="note bad" style="margin:0">Ҳозирги тўловларингиз даромаднинг ярмидан ошган, янги кредит учун жой қолмаган.</p>'; setHero('Энг кўпи билан', '—', ''); applyScript(box); return; }
+  setHero('Энг кўпи билан', mln(mx.price) + ' <small>сўмлик ' + word + '</small>', 'кредит ' + mln(mx.loan) + ', ойлик тўлов ' + mln(mx.pay));
+  var limitTxt = mx.limit === 'own'
+    ? 'Сизни <b>ўз маблағингиз</b> чеклаяпти: ' + (home ? 'ипотекада кредит уй нархининг 80% идан' : 'автокредитда кредит машина нархининг 75% идан') + ' ошмаслиги керак. Бошланғич тўловни кўпайтирсангиз, қимматроқ ' + word + ' олишингиз мумкин.'
+    : 'Сизни <b>даромадингиз</b> чеклаяпти: ойлик тўлов даромаднинг 50% идан ошмаслиги керак.';
+  box.innerHTML =
+    '<div class="navy-card"><span class="k">Энг кўпи билан, қарз юки 50%</span><span class="v">' + mln(mx.price) + ' сўмлик ' + word + '</span>' +
+      '<div class="grid2" style="font-size:12.5px;color:#DCE5F0"><span>Кредит: <b style="color:#fff">' + mln(mx.loan) + '</b></span><span>Ойлик тўлов: <b style="color:#fff">' + mln(mx.pay) + '</b></span></div></div>' +
+    (ok ? '<div class="card ok-card"><span style="font-size:12.5px;color:var(--good);font-weight:600">Тавсия этилгани, қарз юки 30%</span>' +
+      '<span style="font-size:24px;font-weight:800;letter-spacing:-.5px">' + mln(ok.price) + ' сўмлик ' + word + '</span>' +
+      '<div class="grid2" style="font-size:12.5px;color:var(--ink-2)"><span>Кредит: <b>' + mln(ok.loan) + '</b></span><span>Ойлик тўлов: <b>' + mln(ok.pay) + '</b></span></div></div>' : '') +
+    '<p class="note info" style="margin:0">' + limitTxt + '</p>' +
+    '<p class="note tip" style="margin:0"><b>Банкчи маслаҳати:</b> ' + (home ? 'таъмир, мебель ва нотариус харажатлари учун ўз маблағингизнинг бир қисмини алоҳида қолдиринг.' : 'суғурта, рўйхатдан ўтказиш ва техник хизмат харажатларини ҳам олдиндан ҳисобга олинг.') + '</p>';
+  applyScript(box); applyScript($('hero'));
+}
+
+/* ---------- ЭСЛАТМА ---------- */
+var loans = store.get('loans', []);
+function nextDate(day){
+  var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  function mk(yy, mm){ var last = new Date(yy, mm+1, 0).getDate(); return new Date(yy, mm, Math.min(day, last)); }
+  var d = mk(y, m), today = new Date(y, m, now.getDate());
+  if (d < today) d = mk(y, m+1);
+  return d;
+}
+var MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+function gcalLink(l){
+  var d = nextDate(l.day), left = Math.max(l.total - l.done, 1);
+  var ds = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  var d2 = new Date(d.getTime() + 864e5);
+  var de = d2.getFullYear() + String(d2.getMonth()+1).padStart(2,'0') + String(d2.getDate()).padStart(2,'0');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Кредит тўлови: ' + l.name + ' — ' + som(l.pay)) +
+    '&dates=' + ds + '/' + de + '&recur=' + encodeURIComponent('RRULE:FREQ=MONTHLY;COUNT=' + left) +
+    '&details=' + encodeURIComponent('Банкчи ҳисоблагичи · @bankchimaslahati');
+}
+function icsText(l){
+  var d = nextDate(l.day), left = Math.max(l.total - l.done, 1);
+  var ds = d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  var stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bankchi//Hisoblagich//UZ','BEGIN:VEVENT',
+    'UID:' + l.id + '@bankchi','DTSTAMP:' + stamp,'DTSTART;VALUE=DATE:' + ds,'RRULE:FREQ=MONTHLY;COUNT=' + left,
+    'SUMMARY:Кредит тўлови: ' + l.name + ' — ' + som(l.pay),
+    'BEGIN:VALARM','TRIGGER:-P3D','ACTION:DISPLAY','DESCRIPTION:3 кундан кейин кредит тўлови','END:VALARM',
+    'BEGIN:VALARM','TRIGGER:PT9H','ACTION:DISPLAY','DESCRIPTION:Бугун кредит тўлови','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+async function saveFile(name, text, type){
+  try {
+    if (window.claude && window.claude.use){
+      var dl = await window.claude.use('downloads');
+      if (dl){ await dl.save({ filename:name, data:new Blob([text], {type:type}) }); return; }
+    }
+  } catch(e){ if (e && e.code && e.code !== 'unavailable') return; }
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type:type}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+}
+function renderEslatma(){
+  var list = $('r-list');
+  var active = loans.filter(function(l){ return l.done < l.total; });
+  var now = new Date(), monthSum = 0;
+  active.forEach(function(l){ var d = nextDate(l.day); if (d.getMonth() === now.getMonth() || (d - now) < 31*864e5) monthSum += l.pay; });
+  setHero(active.length ? 'Яқин 30 кунда тўланади' : 'Тўлов эслатмаси', active.length ? fmt(monthSum) + ' <small>сўм</small>' : 'Кредит қўшинг', active.length ? active.length + ' та кредит' : 'тўлов санасини ўтказиб юбормаслик учун');
+  if (!loans.length){
+    list.innerHTML = '<div class="card empty">Ҳали кредит қўшилмаган. Пастдаги «Кредит қўшиш» орқали тўлов санасини киритинг: шу ой қанча тўлашингиз ва неча кун қолгани шу ерда кўринади.</div>';
+    $('r-add').open = true;
+  } else {
+    var sorted = loans.slice().sort(function(a,b){ return (a.done>=a.total) - (b.done>=b.total) || nextDate(a.day) - nextDate(b.day); });
+    list.innerHTML = sorted.map(function(l){
+      var finished = l.done >= l.total, d = nextDate(l.day);
+      var days = Math.round((d - new Date(new Date().toDateString()))/864e5);
+      var soon = !finished && days <= 3;
+      var badge = finished ? 'Тўлаб бўлинди' : days === 0 ? 'Бугун' : days + ' кун қолди';
+      var p = Math.min(100, l.done/l.total*100);
+      return '<div class="loan' + (soon ? ' soon' : '') + '">' +
+        '<div class="loan-head"><div><div class="loan-name">' + esc(l.name) + '</div><div style="font-size:12.5px;color:var(--muted)">Тўлов санаси: ҳар ойнинг ' + l.day + '-куни</div></div><span class="badge' + (soon ? ' soon' : '') + '">' + badge + '</span></div>' +
+        (finished ? '' : '<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--muted)">' + d.getDate() + ' ' + MONTHS[d.getMonth()] + '</span><b style="font-size:17px">' + som(l.pay) + '</b></div>') +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Тўланди: ' + l.done + ' / ' + l.total + ' ой</span><span>' + Math.round(p) + '%</span></div>' +
+        '<div class="bar"><i style="width:' + p + '%"></i></div>' +
+        '<div class="loan-actions">' +
+          (finished ? '<button type="button" data-undo="' + l.id + '">Қайтариш</button>' : '<button type="button" class="primary" data-paid="' + l.id + '">Тўладим</button>') +
+          '<button type="button" data-cal="' + l.id + '">Календарга</button>' +
+          '<button type="button" data-del="' + l.id + '">Ўчириш</button>' +
+        '</div></div>';
+    }).join('');
+  }
+  applyScript(list); applyScript($('hero'));
+}
+$('r-list').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if (!b) return;
+  var id = b.dataset.paid || b.dataset.undo || b.dataset.cal || b.dataset.del;
+  var l = loans.find(function(x){ return x.id === id; }); if (!l) return;
+  if (b.dataset.paid){ l.done = Math.min(l.total, l.done + 1); }
+  else if (b.dataset.undo){ l.done = Math.max(0, l.done - 1); }
+  else if (b.dataset.del){ if (!confirm(toScript('«' + l.name + '» ўчирилсинми?'))) return; loans = loans.filter(function(x){ return x !== l; }); }
+  else if (b.dataset.cal){ openCal(l); return; }
+  store.set('loans', loans); renderEslatma();
+});
+function openCal(l){
+  var isApple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  if (isApple) saveFile('kredit-tolovi.ics', icsText(l), 'text/calendar');
+  else window.open(gcalLink(l), '_blank', 'noopener');
+}
+$('r-save').addEventListener('click', function(){
+  var name = $('r-name').value.trim(), pay = num($('r-pay').value), day = Math.round(num($('r-day').value)), total = Math.round(num($('r-total').value)), done = Math.round(num($('r-done').value));
+  var err = !name ? 'Кредит номини ёзинг.' : pay <= 0 ? 'Ойлик тўловни ёзинг.' : (day < 1 || day > 31) ? 'Тўлов кунини 1 дан 31 гача ёзинг.' : (total < 1 || total > 360) ? 'Жами ойларни 1 дан 360 гача ёзинг.' : done > total ? 'Тўлаб бўлинган ойлар жами ойлардан кўп бўлмаслиги керак.' : '';
+  if (err){ $('r-err').textContent = toScript(err); $('r-err').style.display = 'block'; return; }
+  $('r-err').style.display = 'none';
+  loans.push({ id:'l' + Date.now(), name:name, pay:pay, day:day, total:total, done:done });
+  store.set('loans', loans);
+  ['r-name','r-pay','r-day','r-total','r-done'].forEach(function(i){ $(i).value = ''; });
+  $('r-add').open = false; renderEslatma();
+});
+
+/* ---------- бошқарув ---------- */
+function bindAll(ids, fn){ ids.forEach(function(i){ $(i).addEventListener('input', fn); }); }
+bindAll(['k-sum','k-rate','k-term','e-sum','e-month','c-fee','c-ins','c-month'], function(){ renderKredit(); saveInputs(); });
+bindAll(['q-inc','q-ex','q-sum','q-rate','q-term'], function(){ renderQarz(); saveInputs(); });
+bindAll(['u-inc','u-ex','u-own','u-rate','u-term'], function(){ renderUy(); saveInputs(); });
+document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ $('k-term').value = c.dataset.term; renderKredit(); saveInputs(); }); });
+function segBind(attr, key, fn){
+  document.querySelectorAll('[data-' + attr + ']').forEach(function(b){
+    b.addEventListener('click', function(){
+      st[key] = b.dataset[attr];
+      document.querySelectorAll('[data-' + attr + ']').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      fn(); saveInputs();
+    });
+  });
+}
+segBind('method', 'method', renderKredit);
+segBind('early', 'early', renderKredit);
+segBind('asset', 'asset', renderUy);
+$('toDebt').addEventListener('click', function(){
+  var v = kVals();
+  $('q-sum').value = fmt(v.s); $('q-rate').value = String(v.rate).replace('.', ','); $('q-term').value = v.n;
+  location.hash = 'qarz';
+});
+$('csvBtn').addEventListener('click', function(){
+  var v = kVals(); if (!valid(v)) return;
+  var rows = schedule(v.s, v.rate, v.n, st.method);
+  var csv = '\ufeffOy;Tolov;Asosiy qarz;Foiz;Qoldiq\n' + rows.map(function(r){ return [r.m, Math.round(r.pay), Math.round(r.princ), Math.round(r.int), Math.round(r.bal)].join(';'); }).join('\n');
+  saveFile('tolov-jadvali.csv', csv, 'text/csv');
+});
+
+var INPUTS = ['k-sum','k-rate','k-term','e-sum','e-month','c-fee','c-ins','c-month','q-inc','q-ex','q-sum','q-rate','q-term','u-inc','u-ex','u-own','u-rate','u-term'];
+function saveInputs(){ var o = { st:{method:st.method, early:st.early, asset:st.asset} }; INPUTS.forEach(function(i){ o[i] = $(i).value; }); store.set('inputs', o); }
+(function loadInputs(){
+  var o = store.get('inputs', null); if (!o) return;
+  INPUTS.forEach(function(i){ if (o[i] != null) $(i).value = o[i]; });
+  if (o.st){ ['method','early','asset'].forEach(function(k){ if (o.st[k]){ st[k] = o.st[k]; document.querySelectorAll('[data-' + k + ']').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset[k] === o.st[k])); }); } }); }
+})();
+
+var TABS = { kredit:renderKredit, qarz:renderQarz, uy:renderUy, eslatma:renderEslatma };
+function route(){
+  var t = (location.hash || '').replace('#','');
+  if (!TABS[t]) t = 'kredit';
+  st.tab = t;
+  Object.keys(TABS).forEach(function(k){ $('v-' + k).classList.toggle('on', k === t); });
+  document.querySelectorAll('.tabs a').forEach(function(a){ if (a.dataset.tab === t) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  TABS[t]();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- кирилл ⇄ лотин ---------- */
+var MAP = {'а':'a','б':'b','в':'v','г':'g','ғ':'gʻ','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','о':'o','ў':'oʻ','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ҳ':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'ʼ','ы':'i','ь':'','э':'e','ю':'yu','я':'ya'};
+var VOW = 'аеёиоуўэюяaeiou';
+function toLat(s){
+  var out = '';
+  for (var i = 0; i < s.length; i++){
+    var ch = s[i], lo = ch.toLowerCase(), m = MAP[lo];
+    if (m === undefined){ out += ch; continue; }
+    if (lo === 'е'){ var prev = (s[i-1] || ' ').toLowerCase(); if (!/[а-яёўқғҳ]/.test(prev) || VOW.indexOf(prev) >= 0 || prev === 'ъ' || prev === 'ь') m = 'ye'; }
+    if (ch !== lo){
+      var nx = s[i+1] || '';
+      m = (nx && nx !== nx.toLowerCase()) ? m.toUpperCase() : m.charAt(0).toUpperCase() + m.slice(1);
+    }
+    out += m;
+  }
+  return out;
+}
+var latin = store.get('latin', false);
+var orig = new WeakMap();
+function toScript(s){ return latin ? toLat(s) : s; }
+function applyScript(root){
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())){
+    if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[data-keep]')) continue;
+    if (!orig.has(n)) orig.set(n, n.nodeValue);
+    n.nodeValue = latin ? toLat(orig.get(n)) : orig.get(n);
+  }
+  root.querySelectorAll && root.querySelectorAll('[placeholder],[aria-label]').forEach(function(el){
+    ['placeholder','aria-label'].forEach(function(a){
+      if (!el.hasAttribute(a)) return;
+      var key = 'data-o-' + a; if (!el.hasAttribute(key)) el.setAttribute(key, el.getAttribute(a));
+      el.setAttribute(a, latin ? toLat(el.getAttribute(key)) : el.getAttribute(key));
+    });
+  });
+}
+function setScript(){
+  document.documentElement.lang = latin ? 'uz-Latn' : 'uz-Cyrl';
+  document.title = latin ? toLat('Банкчи ҳисоблагичи') : 'Банкчи ҳисоблагичи';
+  applyScript(document.querySelector('.app'));
+  $('scriptBtn').textContent = latin ? 'Кирилл' : 'Lotin';
+}
+$('scriptBtn').addEventListener('click', function(){ latin = !latin; store.set('latin', latin); setScript(); TABS[st.tab](); });
+
+route();
+setScript();
+})();
+</script>
+</body>
+</html>

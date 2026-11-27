@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="bankchi-static" content="1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Тадбиркор учун: баланс, молиявий натижалар, оборотка ва КАТМ асосида қанча кредит олиш мумкинлигини ҳисоблаш ва бизнес-режа.">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<style>html,body{margin:0;padding:0}</style>
+</head>
+<body>
+<title>Банкчи Скоринг</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#0F2A4A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow column, navy masthead with the live score, cards below. */
+:root{
+  --navy:#0F2A4A; --navy-2:#1A3A61; --navy-3:#2B4A70; --gold:#C9A24D; --gold-soft:#E6C77E; --gold-ink:#8A6516;
+  --bg:#F3F5F9; --card:#FFFFFF; --line:#E3E8EF; --field:#FFFFFF; --field-line:#D5DDE8;
+  --ink:#0F2A4A; --ink-2:#2E4462; --muted:#4A5D75; --soft:#E7EDF5; --on-navy-2:#AFC0D6;
+  --tip-bg:#FFF9EC; --tip-ink:#5C4510; --good:#1D6B45; --good-bg:#EAF6EF; --warn-ink:#7A5A12; --warn-bg:#FFF4DA;
+  --bad:#B4400B; --bad-bg:#FDEDE4; --bad-ink:#7A2A06; --bar-in:#1F4E9A; --bar-out:#C9A24D;
+  --font:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1626; --card:#13233A; --line:#22364F; --field:#0F1E33; --field-line:#2C4566;
+    --ink:#E8EEF6; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46; --gold-ink:#E6C77E;
+    --tip-bg:#2A2412; --tip-ink:#EBD9A8; --good:#6BD19C; --good-bg:#12301F; --warn-ink:#F0CF7E; --warn-bg:#33290F;
+    --bad:#FF9466; --bad-bg:#3A1C10; --bad-ink:#FFC4A6; --bar-in:#6E9BE0; --bar-out:#E6C77E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1626; --card:#13233A; --line:#22364F; --field:#0F1E33; --field-line:#2C4566;
+  --ink:#E8EEF6; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46; --gold-ink:#E6C77E;
+  --tip-bg:#2A2412; --tip-ink:#EBD9A8; --good:#6BD19C; --good-bg:#12301F; --warn-ink:#F0CF7E; --warn-bg:#33290F;
+  --bad:#FF9466; --bad-bg:#3A1C10; --bad-ink:#FFC4A6; --bar-in:#6E9BE0; --bar-out:#E6C77E;
+  color-scheme: dark;
+}
+*{ box-sizing:border-box; }
+body{ background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
+body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--navy); }
+button, input, select, textarea{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+button:disabled{ opacity:.55; cursor:default; }
+:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+.app{ max-width:680px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; }
+
+.top{ background:var(--navy); color:#fff; margin-top:calc(-1 * env(safe-area-inset-top,0px)); padding-top:calc(env(safe-area-inset-top,0px) + 16px); padding-bottom:22px; border-radius:0 0 26px 26px; }
+.top-in{ padding-left:max(18px, env(safe-area-inset-left,0px)); padding-right:max(18px, env(safe-area-inset-right,0px)); display:flex; flex-direction:column; gap:18px; }
+.top-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+.mark{ width:40px; height:40px; border-radius:12px; background:var(--gold); display:grid; place-items:center; flex-shrink:0; }
+.brand-name{ font-weight:800; font-size:18px; }
+.brand-sub{ color:var(--on-navy-2); font-size:12px; }
+.script-btn{ height:44px; min-width:72px; border-radius:12px; border:1px solid var(--navy-3); background:transparent; color:#fff; font-weight:600; font-size:13px; }
+.hero{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px; align-items:center; }
+.dial{ width:104px; height:104px; position:relative; }
+.dial svg{ width:100%; height:100%; transform:rotate(-90deg); }
+.dial b{ position:absolute; inset:0; display:grid; place-items:center; font-size:32px; font-weight:800; letter-spacing:-1px; }
+.dial small{ position:absolute; left:0; right:0; bottom:20px; text-align:center; font-size:11px; color:var(--on-navy-2); }
+.hero-label{ color:var(--on-navy-2); font-size:13px; overflow:hidden; text-overflow:ellipsis; }
+.hero-grade{ font-size:22px; font-weight:800; line-height:1.2; margin:2px 0 4px; text-wrap:balance; }
+.hero-meta{ color:var(--on-navy-2); font-size:13px; line-height:1.45; }
+.sample-tag{ display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:var(--gold); color:var(--navy); border-radius:6px; padding:3px 7px; margin-bottom:6px; }
+
+main{ flex:1; padding-block:18px 40px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); display:flex; flex-direction:column; gap:14px; }
+.card{ background:var(--card); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.card h2{ margin:0; font-size:15px; font-weight:700; }
+.sec-title{ font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-ink); }
+.lbl{ font-size:12.5px; font-weight:600; color:var(--muted); }
+
+.drop{ position:relative; border:2px dashed var(--field-line); border-radius:16px; padding:22px 16px; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; background:var(--field); cursor:pointer; }
+.drop:focus-within{ border-color:var(--gold); }
+.drop .file-cover{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; z-index:2; font-size:16px; }
+.pick-btn{ position:relative; overflow:hidden; }
+.pick-btn input{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+.drop.over{ border-color:var(--gold); background:var(--tip-bg); }
+.drop p{ margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
+.drop strong{ font-size:15px; }
+.files{ display:flex; flex-direction:column; gap:8px; }
+.file{ display:grid; grid-template-columns:40px minmax(0,1fr) 44px; gap:10px; align-items:center; background:var(--soft); border-radius:12px; padding:8px 8px 8px 10px; }
+.ext{ width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-size:10.5px; font-weight:800; color:#fff; background:#4A5D75; }
+.ext.pdf{ background:#B4400B; } .ext.xls{ background:#1D6B45; } .ext.doc{ background:#1F4E9A; } .ext.img{ background:#6B4FA0; } .ext.zip{ background:#7A5A12; }
+.file-name{ font-size:13.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.file-meta{ font-size:12px; color:var(--muted); }
+.file-meta.err{ color:var(--bad); }
+.icon-btn{ width:44px; height:44px; border-radius:12px; border:none; background:transparent; display:grid; place-items:center; color:var(--muted); }
+
+.seg{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.seg button{ min-height:60px; border-radius:13px; border:1.5px solid var(--field-line); background:var(--field); text-align:left; padding:9px 13px; display:flex; flex-direction:column; gap:2px; }
+.seg button b{ font-size:14px; }
+.seg button span{ font-size:12px; color:var(--muted); line-height:1.35; }
+.seg button[aria-pressed="true"]{ border:2px solid var(--gold); background:var(--tip-bg); }
+
+.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.field label{ font-size:12.5px; font-weight:600; color:var(--muted); }
+.input{ display:flex; align-items:center; gap:6px; min-height:48px; background:var(--field); border:1.5px solid var(--field-line); border-radius:13px; padding:0 13px; }
+.input:focus-within{ border-color:var(--gold); }
+.input input, .input select{ border:none; outline:none; background:transparent; flex:1; min-width:0; font-size:16px; font-weight:600; color:var(--ink); padding:11px 0; }
+.input span{ color:var(--muted); font-size:13px; font-weight:600; white-space:nowrap; }
+.grid3{ display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.grid2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+@media (max-width:430px){ .grid3{ grid-template-columns:repeat(2, minmax(0,1fr)); } .grid3 .field:first-child{ grid-column:1 / -1; } .grid2{ grid-template-columns:minmax(0,1fr); } }
+details.opt{ border-top:1px solid var(--line); padding-top:12px; }
+details.opt summary{ cursor:pointer; font-size:14px; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; min-height:40px; }
+details.opt summary::-webkit-details-marker{ display:none; }
+details.opt[open] summary svg{ transform:rotate(180deg); }
+details.opt .body{ display:flex; flex-direction:column; gap:10px; padding-top:8px; }
+
+.btn{ min-height:52px; border-radius:14px; border:none; background:var(--navy); color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; gap:8px; padding:0 16px; text-decoration:none; text-align:center; }
+.btn.gold{ background:var(--gold); color:var(--navy); }
+.btn.ghost{ background:var(--card); color:var(--ink); border:1.5px solid var(--field-line); }
+.btn.small{ min-height:44px; font-size:14px; border-radius:12px; }
+.btns{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.chips{ display:flex; gap:8px; flex-wrap:wrap; }
+.chip{ min-height:44px; padding:0 14px; border-radius:22px; border:1.5px solid var(--field-line); background:var(--field); font-size:13px; font-weight:600; }
+.chip[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+
+.note{ border-radius:12px; padding:11px 13px; font-size:13px; line-height:1.5; margin:0; }
+.note.tip{ background:var(--tip-bg); color:var(--tip-ink); }
+.note.good{ background:var(--good-bg); color:var(--good); }
+.note.bad{ background:var(--bad-bg); color:var(--bad-ink); }
+.note.warn{ background:var(--warn-bg); color:var(--warn-ink); }
+.note.info{ background:var(--soft); color:var(--ink-2); }
+
+.progress{ display:flex; flex-direction:column; gap:10px; }
+.step{ display:flex; align-items:center; gap:10px; font-size:14px; color:var(--muted); }
+.step i{ width:22px; height:22px; border-radius:50%; border:2px solid var(--field-line); flex-shrink:0; }
+.step.on{ color:var(--ink); font-weight:600; }
+.step.on i{ border-color:var(--gold); border-top-color:transparent; animation:spin 1s linear infinite; }
+.step.done{ color:var(--good); }
+.step.done i{ border-color:var(--good); background:var(--good); }
+.pbar{ height:8px; border-radius:4px; background:var(--soft); overflow:hidden; }
+.pbar i{ display:block; height:100%; width:0; background:var(--gold); transition:width .3s; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .step.on i{ animation:none; } .pbar i{ transition:none; } }
+
+.tabs{ display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
+.tabs button{ flex-shrink:0; max-width:220px; min-height:44px; padding:0 14px; border-radius:22px; border:1.5px solid var(--field-line); background:var(--card); font-size:13px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tabs button[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+
+.verdict{ border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; border:2px solid var(--line); background:var(--card); }
+.verdict.good{ border-color:#2F8F5B; } .verdict.warn{ border-color:var(--gold); } .verdict.bad{ border-color:var(--bad); }
+.verdict-head{ display:flex; gap:12px; align-items:flex-start; }
+.verdict-icon{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex-shrink:0; font-weight:800; font-size:20px; color:#fff; }
+.verdict.good .verdict-icon{ background:#2F8F5B; } .verdict.warn .verdict-icon{ background:var(--gold); color:var(--navy); } .verdict.bad .verdict-icon{ background:var(--bad); }
+.verdict-title{ font-size:17px; font-weight:800; line-height:1.3; text-wrap:balance; }
+.verdict-sub{ font-size:13.5px; color:var(--ink-2); line-height:1.55; margin-top:4px; }
+
+.factors{ display:flex; flex-direction:column; gap:12px; }
+.group-title{ font-size:12px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+.factor{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; }
+.factor-name{ font-size:14px; font-weight:600; }
+.factor-pts{ font-size:14px; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; }
+.factor-pts small{ color:var(--muted); font-weight:600; }
+.bar{ grid-column:1 / -1; height:8px; border-radius:4px; background:var(--soft); overflow:hidden; }
+.bar i{ display:block; height:100%; border-radius:4px; }
+.factor-note{ grid-column:1 / -1; font-size:12.5px; color:var(--muted); line-height:1.45; }
+
+.kpis{ display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; }
+.kpi{ background:var(--soft); border-radius:12px; padding:11px 12px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.kpi span{ font-size:12px; color:var(--muted); }
+.kpi b{ font-size:16px; font-variant-numeric:tabular-nums; }
+.kpi b.bad{ color:var(--bad); } .kpi b.good{ color:var(--good); }
+
+.chart{ overflow-x:auto; }
+.chart-in{ display:flex; align-items:flex-end; gap:10px; height:150px; min-width:max-content; padding:0 2px; border-bottom:1px solid var(--line); }
+.mcol{ display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end; width:38px; }
+.mbars{ display:flex; gap:3px; align-items:flex-end; height:118px; }
+.mbars i{ width:12px; border-radius:3px 3px 0 0; min-height:2px; }
+.mlab{ font-size:11px; color:var(--muted); white-space:nowrap; }
+.legend{ display:flex; gap:14px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+.legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+
+.tbl{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+.tbl table{ width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+.tbl th, .tbl td{ padding:9px 10px; text-align:left; border-top:1px solid var(--line); vertical-align:top; }
+.tbl tr:first-child th{ border-top:none; }
+.tbl th{ background:var(--soft); color:var(--muted); font-weight:700; font-size:12px; white-space:nowrap; }
+.tbl td.num{ text-align:right; white-space:nowrap; font-weight:600; }
+.tbl td.src{ color:var(--muted); font-size:12px; min-width:120px; }
+.tbl tr.hl td{ background:var(--tip-bg); font-weight:700; }
+.pill{ display:inline-block; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:8px; white-space:nowrap; }
+.pill.good{ background:var(--good-bg); color:var(--good); } .pill.bad{ background:var(--bad-bg); color:var(--bad-ink); } .pill.warn{ background:var(--warn-bg); color:var(--warn-ink); } .pill.info{ background:var(--soft); color:var(--ink-2); }
+
+ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; color:var(--ink-2); }
+.cols{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+@media (max-width:520px){ .cols{ grid-template-columns:minmax(0,1fr); } }
+.doc-out{ font-size:14px; line-height:1.6; color:var(--ink); background:var(--soft); border-radius:12px; padding:16px; overflow-wrap:anywhere; }
+.doc-out h3{ font-size:15px; margin:14px 0 6px; } .doc-out h3:first-child{ margin-top:0; }
+.doc-out p{ margin:0 0 8px; } .doc-out ul{ margin:0 0 8px; padding-left:20px; }
+.doc-out table{ border-collapse:collapse; width:100%; margin:6px 0 10px; font-size:13px; }
+.doc-out td, .doc-out th{ border:1px solid var(--field-line); padding:6px 8px; text-align:left; vertical-align:top; }
+.doc-wrap{ overflow-x:auto; }
+.foot{ margin:0; font-size:12px; color:var(--muted); line-height:1.55; }
+.foot a{ color:var(--ink-2); }
+.secbox{ display:flex; flex-direction:column; gap:10px; border:1.5px solid var(--field-line); border-radius:14px; padding:12px; }
+.secbox summary{ cursor:pointer; font-size:13px; font-weight:600; color:var(--ink-2); min-height:32px; display:flex; align-items:center; }
+.secbox .more{ font-size:12.5px; color:var(--muted); line-height:1.55; display:flex; flex-direction:column; gap:6px; padding-top:4px; }
+.check{ display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px; align-items:start; font-size:13.5px; line-height:1.5; color:var(--ink-2); cursor:pointer; padding:4px 0; }
+.check input{ width:22px; height:22px; margin:1px 0 0; accent-color:var(--navy); }
+.check small{ display:block; color:var(--muted); font-size:12.5px; }
+.check a{ color:var(--ink-2); }
+#manualBox[hidden], #filesBox[hidden]{ display:none !important; }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="top-in">
+      <div class="top-row">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 13v6M15 13v6M3 21h18"/></svg>
+          </div>
+          <div><div class="brand-name">Банкчи Скоринг</div><div class="brand-sub" id="brandSub">Қанча кредит ола оласиз? Ҳисоб ва бизнес-режа</div></div>
+        </div>
+        <button class="script-btn" id="scriptBtn" type="button" aria-label="Ёзувни алмаштириш" data-keep>Lotin</button>
+      </div>
+      <div class="hero" aria-live="polite">
+        <div class="dial" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#1A3A61" stroke-width="10"/><circle id="dialArc" cx="50" cy="50" r="42" fill="none" stroke="#C9A24D" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 264"/></svg>
+          <b id="dialNum">—</b><small>/ 100</small>
+        </div>
+        <div style="min-width:0">
+          <span class="sample-tag" id="sampleTag">Намуна</span>
+          <div class="hero-label" id="heroLabel">Кредит балли</div>
+          <div class="hero-grade" id="heroGrade">—</div>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="h-up">
+      <div class="field">
+        <span class="lbl">Маълумотлар қандай киритилади?</span>
+        <div class="seg" role="group" aria-label="Киритиш усули">
+          <button type="button" data-input="files" aria-pressed="true"><b>Ҳужжат юклаш</b><span>AI таҳлил: Claude ёки сайт орқали</span></button>
+          <button type="button" data-input="manual" aria-pressed="false"><b>Рақамларни киритиш</b><span>AI'сиз, бепул, исталган телефонда</span></button>
+        </div>
+      </div>
+      <div id="manualBox" hidden style="display:flex;flex-direction:column;gap:12px">
+        <h2>Корхона ва рақамларни киритинг</h2>
+        <p class="note info" style="margin:0">Рақамларни баланс (1-шакл) ва молиявий натижалар (2-шакл) ҳисоботидан тўлиқ сўмда ёзинг. Билмаганингизни бўш қолдиринг: ҳисоб мавжуд маълумотлар бўйича қилинади.</p>
+        <span class="sec-title">Корхона</span>
+        <div class="grid2">
+          <div class="field"><label for="mName">Корхона номи</label><div class="input"><input id="mName" autocomplete="off" placeholder="«Намуна» МЧЖ"></div></div>
+          <div class="field"><label for="mInn">СТИР</label><div class="input"><input id="mInn" inputmode="numeric" autocomplete="off" placeholder="301234567"></div></div>
+          <div class="field"><label for="mDir">Раҳбар Ф.И.Ш.</label><div class="input"><input id="mDir" autocomplete="off"></div></div>
+          <div class="field"><label for="mAct">Фаолият тури</label><div class="input"><input id="mAct" autocomplete="off" placeholder="Улгуржи савдо"></div></div>
+        </div>
+        <div class="field"><label for="mFounders">Таъсисчилар ва улушлари</label><div class="input"><input id="mFounders" autocomplete="off" placeholder="А. Каримов 60%, Б. Алиев 40%"></div></div>
+        <div class="field"><label for="mAddr">Манзил</label><div class="input"><input id="mAddr" autocomplete="off"></div></div>
+        <span class="sec-title">Молиявий ҳисобот</span>
+        <div class="grid2">
+          <div class="field"><label for="mMonths">Ҳисобот даври</label><div class="input"><input id="mMonths" inputmode="numeric" autocomplete="off" value="12"><span>ой</span></div></div>
+          <div class="field"><label for="mRev">Соф тушум (010-сатр)</label><div class="input"><input id="mRev" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mRevPrev">Ўтган йил шу давр тушуми</label><div class="input"><input id="mRevPrev" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mProfit">Соф фойда (270-сатр)</label><div class="input"><input id="mProfit" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mEbitda">Асосий фаолият фойдаси + амортизация</label><div class="input"><input id="mEbitda" class="money" inputmode="numeric" autocomplete="off" placeholder="ихтиёрий"><span>сўм</span></div></div>
+          <div class="field"><label for="mAssets">Жами активлар (400-сатр)</label><div class="input"><input id="mAssets" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mLiab">Жами мажбуриятлар (770-сатр)</label><div class="input"><input id="mLiab" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mCA">Жорий активлар (390-сатр)</label><div class="input"><input id="mCA" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mCL">Жорий мажбуриятлар</label><div class="input"><input id="mCL" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+        </div>
+        <span class="sec-title">Мавжуд кредитлар</span>
+        <div class="grid2">
+          <div class="field"><label for="mExPay">Ойлик тўловлар жами</label><div class="input"><input id="mExPay" class="money" inputmode="numeric" autocomplete="off" placeholder="0"><span>сўм</span></div></div>
+          <div class="field"><label for="mLoans">Фаол кредитлар сони</label><div class="input"><input id="mLoans" inputmode="numeric" autocomplete="off" placeholder="0"><span>та</span></div></div>
+          <div class="field"><label for="mOdDays">Энг узун кечикиш</label><div class="input"><input id="mOdDays" inputmode="numeric" autocomplete="off" placeholder="0"><span>кун</span></div></div>
+        </div>
+        <label class="check"><input type="checkbox" id="mOdNow"><span><b>Ҳозир муддати ўтган қарз бор</b></span></label>
+        <span class="sec-title">Банк айланмаси (ихтиёрий)</span>
+        <div class="grid2">
+          <div class="field"><label for="mIn">Ўртача ойлик кирим</label><div class="input"><input id="mIn" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mOut">Ўртача ойлик чиқим</label><div class="input"><input id="mOut" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
+          <div class="field"><label for="mTop">Энг йирик тўловчи улуши</label><div class="input"><input id="mTop" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+          <div class="field"><label for="mCash">Нақд пул ечиш улуши</label><div class="input"><input id="mCash" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+        </div>
+      </div>
+      <div id="filesBox" style="display:flex;flex-direction:column;gap:12px">
+      <h2 id="h-up">4 та ҳужжатни юкланг</h2>
+      <p class="note info" id="localNote" hidden style="margin:0">AI'сиз режим: илова Excel'даги баланс (1-шакл), молиявий натижалар (2-шакл), банк кўчирмаси ва айланмалар (Excel ёки 1С) ҳамда устав ва гувоҳномадан рақамларни ўзи ўқийди. PDF ва суратларни ўқиш учун AI керак, уларнинг рақамларини кейин қўлда тўлдирасиз.</p>
+      <div class="drop" id="drop">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--gold-ink)"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        <strong>Файлни танланг ёки шу ерга ташланг</strong>
+        <p>Баланс (1-шакл), молиявий натижалар (2-шакл), банк айланмаси (оборотка) ва КАТМ ҳисоботи. Excel, PDF, Word, HTML ёки 1С. Устав ва гувоҳнома ихтиёрий: улардан ариза ва баённома учун корхона маълумотлари олинади.</p>
+        <input id="fileIn" class="file-cover" type="file" multiple aria-label="Файл танлаш">
+      </div>
+      <label class="btn ghost small pick-btn">Файл танлаш<input type="file" multiple id="fileIn2" tabindex="-1" aria-hidden="true"></label>
+      <p class="foot" id="pickHelp">Файл танлаш ойнаси очилмаса: ҳаволани Telegram ичида эмас, Chrome ёки Safari браузерида очинг (Telegram'да «⋮» ёки «…» → «Браузерда очиш»).</p>
+      <div class="chips" id="need" aria-label="Юкланган ҳужжатлар"></div>
+      <div class="files" id="files"></div>
+
+      <div class="field">
+        <span class="lbl">Қандай таҳлил қилинсин?</span>
+        <div class="seg" role="group" aria-label="Таҳлил усули">
+          <button type="button" data-mode="together" aria-pressed="true"><b>Ҳаммасини бирга</b><span>Битта умумий скоринг ва хулоса</span></button>
+          <button type="button" data-mode="separate" aria-pressed="false"><b>Ҳар бирини алоҳида</b><span>Ҳар бир файлга ўз хулосаси</span></button>
+        </div>
+      </div>
+      </div>
+
+      <details class="opt" id="loanOpt" open>
+        <summary>Кредит сўрови <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="body">
+          <div class="grid3">
+            <div class="field"><label for="lAmt">Сумма</label><div class="input"><input id="lAmt" inputmode="numeric" autocomplete="off" placeholder="ёзилмаса, ҳисобланади"><span>сўм</span></div></div>
+            <div class="field"><label for="lTerm">Муддат</label><div class="input"><input id="lTerm" inputmode="numeric" autocomplete="off" value="36"><span>ой</span></div></div>
+            <div class="field"><label for="lRate">Фоиз</label><div class="input"><input id="lRate" inputmode="decimal" autocomplete="off" value="24"><span>%</span></div></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="lPurpose">Кредит мақсади</label><div class="input"><input id="lPurpose" autocomplete="off" placeholder="Айланма маблағларни тўлдириш"></div></div>
+            <div class="field"><label for="lBank">Банк</label><div class="input"><input id="lBank" autocomplete="off" placeholder="Банк ва филиал номи"></div></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="lColl">Гаров (тури)</label><div class="input"><input id="lColl" autocomplete="off" placeholder="Нотурар бино, автомашина..."></div></div>
+            <div class="field"><label for="lCollV">Гаров қиймати</label><div class="input"><input id="lCollV" inputmode="numeric" autocomplete="off" placeholder="0"><span>сўм</span></div></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="secbox" id="secBox">
+        <p class="note warn" style="margin:0"><b>Маълумотлар хавфсизлиги.</b> Ҳужжатлар матни таҳлил учун AI хизматига (Anthropic Claude) юборилади. Илова ҳужжатларни ўз серверида сақламайди, саҳифа ёпилганда натижа ўчиб кетади.</p>
+        <details><summary>Батафсил: нима юборилади ва нима яширилади</summary><div class="more">
+          <span>• Юборилади: ҳужжатлардаги матн ва жадваллар, сканер қилинган бетлар ва суратлар (расм ҳолида).</span>
+          <span>• Яшириш режимида AI'га юборишдан олдин қуйидагилар ўчирилади: паспорт ва ID-карта рақамлари, ЖШШИР, банк карталари, телефон рақамлари, электрон почта, СТИР ва ҳисоб рақамлари (ҳисоб рақамининг охирги 4 рақами қолади).</span>
+          <span>• Яширилмайди: корхона ва шахслар номи (ариза ва хулоса учун керак), молиявий рақамлар, шунингдек сурат ва сканер бетлардаги маълумотлар.</span>
+          <span>• Яширилган маълумотлар тайёрланган ҳужжатларда «[яширилган]» бўлиб чиқади. Уларни ўзингиз тўлдирасиз.</span>
+          <span>• Қурилмада фақат созламалар (режим, ёзув, розилик) сақланади.</span>
+          <a id="privLink" href="/skoring-privacy" target="_blank" rel="noopener" hidden style="color:var(--ink-2)">Махфийлик сиёсати</a>
+        </div></details>
+        <label class="check"><input type="checkbox" id="maskChk"><span><b>Шахсий маълумотларни яшириш</b><small>Паспорт, ЖШШИР, карта, телефон, СТИР ва ҳисоб рақамлари AI'га юборилмайди</small></span></label>
+        <label class="check"><input type="checkbox" id="consentChk"><span><b>Розиман</b><small>Ҳужжатларим фақат таҳлил учун AI хизматига юборилишига розилик бераман</small></span></label>
+      </div>
+      <button class="btn gold" type="button" id="runBtn">AI таҳлилини бошлаш</button>
+      <p class="note bad" id="runErr" hidden></p>
+      <p class="foot">Ҳар бир ҳужжат тўлиқ ўқилади: катта файллар бўлакларга бўлиниб, ҳар бир бўлак алоҳида текширилади. Розиликсиз AI таҳлил ишга тушмайди, лекин намунани кўриб чиқишингиз мумкин.</p>
+    </section>
+
+    <section class="card" id="planCard" hidden aria-labelledby="h-plan">
+      <h2 id="h-plan">Тариф</h2>
+      <p class="note info" id="planStatus" style="margin:0">Текширилмоқда…</p>
+      <div class="field"><label for="codeIn">Фаоллаштириш коди</label>
+        <div class="grid2"><div class="input"><input id="codeIn" autocomplete="off" autocapitalize="characters" placeholder="SK-XXXX-XXXX" data-keep></div><button class="btn small" type="button" id="codeBtn">Фаоллаштириш</button></div></div>
+      <p class="note bad" id="codeErr" hidden style="margin:0"></p>
+      <a class="btn gold small" id="buyBtn" href="https://t.me/BankchiTanlovBot?start=skoring" target="_blank" rel="noopener">Код сотиб олиш</a>
+      <p class="foot">Биринчи таҳлил бепул (ҳужжат тайёрлашсиз). Битта таҳлил — 49 000 сўм, 3 та таҳлил — 119 000 сўм. Ҳар бир тўлиқ таҳлилга кредит қарори, Word ҳисобот, бизнес-режа ва банк учун ҳужжатлар (ариза, баённома, кафолат хати) киради. Таҳлил хато билан тугаса, таҳлил ҳисобингизга қайтарилади.</p>
+    </section>
+
+    <section class="card" id="progressCard" hidden aria-live="polite">
+      <h2>Таҳлил кетмоқда</h2>
+      <div class="progress">
+        <div class="step" id="st1"><i></i><span>Ҳужжатлар ўқилмоқда</span></div>
+        <div class="step" id="st2"><i></i><span id="st2t">AI ҳар бир ҳужжатни текширмоқда</span></div>
+        <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+        <div class="step" id="st3"><i></i><span>Умумий хулоса ва кредит қарори тайёрланмоқда</span></div>
+      </div>
+      <p class="foot" id="ptime">Катта ҳужжатларда бу бир неча дақиқа давом этиши мумкин. Саҳифани ёпманг.</p>
+      <button class="btn ghost small" type="button" id="stopBtn">Тўхтатиш</button>
+    </section>
+
+    <div class="tabs" id="tabs" role="group" aria-label="Натижалар" hidden></div>
+    <div id="result" style="display:flex;flex-direction:column;gap:14px"></div>
+
+    <p class="foot">Балл ва кредит қарори банкларнинг одатий кўрсаткичлари асосида тахминий ҳисобланади ва банкнинг якуний қарори эмас. «Кредит тарихи профили» расмий КАТМ ҳисоботи эмас: расмий кредит тарихини my.gov.uz орқали ёки банкдан олиш мумкин. Тайёрланган ҳужжатлар лойиҳа ҳисобланади, фойдаланишдан олдин текширинг. · <a href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">@bankchimaslahati</a> · <a href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">@BankchiTanlovBot</a></p>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v){ if (typeof v === 'number') return isFinite(v) ? v : null; var s = String(v == null ? '' : v).replace(/\s| /g,'').replace(',', '.').replace(/[^0-9.\-]/g,''); if (!s || s === '-' || s === '.') return null; var n = parseFloat(s); return isFinite(n) ? n : null; }
+function fmt(v){ return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function mln(v){ if (v == null || !isFinite(v)) return '—'; var m = v/1e6, a = Math.abs(m); return a >= 1000 ? (m/1000).toFixed(2).replace('.', ',') + ' млрд' : (a >= 100 ? m.toFixed(0) : m.toFixed(1)).replace('.', ',') + ' млн'; }
+function pct(v, d){ if (v == null || !isFinite(v)) return '—'; return v.toFixed(d == null ? 1 : d).replace('.', ',') + '%'; }
+function x2(v){ return v == null || !isFinite(v) ? '—' : v.toFixed(2).replace('.', ','); }
+function sumBy(a, f){ return a.reduce(function(s, x){ return s + (f(x) || 0); }, 0); }
+var store = { get:function(k,d){ try { var v = localStorage.getItem('bs_' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set:function(k,v){ try { localStorage.setItem('bs_' + k, JSON.stringify(v)); } catch(e){} } };
+var inputMode = 'files', inputChosen = false, aiChecked = false;
+function setInput(m, byUser){
+  inputMode = m; if (byUser) inputChosen = true;
+  document.querySelectorAll('[data-input]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.input === m)); });
+  var noAI = aiChecked && !AI;
+  $('manualBox').hidden = m !== 'manual'; $('filesBox').hidden = m === 'manual'; $('secBox').hidden = m === 'manual' || noAI;
+  $('localNote').hidden = !(m === 'files' && noAI);
+  $('runBtn').textContent = toScript(m === 'manual' ? 'Ҳисоблаш' : noAI ? 'Ҳужжатларни ўқиш ва ҳисоблаш' : 'AI таҳлилини бошлаш');
+  showErr('');
+}
+document.querySelectorAll('[data-input]').forEach(function(b){ b.addEventListener('click', function(){ setInput(b.dataset.input, true); }); });
+document.querySelectorAll('input.money').forEach(function(el){ el.addEventListener('input', function(){ var neg = /^\s*-/.test(this.value), d = this.value.replace(/\D/g,''); this.value = d ? (neg ? '-' : '') + fmt(+d) : (neg ? '-' : ''); }); });
+['lAmt','lCollV'].forEach(function(id){ $(id).addEventListener('input', function(){ var d = this.value.replace(/\D/g,''); this.value = d ? fmt(+d) : ''; }); });
+
+/* ---------- фойдаланувчи тури ва таҳлил усули ---------- */
+var role = 'biz', mode = 'together';
+function setRole(){ $('brandSub').textContent = toScript('Қанча кредит ола оласиз? Ҳисоб ва бизнес-режа'); }
+document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(function(o){ o.setAttribute('aria-pressed', String(o === b)); }); }); });
+
+/* ---------- кутубхоналар ---------- */
+var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+var LIBS = { xlsx:[CDN + 'xlsx/0.18.5/xlsx.full.min.js'], zip:[CDN + 'jszip/3.10.1/jszip.min.js'], pdf:[CDN + 'pdf.js/3.11.174/pdf.min.js', CDN + 'pdf.js/3.11.174/pdf.worker.min.js'] };
+var loaded = {};
+function loadScript(src){
+  if (!loaded[src]) loaded[src] = new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ delete loaded[src]; rej(new Error('lib')); }; document.head.appendChild(s); });
+  return loaded[src];
+}
+async function need(name){ for (var i = 0; i < LIBS[name].length; i++) await loadScript(LIBS[name][i]); }
+
+/* ---------- файллар ---------- */
+var MAX_FILES = 20, MAX_BYTES = 40 * 1024 * 1024, CHUNK = 55000, MAX_UNITS = 60, MAX_PDF_PAGES = 60;
+var files = [];
+function extOf(name){ var m = /\.([a-z0-9]+)$/i.exec(name || ''); return m ? m[1].toLowerCase() : ''; }
+var TYPES = {
+  pdf:['pdf'], xls:['xlsx','xlsm','xlsb','xls','xltx','xltm','xlt','ods'], doc:['docx','docm','dotx','odt','doc','rtf','pptx','odp'],
+  img:['jpg','jpeg','png','webp','gif','bmp','heic','heif','tif','tiff'], zip:['zip'],
+  txt:['txt','csv','tsv','xml','json','html','htm','md','dat','prn','log','1c']
+};
+function kind(name){ var e = extOf(name); for (var k in TYPES) if (TYPES[k].indexOf(e) >= 0) return k; return 'other'; }
+var KLABEL = { pdf:'PDF', xls:'XLS', doc:'DOC', img:'IMG', zip:'ZIP', txt:'TXT', other:'ФАЙЛ' };
+function guessRole(name){
+  var n = (name || '').toLowerCase();
+  if (/katm|катм|kredit.?tarix|кредит.?тарих|credit.?hist/.test(n)) return 'КАТМ / кредит тарихи';
+  if (/vipis|выпис|ko.?chirma|кўчирма|oborot|оборот|aylanma|айланма|statement|client.?bank|kl_to/.test(n)) return 'Банк айланмаси';
+  if (/ustav|устав|charter/.test(n)) return 'Устав';
+  if (/guvoh|гувоҳ|свидетел|certificate|reestr|реестр/.test(n)) return 'Гувоҳнома';
+  if (/f2|natija|натижа|2-?shakl|2-?шакл|форма.?2|результат/.test(n)) return 'Молиявий натижалар (F2)';
+  if (/balans|баланс|f1|1-?shakl|1-?шакл|форма.?1/.test(n)) return 'Баланс (F1)';
+  if (/shakl|шакл|forma|форма|moliya|молия|otchet|отчет|hisobot|ҳисобот/.test(n)) return 'Молиявий ҳисобот';
+  if (/shartnoma|шартнома|dogovor|договор|kredit|кредит/.test(n)) return 'Кредит ҳужжати';
+  return '';
+}
+function addFiles(list){
+  Array.prototype.forEach.call(list, function(f){
+    if (files.length >= MAX_FILES) return;
+    files.push({ file:f, kind:kind(f.name), role:guessRole(f.name), ok:f.size <= MAX_BYTES, status:f.size > MAX_BYTES ? 'Файл 40 МБ дан катта' : '', cache:null });
+  });
+  renderFiles();
+}
+function sizeStr(b){ return b > 1048576 ? (b/1048576).toFixed(1).replace('.', ',') + ' МБ' : Math.max(1, Math.round(b/1024)) + ' КБ'; }
+function renderFiles(){
+  $('files').innerHTML = files.map(function(x, i){
+    var meta = x.status || ((x.role ? x.role + ' · ' : '') + sizeStr(x.file.size));
+    return '<div class="file"><span class="ext ' + x.kind + '">' + KLABEL[x.kind] + '</span>' +
+      '<div style="min-width:0"><div class="file-name">' + esc(x.file.name) + '</div><div class="file-meta' + (x.ok ? '' : ' err') + '">' + esc(meta) + '</div></div>' +
+      '<button class="icon-btn" type="button" data-rm="' + i + '" aria-label="Файлни олиб ташлаш"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  }).join('');
+  var have = files.map(function(x){ return x.role; }).join('|');
+  var need = [['Баланс (F1)', /Баланс|Молиявий ҳисобот/], ['Натижалар (F2)', /натижалар|Молиявий ҳисобот/], ['Оборотка', /айланма/], ['КАТМ', /КАТМ/]];
+  $('need').innerHTML = files.length ? need.map(function(n){ var ok = n[1].test(have); return '<span class="pill ' + (ok ? 'good' : 'warn') + '">' + (ok ? '✓ ' : '○ ') + n[0] + '</span>'; }).join('') : '';
+  applyScript($('files')); applyScript($('need'));
+}
+$('files').addEventListener('click', function(e){ var b = e.target.closest('[data-rm]'); if (!b) return; files.splice(+b.dataset.rm, 1); renderFiles(); });
+['fileIn','fileIn2'].forEach(function(id){ $(id).addEventListener('change', function(){ addFiles(this.files); this.value = ''; }); });
+var drop = $('drop');
+['dragenter','dragover'].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
+['dragleave','drop'].forEach(function(t){ drop.addEventListener(t, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
+drop.addEventListener('drop', function(e){ if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+
+/* ---------- матн ажратиш ---------- */
+function decodeText(bytes){
+  if (bytes[0] === 0xFF && bytes[1] === 0xFE) return new TextDecoder('utf-16le').decode(bytes.subarray(2));
+  if (bytes[0] === 0xFE && bytes[1] === 0xFF) return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+  try { return new TextDecoder('utf-8', { fatal:true }).decode(bytes); }
+  catch(e){ try { return new TextDecoder('windows-1251').decode(bytes); } catch(e2){ return new TextDecoder('utf-8').decode(bytes); } }
+}
+function printable(s){ if (!s) return 0; var ok = (s.match(/[ -~ -ɏЀ-ӿ‐-№\n\r\t]/g) || []).length; return ok / s.length; }
+function xmlText(xml){
+  return xml.replace(/<w:tab\/>|<text:tab\/>/g, '\t').replace(/<\/w:tc>|<\/table:table-cell>/g, ' | ').replace(/<\/w:tr>|<\/table:table-row>/g, '\n')
+    .replace(/<\/w:p>|<\/text:p>|<\/a:p>|<\/text:h>/g, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/&#(\d+);/g, function(_, d){ return String.fromCharCode(+d); }).replace(/&amp;/g,'&')
+    .replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+}
+function htmlText(s){ return xmlText(s.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '').replace(/<\/(td|th)>/gi, ' | ').replace(/<\/(tr|p|div|li|h\d)>|<br\s*\/?>/gi, '\n')); }
+function rtfText(s){
+  var cp = new TextDecoder('windows-1251');
+  return s.replace(/\{\\(fonttbl|colortbl|stylesheet|info)(\{[^{}]*\}|[^{}])*\}/g, '').replace(/\{\\\*[^{}]*\}/g, '')
+    .replace(/\\'([0-9a-f]{2})/gi, function(_, h){ return cp.decode(new Uint8Array([parseInt(h, 16)])); })
+    .replace(/\\u(-?\d+)\??/g, function(_, d){ var n = +d; if (n < 0) n += 65536; return String.fromCharCode(n); })
+    .replace(/\\(par|line|row)\b/g, '\n').replace(/\\cell\b/g, ' | ').replace(/\\tab\b/g, '\t')
+    .replace(/\\[a-z]+-?\d* ?/gi, '').replace(/[{}]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+}
+function binaryDocText(bytes){
+  var u16 = new TextDecoder('utf-16le').decode(bytes.subarray(0, bytes.length - (bytes.length % 2)));
+  var a = (u16.match(/[ -~ -ÿЀ-ӿ‐-№«»\t\r\n]{6,}/g) || []).join('\n');
+  var b = (new TextDecoder('windows-1251').decode(bytes).match(/[ -~Ѐ-ӿ«»\t\r\n]{8,}/g) || []).join('\n');
+  return (a.length > b.length ? a : b).replace(/\r/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+async function zipOpen(buf){ await need('zip'); return window.JSZip.loadAsync(buf); }
+async function officeZipText(buf, e){
+  var z = await zipOpen(buf), names = [];
+  if (/^(docx|docm|dotx)$/.test(e)) names = ['word/document.xml'];
+  else if (e === 'odt' || e === 'odp') names = ['content.xml'];
+  else if (e === 'pptx') names = Object.keys(z.files).filter(function(n){ return /^ppt\/slides\/slide\d+\.xml$/.test(n); }).sort(function(a, b){ return parseInt(a.replace(/\D/g,'')) - parseInt(b.replace(/\D/g,'')); });
+  var out = [];
+  for (var i = 0; i < names.length; i++){ var f = z.file(names[i]); if (f) out.push(xmlText(await f.async('string'))); }
+  if (!out.length) throw new Error('read');
+  return out.join('\n\n');
+}
+async function sheetText(buf){
+  await need('xlsx');
+  var wb = window.XLSX.read(new Uint8Array(buf), { type:'array', cellDates:true });
+  return wb.SheetNames.map(function(n){
+    var csv = window.XLSX.utils.sheet_to_csv(wb.Sheets[n], { FS:';', blankrows:false, dateNF:'dd.mm.yyyy' });
+    csv = csv.split('\n').map(function(l){ return l.replace(/;{3,}/g, ';;').replace(/^;+|;+$/g, ''); }).filter(function(l){ return l.replace(/[\s;]/g,'').length; }).join('\n');
+    return '### Варақ: ' + n + '\n' + csv;
+  }).join('\n\n');
+}
+var imgLimit = 0;
+async function toJpeg(blob){
+  var bmp = await createImageBitmap(blob), sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  var cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * sc); cv.height = Math.round(bmp.height * sc);
+  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
+  return new Promise(function(r){ cv.toBlob(r, 'image/jpeg', 0.85); });
+}
+async function pdfText(buf, images, notes, name){
+  await need('pdf');
+  var lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = LIBS.pdf[1];
+  var pdf = await lib.getDocument({ data:new Uint8Array(buf) }).promise, out = [], pages = pdf.numPages;
+  for (var p = 1; p <= pages; p++){
+    var page = await pdf.getPage(p), tc = await page.getTextContent(), lines = {}, ys = [];
+    tc.items.forEach(function(it){ var y = Math.round(it.transform[5]); if (!lines[y]){ lines[y] = []; ys.push(y); } lines[y].push({ x:it.transform[4], w:it.width || 0, s:it.str }); });
+    ys.sort(function(a,b){ return b - a; });
+    out.push('--- ' + p + '-бет ---\n' + ys.map(function(y){ var arr = lines[y].sort(function(a,b){ return a.x - b.x; }), t = ''; arr.forEach(function(o, i){ if (i){ var gap = o.x - (arr[i-1].x + arr[i-1].w); t += gap > 6 ? ' | ' : ' '; } t += o.s.replace(/ {2,}/g, ' | '); }); return t.replace(/[ \t]+/g,' ').replace(/(\s*\|\s*)+/g, ' | ').replace(/^\s*\|\s*|\s*\|\s*$/g, '').trim(); }).filter(Boolean).join('\n'));
+  }
+  var text = out.join('\n');
+  if (text.replace(/---.*---|\s/g,'').length >= 100 * pages) return text;
+  if (!imgLimit){ notes.push(name + ': сканер қилинган PDF, бу ерда расмни ўқиб бўлмайди. Excel ёки Word нусхасини юкланг.'); return ''; }
+  var n = Math.min(pages, MAX_PDF_PAGES);
+  for (var q = 1; q <= n; q++){
+    var pg = await pdf.getPage(q), v0 = pg.getViewport({ scale:1 }), vp = pg.getViewport({ scale:Math.min(2, 1600 / v0.width) });
+    var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+    await pg.render({ canvasContext:cv.getContext('2d'), viewport:vp }).promise;
+    images.push(await new Promise(function(r){ cv.toBlob(r, 'image/jpeg', 0.85); }));
+  }
+  if (pages > n) notes.push(name + ': ' + pages + ' бетдан биринчи ' + n + ' таси текширилди.');
+  return '';
+}
+async function extractOne(name, blob, depth){
+  var res = { parts:[], images:[], notes:[] }, e = extOf(name), k = kind(name), buf = await blob.arrayBuffer(), bytes = new Uint8Array(buf), t = '';
+  var isZip = bytes[0] === 0x50 && bytes[1] === 0x4B, isOle = bytes[0] === 0xD0 && bytes[1] === 0xCF;
+  if (k === 'pdf' || (bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46)) t = await pdfText(buf, res.images, res.notes, name);
+  else if (k === 'xls') t = await sheetText(buf);
+  else if (e === 'doc') t = binaryDocText(bytes);
+  else if (e === 'rtf' || /^\{\\rtf/.test(decodeText(bytes.subarray(0, 8)))) t = rtfText(decodeText(bytes));
+  else if (k === 'doc') t = await officeZipText(buf, e);
+  else if (k === 'img'){
+    if (!imgLimit) res.notes.push(name + ': расмни бу ерда таҳлил қилиб бўлмайди.');
+    else if (/^(jpe?g|png|webp|gif)$/.test(e)) res.images.push(blob);
+    else { try { res.images.push(await toJpeg(blob)); } catch(err){ res.notes.push(name + ': бу расм форматини очиб бўлмади (JPG ёки PNG юкланг).'); } }
+  }
+  else if (k === 'zip' || (isZip && k === 'other')){
+    var z = await zipOpen(buf), keys = Object.keys(z.files);
+    if (keys.indexOf('xl/workbook.xml') >= 0) t = await sheetText(buf);
+    else if (keys.indexOf('word/document.xml') >= 0) t = await officeZipText(buf, 'docx');
+    else if (depth === 0){
+      var entries = keys.filter(function(n){ return !z.files[n].dir && !/(^|\/)(__MACOSX|\.)/.test(n); }).slice(0, 30);
+      for (var i = 0; i < entries.length; i++){
+        try { var sub = await extractOne(entries[i], await z.file(entries[i]).async('blob'), 1); res.parts = res.parts.concat(sub.parts); res.images = res.images.concat(sub.images); res.notes = res.notes.concat(sub.notes); }
+        catch(err){ res.notes.push(entries[i] + ': ўқиб бўлмади.'); }
+      }
+      return res;
+    }
+  }
+  else if (isOle){ try { t = await sheetText(buf); } catch(err){ t = binaryDocText(bytes); } }
+  else {
+    t = decodeText(bytes);
+    if (/^(html?|xml)$/.test(e) || /^\s*</.test(t)) t = /<html|<table|<body/i.test(t) ? htmlText(t) : xmlText(t);
+    if (printable(t.slice(0, 5000)) < 0.85){ t = binaryDocText(bytes); if (t.length < 200) throw new Error('read'); }
+  }
+  if (t && t.trim()) res.parts.push({ name:name, text:t.trim() });
+  return res;
+}
+async function extractFile(x){
+  if (x.cache) return x.cache;
+  try {
+    x.cache = await extractOne(x.file.name, x.file, 0);
+    var got = x.cache.parts.length || x.cache.images.length, chars = sumBy(x.cache.parts, function(p){ return p.text.length; });
+    x.status = got ? 'Ўқилди' + (x.role ? ' · ' + x.role : '') + (chars ? ' · ' + fmt(chars) + ' белги' : '') + (x.cache.images.length ? ' · ' + x.cache.images.length + ' бет/расм' : '') : 'Ичидан таҳлил учун маълумот топилмади';
+    if (!got) x.ok = false;
+  } catch(err){
+    x.cache = { parts:[], images:[], notes:[] }; x.ok = false;
+    x.status = err && err.message === 'lib' ? 'Ўқиш дастурини юклаб бўлмади. Интернетни текширинг.' : 'Файлни ўқиб бўлмади';
+  }
+  return x.cache;
+}
+/* ҳар бир файлни тўлиқ бўлакларга бўлиш (ҳеч нарса ташланмайди) */
+function splitText(text){
+  if (text.length <= CHUNK) return [text];
+  var lines = text.split('\n'), out = [], cur = '', head = '';
+  var m = /^(### Варақ:[^\n]*\n[^\n]*)/.exec(text); if (m) head = m[1].slice(0, 400);
+  lines.forEach(function(l){
+    if (l.length > CHUNK){ for (var i = 0; i < l.length; i += CHUNK){ if (cur){ out.push(cur); cur = ''; } out.push(l.slice(i, i + CHUNK)); } return; }
+    if (cur.length + l.length + 1 > CHUNK){ out.push(cur); cur = head && out.length ? '[жадвал сарлавҳаси: ' + head + ']\n' : ''; }
+    cur += l + '\n';
+  });
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+/* ---------- шахсий маълумотларни яшириш ---------- */
+var maskCount = 0;
+function maskText(t){
+  var n = 0, H = '[яширилган]';
+  function last(d, k){ return '****' + String(d).replace(/\D/g, '').slice(-k); }
+  t = t.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, function(){ n++; return H; });
+  t = t.replace(/((?:ЖШШИР|ПИНФЛ|PINFL|JSHSHIR|ЖШШИ)[^0-9\n]{0,12})(\d{14})(?!\d)/gi, function(_, a){ n++; return a + H; });
+  t = t.replace(/((?:ИНН|СТИР|STIR|INN|TIN)[^0-9\n]{0,12})(\d{9})(?!\d)/gi, function(_, a){ n++; return a + H; });
+  t = t.replace(/(^|\D)(\d{20})(?!\d)/g, function(_, a, d){ n++; return a + last(d, 4); });
+  t = t.replace(/(^|\D)((?:8600|9860|5614|6262|4\d{3}|5[1-5]\d{2})[ -]?\d{4}[ -]?\d{4}[ -]?\d{4})(?!\d)/g, function(_, a, d){ n++; return a + last(d, 4); });
+  t = t.replace(/(^|\D)([3-6](?:0[1-9]|[12]\d|3[01])(?:0[1-9]|1[0-2])\d{9})(?![\d.,]\d)/g, function(_, a){ n++; return a + H; });
+  t = t.replace(/\+?998[\s-]?\(?\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\d)/g, function(){ n++; return H; });
+  t = t.replace(/(^|[^\d-])\(?\d{2}\)?[\s-]\d{3}-\d{2}-\d{2}(?!\d)/g, function(_, a){ n++; return a + H; });
+  t = t.replace(/(^|[^A-Za-zА-Яа-яЁё0-9])([A-ZА-Я]{2}) ?(\d{7})(?!\d)/g, function(_, a){ n++; return a + H; });
+  maskCount += n;
+  return t;
+}
+function buildUnits(fileList){
+  var units = [], notes = [];
+  fileList.forEach(function(x){
+    var c = x.cache, fUnits = [];
+    c.parts.forEach(function(p){ splitText(masking ? maskText(p.text) : p.text).forEach(function(t){ fUnits.push({ file:x.file.name, part:p.name, text:t, images:[] }); }); });
+    var per = Math.max(1, imgLimit);
+    for (var i = 0; i < c.images.length; i += per) fUnits.push({ file:x.file.name, part:x.file.name, text:'', images:c.images.slice(i, i + per) });
+    fUnits.forEach(function(u, i){ u.idx = i + 1; u.n = fUnits.length; });
+    units = units.concat(fUnits);
+    notes = notes.concat(c.notes);
+  });
+  if (masking && fileList.some(function(x){ return x.cache.images.length; })) notes.push('Сурат ва сканер бетлардаги маълумотлар яширилмайди: улар AI\'га расм ҳолида юборилди.');
+  if (units.length > MAX_UNITS){ notes.push('Ҳужжатлар жуда кўп: ' + units.length + ' бўлакдан ' + MAX_UNITS + ' таси текширилди. Қолганини «Ҳар бирини алоҳида» усулида текширинг.'); units = units.slice(0, MAX_UNITS); }
+  return { units:units, notes:notes };
+}
+
+/* ---------- AI: 1-босқич — ҳар бир бўлакдан маълумот олиш ---------- */
+var FIG = [
+  ['revenue','Тушум (жорий давр)'], ['revenue_prev','Тушум (ўтган давр)'], ['ebitda','EBITDA'], ['net_profit','Соф фойда'],
+  ['total_assets','Жами активлар'], ['total_liabilities','Жами мажбуриятлар'], ['equity','Ўз капитали'], ['current_assets','Жорий активлар'],
+  ['current_liabilities','Жорий мажбуриятлар'], ['receivables','Дебиторлик қарзлари'], ['bank_loans_balance','Баланс бўйича банк кредитлари'], ['existing_monthly_payments','Кредитлар бўйича ойлик тўлов'], ['collateral_value','Гаров мулки қиймати']
+];
+function unitPrompt(u, loan){
+  return [
+    'Сен Ўзбекистондаги банк кредит таҳлилчисининг ёрдамчисисан. Қуйида «' + u.file + '» файлининг ' + u.idx + '/' + u.n + '-бўлаги' + (u.images.length ? ' (' + u.images.length + ' та расм ёки сканер бет)' : '') + '.',
+    'Вазифа: ФАҚАТ шу бўлакда бор маълумотни аниқ ажратиб ол. Йўқ нарса учун null ёки бўш рўйхат. Ўйлаб топма, ҳисобни дастур қилади.',
+    'ҚОИДАЛАР:',
+    '- Пул суммалари ТЎЛИҚ СЎМДА. Ҳисобот «минг сўмда» бўлса 1000 га, «млн сўмда» бўлса 1 000 000 га кўпайтир. Хорижий валютадаги суммаларни сўмга ўтказма, currency майдонига ёз.',
+    '- doc_type: financial (баланс, молиявий натижалар), statement (банк кўчирмаси, айланма ведомост, 1С клиент-банк), katm (кредит ҳисоботи), loan_agreement, charter (устав), certificate (давлат рўйхатидан ўтганлик гувоҳномаси, реестр кўчирмаси), other.',
+    '- financial: 1-шакл: жами активлар 400-сатр, ўз капитали 480-сатр, жами мажбуриятлар 770-сатр, жорий активлар 390-сатр, жорий мажбуриятлар (қисқа муддатли), дебиторлик қарзлари, узоқ ва қисқа муддатли банк кредитлари (bank_loans_balance). 2-шакл: соф тушум 010-сатр, соф фойда 270-сатр. EBITDA = асосий фаолият фойдаси + амортизация (йўқ бўлса солиқдан олдинги фойда + фоиз харажатлари). Жорий ва ўтган давр устунларини ажрат. period_months — жорий давр неча ой.',
+    '- statement: шу бўлакдаги операциялар бўйича ҳар бир ой учун кирим (кредит айланма) ва чиқим (дебет айланма) йиғиндиси. Бўлакда тайёр «ой бўйича жами» ёки «айланма» сатрлари бўлса, ўшаларни ол ва операцияларни қайта қўшма (from_totals=true). Тўловчилар: ном ва шу бўлакдаги жами суммаси (энг йирик 15 таси). Нақд пул ечиш, кредит қайтариш (асосий қарз + фоиз), солиқ тўловлари суммалари ва қайси ойларда солиқ тўлангани. Ҳисоб рақами, валюта, бошланғич ва якуний қолдиқ (бўлса). Хавф белгилари: картотека, қайтарилган тўловлар, транзит, айланманинг кескин тушиши.',
+    '- katm: скоринг балли ва синфи, ҳар бир шартнома: кредитор, тури, сумма, қолдиқ, фоиз, ойлик тўлов, бошланиш ва тугаш, ҳолати (active ёки closed), энг узун кечикиш кунлари, ҳозир муддати ўтган сумма. Охирги 6 ой ичидаги аризалар сони.',
+    '- charter/certificate: корхона номи, СТИР, манзил, раҳбар, таъсисчилар ва улушлари (%), устав капитали, рўйхатдан ўтган сана, ОКЭД, фаолият тури, раҳбар ваколатлари (кредит олиш учун кимнинг қарори керак), банк реквизитлари.',
+    '- Барча матнлар ўзбек тилида, кирилл ёзувида.',
+    'ФАҚАТ шу кўринишдаги битта JSON қайтар:',
+    '{"doc_type":"other","period":"","period_months":null,',
+    '"company":{"name":"","inn":"","address":"","director":"","founders":[{"name":"","share_pct":null}],"charter_capital":null,"registered":"","oked":"","activity":"","bank_account":"","bank_name":"","mfo":"","decision_body":""},',
+    '"figures":{' + FIG.map(function(f){ return '"' + f[0] + '":null'; }).join(',') + '},"sources":{},',
+    '"statement":{"account":"","currency":"UZS","from_totals":false,"months":[{"month":"2026-01","inflow":0,"outflow":0}],"payers":[{"name":"","amount":0}],"cash_withdrawals":0,"loan_repayments":0,"tax_payments":0,"tax_months":["2026-01"],"opening_balance":null,"closing_balance":null,"red_flags":[]},',
+    '"credit":{"katm_score":null,"katm_class":"","inquiries_6m":null,"loans":[{"lender":"","type":"","amount":null,"currency":"UZS","outstanding":null,"rate":null,"monthly_payment":null,"start":"","end":"","status":"active","overdue_days_max":0,"overdue_amount":0}],"overdue_now":false,"overdue_past":false},',
+    '"notes":"шу бўлакдаги муҳим кузатувлар, 1–2 жумла"}',
+    'Тегишли бўлмаган бўлимлар учун null қўй (масалан, баланс бўлса statement:null, credit:null).',
+    u.text ? 'МАТН:\n' + u.text : '(матн йўқ, фақат расмлар)'
+  ].join('\n');
+}
+async function pool(items, n, fn){
+  var i = 0, out = new Array(items.length);
+  async function worker(){ while (i < items.length){ var k = i++; out[k] = await fn(items[k], k); } }
+  var ws = []; for (var w = 0; w < Math.min(n, items.length); w++) ws.push(worker());
+  await Promise.all(ws);
+  return out;
+}
+
+/* ---------- маълумотларни бирлаштириш ---------- */
+function digits(s){ return String(s || '').replace(/\D/g, ''); }
+function merge(unitResults){
+  var data = { company:{ founders:[] }, figures:{}, sources:{}, period:'', period_months:null, docTypes:{}, statements:{}, credit:{ loans:[], overdue_now:false, overdue_past:false, katm_score:null, katm_class:'', inquiries_6m:null, source:'' }, unitNotes:[] };
+  var order = unitResults.filter(Boolean).slice().sort(function(a, b){ return (b.r.doc_type === 'financial') - (a.r.doc_type === 'financial'); });
+  order.forEach(function(x){
+    var r = x.r || {}, t = r.doc_type || 'other';
+    data.docTypes[t] = (data.docTypes[t] || 0) + 1;
+    var c = r.company || {};
+    ['name','inn','address','director','charter_capital','registered','oked','activity','bank_account','bank_name','mfo','decision_body'].forEach(function(k){ if (!data.company[k] && c[k] != null && c[k] !== '') data.company[k] = c[k]; });
+    if ((c.founders || []).filter(function(f){ return f && f.name; }).length && (!data.company.founders.length || t === 'charter' || t === 'certificate')) data.company.founders = c.founders.filter(function(f){ return f && f.name; });
+    if (t === 'financial' || r.figures){
+      var fg = r.figures || {};
+      FIG.forEach(function(f){ var v = num(fg[f[0]]); if (v != null && data.figures[f[0]] == null){ data.figures[f[0]] = v; if ((r.sources || {})[f[0]]) data.sources[f[0]] = x.file + ': ' + r.sources[f[0]]; else data.sources[f[0]] = x.file; } });
+      if (t === 'financial'){ if (!data.period && r.period) data.period = r.period; if (data.period_months == null && num(r.period_months)) data.period_months = num(r.period_months); }
+    }
+    var s = r.statement;
+    if (s && (s.months || []).length){
+      var st = data.statements[x.file] || (data.statements[x.file] = { file:x.file, account:'', currency:'UZS', months:{}, totalsMonths:{}, payers:{}, cash:0, loanRep:0, tax:0, taxMonths:{}, flags:{}, opening:null, closing:null });
+      if (!st.account && s.account) st.account = s.account;
+      if (s.currency) st.currency = s.currency;
+      (s.months || []).forEach(function(m){
+        var key = String(m.month || '').slice(0, 7); if (!/^\d{4}-\d{2}$/.test(key)) return;
+        var target = s.from_totals ? st.totalsMonths : st.months, cur = target[key] || (target[key] = { i:0, o:0 });
+        if (s.from_totals){ cur.i = Math.max(cur.i, num(m.inflow) || 0); cur.o = Math.max(cur.o, num(m.outflow) || 0); }
+        else { cur.i += num(m.inflow) || 0; cur.o += num(m.outflow) || 0; }
+      });
+      (s.payers || []).forEach(function(p){ if (!p || !p.name) return; var k = String(p.name).trim(); st.payers[k] = (st.payers[k] || 0) + (num(p.amount) || 0); });
+      st.cash += num(s.cash_withdrawals) || 0; st.loanRep += num(s.loan_repayments) || 0; st.tax += num(s.tax_payments) || 0;
+      (s.tax_months || []).forEach(function(m){ st.taxMonths[String(m).slice(0,7)] = 1; });
+      (s.red_flags || []).forEach(function(f){ if (f) st.flags[f] = 1; });
+      if (st.opening == null && num(s.opening_balance) != null) st.opening = num(s.opening_balance);
+      if (num(s.closing_balance) != null) st.closing = num(s.closing_balance);
+    }
+    var cr = r.credit;
+    if (cr){
+      if (cr.katm_score != null && data.credit.katm_score == null) data.credit.katm_score = cr.katm_score;
+      if (cr.katm_class && !data.credit.katm_class) data.credit.katm_class = cr.katm_class;
+      if (cr.inquiries_6m != null && data.credit.inquiries_6m == null) data.credit.inquiries_6m = cr.inquiries_6m;
+      if (cr.overdue_now === true) data.credit.overdue_now = true;
+      if (cr.overdue_past === true) data.credit.overdue_past = true;
+      (cr.loans || []).forEach(function(l){
+        if (!l || (!l.lender && num(l.amount) == null)) return;
+        l.src = t === 'katm' ? 'КАТМ' : t === 'loan_agreement' ? 'шартнома' : t === 'statement' ? 'кўчирма' : 'баланс';
+        var key = String(l.lender || '').toLowerCase().replace(/\W/g,'') + '|' + Math.round((num(l.amount) || 0) / 1e5);
+        var ex = data.credit.loans.filter(function(o){ return o._k === key; })[0];
+        if (ex){ if (l.src === 'КАТМ' && ex.src !== 'КАТМ'){ l._k = key; data.credit.loans[data.credit.loans.indexOf(ex)] = l; } return; }
+        l._k = key; data.credit.loans.push(l);
+      });
+      if (t === 'katm') data.credit.source = 'КАТМ ҳисоботи';
+    }
+    if (r.notes) data.unitNotes.push(x.file + ' (' + x.idx + '/' + x.n + '): ' + r.notes);
+  });
+  if (!data.credit.source && data.credit.loans.length) data.credit.source = Object.keys(data.credit.loans.reduce(function(o, l){ o[l.src] = 1; return o; }, {})).join(', ');
+  if (data.credit.loans.some(function(l){ return (num(l.overdue_amount) || 0) > 0; })) data.credit.overdue_now = true;
+  /* кўчирмалар: бир хил ҳисоб рақамининг такрор файлларини битта деб ҳисоблаш */
+  var byAcc = {};
+  Object.keys(data.statements).forEach(function(f){
+    var st = data.statements[f];
+    Object.keys(st.totalsMonths).forEach(function(k){ st.months[k] = st.totalsMonths[k]; });
+    st.totalIn = sumBy(Object.keys(st.months), function(k){ return st.months[k].i; });
+    var acc = digits(st.account).slice(-20) || ('f:' + f);
+    (byAcc[acc] = byAcc[acc] || []).push(st);
+  });
+  var kept = [], dupNotes = [];
+  Object.keys(byAcc).forEach(function(acc){
+    var list = byAcc[acc].sort(function(a, b){ return b.totalIn - a.totalIn; }), base = list[0];
+    list.slice(1).forEach(function(st){
+      var overlap = Object.keys(st.months).some(function(k){ return base.months[k]; });
+      if (overlap){ dupNotes.push(st.file + ' ва ' + base.file + ' бир хил ҳисоб рақами ва даврга тегишли, такрор ҳисобланмади.'); return; }
+      Object.keys(st.months).forEach(function(k){ base.months[k] = st.months[k]; });
+      Object.keys(st.payers).forEach(function(p){ base.payers[p] = (base.payers[p] || 0) + st.payers[p]; });
+      base.cash += st.cash; base.loanRep += st.loanRep; base.tax += st.tax;
+      Object.keys(st.taxMonths).forEach(function(k){ base.taxMonths[k] = 1; }); Object.keys(st.flags).forEach(function(k){ base.flags[k] = 1; });
+    });
+    kept.push(base);
+  });
+  var months = {}, payers = {}, to = { cash:0, loanRep:0, tax:0, taxMonths:{}, flags:{}, accounts:[], files:[] };
+  kept.forEach(function(st){
+    Object.keys(st.months).forEach(function(k){ var m = months[k] || (months[k] = { i:0, o:0 }); m.i += st.months[k].i; m.o += st.months[k].o; });
+    Object.keys(st.payers).forEach(function(p){ payers[p] = (payers[p] || 0) + st.payers[p]; });
+    to.cash += st.cash; to.loanRep += st.loanRep; to.tax += st.tax;
+    Object.keys(st.taxMonths).forEach(function(k){ to.taxMonths[k] = 1; }); Object.keys(st.flags).forEach(function(k){ to.flags[k] = 1; });
+    to.accounts.push(st.account || st.file); to.files.push(st.file);
+  });
+  var mk = Object.keys(months).sort();
+  data.turnover = mk.length ? {
+    months: mk.map(function(k){ return { m:k, i:months[k].i, o:months[k].o }; }),
+    payers: Object.keys(payers).map(function(p){ return { name:p, amount:payers[p] }; }).sort(function(a, b){ return b.amount - a.amount; }).slice(0, 10),
+    cash:to.cash, loanRep:to.loanRep, tax:to.tax, taxMonths:Object.keys(to.taxMonths).length, flags:Object.keys(to.flags), accounts:to.accounts, files:to.files
+  } : null;
+  data.dupNotes = dupNotes;
+  return data;
+}
+
+/* ---------- кўрсаткичлар, балл ва кредит қарори (иловада ҳисобланади) ---------- */
+function annuity(s, r, n){ r = r/1200; return r === 0 ? s/n : s*r/(1 - Math.pow(1+r, -n)); }
+function factor(r, n){ r = r/1200; return r === 0 ? n : (1 - Math.pow(1+r, -n))/r; }
+function band(v, steps){ for (var i = 0; i < steps.length; i++) if (v >= steps[i][0]) return steps[i][1]; return 0; }
+function isActive(l){ return String(l.status || 'active').toLowerCase() !== 'closed'; }
+function turnStats(data){
+  var to = data.turnover; if (!to || !to.months.length) return null;
+  var ins = to.months.map(function(m){ return m.i; }), n = ins.length, tin = sumBy(ins, function(v){ return v; }), tout = sumBy(to.months, function(m){ return m.o; });
+  var avg = tin / n, sd = Math.sqrt(sumBy(ins, function(v){ return (v-avg)*(v-avg); }) / n), cv = avg > 0 ? sd / avg : null;
+  var trend = null; if (n >= 4){ var k = Math.min(3, Math.floor(n/2)), a1 = ins.slice(0,k).reduce(function(s,v){ return s+v; },0)/k, a2 = ins.slice(-k).reduce(function(s,v){ return s+v; },0)/k; trend = a1 > 0 ? (a2 - a1)/a1*100 : null; }
+  var loanRepM = to.loanRep / n, free = (tin - tout + to.loanRep) / n;
+  var payers = to.payers.map(function(p){ return { name:p.name, amount:p.amount, share: tin > 0 ? p.amount / tin * 100 : null }; });
+  var cashShare = tin > 0 ? to.cash / tin * 100 : null, top = payers.length ? payers[0].share : null;
+  var risk = 5 - Math.min(3, to.flags.length) - (cashShare != null && cashShare > 30 ? 1 : 0) - (top != null && top > 50 ? 1 : 0);
+  return { n:n, avg:avg, avgOut:tout/n, cv:cv, trend:trend, loanRepM:loanRepM, free:free, payers:payers, cashShare:cashShare, top:top, risk:Math.max(0, risk), months:to.months, taxMonths:to.taxMonths, flags:to.flags };
+}
+function analyzeAll(data, ai, loan){
+  var f = data.figures, g = function(k){ return num(f[k]); };
+  var rev = g('revenue'), revPrev = g('revenue_prev'), ebitda = g('ebitda'), np = g('net_profit');
+  var liab = g('total_liabilities'), eq = g('equity'), assets = g('total_assets'), ca = g('current_assets'), cl = g('current_liabilities');
+  var coll = loan.collValue || g('collateral_value'), months = num(data.period_months) || 12;
+  if (eq == null && assets != null && liab != null) eq = assets - liab;
+  var ts = turnStats(data), loans = data.credit.loans, act = loans.filter(isActive);
+  if (ts && data.manual && !data.turnoverReal){ ts.cv = null; ts.trend = null; }
+  var loanPaySum = sumBy(act, function(l){ return num(l.monthly_payment); });
+  var exPay = g('existing_monthly_payments'), exSrc = 'молиявий ҳисобот';
+  if (loanPaySum > 0 && (exPay == null || data.credit.source.indexOf('КАТМ') >= 0)){ exPay = loanPaySum; exSrc = 'кредит тарихи'; }
+  if (exPay == null && ts && ts.loanRepM > 0){ exPay = ts.loanRepM; exSrc = 'банк кўчирмаси'; }
+  if (exPay == null){ exPay = 0; exSrc = 'маълумот йўқ'; }
+  var rate = loan.rate || 24, term = loan.term || 36, newPay = loan.amount ? annuity(loan.amount, rate, term) : 0;
+  var cashBal = ebitda != null ? ebitda / months : (np != null ? np / months : null), cashBalNote = ebitda != null ? 'EBITDA' : 'соф фойда';
+  var cashTurn = ts && ts.n >= 3 ? ts.free : null;
+  var srcs = []; if (cashBal != null) srcs.push({ v:cashBal, l:'ҳисобот (' + cashBalNote + ')' }); if (cashTurn != null) srcs.push({ v:cashTurn, l:'банк айланмаси' });
+  var cashM = srcs.length ? Math.min.apply(null, srcs.map(function(s){ return s.v; })) : null;
+  var cashSrc = srcs.length ? srcs.filter(function(s){ return s.v === cashM; })[0].l : '';
+  var capacity = cashM != null ? cashM / 1.25 - exPay : null;
+  var F = [], hasBal = [rev, np, assets, liab, ebitda].some(function(v){ return v != null; });
+  var dscr = cashM == null ? null : ((exPay + newPay) > 0 ? cashM / (exPay + newPay) : Infinity);
+  if (hasBal || cashM != null){
+    F.push({ g:'cap', name:'Қарзни қоплаш қобилияти (DSCR)', max:30, pts: dscr == null ? 0 : band(dscr, [[1.5,30],[1.25,22],[1.0,12]]),
+      val: dscr == null ? 'маълумот йўқ' : (dscr === Infinity ? 'тўловлар йўқ' : x2(dscr) + ' марта'),
+      note: dscr == null ? 'Фойда ҳам, айланма ҳам топилмади.' : 'Ойлик бўш пул оқими ' + mln(cashM) + ' (' + cashSrc + ') ÷ ойлик тўловлар ' + mln(exPay + newPay) + (loan.amount ? ' (шундан янги кредит ' + mln(newPay) + ')' : '') + '. Банклар одатда камида 1,25 талаб қилади.' });
+  }
+  if (hasBal){
+    var lev = (liab != null && eq != null) ? (eq > 0 ? liab / eq : Infinity) : null;
+    F.push({ g:'bal', name:'Қарз юки (мажбуриятлар ÷ ўз капитали)', max:15, pts: lev == null || lev === Infinity ? 0 : (lev <= 1 ? 15 : lev <= 2 ? 10 : lev <= 3 ? 5 : 0), val: lev == null ? 'маълумот йўқ' : (lev === Infinity ? 'ўз капитали манфий' : x2(lev)), note:'Мажбуриятлар ' + mln(liab) + ', ўз капитали ' + mln(eq) + '. 1 дан паст бўлса яхши.' });
+    var margin = (np != null && rev) ? np / rev * 100 : null;
+    F.push({ g:'bal', name:'Рентабеллик (соф фойда ÷ тушум)', max:10, pts: margin == null ? 0 : band(margin, [[10,10],[5,7],[0.0001,4]]), val:pct(margin), note:'Соф фойда ' + mln(np) + ', тушум ' + mln(rev) + '.' });
+    var cr = (ca != null && cl) ? ca / cl : null;
+    F.push({ g:'bal', name:'Ликвидлик (жорий активлар ÷ жорий мажбуриятлар)', max:10, pts: cr == null ? 0 : band(cr, [[1.5,10],[1.2,7],[1.0,4]]), val: cr == null ? 'маълумот йўқ' : x2(cr), note:'1,5 дан юқори бўлса, қисқа муддатли қарзлар бемалол қопланади.' });
+    var gr = (rev != null && revPrev) ? (rev - revPrev) / revPrev * 100 : null;
+    F.push({ g:'bal', name:'Тушум ўсиши', max:10, pts: gr == null ? 5 : band(gr, [[10,10],[0,7],[-10,3]]), val: gr == null ? 'ўтган давр йўқ' : (gr > 0 ? '+' : '') + pct(gr), note: gr == null ? 'Ўтган давр тушуми топилмади, ўртача балл берилди.' : 'Ўтган давр ' + mln(revPrev) + ' → жорий ' + mln(rev) + '.' });
+  }
+  var reqAmt = loan.amount || (capacity > 0 ? capacity * factor(rate, term) : null);
+  var cov = (coll && reqAmt) ? coll / reqAmt * 100 : null;
+  F.push({ g:'bal', name:'Таъминот (гаров)', max:10, pts: cov == null ? 3 : band(cov, [[125,10],[100,7],[0.0001,3]]), val: cov == null ? 'гаров кўрсатилмаган' : pct(cov, 0), note: cov == null ? 'Гаров кўрсатилмаса, банклар кўпинча кредит бермайди ёки суммани камайтиради.' : 'Гаров ' + mln(coll) + ' ÷ кредит ' + mln(reqAmt) + '. Банклар одатда 125% сўрайди.' });
+  if (ai && ai.docs_score) F.push({ g:'bal', name:'Ҳужжатлар сифати ва фаолият тарихи', max:15, pts:Math.max(0, Math.min(15, Math.round(num(ai.docs_score.points) || 0))), val:'AI баҳоси', note:ai.docs_score.comment || '' });
+  if (ts){
+    var stab = ts.n < 3 || ts.cv == null ? 5 : (ts.cv <= 0.25 ? 10 : ts.cv <= 0.5 ? 6 : 2), trp = ts.trend == null ? 3 : (ts.trend >= 0 ? 5 : ts.trend >= -15 ? 3 : 0);
+    F.push({ g:'turn', name:'Банк айланмалари', max:20, pts:stab + trp + ts.risk, val:'ўртача ' + mln(ts.avg) + '/ой, ' + ts.n + ' ой',
+      note: data.manual && !data.turnoverReal ? 'Ўртача қийматлар қўлда киритилган: барқарорлик ва тенденция учун ўртача балл берилди, хавф белгилари ' + ts.risk + '/5.' : 'Барқарорлик ' + stab + '/10 (' + (ts.cv == null || ts.n < 3 ? 'ой кам' : 'ўзгарувчанлик ' + pct(ts.cv*100, 0)) + '), тенденция ' + trp + '/5 (' + (ts.trend == null ? 'ой кам' : (ts.trend > 0 ? '+' : '') + pct(ts.trend, 0)) + '), хавф белгилари ' + ts.risk + '/5.' });
+  }
+  var h = data.credit, maxOd = loans.reduce(function(s,l){ return Math.max(s, num(l.overdue_days_max) || 0); }, 0);
+  var odNow = h.overdue_now === true, odAmt = sumBy(loans, function(l){ return num(l.overdue_amount); });
+  if (loans.length || odNow || h.katm_score != null){
+    var hp = odNow ? 0 : (h.overdue_past === true || maxOd > 30) ? 8 : maxOd > 0 ? 14 : 20;
+    if (act.length > 4) hp = Math.max(0, hp - 4);
+    if ((num(h.inquiries_6m) || 0) > 5) hp = Math.max(0, hp - 2);
+    F.push({ g:'hist', name:'Кредит тарихи', max:20, pts:hp, val: odNow ? 'ҳозир муддати ўтган қарз бор' + (odAmt ? ' (' + mln(odAmt) + ')' : '') : maxOd > 0 ? 'энг узун кечикиш ' + maxOd + ' кун' : 'кечикиш йўқ',
+      note:act.length + ' та фаол кредит' + (act.length > 4 ? ' (кўп, балл камайтирилди)' : '') + (h.katm_score != null ? '. КАТМ балли ' + h.katm_score + (h.katm_class ? ' (' + h.katm_class + ')' : '') : '') + (num(h.inquiries_6m) ? '. Охирги 6 ойда ' + h.inquiries_6m + ' та ариза' : '') + '. Манба: ' + (h.source || 'ҳужжатлар') + '.' });
+  }
+  var total = null, grade = ['—','Балл учун маълумот етарли эмас','warn'], sum = 0, mx = 0;
+  if (F.length){
+    sum = sumBy(F, function(x){ return x.pts; }); mx = sumBy(F, function(x){ return x.max; }); total = Math.round(sum / mx * 100);
+    grade = total >= 80 ? ['A','Юқори эҳтимол','good'] : total >= 65 ? ['B','Яхши эҳтимол','good'] : total >= 50 ? ['C','Ўртача эҳтимол','warn'] : total >= 35 ? ['D','Паст эҳтимол','bad'] : ['E','Жуда паст эҳтимол','bad'];
+  }
+  /* кредит қарори */
+  var terms = [12, 24, 36, 48, 60].map(function(t){ return { term:t, max: capacity != null && capacity > 0 ? capacity * factor(rate, t) : 0, pay: capacity != null && capacity > 0 ? capacity : 0 }; });
+  var maxLoan = capacity != null ? Math.max(0, capacity) * factor(rate, term) : null, dec;
+  if (odNow) dec = { cls:'bad', title:'Ҳозир кредит олиш қийин', text:'Муддати ўтган қарз мавжуд' + (odAmt ? ' (' + fmt(odAmt) + ' сўм)' : '') + '. Банклар уни тўлиқ ёпмагунча янги кредит бермайди. Аввал кечикишни ёпинг, кейин қайта мурожаат қилинг.' };
+  else if (capacity == null) dec = { cls:'warn', title:'Қарор учун маълумот етарли эмас', text:'Фойда ёки банк айланмаси топилмади. Молиявий ҳисобот (2-шакл) ёки камида 6 ойлик банк кўчирмасини юкланг.' };
+  else if (capacity <= 0) dec = { cls:'bad', title:'Янги кредит учун тўлов қобилияти етмайди', text:'Ойлик бўш пул оқими ' + fmt(cashM) + ' сўм, мавжуд кредитлар тўлови ' + fmt(exPay) + ' сўм. Банк талаби (DSCR 1,25) бўйича янги тўлов учун жой қолмаган. Мавжуд қарзларни камайтириш ёки қайта молиялаштириш керак.' };
+  else if (loan.amount){
+    if (newPay <= capacity) dec = { cls:'good', title:fmt(loan.amount) + ' сўмни ' + term + ' ойга ' + pct(rate, 1) + 'дан кўтара оласиз', text:'Ойлик тўлов ' + fmt(newPay) + ' сўм, банк талаби бўйича ойига ' + fmt(capacity) + ' сўмгача тўлаш мумкин. Захира: ' + fmt(capacity - newPay) + ' сўм. Шу шартларда ' + fmt(maxLoan) + ' сўмгача олиш мумкин.' };
+    else {
+      var needTerm = null; for (var t = term + 6; t <= 84; t += 6){ if (annuity(loan.amount, rate, t) <= capacity){ needTerm = t; break; } }
+      dec = { cls:'warn', title:fmt(loan.amount) + ' сўм ' + term + ' ойга оғирлик қилади', text:'Ойлик тўлов ' + fmt(newPay) + ' сўм, лекин ойига ' + fmt(capacity) + ' сўмгача тўлаш мумкин. Вариантлар: суммани ' + fmt(maxLoan) + ' сўмгача камайтириш' + (needTerm ? ' ёки муддатни ' + needTerm + ' ойгача узайтириш (ойлик тўлов ' + fmt(annuity(loan.amount, rate, needTerm)) + ' сўм)' : '') + '.' };
+    }
+  } else dec = { cls:'good', title:fmt(maxLoan) + ' сўмгача ' + term + ' ойга олиш мумкин', text:'Йиллик ' + pct(rate, 1) + ' бўйича ойлик тўлов ' + fmt(capacity) + ' сўм бўлади. Бу банкларнинг DSCR 1,25 талабига мос энг катта сумма.' };
+  if (dec.cls === 'good' && total != null && total < 50){ dec.cls = 'warn'; dec.text += ' Лекин умумий балл паст (' + total + '): банк қўшимча гаров ёки кафиллик сўраши мумкин.'; }
+  if (dec.cls === 'good' && cov == null){ dec.text += ' Гаров ҳали кўрсатилмаган: аксарият банклар кредит суммасининг камида 125% миқдорида таъминот сўрайди.'; }
+  return { factors:F, total:total, raw:sum, rawMax:mx, grade:grade, maxLoan:maxLoan, capacity:capacity, cashM:cashM, cashSrc:cashSrc, cashBal:cashBal, cashTurn:cashTurn, rate:rate, term:term, newPay:newPay, exPay:exPay, exSrc:exSrc, ts:ts, act:act, dec:dec, terms:terms, cov:cov };
+}
+
+/* ---------- AI: 2-босқич — умумий хулоса ---------- */
+function compactData(data, sc){
+  var ts = sc.ts;
+  return {
+    company:data.company, period:data.period, period_months:data.period_months, documents:data.docTypes,
+    figures:data.figures,
+    turnover: ts ? { months:ts.months.map(function(m){ return m.m + ': кирим ' + Math.round(m.i) + ', чиқим ' + Math.round(m.o); }), avg_inflow:Math.round(ts.avg), trend_pct:ts.trend == null ? null : Math.round(ts.trend), top_payers:ts.payers.slice(0,5).map(function(p){ return p.name + ' ' + (p.share == null ? '' : Math.round(p.share) + '%'); }), cash_share_pct:ts.cashShare == null ? null : Math.round(ts.cashShare), tax_months:ts.taxMonths, red_flags:ts.flags } : null,
+    credit:{ source:data.credit.source, katm_score:data.credit.katm_score, katm_class:data.credit.katm_class, inquiries_6m:data.credit.inquiries_6m, overdue_now:data.credit.overdue_now, overdue_past:data.credit.overdue_past,
+      loans:data.credit.loans.map(function(l){ return [l.lender, l.type, 'сумма ' + l.amount, 'қолдиқ ' + l.outstanding, 'тўлов ' + l.monthly_payment, l.status, 'кечикиш ' + (l.overdue_days_max || 0) + ' кун', l.overdue_amount ? 'муддати ўтган ' + l.overdue_amount : ''].join(', '); }) },
+    computed:{ factors:sc.factors.map(function(f){ return f.name + ': ' + f.val; }), monthly_free_cash:Math.round(sc.cashM || 0), existing_payments:Math.round(sc.exPay), payment_capacity:Math.round(sc.capacity || 0), max_loan:Math.round(sc.maxLoan || 0), decision:sc.dec.title + '. ' + sc.dec.text },
+    notes:data.unitNotes.slice(0, 40)
+  };
+}
+function reducePrompt(data, sc, loan){
+  return [
+    'Сен Ўзбекистондаги тажрибали банк кредит таҳлилчисисан. Тадбиркорнинг БАРЧА ҳужжатлари тўлиқ текширилди ва маълумотлар бирлаштирилди. Кўрсаткичлар ва кредит қарори дастурда ҳисобланган (computed). Улар асосида якуний хулоса ёз.',
+    'Қоидалар: рақамларни ўзгартирма ва янгисини ўйлаб топма, фақат берилганларни ишлат. Балл рақамини ёзма. Ўзбек тилида, КИРИЛЛ ёзувида, аниқ ва амалий ёз.',
+    'Кредит сўрови: ' + (loan.amount ? fmt(loan.amount) + ' сўм' : 'сумма кўрсатилмаган') + ', ' + loan.term + ' ой, йиллик ' + loan.rate + '%' + (loan.purpose ? ', мақсад: ' + loan.purpose : '') + (loan.coll ? ', гаров: ' + loan.coll + (loan.collValue ? ' (' + fmt(loan.collValue) + ' сўм)' : '') : ', гаров кўрсатилмаган') + '.',
+    'ФАҚАТ шу JSON:',
+    '{"summary":"4–6 жумла: корхона, молиявий ҳолат, айланма, кредит тарихи, асосий хулоса",',
+    '"verdict_text":"2–3 жумла: шу корхона сўралган кредитни кўтара оладими, қанча суммани қанча муддатга олиши мақсадга мувофиқ, қандай шартлар билан (computed.decision га мос)",',
+    '"conditions":["банк қўйиши мумкин бўлган шартлар: гаров, кафиллик, айланмани банкка ўтказиш ва ҳоказо"],',
+    '"docs_score":{"points":0,"comment":"0–15: фаолият муддати, ҳужжатлар тўлиқлиги ва бир-бирига мослиги, солиқ интизоми"},',
+    '"strengths":[""],"risks":[""],"recommendations":["балл ва кредит олиш имкониятини ошириш учун аниқ қадамлар"],',
+    '"missing_documents":["банк сўрайдиган, лекин юкланмаган ҳужжатлар"],"bank_questions":["кредит менежери бериши мумкин бўлган саволлар"],',
+    '"inconsistencies":["ҳужжатлар орасидаги номувофиқликлар, масалан ҳисобот тушуми ва банк айланмаси фарқи"]}',
+    'МАЪЛУМОТЛАР:', JSON.stringify(compactData(data, sc))
+  ].join('\n');
+}
+
+/* ---------- ишга тушириш ---------- */
+/* AI: Claude ичида — sample; мустақил сайтда (PythonAnywhere, Play Market) — ўз серверимиз орқали */
+var sampleFn = null, ctl = null, AI = null, STANDALONE = false, masking = false;
+async function blobB64(b){ var u = new Uint8Array(await b.arrayBuffer()), s = ''; for (var i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }
+async function callApi(prompt, o, json){
+  o = o || {};
+  var imgs = [];
+  for (var i = 0; i < (o.images || []).length; i++){ var b = o.images[i]; imgs.push({ type:b.type || 'image/jpeg', data:await blobB64(b) }); }
+  var r, j = null;
+  try { r = await fetch('/api/skoring/ai', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ prompt:prompt, images:imgs, json:!!json, token:session.token, stage:o.stage || '', doc:!!o.doc }), signal:o.signal }); }
+  catch(e){ throw { code: e && e.name === 'AbortError' ? 'cancelled' : 'network' }; }
+  try { j = await r.json(); } catch(e){}
+  if (!r.ok || !j || !j.ok) throw { code:(j && j.code) || (r.status === 429 ? 'rate_limited' : 'upstream_error'), buy:j && j.buy_url };
+  if (json) return j.data;
+  if (o.onText) o.onText({ text:j.text, delta:j.text });
+  return { text:j.text };
+}
+/* ---------- тариф: 1 та бепул таҳлил, кейин код ---------- */
+var session = { token:'', free:false }, planState = null;
+function deviceId(){
+  var id = store.get('dev', '');
+  if (!id){ id = 'd' + Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('dev', id); }
+  return id;
+}
+function setPlan(j){
+  planState = j;
+  var el = $('planStatus'), t, cls = 'info';
+  if (!j){ t = 'Сервер билан алоқа йўқ. Интернетни текширинг.'; cls = 'bad'; }
+  else if (!j.ok){ t = 'AI хизмати вақтинча ишламаяпти. Бир оздан кейин уриниб кўринг.'; cls = 'bad'; }
+  else if (j.license){ var d = new Date(j.license.expires); t = 'Код фаол: ' + j.license.code + '. Қолган таҳлиллар: ' + j.license.credits + ' та. Амал қилиш муддати: ' + d.toLocaleDateString('ru-RU') + ' гача.'; cls = 'good'; }
+  else if (j.free_left > 0){ t = 'Сизда 1 та бепул таҳлил бор. Бизнес-режа ва ҳужжатлар тайёрлаш код билан ишлайди.'; cls = 'good'; }
+  else { t = 'Бепул таҳлил ишлатилган. Давом этиш учун код сотиб олинг ва шу ерга киритинг.'; cls = 'warn'; }
+  el.className = 'note ' + cls; el.textContent = toScript(t);
+  if (j && j.buy_url) $('buyBtn').href = j.buy_url;
+}
+async function planPost(path, body){
+  var r = await fetch('/api/skoring/' + path, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(Object.assign({ device:deviceId() }, body || {})) });
+  var j = null; try { j = await r.json(); } catch(e){}
+  return { status:r.status, j:j || {} };
+}
+$('codeBtn').addEventListener('click', async function(){
+  var e = $('codeErr'), code = $('codeIn').value.trim(); e.hidden = true;
+  if (!code){ e.textContent = toScript('Кодни киритинг.'); e.hidden = false; return; }
+  this.disabled = true;
+  try { var r = await planPost('activate', { code:code }); if (r.j.ok){ $('codeIn').value = ''; setPlan(Object.assign({ ok:true }, r.j)); } else { e.textContent = toScript(r.j.error || 'Кодни фаоллаштириб бўлмади.'); e.hidden = false; } }
+  catch(err){ e.textContent = toScript('Интернет алоқаси узилди.'); e.hidden = false; }
+  this.disabled = false;
+});
+async function startSession(){
+  var r = await planPost('start');
+  if (r.j.ok){ session = { token:r.j.token, free:!!r.j.free }; setPlan(Object.assign({ ok:true }, r.j)); return; }
+  throw { code:r.j.code || (r.status === 402 ? 'need_code' : 'upstream_error') };
+}
+async function refundSession(){
+  if (!session.token) return;
+  try { var r = await planPost('refund', { token:session.token }); if (r.j.ok) setPlan(Object.assign({ ok:true }, r.j)); } catch(e){}
+  session.token = '';
+}
+(async function(){
+  await null; /* саҳифа тўлиқ ишга тушишини кутиш */
+  /* Ўз сайтимиз (PythonAnywhere) саҳифасида махсус белги бор; Claude ичида эса window.claude пайдо бўлишини кутамиз */
+  var SITE = !!document.querySelector('meta[name="bankchi-site"]');
+  if (document.querySelector('meta[name="bankchi-static"]')){ aiChecked = true; setInput(inputMode); return; }
+  if (!SITE){ for (var w = 0; w < 25 && !(window.claude && window.claude.use); w++) await new Promise(function(r){ setTimeout(r, 200); }); }
+  if (!SITE){
+    if (!(window.claude && window.claude.use)){ aiChecked = true; setInput(inputMode); return; }
+    try { sampleFn = await window.claude.use('sample'); } catch(e){ sampleFn = null; }
+    if (sampleFn){
+      try { var caps = await sampleFn.limits(); imgLimit = caps && caps.images ? caps.images.maxCount : 0; } catch(e){ imgLimit = 0; }
+      var clean = function(o){ var c = {}; for (var k in (o || {})) if (k !== 'stage' && k !== 'doc') c[k] = o[k]; return c; };
+      AI = { json:function(p, o){ return sampleFn.json(p, clean(o)); }, text:function(p, o){ return sampleFn(p, clean(o)); } };
+    }
+    aiChecked = true; setInput(inputMode);
+    return;
+  }
+  STANDALONE = true; $('privLink').hidden = false; $('planCard').hidden = false; applyScript($('planCard'));
+  try { var r = await fetch('/api/skoring/status?device=' + encodeURIComponent(deviceId())); var j = await r.json(); if (j && j.ok){ imgLimit = j.images || 0; AI = { json:function(p, o){ return callApi(p, o, true); }, text:function(p, o){ return callApi(p, o, false); } }; } setPlan(j); } catch(e){ setPlan(null); }
+  aiChecked = true; setInput(inputMode);
+})();
+var ERR = {
+  not_granted:"Илова Claude'дан фойдаланишга рухсат олмади. Рухсат берилгандан кейин қайта уриниб кўринг.",
+  sampling_disabled:'AI таҳлил бу аккаунтда ўчирилган.', rate_limited:'Ҳозир сўровлар кўп ёки AI лимити тугади. Бир оздан кейин қайта уриниб кўринг.',
+  prompt_too_large:'Ҳужжат бўлаги жуда катта бўлди. Қайта уриниб кўринг.', image_rejected:'Расмлардан бирини ўқиб бўлмади. Бошқа форматда юкланг.',
+  invalid_json:'AI жавобини ўқиб бўлмади. Қайта уриниб кўринг.', need_code:'Бепул таҳлил ишлатилган. Давом этиш учун «Тариф» бўлимида код киритинг ёки сотиб олинг.', invalid_session:'Таҳлил сессияси муддати тугади. Таҳлилни қайта бошланг.', refused:'AI бу ҳужжатларни таҳлил қилмади.', session_expired:"Claude'га қайта киринг.",
+  empty_completion:'AI жавоб бермади.', network:'Интернет алоқаси узилди. Қайта уриниб кўринг.', daily_limit:'Бугунги таҳлиллар лимити тугади. Эртага қайта уриниб кўринг.', _nodata:'Ҳужжатлардан матн ўқиб бўлмади. Бошқа форматдаги нусхасини юкланг.'
+};
+function errText(e){ return ERR[e && e.code] || 'Таҳлилни якунлаб бўлмади. Интернетни текшириб, қайта уриниб кўринг.'; }
+function setStep(i, state){ var el = $('st' + i); el.classList.remove('on','done'); if (state) el.classList.add(state); }
+function showErr(msg){ var el = $('runErr'); el.textContent = toScript(msg || ''); el.hidden = !msg; }
+function readLoan(){
+  return { amount:num($('lAmt').value) || 0, term:Math.round(num($('lTerm').value) || 36), rate:num($('lRate').value) || 24, purpose:$('lPurpose').value.trim(), bank:$('lBank').value.trim(), coll:$('lColl').value.trim(), collValue:num($('lCollV').value) || 0, manager:'' };
+}
+var doneUnits = 0, totalUnits = 0;
+function tick(label){ doneUnits++; $('pbar').style.width = (totalUnits ? doneUnits / totalUnits * 100 : 0) + '%'; $('st2t').textContent = toScript((label ? label + ': ' : '') + 'AI текширди ' + doneUnits + ' / ' + totalUnits + ' бўлак'); }
+async function runPipeline(fileList, loan, label){
+  maskCount = 0;
+  var b = buildUnits(fileList), failed = [];
+  if (!b.units.length) throw { code:'_nodata' };
+  var res = await pool(b.units, 2, async function(u){
+    try {
+      var opts = { signal:ctl.signal, modelTier:'default' }; if (u.images.length) opts.images = u.images;
+      var r = await AI.json(unitPrompt(u, loan), opts);
+      tick(label);
+      return r && typeof r === 'object' ? { file:u.file, idx:u.idx, n:u.n, r:r } : (failed.push(u.file + ' (' + u.idx + '/' + u.n + ')'), null);
+    } catch(e){
+      if (e && (e.code === 'cancelled' || e.code === 'not_granted' || e.code === 'sampling_disabled' || e.code === 'session_expired' || e.code === 'invalid_session' || e.code === 'need_code')) throw e;
+      tick(label); failed.push(u.file + ' (' + u.idx + '/' + u.n + ')'); return null;
+    }
+  });
+  var ok = res.filter(Boolean);
+  if (!ok.length) throw { code:'upstream_error' };
+  var data = merge(ok);
+  data.coverage = { files:fileList.length, units:b.units.length, ok:ok.length, failed:failed };
+  data.notes = b.notes.concat(data.dupNotes);
+  data.masked = masking ? maskCount : null;
+  var sc0 = analyzeAll(data, null, loan);
+  var ai = await AI.json(reducePrompt(data, sc0, loan), { signal:ctl.signal, modelTier:'default', stage:'reduce' });
+  if (!ai || typeof ai !== 'object') throw { code:'invalid_json' };
+  return { data:data, ai:ai, sc:analyzeAll(data, ai, loan), loan:loan, docs:{}, memo:'', free:STANDALONE && session.free };
+}
+$('runBtn').addEventListener('click', async function(){
+  showErr('');
+  if (inputMode === 'manual'){ runManual(); return; }
+  if (!AI){ runLocalFiles(this); return; }
+  if (!files.length){ showErr('Аввал камида битта ҳужжат юкланг.'); return; }
+  if (!$('consentChk').checked){ showErr('Таҳлилни бошлаш учун «Розиман» белгисини қўйинг.'); $('consentChk').focus(); return; }
+  if (!AI){ showErr(STANDALONE ? 'AI хизматига уланиб бўлмади. Интернетни текширинг ёки бир оздан кейин уриниб кўринг.' : "Ўз ҳужжатларингизни таҳлил қилиш учун Claude аккаунтингизга кириш керак: ҳаволани Claude иловасида ёки claude.ai сайтида (аккаунтга кирган ҳолда) очинг. Ёки «Рақамларни киритиш» усулидан фойдаланинг: у AI'сиз ишлайди."); return; }
+  var loan = readLoan(), btn = this; btn.disabled = true; masking = $('maskChk').checked; maskCount = 0;
+  $('progressCard').hidden = false; $('pbar').style.width = '0'; $('st2t').textContent = toScript('AI ҳар бир ҳужжатни текширмоқда'); applyScript($('progressCard'));
+  setStep(1,'on'); setStep(2,''); setStep(3,'');
+  ctl = new AbortController();
+  var out = [];
+  try {
+    var cand = files.filter(function(x){ return x.file.size <= MAX_BYTES && (x.ok || !x.cache); });
+    for (var i = 0; i < cand.length; i++) await extractFile(cand[i]);
+    renderFiles();
+    var usable = cand.filter(function(x){ return x.ok; });
+    if (!usable.length) throw { code:'_nodata' };
+    if (STANDALONE) await startSession();
+    setStep(1,'done'); setStep(2,'on');
+    var groups = (mode === 'together' || usable.length === 1) ? [{ title: usable.length > 1 ? 'Умумий таҳлил' : usable[0].file.name, list:usable }] : usable.map(function(x){ return { title:x.file.name, list:[x] }; });
+    doneUnits = 0; totalUnits = sumBy(groups, function(g){ return buildUnits(g.list).units.length; });
+    for (var j = 0; j < groups.length; j++){
+      try { var r = await runPipeline(groups[j].list, loan, groups.length > 1 ? (j + 1) + '/' + groups.length : ''); r.title = groups[j].title; out.push(r); setStep(3, 'on'); }
+      catch(e){ if (e && (e.code === 'cancelled' || groups.length === 1)) throw e; out.push({ title:groups[j].title, error:errText(e) }); }
+    }
+    setStep(2,'done'); setStep(3,'done');
+    if (STANDALONE && !out.some(function(r){ return !r.error; })) await refundSession();
+    results = out; active = 0; isSample = false; renderAll();
+    $('progressCard').hidden = true;
+    if ($('tabs').scrollIntoView) $('result').scrollIntoView({ behavior:'smooth', block:'start' });
+  } catch(e){
+    $('progressCard').hidden = true;
+    if (STANDALONE && !out.some(function(r){ return r && !r.error; })) await refundSession();
+    if (out.length){ results = out; active = 0; isSample = false; renderAll(); }
+    if (!(e && e.code === 'cancelled')) showErr(errText(e));
+    if (e && e.code === 'need_code') $('planCard').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  btn.disabled = false;
+});
+$('stopBtn').addEventListener('click', function(){ if (ctl) ctl.abort(); });
+
+/* ---------- кўриниш ---------- */
+var results = [], active = 0, isSample = true;
+function li(arr){ return (arr || []).filter(Boolean).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join(''); }
+var MON = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+function monLabel(s){ var m = /(\d{4})-(\d{2})/.exec(s || ''); return m ? MON[+m[2]-1] + ' ' + m[1].slice(2) : esc(s || ''); }
+function decisionCard(c){
+  var sc = c.sc, ai = c.ai || {}, d = sc.dec;
+  var icon = d.cls === 'good' ? '✓' : d.cls === 'bad' ? '!' : '?';
+  var rows = sc.terms.map(function(t){ return '<tr' + (t.term === sc.term ? ' class="hl"' : '') + '><td>' + t.term + ' ой</td><td class="num">' + (t.max > 0 ? fmt(t.max) : '—') + '</td><td class="num">' + (t.pay > 0 ? fmt(t.pay) : '—') + '</td></tr>'; }).join('');
+  return '<section class="verdict ' + d.cls + '"><span class="sec-title">' + (role === 'bank' ? 'Кредит бўйича таклиф' : 'Кредит қарори') + '</span>' +
+    '<div class="verdict-head"><span class="verdict-icon" aria-hidden="true">' + icon + '</span><div><div class="verdict-title">' + esc(d.title) + '</div><div class="verdict-sub">' + esc(d.text) + '</div></div></div>' +
+    (ai.verdict_text ? '<p style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)">' + esc(ai.verdict_text) + '</p>' : '') +
+    '<div class="kpis"><div class="kpi"><span>Энг кўп олиш мумкин (' + sc.term + ' ой)</span><b class="' + (sc.maxLoan > 0 ? 'good' : 'bad') + '">' + (sc.maxLoan == null ? '—' : mln(sc.maxLoan) + ' сўм') + '</b></div><div class="kpi"><span>Ойлик бўш пул оқими</span><b>' + mln(sc.cashM) + '</b></div><div class="kpi"><span>Мавжуд кредит тўловлари</span><b>' + mln(sc.exPay) + '</b></div><div class="kpi"><span>Янги кредит учун тўлаш мумкин</span><b class="' + (sc.capacity > 0 ? 'good' : 'bad') + '">' + (sc.capacity == null ? '—' : mln(Math.max(0, sc.capacity)) + '/ой') + '</b></div></div>' +
+    (sc.capacity > 0 ? '<div class="tbl"><table><tr><th>Муддат</th><th>Олиш мумкин бўлган энг катта сумма, сўм</th><th>Ойлик тўлов, сўм</th></tr>' + rows + '</table></div><p class="foot">Йиллик ' + pct(sc.rate, 1) + ', аннуитет, DSCR 1,25 бўйича. Пул оқими манбаи: ' + esc(sc.cashSrc) + (sc.cashBal != null && sc.cashTurn != null ? ' (ҳисобот ва айланмадан кичиги олинди)' : '') + '. Мавжуд тўловлар манбаи: ' + esc(sc.exSrc) + '.</p>' : '') +
+    ((ai.conditions || []).filter(Boolean).length ? '<div><span class="lbl">Банк қўйиши мумкин бўлган шартлар</span><ul class="list" style="margin-top:6px">' + li(ai.conditions) + '</ul></div>' : '') + '</section>';
+}
+function botCard(sc){
+  var gain = '';
+  if (sc.capacity > 0 && sc.rate > 6){ var diff = sc.capacity * (factor(sc.rate - 4, sc.term) - factor(sc.rate, sc.term)); if (diff > 0) gain = '<p class="note good">Ставка ' + pct(sc.rate, 0) + ' эмас, ' + pct(sc.rate - 4, 0) + ' бўлса, худди шу ойлик тўлов билан <b>' + mln(diff) + ' сўм</b> кўпроқ кредит олишингиз мумкин.</p>'; }
+  return '<section class="card"><h2>Энг арзон кредит қайси банкда?</h2>' + gain +
+    '<p class="note info">@BankchiTanlovBot ботида Марказий банк маълумотлари асосида «Айланма маблағларни тўлдириш» ва «Асосий воситалар харид қилиш» кредитлари бўйича банклар ставкалари энг арзонидан бошлаб кўрсатилади. Ботда «Kreditlar» → «Yuridik shaxslar» бўлимини танланг.</p>' +
+    '<a class="btn gold" href="https://t.me/BankchiTanlovBot?start=kredit" target="_blank" rel="noopener">Ставкаларни солиштириш</a></section>';
+}
+function turnoverCard(c){
+  var ts = c.sc.ts; if (!ts) return '';
+  var mx = Math.max.apply(null, ts.months.map(function(m){ return Math.max(m.i || 0, m.o || 0); }).concat([1]));
+  var bars = ts.months.map(function(m){ return '<div class="mcol"><div class="mbars"><i style="height:' + ((m.i||0)/mx*100) + '%;background:var(--bar-in)"></i><i style="height:' + ((m.o||0)/mx*100) + '%;background:var(--bar-out)"></i></div><span class="mlab">' + monLabel(m.m) + '</span></div>'; }).join('');
+  var to = c.data.turnover;
+  var kp = '<div class="kpis">' +
+    '<div class="kpi"><span>Ўртача ойлик кирим</span><b>' + mln(ts.avg) + '</b></div>' +
+    '<div class="kpi"><span>Ўртача ойлик чиқим</span><b>' + mln(ts.avgOut) + '</b></div>' +
+    '<div class="kpi"><span>Тенденция</span><b class="' + (ts.trend == null ? '' : ts.trend >= 0 ? 'good' : 'bad') + '">' + (ts.trend == null ? '—' : (ts.trend > 0 ? '+' : '') + pct(ts.trend, 0)) + '</b></div>' +
+    '<div class="kpi"><span>Нақд ечиш улуши</span><b class="' + (ts.cashShare != null && ts.cashShare > 30 ? 'bad' : '') + '">' + pct(ts.cashShare, 0) + '</b></div>' +
+    '<div class="kpi"><span>Энг йирик тўловчи</span><b class="' + (ts.top != null && ts.top > 50 ? 'bad' : '') + '">' + pct(ts.top, 0) + '</b></div>' +
+    '<div class="kpi"><span>Солиқ тўланган ойлар</span><b>' + ts.taxMonths + ' / ' + ts.n + '</b></div></div>';
+  var mrows = ts.months.map(function(m){ return '<tr><td>' + monLabel(m.m) + '</td><td class="num">' + fmt(m.i) + '</td><td class="num">' + fmt(m.o) + '</td></tr>'; }).join('');
+  return '<section class="card"><h2>Банк айланмалари таҳлили</h2><span class="foot">' + ts.n + ' ой · ' + esc((to.files || []).join(', ')) + '</span>' +
+    '<div class="legend"><span><i style="background:var(--bar-in)"></i>Кирим</span><span><i style="background:var(--bar-out)"></i>Чиқим</span></div>' +
+    '<div class="chart"><div class="chart-in">' + bars + '</div></div>' + kp +
+    (ts.payers.length ? '<div class="tbl"><table><tr><th>Энг йирик тўловчилар</th><th>Сумма</th><th>Улуши</th></tr>' + ts.payers.slice(0,7).map(function(p){ return '<tr><td>' + esc(p.name) + '</td><td class="num">' + mln(p.amount) + '</td><td class="num">' + pct(p.share, 0) + '</td></tr>'; }).join('') + '</table></div>' : '') +
+    (ts.flags.length ? '<p class="note bad"><b>Хавф белгилари:</b> ' + ts.flags.map(esc).join('; ') + '</p>' : '<p class="note good">Жиддий хавф белгилари топилмади.</p>') +
+    '<details class="opt"><summary>Ойма-ой айланмалар жадвали <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="body"><div class="tbl"><table><tr><th>Ой</th><th>Кирим, сўм</th><th>Чиқим, сўм</th></tr>' + mrows + '</table></div></div></details></section>';
+}
+function historyCard(c){
+  var h = c.data.credit, loans = h.loans; if (!loans.length && h.katm_score == null) return '';
+  var act = c.sc.act, f = c.data.figures, rev = num(f.revenue), months = num(c.data.period_months) || 12;
+  var outst = sumBy(act, function(l){ return num(l.outstanding); }), pay = sumBy(act, function(l){ return num(l.monthly_payment); });
+  var maxOd = loans.reduce(function(s,l){ return Math.max(s, num(l.overdue_days_max) || 0); }, 0), odAmt = sumBy(loans, function(l){ return num(l.overdue_amount); });
+  var debtRev = rev ? outst / (rev / months * 12) * 100 : null;
+  var rows = loans.map(function(l){
+    var closed = !isActive(l), od = num(l.overdue_days_max) || 0, oa = num(l.overdue_amount) || 0;
+    var st = oa > 0 ? '<span class="pill bad">Муддати ўтган</span>' : closed ? '<span class="pill info">Ёпилган</span>' : '<span class="pill good">Фаол</span>';
+    return '<tr><td>' + esc(l.lender || '—') + '<div class="foot">' + esc([l.type, l.currency && l.currency !== 'UZS' ? l.currency : ''].filter(Boolean).join(', ')) + '</div></td><td class="num">' + mln(num(l.amount)) + '</td><td class="num">' + mln(num(l.outstanding)) + '</td><td class="num">' + (num(l.rate) != null ? pct(num(l.rate), 1) : '—') + '</td><td class="num">' + mln(num(l.monthly_payment)) + '</td><td>' + esc(l.end || '—') + '</td><td class="num">' + od + '</td><td>' + st + '</td></tr>';
+  }).join('');
+  return '<section class="card"><h2>Кредит тарихи профили</h2><p class="note warn">Бу расмий КАТМ ҳисоботи эмас: ' + esc(h.source || 'юкланган ҳужжатлар') + ' асосида тузилган.</p>' +
+    '<div class="kpis">' +
+    (h.katm_score != null ? '<div class="kpi"><span>КАТМ балли</span><b>' + esc(h.katm_score) + (h.katm_class ? ' · ' + esc(h.katm_class) : '') + '</b></div>' : '') +
+    '<div class="kpi"><span>Фаол кредитлар</span><b>' + act.length + ' та</b></div>' +
+    '<div class="kpi"><span>Жами қолдиқ</span><b>' + mln(outst) + '</b></div>' +
+    '<div class="kpi"><span>Ойлик тўловлар</span><b>' + mln(pay) + '</b></div>' +
+    '<div class="kpi"><span>Қарз ÷ йиллик тушум</span><b class="' + (debtRev != null && debtRev > 50 ? 'bad' : '') + '">' + pct(debtRev, 0) + '</b></div>' +
+    '<div class="kpi"><span>Энг узун кечикиш</span><b class="' + (maxOd > 30 ? 'bad' : maxOd > 0 ? '' : 'good') + '">' + maxOd + ' кун</b></div>' +
+    '<div class="kpi"><span>Муддати ўтган қарз</span><b class="' + (h.overdue_now ? 'bad' : 'good') + '">' + (h.overdue_now ? (odAmt ? mln(odAmt) : 'бор') : 'йўқ') + '</b></div>' +
+    (h.inquiries_6m != null ? '<div class="kpi"><span>6 ойдаги аризалар</span><b class="' + (num(h.inquiries_6m) > 5 ? 'bad' : '') + '">' + esc(h.inquiries_6m) + '</b></div>' : '') + '</div>' +
+    (loans.length ? '<div class="tbl"><table><tr><th>Кредитор</th><th>Сумма</th><th>Қолдиқ</th><th>Фоиз</th><th>Тўлов/ой</th><th>Тугаш</th><th>Кечикиш, кун</th><th>Ҳолат</th></tr>' + rows + '</table></div>' : '') + '</section>';
+}
+var GROUPS = { cap:'Тўлов қобилияти', bal:'Молиявий ҳолат', turn:'Банк айланмалари', hist:'Кредит тарихи' };
+function coverageNote(c){
+  var cv = c.data.coverage; if (!cv) return '';
+  var ok = cv.failed.length === 0;
+  return '<p class="note ' + (ok ? 'good' : 'warn') + '">' + (ok ? 'Барча ҳужжатлар тўлиқ текширилди: ' + cv.files + ' та файл, ' + cv.units + ' та бўлак.' : cv.units + ' бўлакдан ' + cv.ok + ' таси текширилди. Текширилмаганлари: ' + cv.failed.map(esc).join(', ') + '. Таҳлилни қайта ишга туширинг.') + '</p>';
+}
+
+/* оддий markdown → HTML (ҳужжатлар учун) */
+function md(s){
+  var lines = String(s || '').split('\n'), out = [], list = false, tbl = [];
+  function flushT(){ if (!tbl.length) return; var rows = tbl.filter(function(r){ return !/^\s*\|?\s*:?-{2,}/.test(r); }); out.push('<div class="doc-wrap"><table>' + rows.map(function(r, i){ var cells = r.replace(/^\s*\||\|\s*$/g, '').split('|'); return '<tr>' + cells.map(function(x){ return (i === 0 ? '<th>' : '<td>') + inl(x.trim()) + (i === 0 ? '</th>' : '</td>'); }).join('') + '</tr>'; }).join('') + '</table></div>'); tbl = []; }
+  function inl(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  lines.forEach(function(l){
+    if (/^\s*\|.*\|\s*$/.test(l)){ if (list){ out.push('</ul>'); list = false; } tbl.push(l); return; }
+    flushT();
+    if (/^\s*#{1,4}\s+/.test(l)){ if (list){ out.push('</ul>'); list = false; } out.push('<h3>' + inl(l.replace(/^\s*#+\s+/, '')) + '</h3>'); }
+    else if (/^\s*[-•*]\s+/.test(l)){ if (!list){ out.push('<ul>'); list = true; } out.push('<li>' + inl(l.replace(/^\s*[-•*]\s+/, '')) + '</li>'); }
+    else if (!l.trim()){ if (list){ out.push('</ul>'); list = false; } }
+    else { if (list){ out.push('</ul>'); list = false; } out.push('<p>' + inl(l) + '</p>'); }
+  });
+  flushT(); if (list) out.push('</ul>');
+  return out.join('');
+}
+
+var DOCS = {
+  reja:{ t:'Бизнес-режа', d:'кредит учун бизнес-режа: корхона, кредит мақсади, молиявий ҳолат, 5 йиллик прогноз, қайтариш жадвали ва хавфлар' },
+  ariza:{ t:'Кредит олиш учун ариза', d:'банкка кредит сўраб ёзиладиган расмий ариза' },
+  bayon:{ t:'Таъсисчилар йиғилиши баённомаси', d:'кредит олиш ва гаров бериш тўғрисида қарор (ягона таъсисчи бўлса, ягона таъсисчи қарори)' },
+  kafolat:{ t:'Банк айланмасини ўтказиш ва гаров бўйича кафолат хати', d:'тушумни кредит берувчи банк орқали ўтказиш ва гаровни тақдим этиш мажбурияти' }
+};
+var curDoc = 'reja';
+function lockNote(c){ return c.free ? '<p class="note warn">Бу бепул таҳлил. Бизнес-режа, ариза ва баённомани тайёрлаш учун код керак. Кодни фаоллаштиргандан кейин таҳлилни қайта ўтказинг.</p><a class="btn gold small" href="' + esc((planState && planState.buy_url) || 'https://t.me/BankchiTanlovBot?start=skoring') + '" target="_blank" rel="noopener">Код сотиб олиш</a>' : ''; }
+function docsCard(c){
+  var chips = Object.keys(DOCS).map(function(k){ return '<button class="chip" type="button" data-doc="' + k + '" aria-pressed="' + (k === curDoc) + '">' + DOCS[k].t + '</button>'; }).join('');
+  var txt = c.docs[curDoc] || '';
+  if (c.free) return '<section class="card"><h2>Бизнес-режа ва банк учун ҳужжатлар</h2>' + lockNote(c) + '</section>';
+  return '<section class="card"><h2>Бизнес-режа ва банк учун ҳужжатлар</h2><p class="note info">AI юкланган устав, гувоҳнома ва ҳисоботлардаги маълумотлар асосида ҳужжат лойиҳасини тайёрлайди. Топилмаган маълумотлар ўрнида [бўш жой] қолади.</p>' +
+    '<div class="chips" role="group" aria-label="Ҳужжат тури">' + chips + '</div><p class="foot" id="docDesc">' + DOCS[curDoc].d + '</p>' +
+    '<div class="doc-out" id="docOut"' + (txt ? '' : ' hidden') + '>' + md(txt) + '</div>' +
+    '<div class="btns"><button class="btn" type="button" id="docBtn">' + (txt ? 'Қайта тайёрлаш' : 'Тайёрлаш') + '</button><button class="btn ghost" type="button" id="docDl"' + (txt ? '' : ' disabled') + '>Word\'да олиш</button></div><p class="note bad" id="docErr" hidden></p></section>';
+}
+function memoCard(c){
+  var txt = c.memo || '';
+  if (c.free) return '<section class="card"><h2>Кредит хулосаси</h2>' + lockNote(c) + '</section>';
+  return '<section class="card"><h2>Кредит хулосаси</h2><p class="note info">Белгиланган тартибдаги кредит хулосаси лойиҳаси: қарз олувчи, кредит сўрови, молиявий таҳлил, айланмалар, кредит тарихи, таъминот, хавфлар, хулоса ва таклиф.</p>' +
+    '<div class="doc-out" id="memoOut"' + (txt ? '' : ' hidden') + '>' + md(txt) + '</div>' +
+    '<div class="btns"><button class="btn" type="button" id="memoBtn">' + (txt ? 'Қайта тайёрлаш' : 'Хулосани тайёрлаш') + '</button><button class="btn ghost" type="button" id="memoDl"' + (txt ? '' : ' disabled') + '>Word\'да олиш</button></div><p class="note bad" id="memoErr" hidden></p></section>';
+}
+function renderHero(r){
+  var sc = r && r.sc, co = r && r.data ? (r.data.company || {}) : {}, t = sc && sc.total != null ? sc.total : null;
+  $('dialArc').setAttribute('stroke-dasharray', (t == null ? 0 : t / 100 * 264) + ' 264');
+  $('dialNum').textContent = t == null ? '—' : t;
+  $('sampleTag').hidden = !isSample;
+  $('heroLabel').textContent = co.name || (r ? r.title : 'Кредит балли');
+  $('heroGrade').textContent = r && r.error ? 'Таҳлил якунланмади' : sc ? (sc.grade[0] === '—' ? sc.grade[1] : sc.grade[0] + ' · ' + sc.grade[1]) : '—';
+  $('heroMeta').textContent = sc ? sc.dec.title : '';
+}
+function renderTabs(){
+  var t = $('tabs'); t.hidden = results.length < 2;
+  t.innerHTML = results.map(function(r, i){ return '<button type="button" data-tab="' + i + '" aria-pressed="' + (i === active) + '">' + esc(r.title) + (r.sc && r.sc.total != null ? ' · ' + r.sc.total : '') + '</button>'; }).join('');
+}
+$('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-tab]'); if (!b) return; active = +b.dataset.tab; renderAll(); });
+function renderAll(){ renderTabs(); renderResult(); applyScript($('tabs')); }
+function renderResult(){
+  var c = results[active];
+  renderHero(c);
+  if (!c){ $('result').innerHTML = ''; return; }
+  if (c.error){ $('result').innerHTML = '<p class="note bad">' + esc(c.title) + ': ' + esc(c.error) + '</p>'; applyScript($('result')); applyScript(document.querySelector('.hero')); return; }
+  var ai = c.ai || {}, sc = c.sc, data = c.data;
+  var colors = { good:'var(--good)', warn:'var(--gold)', bad:'var(--bad)' }, lastG = '';
+  var fHtml = sc.factors.map(function(f){
+    var p = f.pts / f.max, col = p >= .7 ? colors.good : p >= .4 ? colors.warn : colors.bad, head = '';
+    if (f.g !== lastG){ lastG = f.g; head = '<div class="group-title">' + GROUPS[f.g] + '</div>'; }
+    return head + '<div class="factor"><span class="factor-name">' + esc(f.name) + '</span><span class="factor-pts">' + f.pts + ' <small>/ ' + f.max + '</small></span><div class="bar"><i style="width:' + (p*100) + '%;background:' + col + '"></i></div><span class="factor-note"><b>' + esc(f.val) + '.</b> ' + esc(f.note) + '</span></div>';
+  }).join('');
+  var fig = data.figures, src = data.sources, hasFig = FIG.some(function(f){ return num(fig[f[0]]) != null; });
+  var tRows = FIG.map(function(f){ var v = num(fig[f[0]]); return '<tr><td>' + esc(f[1]) + '</td><td class="num">' + (v == null ? '—' : fmt(v)) + '</td><td class="src">' + esc(src[f[0]] || (v == null ? (data.manual ? 'киритилмаган' : 'топилмади') : (data.manual ? 'қўлда киритилган' : ''))) + '</td></tr>'; }).join('');
+  var co = data.company || {}, founders = (co.founders || []).map(function(f){ return f.name + (num(f.share_pct) != null ? ' (' + f.share_pct + '%)' : ''); }).join(', ');
+  var html = '';
+  if (isSample) html += '<p class="note warn"><b>Бу намуна.</b> «Намуна Савдо» МЧЖ — тўқима корхона. Ўз ҳужжатларингизни юклаб, «AI таҳлилини бошлаш»ни босинг.</p>';
+  html += coverageNote(c);
+  if (c.local) html += '<p class="note info">Бу ҳисоб сиз киритган рақамлар асосида AI\'сиз қилинди. Ҳужжатларни юклаб AI таҳлил қилсангиз, кредит тарихи ва айланмалар чуқурроқ текширилади.</p>';
+  if (c.data.masked != null) html += '<p class="note info">Шахсий маълумотларни яшириш режими ёқилган эди: ' + c.data.masked + ' та маълумот AI\'га юборилмади.</p>';
+  (data.notes || []).forEach(function(n){ html += '<p class="note warn">' + esc(n) + '</p>'; });
+  html += '<section class="card"><span class="sec-title">' + (c.local ? 'Хулоса' : 'AI хулосаси') + '</span><p style="margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)">' + esc(ai.summary || '') + '</p>' +
+    (co.name || co.inn ? '<p class="foot">' + esc([co.name, co.inn ? 'СТИР ' + co.inn : '', co.director ? 'раҳбар ' + co.director : '', founders ? 'таъсисчилар: ' + founders : '', data.period].filter(Boolean).join(' · ')) + '</p>' : '') + '</section>';
+  html += decisionCard(c);
+  if (role === 'biz') html += botCard(sc);
+  if (fHtml) html += '<section class="card"><h2>Балл қандай ҳисобланди</h2>' + (sc.rawMax && sc.rawMax !== 100 ? '<p class="foot">Мавжуд маълумотлар бўйича ' + sc.raw + ' / ' + sc.rawMax + ' балл, 100 баллик шкалага ўтказилди.</p>' : '') + '<div class="factors">' + fHtml + '</div></section>';
+  html += historyCard(c);
+  if (!data.manual || data.turnoverReal) html += turnoverCard(c);
+  html += '<div class="cols"><section class="card"><h2 style="color:var(--good)">Кучли томонлар</h2><ul class="list">' + li(ai.strengths) + '</ul></section><section class="card"><h2 style="color:var(--bad)">Хавфлар</h2><ul class="list">' + li(ai.risks) + '</ul></section></div>';
+  if ((ai.inconsistencies || []).filter(Boolean).length) html += '<section class="card"><h2>Ҳужжатлар орасидаги номувофиқликлар</h2><ul class="list">' + li(ai.inconsistencies) + '</ul></section>';
+  html += '<section class="card"><h2>' + (role === 'bank' ? 'Мижозга тавсиялар' : 'Баллни ошириш учун нима қилиш керак') + '</h2><ul class="list">' + li(ai.recommendations) + '</ul></section>';
+  html += '<div class="cols"><section class="card"><h2>Етишмаётган ҳужжатлар</h2><ul class="list">' + li(ai.missing_documents) + '</ul></section><section class="card"><h2>' + (role === 'bank' ? 'Мижоздан аниқлаштириш керак' : 'Банк сўраши мумкин бўлган саволлар') + '</h2><ul class="list">' + li(ai.bank_questions) + '</ul></section></div>';
+  if (hasFig) html += '<section class="card"><h2>' + (data.manual ? 'Киритилган рақамлар' : 'AI топган рақамлар') + '</h2><p class="note info">' + (data.manual ? 'Рақамларни ҳисобот билан яна бир бор солиштиринг.' : 'Рақамларни ҳисобот билан солиштиринг. AI ҳам адашиши мумкин.') + '</p><div class="tbl"><table><tr><th>Кўрсаткич</th><th>Сўм</th><th>Манба</th></tr>' + tRows + '</table></div></section>';
+  html += docsCard(c);
+  html += '<section class="card"><h2>Тўлиқ ҳисобот</h2><button class="btn ghost" type="button" id="dlBtn">Таҳлил ҳисоботини Word\'да олиш</button><p class="note bad" id="dlErr" hidden></p></section>';
+  $('result').innerHTML = html;
+  bindResult(c);
+  applyScript($('result')); applyScript(document.querySelector('.hero'));
+}
+
+/* ---------- ҳужжатлар ва хулоса генерацияси ---------- */
+function factsFor(c){
+  var d = c.data, sc = c.sc, l = c.loan, co = d.company || {};
+  return JSON.stringify({
+    корхона:{ номи:co.name, СТИР:co.inn, манзил:co.address, раҳбар:co.director, таъсисчилар:co.founders, устав_капитали:co.charter_capital, рўйхатдан_ўтган:co.registered, ОКЭД:co.oked, фаолият:co.activity, ҳисоб_рақам:co.bank_account, хизмат_кўрсатувчи_банк:co.bank_name, МФО:co.mfo, қарор_қабул_қилувчи_орган:co.decision_body },
+    кредит_сўрови:{ сумма:l.amount || Math.round(sc.maxLoan || 0), муддат_ой:l.term, фоиз:l.rate, мақсад:l.purpose || null, банк:l.bank || null, гаров:l.coll || null, гаров_қиймати:l.collValue || null, ойлик_тўлов:Math.round(l.amount ? sc.newPay : sc.capacity || 0) },
+    ҳисобот_даври:d.period, кўрсаткичлар:d.figures,
+    таҳлил:{ балл:sc.total, баҳо:sc.grade.join(' '), қарор:sc.dec.title + '. ' + sc.dec.text, бўш_пул_оқими_ой:Math.round(sc.cashM || 0), мавжуд_тўловлар:Math.round(sc.exPay), тўлов_имконияти:Math.round(sc.capacity || 0), омиллар:sc.factors.map(function(f){ return f.name + ': ' + f.val + ' (' + f.pts + '/' + f.max + ')'; }) },
+    айланма: sc.ts ? { ойлар:sc.ts.months.map(function(m){ return m.m + ' кирим ' + Math.round(m.i) + ' чиқим ' + Math.round(m.o); }), ўртача_кирим:Math.round(sc.ts.avg), йирик_тўловчилар:sc.ts.payers.slice(0,5).map(function(p){ return p.name + ' ' + Math.round(p.share || 0) + '%'; }), хавф_белгилари:sc.ts.flags } : null,
+    кредит_тарихи:{ манба:d.credit.source, КАТМ_балли:d.credit.katm_score, синф:d.credit.katm_class, муддати_ўтган:d.credit.overdue_now, кредитлар:d.credit.loans.map(function(x){ return [x.lender, x.type, 'сумма ' + x.amount, 'қолдиқ ' + x.outstanding, 'тўлов ' + x.monthly_payment, x.status, 'кечикиш ' + (x.overdue_days_max || 0)].join(', '); }) },
+    AI_хулоса:{ хулоса:c.ai.summary, кучли:c.ai.strengths, хавфлар:c.ai.risks, шартлар:c.ai.conditions, номувофиқликлар:c.ai.inconsistencies }
+  });
+}
+var DOC_PROMPTS = {
+  reja:'Қуйида корхона учун БИЗНЕС-РЕЖА лойиҳаси берилган: ундаги барча рақам ва жадваллар дастурда ҳисобланган ва тўғри. Уни банкка тақдим этиладиган профессионал бизнес-режа шаклида қайта ёз: резюме, корхона ҳақида, бозор ва мижозлар, кредит мақсади, хавфлар бўлимларини маълумотлар асосида кенгайтир ва аниқлаштир. Жадваллар ва рақамларни ЎЗГАРТИРМА, янги рақам ўйлаб топма. Номаълум жойларда [квадрат қавс] қолдир.\n\nЛОЙИҲА:\n',
+  ariza:'Банк бошқарувчисига юридик шахс номидан кредит олиш учун расмий АРИЗА тайёрла. Тузилиши: юқорида ўнгда кимга ва кимдан, сарлавҳа, корхона ҳақида қисқа маълумот, сўралаётган кредит (сумма, муддат, фоиз, мақсад), қоплаш манбалари (тушум ва айланма рақамлари билан), таклиф этилаётган таъминот, илова қилинаётган ҳужжатлар рўйхати, сана, раҳбар имзоси ва муҳр ўрни.',
+  bayon:'Кредит олиш ва гаров бериш тўғрисида ҚАРОР ҲУЖЖАТИНИ тайёрла. Таъсисчи битта бўлса — «Ягона таъсисчининг қарори», бир нечта бўлса — «Таъсисчилар умумий йиғилиши БАЁННОМАСИ» (сана, жой, иштирокчилар ва улушлари, кворум, раис ва котиб, кун тартиби, муҳокама, овоз бериш натижалари, қарорлар). Қарорлар: банкдан кўрсатилган шартларда кредит олиш, гаров мулкини тақдим этиш, раҳбарга шартномаларни имзолаш ваколатини бериш. Охирида имзолар ўрни.',
+  asos:'КРЕДИТ МАҚСАДИ ВА ҚОПЛАШ МАНБАЛАРИ АСОСНОМАСИНИ (қисқа бизнес-режа) тайёрла. Бўлимлар: 1. Корхона ҳақида. 2. Кредит мақсади ва харажатлар сметаси (номаълум қисмлар [бўш жой]). 3. Молиявий ҳолат (берилган кўрсаткичлар). 4. Пул оқими ва қоплаш манбалари: ойлик бўш пул оқими, мавжуд ва янги тўловлар, DSCR. 5. Кредитни қайтариш жадвалининг қисқа шакли (биринчи 3 ой ва жами). 6. Хавфлар ва уларни камайтириш чоралари. 7. Таъминот.',
+  kafolat:'КАФОЛАТ ХАТИНИ тайёрла: корхона кредит олинган тақдирда тушумининг асосий қисмини (фоизи [бўш жой]) кредит берувчи банкдаги ҳисоб рақами орқали ўтказиш, гаров мулкини тақдим этиш ва суғурталаш, молиявий ҳисоботларни ҳар чоракда банкка тақдим этиш мажбуриятларини олади. Сана, раҳбар имзоси ва муҳр ўрни.'
+};
+var MEMO_PROMPT = 'Банк кредит бўлими учун белгиланган тартибдаги КРЕДИТ ХУЛОСАСИНИ (кредит меморандуми) тайёрла. Расмий услуб, учинчи шахсда. Бўлимлар (## сарлавҳа билан):\n' +
+  '## 1. Қарз олувчи ҳақида маълумот (номи, СТИР, рўйхатдан ўтган сана, манзил, раҳбар, таъсисчилар ва улушлари, устав капитали, фаолият тури, ОКЭД, банкдаги ҳисоб рақами)\n' +
+  '## 2. Кредит сўрови (сумма, валюта, муддат, фоиз, мақсад, тўлов тартиби, имтиёзли давр)\n' +
+  '## 3. Молиявий ҳолат таҳлили (баланс ва молиявий натижалар жадвали | Кўрсаткич | Қиймат |, коэффициентлар: қарз юки, рентабеллик, ликвидлик, тушум динамикаси)\n' +
+  '## 4. Банк айланмалари таҳлили (ойлар бўйича жадвал, ўртача кирим, йирик контрагентлар, хавф белгилари)\n' +
+  '## 5. Кредит тарихи (КАТМ ёки бошқа манба, мавжуд кредитлар жадвали, кечикишлар)\n' +
+  '## 6. Тўлов қобилияти (бўш пул оқими, мавжуд ва янги тўловлар, DSCR, олиш мумкин бўлган энг катта сумма)\n' +
+  '## 7. Таъминот (гаров тури, қиймати, қоплаш коэффициенти; номаълум бўлса [бўш жой])\n' +
+  '## 8. Хавфлар ва уларни камайтириш чоралари\n' +
+  '## 9. Хулоса ва таклиф (кредит ажратиш/шартли ажратиш/рад этиш, сумма, муддат, фоиз, гаров ва бошқа шартлар). Хулоса берилган «қарор» га мос бўлсин.\n' +
+  'Охирида: тайёрлаган кредит менежери, сана, имзо ўрни.';
+/* ---------- AI'сиз режим: қўлда киритилган рақамлар ---------- */
+function mv(id){ return num($(id).value); }
+function manualData(){
+  var months = Math.round(mv('mMonths') || 12);
+  var fig = { revenue:mv('mRev'), revenue_prev:mv('mRevPrev'), ebitda:mv('mEbitda'), net_profit:mv('mProfit'), total_assets:mv('mAssets'), total_liabilities:mv('mLiab'), current_assets:mv('mCA'), current_liabilities:mv('mCL'), existing_monthly_payments:mv('mExPay') };
+  if (fig.total_assets != null && fig.total_liabilities != null) fig.equity = fig.total_assets - fig.total_liabilities;
+  var founders = $('mFounders').value.split(/[,;\n]+/).map(function(x){ x = x.trim(); if (!x) return null; var m = /^(.*?)[\s(]*(\d+(?:[.,]\d+)?)\s*%?\)?$/.exec(x); return m && m[1].trim() ? { name:m[1].trim(), share_pct:num(m[2]) } : { name:x, share_pct:null }; }).filter(Boolean);
+  var company = { name:$('mName').value.trim(), inn:$('mInn').value.trim(), director:$('mDir').value.trim(), activity:$('mAct').value.trim(), address:$('mAddr').value.trim(), founders:founders };
+  var n = Math.round(mv('mLoans') || 0), exPay = fig.existing_monthly_payments || 0, od = Math.round(mv('mOdDays') || 0), odNow = $('mOdNow').checked, loans = [];
+  var pc = parsed && parsed.credit, useK = pc && pc.loans.length && n === pc.count && Math.round(exPay) === Math.round(pc.pay || exPay);
+  if (useK){ loans = pc.loans.map(function(l){ var o = {}; for (var q in l) o[q] = l[q]; return o; }); if (!pc.pay && exPay){ var a2 = loans.filter(isActive); a2.forEach(function(l){ l.monthly_payment = exPay / a2.length; }); } }
+  var cnt = useK ? 0 : Math.max(n, (exPay > 0 || od > 0 || odNow) ? 1 : 0);
+  for (var i = 0; i < cnt; i++) loans.push({ lender:'Кредит ' + (i + 1), type:'', amount:null, outstanding:null, rate:null, monthly_payment: exPay ? exPay / cnt : null, status:'active', overdue_days_max: i === 0 ? od : 0, overdue_amount:0 });
+  var avgIn = mv('mIn'), avgOut = mv('mOut'), turnover = null, real = false;
+  if (parsed && parsed.turnover && avgIn === Math.round(parsed.turnover.avgIn) && avgOut === Math.round(parsed.turnover.avgOut)){ turnover = parsed.turnover.obj; real = true; }
+  else if (avgIn){
+    var k = 6, out = avgOut != null ? avgOut : avgIn, top = mv('mTop'), cash = mv('mCash'), ms = [];
+    for (var j = 0; j < k; j++) ms.push({ m:'ўртача', i:avgIn, o:out });
+    turnover = { months:ms, payers: top ? [{ name:'Энг йирик тўловчи', amount:top / 100 * avgIn * k }] : [], cash: cash ? cash / 100 * avgIn * k : 0, loanRep: exPay * k, tax:0, taxMonths:0, flags:[], accounts:[], files:[] };
+  }
+  return { manual:true, turnoverReal:real, notes:(parsed && parsed.notes) || [], company:company, figures:fig, period:months + ' ой', period_months:months, docTypes:{}, turnover:turnover,
+    credit:{ loans:loans, overdue_now:odNow, overdue_past: od > 30, katm_score: pc ? pc.score : null, katm_class: pc ? pc.cls : '', inquiries_6m:null, source: useK ? 'КАТМ ҳисоботи' : 'қўлда киритилган' }, unitNotes:[], sources:(parsed && parsed.sources) || {} };
+}
+function localAI(data, sc){
+  var st = [], rk = [], rec = [], cond = [], F = {};
+  sc.factors.forEach(function(f){ F[f.name] = f; var r = f.pts / f.max; if (r >= 0.7) st.push(f.name + ': ' + f.val); else if (r < 0.4) rk.push(f.name + ': ' + f.val); });
+  function low(name){ var f = sc.factors.filter(function(x){ return x.name.indexOf(name) === 0; })[0]; return f && f.pts / f.max < 0.5; }
+  if (data.credit.overdue_now) rec.push('Муддати ўтган қарзни тўлиқ ёпинг: усиз банклар янги кредит бермайди.');
+  if (low('Қарзни қоплаш')) rec.push('Мавжуд кредитларни қайта молиялаштиринг ёки муддатини узайтиринг: ойлик тўлов камайса, янги кредит учун жой очилади.');
+  if (low('Қарз юки')) rec.push('Ўз капиталини оширинг: фойдани таъсисчиларга тақсимламасдан корхонада қолдиринг ёки устав капиталини кўпайтиринг.');
+  if (low('Рентабеллик')) rec.push('Харажатларни қайта кўриб чиқинг ва нархларни баҳоланг: соф фойда тушумнинг камида 5% и бўлгани маъқул.');
+  if (low('Ликвидлик')) rec.push('Жорий қарзларни камайтиринг ёки дебиторлик қарзларини тезроқ ундиринг.');
+  if (sc.cov == null || sc.cov < 125){ rec.push('Кредит суммасининг камида 125% қийматидаги гаров тайёрланг ва баҳолатинг.'); }
+  if (sc.ts && sc.ts.top != null && sc.ts.top > 50) rec.push('Битта мижозга боғлиқликни камайтиринг: энг йирик тўловчи улуши 50% дан ошмагани маъқул.');
+  if (sc.ts && sc.ts.cashShare != null && sc.ts.cashShare > 30) rec.push('Нақд пул ечишни камайтиринг, тўловларни банк ҳисоб рақами орқали ўтказинг.');
+  if (!sc.ts) rec.push('Банк айланмаларини бир банкда жамланг: банк айланмани кўриб, кредит қарорини осонроқ беради.');
+  rec.push('Банкка боришдан олдин баланс, молиявий натижалар, 12 ойлик банк айланмаси ва КАТМ ҳисоботини тайёрланг.');
+  cond.push('Кредит суммасининг камида 125% қийматидаги гаров'); cond.push('Тушумнинг асосий қисмини кредит берувчи банк орқали ўтказиш'); cond.push('Таъсисчиларнинг шахсий кафиллиги');
+  var f = data.figures, co = data.company;
+  var sum = (co.name || 'Корхона') + (co.activity ? ' (' + co.activity + ')' : '') + '. ' +
+    [f.revenue != null ? 'Тушум ' + mln(f.revenue) + ' сўм' : '', f.net_profit != null ? 'соф фойда ' + mln(f.net_profit) + ' сўм' : '', f.total_liabilities != null ? 'мажбуриятлар ' + mln(f.total_liabilities) + ' сўм' : ''].filter(Boolean).join(', ') +
+    (data.period_months ? ' (' + data.period_months + ' ой)' : '') + '. Ойлик бўш пул оқими ' + mln(sc.cashM) + ' сўм, мавжуд кредит тўловлари ' + mln(sc.exPay) + ' сўм. ' + sc.dec.title + '.';
+  return { summary:sum, verdict_text:'', conditions: sc.dec.cls === 'bad' ? [] : cond, strengths:st, risks:rk, recommendations:rec,
+    missing_documents:['Баланс (1-шакл) ва молиявий натижалар (2-шакл) ҳисоботлари','Охирги 12 ойлик банк айланмаси','КАТМ кредит ҳисоботи','Гаров ҳужжатлари ва баҳолаш ҳисоботи','Устав ва давлат рўйхатидан ўтганлик гувоҳномаси'],
+    bank_questions:['Кредит қандай мақсадга сарфланади ва у қанча қўшимча тушум келтиради?','Асосий мижозлар ва етказиб берувчилар кимлар, улар билан шартномалар қачонгача амал қилади?','Дебиторлик қарзларининг қанчаси 90 кундан ошган?'], inconsistencies:[] };
+}
+/* ---------- AI'сиз ҳужжат ўқиш: Excel ҳисоботлар, банк кўчирмалари, 1С, устав ---------- */
+var parsed = null;
+var MONTHS = { 'янв':1,'фев':2,'мар':3,'апр':4,'май':5,'мая':5,'июн':6,'июл':7,'авг':8,'сен':9,'окт':10,'ноя':11,'дек':12,
+  'yan':1,'fev':2,'feb':2,'mar':3,'apr':4,'may':5,'iyun':6,'iyul':7,'avg':8,'aug':8,'sen':9,'sep':9,'okt':10,'oct':10,'noy':11,'nov':11,'dek':12,'dec':12,'jan':1,'jun':6,'jul':7 };
+function monthKey(v){
+  if (v == null || v === '') return null;
+  if (v instanceof Date && !isNaN(v)) return v.getFullYear() + '-' + ('0' + (v.getMonth() + 1)).slice(-2);
+  if (typeof v === 'number' && v > 30000 && v < 60000 && window.XLSX){ var d = window.XLSX.SSF.parse_date_code(v); return d ? d.y + '-' + ('0' + d.m).slice(-2) : null; }
+  var t = String(v).trim().toLowerCase(), m;
+  if ((m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(t))) return m[3] + '-' + ('0' + m[2]).slice(-2);
+  if ((m = /^(\d{4})[./-](\d{1,2})(?:[./-]\d{1,2})?/.exec(t))) return m[1] + '-' + ('0' + m[2]).slice(-2);
+  if ((m = /^(\d{1,2})[./-](\d{4})$/.exec(t))) return m[2] + '-' + ('0' + m[1]).slice(-2);
+  if ((m = /([a-zа-яёўқғҳ']{3,})\D{0,12}(\d{4})/.exec(t))){ var k = m[1].replace(/'/g,''); for (var key in MONTHS) if (k.indexOf(key) === 0) return m[2] + '-' + ('0' + MONTHS[key]).slice(-2); }
+  return null;
+}
+function cellNum(v){ if (typeof v === 'number') return v; if (v == null) return null; var s = String(v).trim(); if (!s || !/\d/.test(s) || /[a-zа-яё]{2,}/i.test(s)) return null; var neg = /^\(.*\)$/.test(s) || /^-/.test(s); var n = num(s.replace(/[()]/g, '')); return n == null ? null : (neg ? -Math.abs(n) : n); }
+var F1 = { total_assets:'400', current_assets:'390', equity:'480', total_liabilities:'770', current_liabilities:'600' };
+var F2 = { revenue:'010', ebitda:'100', net_profit:'270' };
+function findCodeRows(rows, code){
+  var out = [], c3 = code, c2 = String(+code);
+  rows.forEach(function(r){
+    for (var j = 0; j < r.length; j++){
+      var v = r[j]; if (v == null) continue;
+      var sv = String(v).trim();
+      if (sv === c3 || (sv === c2 && j > 0 && r.slice(0, j).some(function(x){ return typeof x === 'string' && /[a-zа-яё]{3,}/i.test(x); }))){ out.push({ row:r, col:j }); break; }
+    }
+  });
+  return out;
+}
+function parseSheetForms(rows, text, name, res){
+  var before = Object.keys(res.fig).length;
+  var unit = /минг\s*сўм|тыс\.?\s*сум|ming\s*so.?m|тысяч/i.test(text) ? 1000 : /млн\.?\s*сўм|млн\.?\s*сум/i.test(text) ? 1e6 : 1;
+  var isF2 = /натижа|результат|natija|2-шакл|форма\s*№?\s*2\b|2-son/i.test(text) || (findCodeRows(rows, '270').length && !findCodeRows(rows, '400').length);
+  var isF1 = !isF2 && (findCodeRows(rows, '400').length > 0 || /баланс|balans|1-шакл/i.test(text));
+  var head = rows.slice(0, 20).map(function(r){ return r.map(function(x){ return x == null ? '' : String(x); }).join(' | '); }).join('\n').toLowerCase();
+  var curFirst = (function(){ var a = head.search(/жорий|ҳисобот давр|отчетн|текущ|joriy|hisobot davr/), b = head.search(/ўтган|прошл|аналогич|o.tgan|предыдущ/); return a >= 0 && b >= 0 && a < b; })();
+  if (isF1){
+    Object.keys(F1).forEach(function(k){
+      if (res.fig[k] != null) return;
+      var hit = findCodeRows(rows, F1[k])[0]; if (!hit) return;
+      var vals = hit.row.slice(hit.col + 1).map(cellNum).filter(function(v){ return v != null; }); if (!vals.length) return;
+      var v = curFirst ? vals[0] : vals[vals.length - 1];
+      res.fig[k] = v * unit; res.src[k] = name + ': ' + F1[k] + '-сатр';
+    });
+  }
+  if (isF2){
+    Object.keys(F2).forEach(function(k){
+      if (res.fig[k] != null) return;
+      var hit = findCodeRows(rows, F2[k])[0]; if (!hit) return;
+      var cells = hit.row.slice(hit.col + 1).map(cellNum), cur = null, prev = null;
+      while (cells.length && cells[cells.length - 1] == null) cells.pop();
+      if (cells.length >= 4){ prev = cells[0] != null && cells[0] !== 0 ? cells[0] : (cells[1] ? -cells[1] : 0); cur = cells[2] != null && cells[2] !== 0 ? cells[2] : (cells[3] ? -cells[3] : 0); if (k === 'revenue'){ prev = cells[0]; cur = cells[2]; } }
+      else { var vs = cells.filter(function(v){ return v != null; }); if (vs.length >= 2){ cur = curFirst ? vs[0] : vs[1]; prev = curFirst ? vs[1] : vs[0]; } else if (vs.length === 1) cur = vs[0]; }
+      if (cur != null){ res.fig[k] = cur * unit; res.src[k] = name + ': ' + F2[k] + '-сатр' + (k === 'ebitda' ? ' (асосий фаолият фойдаси)' : ''); }
+      if (k === 'revenue' && prev != null && res.fig.revenue_prev == null){ res.fig.revenue_prev = prev * unit; res.src.revenue_prev = name + ': 010-сатр, ўтган давр'; }
+    });
+  }
+  return Object.keys(res.fig).length > before;
+}
+function addMove(res, mk, amt, isIn, who, purpose){
+  if (!mk || !amt) return;
+  var m = res.months[mk] || (res.months[mk] = { i:0, o:0 });
+  var p = String(purpose || '').toLowerCase(), w = String(who || '').toLowerCase();
+  if (isIn){ m.i += amt; if (who) res.payers[who] = (res.payers[who] || 0) + amt; }
+  else {
+    m.o += amt;
+    if (/нақд|налич|naqd|cash|касс/.test(p)) res.cash += amt;
+    if (/кредит|kredit|ссуд|фоиз|процент|foiz|лизинг|lizing/.test(p)) res.loanRep += amt;
+    if (/солиқ|налог|soliq|ндс|ққс|qqs|казнач|ғазна|g.azna/.test(p + ' ' + w)) res.taxM[mk] = 1;
+  }
+}
+function parseStatementRows(rows, name, res){
+  for (var h = 0; h < Math.min(rows.length, 40); h++){
+    var r = rows[h].map(function(x){ return x == null ? '' : String(x).toLowerCase(); });
+    var iD = r.findIndex(function(x){ return /дата|sana|сана|date|ой|месяц|oy\b|период|davr/.test(x); });
+    var iDb = r.findIndex(function(x){ return /дебет|debet|расход|чиқим|chiqim|списан/.test(x); });
+    var iCr = r.findIndex(function(x){ return /кредит|kredit|приход|кирим|kirim|поступ/.test(x) && !/дебет|debet/.test(x); });
+    if (iD < 0 || iDb < 0 || iCr < 0) continue;
+    var iN = r.findIndex(function(x){ return /наимен|контраг|корресп|плательщ|получател|nomi|номи|mijoz|мижоз/.test(x); });
+    var iP = r.findIndex(function(x){ return /назнач|мақсад|maqsad|изоҳ|izoh|содерж/.test(x); });
+    var got = 0;
+    for (var i = h + 1; i < rows.length; i++){
+      var row = rows[i], mk = monthKey(row[iD]); if (!mk) continue;
+      var lbl = String(row[iD] || '') + ' ' + row.join(' ');
+      if (/итог|жами|jami|всего|total/i.test(lbl) && !/\d{1,2}[./-]\d{1,2}[./-]\d{4}/.test(String(row[iD]))) continue;
+      var cr = cellNum(row[iCr]) || 0, db = cellNum(row[iDb]) || 0;
+      if (cr){ addMove(res, mk, Math.abs(cr), true, iN >= 0 ? row[iN] : '', iP >= 0 ? row[iP] : ''); got++; }
+      if (db){ addMove(res, mk, Math.abs(db), false, iN >= 0 ? row[iN] : '', iP >= 0 ? row[iP] : ''); got++; }
+    }
+    if (got) return true;
+  }
+  return false;
+}
+/* «Баланс активи жами 400 1 700 000 2 100 000» каби қаторни устунларга ажратиш */
+function partitionNums(toks, N){
+  var best = null, n = toks.length;
+  (function go(i, groups){
+    if (groups.length === N){ if (i === n){ var vals = groups.map(function(g){ return +g.join(''); }), nz = vals.filter(function(v){ return v > 0; });
+      var sc = nz.length > 1 ? Math.max.apply(null, nz) / Math.min.apply(null, nz) : 1; if (!best || sc < best.sc) best = { sc:sc, g:groups.slice() }; } return; }
+    if (i >= n) return;
+    var t = toks[i]; if (t.length > 3 || (t.length > 1 && t[0] === '0')) return;
+    if (t === '0'){ go(i + 1, groups.concat([[t]])); return; }
+    var g = [t];
+    for (var j = i + 1; ; j++){ go(j, groups.concat([g.slice()])); if (j >= n || toks[j].length !== 3) break; g.push(toks[j]); }
+  })(0, []);
+  return best ? best.g.map(function(x){ return x.join(' '); }) : null;
+}
+function splitNumLine(l){
+  var m = /^(.*?[^\d\s(),.-])\s+(\d{3})((?:\s+(?:\(?-?\d{1,3}\)?|[-–—]))+)\s*$/.exec(l.trim());
+  if (!m) return null;
+  var raw = m[3].trim().split(/\s+/), cells = [m[1].trim(), m[2]], seg = [], negSeg = false;
+  var order = raw.some(function(t){ return /^[-–—]$|[()]|^-/.test(t); }) ? [1, 2, 3, 4] : [2, 4, 3, 1];
+  function flush(){
+    if (!seg.length) return;
+    var parts = null; order.some(function(N){ parts = partitionNums(seg, N); return !!parts; });
+    (parts || [seg.join(' ')]).forEach(function(x){ cells.push((negSeg ? '-' : '') + x); });
+    seg = []; negSeg = false;
+  }
+  raw.forEach(function(t){
+    if (/^[-–—]$/.test(t)){ flush(); cells.push(''); return; }
+    if (/^\(|^-/.test(t)){ flush(); negSeg = true; }
+    seg.push(t.replace(/[()\-]/g, ''));
+    if (/\)$/.test(t)) flush();
+  });
+  flush();
+  return cells;
+}
+function parseKatm(rows, text, name, res){
+  var head = name + ' ' + text.slice(0, 6000);
+  if (!/катм|katm|кредит\s*тарих|кредитн\w*\s*истори|kredit\s*tarix|кредит\s*ҳисобот|кредитн\w*\s*отч[её]т|credit\s*(report|history)/i.test(head)) return false;
+  var cr = res.credit || (res.credit = { loans:[], score:null, cls:'', odAmt:0, src:name }), m;
+  if (cr.score == null && (m = /(?:скоринг[^\n\d]{0,25}|scoring[^\n\d]{0,25}|кредит\s*балл\w*\D{0,10})(\d{2,3})(?!\d)/i.exec(text))) cr.score = +m[1];
+  if (!cr.cls && (m = /(?:синф|класс|sinf|рейтинг|reyting)\W{0,5}([A-EА-Е][1-3]?)(?![\wа-я])/i.exec(text))) cr.cls = m[1];
+  var L = function(x){ return x == null ? '' : String(x).toLowerCase(); }, cols = null;
+  rows.forEach(function(r){
+    var low = r.map(L);
+    var iL = low.findIndex(function(x){ return /кредитор|ташкилот|организац|kreditor|tashkilot|^банк|bank\b|номи/.test(x) && x.length < 60; });
+    var iQ = low.findIndex(function(x){ return /қолдиқ|остат|qoldiq|задолж|қарздорлик/.test(x) && !/муддати ўтган|просроч|muddati/.test(x); });
+    var iS = low.findIndex(function(x){ return /сумма|summa|миқдор|miqdor|ажратил/.test(x) && !/қолдиқ|остат|просроч|муддати ўтган|тўлов|платеж/.test(x); });
+    if (iL >= 0 && (iQ >= 0 || iS >= 0) && low.filter(function(x){ return /[a-zа-я]{3,}/.test(x); }).length >= 3){
+      cols = { L:iL, Q:iQ, S:iS,
+        Od: low.findIndex(function(x){ return /муддати ўтган|просроч|muddati o.tgan/.test(x) && !/кун|дн|kun|day|сана|дата/.test(x); }),
+        D: low.findIndex(function(x){ return /(кун|дн|kun|day)/.test(x) && /просроч|муддати ўтган|кечик|kechik|muddati/.test(x); }),
+        St: low.findIndex(function(x){ return /ҳолат|статус|holat|состоян/.test(x); }),
+        P: low.findIndex(function(x){ return /тўлов|платеж|to.lov|взнос/.test(x) && !/муддати ўтган|просроч/.test(x); }),
+        R: low.findIndex(function(x){ return /фоиз|ставк|foiz|%/.test(x); }),
+        E: low.findIndex(function(x){ return /тугаш|погаш|окончан|tugash|қайтариш санаси/.test(x); }) };
+      return;
+    }
+    if (!cols) return;
+    var lender = r[cols.L] == null ? '' : String(r[cols.L]).trim();
+    if (!lender || /жами|итого|всего|jami|total/i.test(lender) || !r.some(function(v){ return cellNum(v) != null; })) return;
+    var g = function(i){ return i >= 0 ? cellNum(r[i]) : null; }, st = cols.St >= 0 ? L(r[cols.St]) : '';
+    var loan = { lender:lender, type:'', amount:g(cols.S), outstanding:g(cols.Q), rate:g(cols.R), monthly_payment:g(cols.P), start:'', end: cols.E >= 0 && r[cols.E] != null ? String(r[cols.E]) : '',
+      status: /ёпил|закрыт|погаш|yopil|closed|тўлиқ қайтар/.test(st) || (g(cols.Q) === 0 && /\d/.test(String(r[cols.Q]))) ? 'closed' : 'active', overdue_days_max: g(cols.D) || 0, overdue_amount: g(cols.Od) || 0, src:'КАТМ' };
+    cr.loans.push(loan);
+  });
+  if (!cr.loans.length && (m = /(?:муддати\s*ўтган\s*(?:қарз\w*|сумма|тўлов\w*)|просроченн\w*\s*(?:задолженност\w*|сумм\w*)|muddati\s*o.tgan\s*qarz\w*)\D{0,20}(\d[\d\s.,]{0,20})/i.exec(text))) cr.odAmt = num(m[1]) || 0;
+  return true;
+}
+function parse1C(text, res){
+  if (!/1CClientBankExchange|СекцияДокумент|Сумма=/i.test(text)) return false;
+  var acc = (/РасчСчет=(\d+)/.exec(text) || [])[1] || '';
+  var docs = /СекцияДокумент/.test(text) ? text.split(/СекцияДокумент[^\n]*\n/).slice(1) : [text];
+  var got = 0;
+  docs.forEach(function(d){
+    var g = function(k){ var m = new RegExp('^' + k + '=(.*)$', 'mi').exec(d); return m ? m[1].trim() : ''; };
+    var amt = num(g('Сумма')); if (!amt) return;
+    var isIn = acc ? (g('ПолучательСчет') === acc || (!!g('ДатаПоступило') && g('ПлательщикСчет') !== acc)) : !g('ДатаСписано');
+    var mk = monthKey(g(isIn ? 'ДатаПоступило' : 'ДатаСписано') || g('Дата'));
+    var who = isIn ? (g('Плательщик1') || g('Плательщик')) : (g('Получатель1') || g('Получатель'));
+    addMove(res, mk, amt, isIn, who, g('НазначениеПлатежа')); got++;
+  });
+  return got > 0;
+}
+function parseCompany(text, res){
+  var c = res.co, m;
+  if (!c.name && (m = /([«"“][^»"”\n]{2,60}[»"”]\s*(?:МЧЖ|MChJ|MCHJ|ООО|АЖ|AJ|ХК|XK|ҚК|QK))/.exec(text) || /((?:ООО|МЧЖ|MChJ)\s*[«"“][^»"”\n]{2,60}[»"”])/.exec(text) || /(?:^|\n|,\s*)([A-ZА-ЯЁЎҚҒҲ‘'ʼ`][A-ZА-ЯЁЎҚҒҲ‘'ʼ`\- ]{3,70}\s(?:МЧЖ|MCHJ|MChJ|ООО|АЖ|AJ))(?=[\s,.;]|$)/.exec(text))) c.name = m[1].replace(/\s+/g, ' ').trim();
+  if (!c.inn && (m = /(?:СТИР|ИНН|STIR|INN|TIN)\D{0,15}(\d{9})(?!\d)/i.exec(text))) c.inn = m[1];
+  if (!c.director && (m = /(?:директор|раҳбар|rahbar|direktor)[^\n:]{0,25}[:\s]+([А-ЯЁЎҚҒҲA-Z][а-яёўқғҳa-z'ʼ‘]+(?:\s+[А-ЯЁЎҚҒҲA-Z][а-яёўқғҳa-z'ʼ‘.]*){1,2})/.exec(text))) c.director = m[1];
+  if (!c.address && (m = /(?:манзил|адрес|manzil)[^\n:]{0,10}[:\s]+([^\n]{8,120})/i.exec(text))) c.address = m[1].trim();
+}
+async function localParse(list){
+  var res = { fig:{}, src:{}, months:{}, payers:{}, cash:0, loanRep:0, taxM:{}, co:{}, used:[], skipped:[], dup:[] }, stmts = [];
+  for (var i = 0; i < list.length; i++){
+    var x = list[i], f = x.file, name = f.name, k = kind(name), ok = false;
+    var st = { name:name, months:{}, payers:{}, cash:0, loanRep:0, taxM:{} };
+    try {
+      var buf = await f.arrayBuffer(), bytes = new Uint8Array(buf);
+      if (k === 'xls' || (bytes[0] === 0xD0 && bytes[1] === 0xCF && k !== 'doc')){
+        await need('xlsx');
+        var wb = window.XLSX.read(bytes, { type:'array', cellDates:true });
+        wb.SheetNames.forEach(function(sn){
+          var rows = window.XLSX.utils.sheet_to_json(wb.Sheets[sn], { header:1, defval:null, blankrows:false, raw:true });
+          var text = rows.slice(0, 60).map(function(r){ return r.join(' '); }).join('\n');
+          if (parseKatm(rows, text, name, res)) ok = true;
+          else if (parseSheetForms(rows, text, name, res)){ ok = true; parseCompany(text, res); }
+          else if (parseStatementRows(rows, name, st)) ok = true;
+        });
+      } else {
+        var c = await extractFile(x), text = c.parts.map(function(p){ return p.text; }).join('\n');
+        if (k !== 'doc' && k !== 'pdf' && k !== 'img' && parse1C(decodeText(bytes), st)) ok = true;
+        else if (text){
+          var trows = text.split('\n').map(function(l){ if (l.indexOf('|') < 0 && !/[\t;]/.test(l)){ var sp = splitNumLine(l); if (sp) return sp; } return (l.indexOf('|') >= 0 ? l.split('|') : l.split(/\t|;/)).map(function(c){ return c.trim(); }); }).filter(function(r){ return r.join('').length; });
+          if (parseKatm(trows, text, name, res)) ok = true;
+          else if (parseSheetForms(trows, text, name, res)){ ok = true; parseCompany(text, res); }
+          else if (parseStatementRows(trows, name, st)) ok = true;
+          else { parseCompany(text, res); if (/устав|гувоҳнома|свидетельств|guvohnoma|ustav/i.test(name + ' ' + text.slice(0, 2000))) ok = true; }
+        }
+      }
+    } catch(e){ ok = false; }
+    (ok ? res.used : res.skipped).push(name);
+    if (Object.keys(st.months).length) stmts.push(st);
+  }
+  /* бир хил давр учун бир нечта кўчирма бўлса (масалан, айланма ва кўчирма), каттасини оламиз */
+  stmts.forEach(function(st){ st.tin = sumBy(Object.keys(st.months), function(k){ return st.months[k].i; }); });
+  stmts.sort(function(a, b){ return b.tin - a.tin; }).forEach(function(st){
+    var overlap = Object.keys(st.months).some(function(k){ return res.months[k]; });
+    if (overlap){ res.dup.push(st.name); return; }
+    Object.keys(st.months).forEach(function(k){ res.months[k] = st.months[k]; });
+    Object.keys(st.payers).forEach(function(p){ res.payers[p] = (res.payers[p] || 0) + st.payers[p]; });
+    res.cash += st.cash; res.loanRep += st.loanRep; Object.keys(st.taxM).forEach(function(k){ res.taxM[k] = 1; });
+  });
+  return res;
+}
+function setVal(id, v, money){ if (v == null || !isFinite(v)) return false; $(id).value = money ? (v < 0 ? '-' : '') + fmt(Math.abs(Math.round(v))) : String(v); return true; }
+async function runLocalFiles(btn){
+  if (!files.length){ showErr('Аввал камида битта ҳужжат юкланг.'); return; }
+  btn.disabled = true; btn.textContent = toScript('Ўқилмоқда…');
+  var res = await localParse(files.filter(function(x){ return x.file.size <= MAX_BYTES; }));
+  btn.disabled = false; setInput(inputMode);
+  renderFiles();
+  var F = res.fig, mk = Object.keys(res.months).sort(), notes = [], found = [], LBL = { revenue:'тушум', revenue_prev:'ўтган давр тушуми', net_profit:'соф фойда', ebitda:'асосий фаолият фойдаси', total_assets:'жами активлар', total_liabilities:'жами мажбуриятлар', equity:'ўз капитали', current_assets:'жорий активлар', current_liabilities:'жорий мажбуриятлар' };
+  if (F.total_liabilities == null && F.total_assets != null && F.equity != null){ F.total_liabilities = F.total_assets - F.equity; res.src.total_liabilities = 'активлар − ўз капитали'; }
+  [['mRev','revenue'],['mRevPrev','revenue_prev'],['mProfit','net_profit'],['mEbitda','ebitda'],['mAssets','total_assets'],['mLiab','total_liabilities'],['mCA','current_assets'],['mCL','current_liabilities']].forEach(function(p){ if (setVal(p[0], F[p[1]], true)) found.push(LBL[p[1]]); });
+  if (res.co.name) $('mName').value = res.co.name; if (res.co.inn) $('mInn').value = res.co.inn; if (res.co.director) $('mDir').value = res.co.director; if (res.co.address) $('mAddr').value = res.co.address;
+  parsed = { notes:[], sources:res.src };
+  if (res.credit){
+    var cl = res.credit.loans, actL = cl.filter(function(l){ return l.status !== 'closed'; });
+    var payS = sumBy(actL, function(l){ return l.monthly_payment; }), odD = cl.reduce(function(a, l){ return Math.max(a, l.overdue_days_max || 0); }, 0);
+    var odA = sumBy(cl, function(l){ return l.overdue_amount; }) + (res.credit.odAmt || 0);
+    $('mLoans').value = actL.length || ''; if (payS) setVal('mExPay', payS, true); $('mOdDays').value = odD || ''; $('mOdNow').checked = odA > 0;
+    parsed.credit = { loans:cl, score:res.credit.score, cls:res.credit.cls, count:actL.length, pay:Math.round(payS) };
+    found.push('КАТМ (' + (cl.length ? actL.length + ' та фаол кредит' : 'кредитлар жадвали топилмади') + (res.credit.score != null ? ', балл ' + res.credit.score : '') + ')');
+    if (cl.length && !payS) parsed.notes.push('КАТМ ҳисоботида ойлик тўловлар топилмади: «Мавжуд кредитлар» бўлимига ойлик тўловлар жамини ёзинг, бу «қанча кредит олиш мумкин» ҳисоби учун муҳим.');
+  }
+  if (mk.length){
+    var tin = sumBy(mk, function(k){ return res.months[k].i; }), tout = sumBy(mk, function(k){ return res.months[k].o; }), n = mk.length;
+    var payers = Object.keys(res.payers).map(function(p){ return { name:p, amount:res.payers[p] }; }).sort(function(a, b){ return b.amount - a.amount; }).slice(0, 10);
+    var avgIn = Math.round(tin / n), avgOut = Math.round(tout / n);
+    setVal('mIn', avgIn, true); setVal('mOut', avgOut, true);
+    if (payers.length && tin) $('mTop').value = Math.round(payers[0].amount / tin * 100);
+    if (tin) $('mCash').value = Math.round(res.cash / tin * 100);
+    if (!mv('mExPay') && res.loanRep) setVal('mExPay', res.loanRep / n, true);
+    parsed.turnover = { avgIn:avgIn, avgOut:avgOut, obj:{ months:mk.map(function(k){ return { m:k, i:res.months[k].i, o:res.months[k].o }; }), payers:payers, cash:res.cash, loanRep:res.loanRep, tax:0, taxMonths:Object.keys(res.taxM).length, flags:[], accounts:[], files:res.used } };
+    found.push('банк айланмаси (' + n + ' ой)');
+  }
+  if (!found.length && !res.co.name && !res.credit){
+    showErr("Ҳужжатлардан рақамларни ўқиб бўлмади. Excel'даги 1- ва 2-шакл ҳисоботлари ёки банк кўчирмасини юкланг, ёки рақамларни қўлда киритинг.");
+    setInput('manual', true); return;
+  }
+  parsed.notes.push('Ҳужжатлардан олинди: ' + (found.length ? found.join(', ') : 'фақат корхона маълумотлари') + '. Рақамларни «Рақамларни киритиш» бўлимида текшириб, керак бўлса тузатиб, қайта ҳисобланг.');
+  var miss = Object.keys(LBL).filter(function(k){ return F[k] == null; }).map(function(k){ return LBL[k]; });
+  if (miss.length) parsed.notes.push('Топилмади: ' + miss.join(', ') + '. Уларни ҳисоботдан қўлда киритсангиз, ҳисоб аниқроқ бўлади.');
+  if (res.dup.length) parsed.notes.push('Бир хил даврга тегишли айланма такрор ҳисобланмади: ' + res.dup.join(', ') + '.');
+  if (res.skipped.length) parsed.notes.push('AI\'сиз ўқилмаган файллар: ' + res.skipped.join(', ') + ' (сканер қилинган PDF, сурат ёки нотаниш тузилиш). Уларнинг рақамларини «Рақамларни киритиш» бўлимига қўлда ёзинг.');
+  if (!res.credit) parsed.notes.push('КАТМ ҳисоботи юкланмади ёки ўқилмади: мавжуд кредитлар ойлик тўловини қўлда ёзинг. Усиз «қанча кредит олиш мумкин» ҳисоби тўлиқ бўлмайди.');
+  runManual();
+}
+function runManual(){
+  var data = manualData(), f = data.figures;
+  if ([f.revenue, f.net_profit, f.ebitda, f.total_assets].every(function(v){ return v == null; }) && !data.turnover){ showErr('Камида тушум, соф фойда ёки ўртача ойлик кирим ёзинг.'); return; }
+  var loan = readLoan(), sc0 = analyzeAll(data, null, loan), ai = localAI(data, sc0);
+  results = [{ title:data.company.name || 'Қўлда киритилган', data:data, ai:ai, sc:analyzeAll(data, ai, loan), loan:loan, docs:{}, memo:'', local:true }];
+  active = 0; isSample = false; renderAll();
+  $('result').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function today(){ var d = new Date(); return ('0' + d.getDate()).slice(-2) + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + d.getFullYear(); }
+function tplDoc(kind, c){
+  var co = c.data.company || {}, l = c.loan, sc = c.sc, f = c.data.figures, B = function(v, d){ return v ? v : '[' + d + ']'; };
+  var name = B(co.name, 'Корхона номи'), dir = B(co.director, 'раҳбар Ф.И.Ш.'), bank = B(l.bank, 'Банк номи');
+  var amt = l.amount || Math.round(sc.maxLoan || 0), amtS = amt ? fmt(amt) + ' сўм' : '[сумма]', purpose = l.purpose || 'айланма маблағларни тўлдириш';
+  var coll = l.coll ? l.coll + (l.collValue ? ' (' + fmt(l.collValue) + ' сўм)' : '') : '[гаров мулки тури ва қиймати]';
+  var pay = amt ? annuity(amt, l.rate, l.term) : 0, dscrNew = sc.cashM != null && (sc.exPay + pay) > 0 ? sc.cashM / (sc.exPay + pay) : null;
+  var fr = (co.founders || []).filter(function(x){ return x && x.name; });
+  var figRows = [['Тушум', f.revenue], ['Ўтган давр тушуми', f.revenue_prev], ['Соф фойда', f.net_profit], ['Жами активлар', f.total_assets], ['Жами мажбуриятлар', f.total_liabilities], ['Ўз капитали', f.equity], ['Жорий активлар', f.current_assets], ['Жорий мажбуриятлар', f.current_liabilities]]
+    .filter(function(r){ return r[1] != null; }).map(function(r){ return '| ' + r[0] + ' | ' + fmt(r[1]) + ' сўм |'; });
+  var figTbl = figRows.length ? '| Кўрсаткич | Қиймат |\n|---|---|\n' + figRows.join('\n') : '[молиявий кўрсаткичлар]';
+  var factTbl = '| Омил | Қиймат | Балл |\n|---|---|---|\n' + sc.factors.map(function(x){ return '| ' + x.name + ' | ' + x.val + ' | ' + x.pts + '/' + x.max + ' |'; }).join('\n');
+  var cash = 'Ойлик бўш пул оқими ' + fmt(sc.cashM || 0) + ' сўм, мавжуд кредит тўловлари ' + fmt(sc.exPay) + ' сўм' + (pay ? ', янги кредит тўлови ' + fmt(pay) + ' сўм' : '') + (dscrNew != null && isFinite(dscrNew) ? '. DSCR — ' + x2(dscrNew) + ' (банк талаби 1,25).' : '.');
+  var head = co.inn ? name + ' (СТИР ' + co.inn + ')' : name;
+  if (kind === 'ariza') return '«' + bank + '»\nбошқарувчисига\n' + head + ' раҳбари ' + dir + 'дан\n\n## АРИЗА\n\n' + name + (co.activity ? ' (' + co.activity + ')' : '') + ' ' + purpose + ' мақсадида **' + amtS + '** миқдорида, **' + l.term + ' ой** муддатга, йиллик **' + pct(l.rate, 1) + '** ставкада кредит ажратишингизни сўрайди.\n\n**Қоплаш манбаи:** асосий фаолиятдан тушум. ' + (f.revenue != null ? c.data.period_months + ' ойлик соф тушум ' + fmt(f.revenue) + ' сўм. ' : '') + (sc.ts ? 'Ўртача ойлик банк айланмаси ' + fmt(sc.ts.avg) + ' сўм. ' : '') + (pay ? 'Ойлик тўлов ' + fmt(pay) + ' сўмни ташкил этади.' : '') + '\n\n**Таъминот:** ' + coll + ', таъсисчиларнинг кафиллиги.\n\n**Илова қилинадиган ҳужжатлар:**\n- Баланс (1-шакл) ва молиявий натижалар тўғрисидаги ҳисобот (2-шакл)\n- Охирги 12 ойлик банк айланмаси\n- Таъсисчиларнинг кредит олиш тўғрисидаги қарори\n- Устав ва давлат рўйхатидан ўтганлик гувоҳномаси\n- Гаров ҳужжатлари\n\nСана: ' + today() + '\nРаҳбар ____________ ' + dir + '\nМ.Ў.';
+  if (kind === 'bayon'){
+    var dec = '- «' + bank + '»дан ' + amtS + ' миқдорида, ' + l.term + ' ой муддатга, йиллик ' + pct(l.rate, 1) + ' ставкада ' + purpose + ' учун кредит олинсин.\n- Кредит таъминоти сифатида ' + coll + ' гаровга берилсин.\n- Раҳбар ' + dir + 'га кредит ва гаров шартномаларини имзолаш ваколати берилсин.';
+    if (fr.length <= 1){ var one = fr[0] ? fr[0].name : '[таъсисчи Ф.И.Ш.]'; return '## ' + name + ' ягона таъсисчисининг ҚАРОРИ № [__]\n\n[шаҳар] · ' + today() + '\n\nМен, ' + one + ', ' + name + 'нинг ягона таъсисчиси сифатида ҚАРОР ҚИЛАМАН:\n' + dec + '\n\nЯгона таъсисчи ____________ ' + one; }
+    return '## ' + name + ' таъсисчилари умумий йиғилишининг БАЁННОМАСИ № [__]\n\n[шаҳар] · ' + today() + '\n\n**Иштирок этдилар:**\n| Таъсисчи | Улуши |\n|---|---|\n' + fr.map(function(x){ return '| ' + x.name + ' | ' + (x.share_pct != null ? x.share_pct + '%' : '[__]%') + ' |'; }).join('\n') + '\n\nКворум: [100]%. Йиғилиш раиси — ' + fr[0].name + ', котиби — ' + fr[1].name + '.\n\n**Кун тартиби:**\n- Кредит олиш тўғрисида\n- Кредит бўйича таъминот бериш тўғрисида\n- Раҳбарга ваколат бериш тўғрисида\n\n**ҚАРОР ҚИЛИНДИ:**\n' + dec + '\n\nОвоз бериш: «рози» — [100]%, «қарши» — йўқ.\n\nРаис ____________ ' + fr[0].name + '\nКотиб ____________ ' + fr[1].name;
+  }
+  if (kind === 'asos') return '## Кредит мақсади ва қоплаш манбалари асосномаси\n\n**1. Корхона ҳақида.** ' + head + (co.activity ? ', фаолияти — ' + co.activity : '') + (co.address ? ', манзил: ' + co.address : '') + '.\n\n**2. Кредит мақсади.** ' + purpose + ': ' + amtS + ', ' + l.term + ' ой, йиллик ' + pct(l.rate, 1) + '. Харажатлар сметаси: [смета].\n\n**3. Молиявий ҳолат.**\n' + figTbl + '\n\n**4. Қоплаш манбалари.** ' + cash + '\n\n**5. Таъминот.** ' + coll + '.\n\n**6. Хавфлар ва чоралар.**\n' + ((c.ai.risks || []).length ? c.ai.risks.map(function(r){ return '- ' + r; }).join('\n') : '- [хавфлар ва уларни камайтириш чоралари]');
+  if (kind === 'reja'){
+    var months = c.data.period_months || 12, k12 = 12 / months;
+    var revA = f.revenue != null ? f.revenue * k12 : (sc.ts ? sc.ts.avg * 12 : null);
+    var cfA = sc.cashM != null ? sc.cashM * 12 : null;
+    var g = (f.revenue != null && f.revenue_prev) ? f.revenue / f.revenue_prev - 1 : null, gUse = g == null ? 0.10 : Math.max(0, Math.min(0.25, g));
+    var years = Math.min(5, Math.max(1, Math.ceil(l.term / 12)));
+    var r = l.rate / 1200, bal = amt, yrows = [], prows = [];
+    for (var y = 1; y <= years; y++){
+      var pr = 0, it = 0;
+      for (var mm = 0; mm < 12 && bal > 0.5 && (y - 1) * 12 + mm < l.term; mm++){ var ii = bal * r, pp = Math.min(bal, pay - ii); it += ii; pr += pp; bal -= pp; }
+      var R = revA != null ? revA * Math.pow(1 + gUse, y) : null, CF = cfA != null ? cfA * Math.pow(1 + gUse, y) : null, ex = sc.exPay * 12, ds = pr + it;
+      var dscrY = CF != null && (ex + ds) > 0 ? CF / (ex + ds) : null;
+      yrows.push('| ' + y + '-йил | ' + (R != null ? fmt(R) : '—') + ' | ' + (CF != null ? fmt(CF) : '—') + ' | ' + fmt(ex) + ' | ' + fmt(ds) + ' | ' + (dscrY != null ? x2(dscrY) : '—') + ' |');
+      prows.push('| ' + y + '-йил | ' + fmt(pr) + ' | ' + fmt(it) + ' | ' + fmt(pr + it) + ' | ' + fmt(Math.max(0, bal)) + ' |');
+    }
+    var payersTxt = sc.ts && sc.ts.payers.length ? '| Мижоз | Улуши |\n|---|---|\n' + sc.ts.payers.slice(0, 5).map(function(p){ return '| ' + p.name + ' | ' + (p.share != null ? pct(p.share, 0) : '—') + ' |'; }).join('\n') : '[асосий мижозлар ва уларнинг улуши]';
+    var risks = (c.ai.risks || []).map(function(x){ return '- ' + x; });
+    risks.push('- Тушумнинг пасайиши — мижозлар базасини кенгайтириш, захира маблағ шакллантириш');
+    risks.push('- Фоиз ставкаси ва нархларнинг ўзгариши — етказиб берувчилар билан узоқ муддатли шартномалар');
+    return '## 1. Резюме\n' + head + ' ' + purpose + ' мақсадида ' + amtS + ' миқдорида, ' + l.term + ' ой муддатга, йиллик ' + pct(l.rate, 1) + ' ставкада кредит олишни режалаштирмоқда. ' + sc.dec.title + '. ' + cash +
+      '\n\n## 2. Корхона ҳақида\n| Маълумот | Қиймат |\n|---|---|\n| Номи | ' + name + ' |\n| СТИР | ' + (co.inn || '[__]') + ' |\n| Фаолият тури | ' + (co.activity || '[__]') + ' |\n| Раҳбар | ' + dir + ' |\n| Таъсисчилар | ' + (fr.length ? fr.map(function(x){ return x.name + (x.share_pct != null ? ' (' + x.share_pct + '%)' : ''); }).join(', ') : '[__]') + ' |\n| Манзил | ' + (co.address || '[__]') + ' |' +
+      '\n\n## 3. Лойиҳа ва кредит мақсади\nКредит ' + purpose + ' учун сарфланади. Кредит ҳисобига [қандай натижа кутилмоқда: товар захираси, ускуна, янги мижозлар].\n\n| Харажат моддаси | Сумма, сўм |\n|---|---|\n| [__] | [__] |\n| [__] | [__] |\n| Жами | ' + (amt ? fmt(amt) : '[__]') + ' |' +
+      '\n\n## 4. Бозор ва мижозлар\n' + payersTxt + '\n\nРақобатчилар ва корхонанинг афзалликлари: [__].' +
+      '\n\n## 5. Молиявий ҳолат\n' + figTbl + '\n\n' + factTbl +
+      '\n\n## 6. Банк айланмаси ва кредит тарихи\n' + (sc.ts ? 'Ўртача ойлик кирим ' + fmt(sc.ts.avg) + ' сўм, чиқим ' + fmt(sc.ts.avgOut) + ' сўм.' : '[банк айланмаси]') + ' ' + (c.data.credit.loans.length ? sc.act.length + ' та фаол кредит, ойлик тўловлар ' + fmt(sc.exPay) + ' сўм' + (c.data.credit.katm_score != null ? ', КАТМ балли ' + c.data.credit.katm_score : '') + (c.data.credit.overdue_now ? ', муддати ўтган қарз бор.' : ', муддати ўтган қарз йўқ.') : 'Мавжуд кредитлар кўрсатилмаган.') +
+      '\n\n## 7. Молиявий прогноз\nФаразлар: тушум йилига ' + pct(gUse * 100, 0) + ' ўсади' + (g == null ? ' (ўтган давр маълумоти йўқ, эҳтиёткор баҳо)' : ' (ўтган даврдаги ўсиш асосида, 25% дан ошмайди)') + ', пул оқими тушумга мутаносиб, мавжуд кредит тўловлари ўзгармайди.\n\n| Йил | Тушум, сўм | Пул оқими, сўм | Мавжуд кредитлар, сўм | Янги кредит, сўм | DSCR |\n|---|---|---|---|---|---|\n' + yrows.join('\n') +
+      '\n\n## 8. Кредитни қайтариш жадвали\n| Йил | Асосий қарз | Фоиз | Жами тўлов | Қолдиқ |\n|---|---|---|---|---|\n' + prows.join('\n') +
+      '\n\n## 9. Таъминот\n' + coll + '. Банклар одатда кредит суммасининг камида 125% миқдорида гаров талаб қилади' + (sc.cov != null ? ' (ҳозир ' + pct(sc.cov, 0) + ')' : '') + '.' +
+      '\n\n## 10. Хавфлар ва уларни камайтириш чоралари\n' + risks.join('\n') +
+      '\n\n## 11. Хулоса\n' + sc.dec.text + ' Бизнес-режа ' + today() + ' ҳолатига кўра тузилди.\n\nРаҳбар ____________ ' + dir;
+  }
+  if (kind === 'kafolat') return '«' + bank + '» бошқарувига\n\n## КАФОЛАТ ХАТИ\n\n' + name + ' кредит ажратилган тақдирда қуйидаги мажбуриятларни олади:\n- Тушумнинг камида [50]% ини банкдаги ҳисоб рақами орқали ўтказиш\n- Гаров мулкини (' + coll + ') тақдим этиш ва кредит муддати давомида суғурталаш\n- Ҳар чоракда молиявий ҳисоботларни банкка тақдим этиш\n\nСана: ' + today() + '\nРаҳбар ____________ ' + dir + '\nМ.Ў.';
+  var loansTxt = c.data.credit.loans.length ? sc.act.length + ' та фаол кредит, ойлик тўловлар ' + fmt(sc.exPay) + ' сўм' + (c.data.credit.overdue_now ? ', **ҳозир муддати ўтган қарз бор**' : '') + '. Энг узун кечикиш — ' + (c.data.credit.loans[0].overdue_days_max || 0) + ' кун.' : 'Мавжуд кредитлар кўрсатилмаган. КАТМ ҳисоботи билан текшириш керак.';
+  var verdict = sc.dec.cls === 'good' ? 'Кредит **ажратиш таклиф этилади**' : sc.dec.cls === 'warn' ? 'Кредит **шартли равишда** (сумма ёки муддат ўзгартирилган ҳолда) ажратиш мумкин' : 'Ҳозирги ҳолатда кредит ажратиш **тавсия этилмайди**';
+  return '## 1. Қарз олувчи ҳақида маълумот\n' + head + (co.activity ? '. Фаолияти — ' + co.activity : '') + (co.address ? '. Манзил: ' + co.address : '') + '. Раҳбар — ' + dir + '.' + (fr.length ? ' Таъсисчилар: ' + fr.map(function(x){ return x.name + (x.share_pct != null ? ' (' + x.share_pct + '%)' : ''); }).join(', ') + '.' : '') +
+    '\n\n## 2. Кредит сўрови\n| Шарт | Қиймат |\n|---|---|\n| Сумма | ' + amtS + ' |\n| Муддат | ' + l.term + ' ой |\n| Фоиз | йиллик ' + pct(l.rate, 1) + ' |\n| Мақсад | ' + purpose + ' |\n| Ойлик тўлов | ' + (pay ? fmt(pay) + ' сўм' : '—') + ' |' +
+    '\n\n## 3. Молиявий ҳолат таҳлили\n' + figTbl + '\n\n' + factTbl +
+    '\n\n## 4. Банк айланмалари\n' + (sc.ts ? 'Ўртача ойлик кирим ' + fmt(sc.ts.avg) + ' сўм, чиқим ' + fmt(sc.ts.avgOut) + ' сўм.' + (sc.ts.top != null ? ' Энг йирик тўловчи улуши ' + pct(sc.ts.top, 0) + '.' : '') + (sc.ts.cashShare != null ? ' Нақд ечиш улуши ' + pct(sc.ts.cashShare, 0) + '.' : '') : '[банк айланмалари маълумоти]') +
+    '\n\n## 5. Кредит тарихи\n' + loansTxt +
+    '\n\n## 6. Тўлов қобилияти\n' + cash + ' Шу шартларда олиш мумкин бўлган энг катта сумма — ' + fmt(sc.maxLoan || 0) + ' сўм.' +
+    '\n\n## 7. Таъминот\n' + coll + '. Талаб — кредит суммасининг камида 125%' + (sc.cov != null ? ' (ҳозир ' + pct(sc.cov, 0) + ')' : '') + '.' +
+    '\n\n## 8. Хавфлар ва чоралар\n' + ((c.ai.risks || []).length ? c.ai.risks.map(function(r){ return '- ' + r; }).join('\n') : '- Жиддий хавф аниқланмади') +
+    '\n\n## 9. Хулоса ва таклиф\n' + sc.dec.title + '. ' + sc.dec.text + '\n\n' + verdict + '.' +
+    '\n\nКредит менежери: ' + (l.manager || '[Ф.И.Ш.]') + ' · Сана: ' + today() + ' · Имзо: ____________';
+}
+var SAMPLE_DOCS = {
+  ariza:'«[Банк номи]» АТБ\n[филиал] бошқарувчисига\n«Намуна Савдо» МЧЖ директори А. Каримовдан\n\n## АРИЗА\n\n«Намуна Савдо» МЧЖ (2020 йилдан қурилиш материаллари улгуржи савдоси билан шуғулланади) айланма маблағларни тўлдириш мақсадида **300 000 000 сўм** миқдорида, **36 ой** муддатга, йиллик **26%** ставкада кредит ажратишингизни сўрайди.\n\n**Қоплаш манбаи:** асосий фаолиятдан тушум. 2026 йил 9 ойида соф тушум 3,6 млрд сўмни ташкил этди (ўтган йилга нисбатан +18%), ўртача ойлик банк айланмаси 411 млн сўм.\n\n**Таъминот:** [гаров мулки тури ва қиймати], таъсисчиларнинг шахсий кафиллиги.\n\n**Илова қилинадиган ҳужжатлар:**\n- 2026 йил 9 ойлик баланс (1-шакл) ва молиявий натижалар тўғрисидаги ҳисобот (2-шакл)\n- Охирги 9 ойлик банк айланмалари\n- Таъсисчилар умумий йиғилиши баённомаси\n- Устав ва давлат рўйхатидан ўтганлик гувоҳномаси\n\nСана: [__.__.2026]\nДиректор ____________ А. Каримов\nМ.Ў.',
+  bayon:'## «Намуна Савдо» МЧЖ таъсисчилари умумий йиғилишининг БАЁННОМАСИ № [__]\n\nТошкент ш. · [__.__.2026]\n\n**Иштирок этдилар:**\n| Таъсисчи | Улуши |\n|---|---|\n| А. Каримов | 60% |\n| Б. Алиев | 40% |\n\nКворум: 100%. Йиғилиш раиси — А. Каримов, котиби — Б. Алиев.\n\n**Кун тартиби:**\n- «[Банк номи]» АТБдан кредит олиш тўғрисида\n- Кредит бўйича таъминот бериш тўғрисида\n- Директорга ваколат бериш тўғрисида\n\n**ҚАРОР ҚИЛИНДИ:**\n- «[Банк номи]» АТБдан 300 000 000 сўм миқдорида, 36 ой муддатга, йиллик 26% ставкада айланма маблағларни тўлдириш учун кредит олинсин.\n- Кредит таъминоти сифатида [гаров мулки] гаровга берилсин.\n- Директор А. Каримовга кредит ва гаров шартномаларини имзолаш ваколати берилсин.\n\nОвоз бериш: «рози» — 100%, «қарши» — йўқ.\n\nРаис ____________ А. Каримов\nКотиб ____________ Б. Алиев',
+  asos:'## Кредит мақсади ва қоплаш манбалари асосномаси\n\n**1. Корхона ҳақида.** «Намуна Савдо» МЧЖ 2020 йилдан қурилиш материаллари улгуржи савдоси билан шуғулланади.\n\n**2. Кредит мақсади.** Айланма маблағларни тўлдириш: мавсумий товар захирасини ошириш — [смета].\n\n**3. Молиявий ҳолат.**\n| Кўрсаткич | Қиймат |\n|---|---|\n| Тушум (9 ой) | 3,6 млрд сўм |\n| Соф фойда | 234 млн сўм |\n| Жорий ликвидлик | 1,71 |\n\n**4. Қоплаш манбалари.** Ойлик бўш пул оқими тахминан 43 млн сўм. Мавжуд кредит тўловлари 18 млн, янги кредит тўлови 12,1 млн сўм. DSCR — 1,43.\n\n**5. Хавфлар ва чоралар.**\n- Битта мижозга боғлиқлик (24%) — янги мижозлар жалб қилинади\n- Дебиторлик қарзлари — тўлов муддатлари 30–60 кунга қисқартирилади',
+  kafolat:'«[Банк номи]» АТБ бошқарувига\n\n## КАФОЛАТ ХАТИ\n\n«Намуна Савдо» МЧЖ кредит ажратилган тақдирда қуйидаги мажбуриятларни олади:\n- Тушумнинг камида [50]% ини банкдаги ҳисоб рақами орқали ўтказиш\n- Гаров мулкини тақдим этиш ва кредит муддати давомида суғурталаш\n- Ҳар чоракда молиявий ҳисоботларни банкка тақдим этиш\n\nДиректор ____________ А. Каримов\nМ.Ў.',
+  memo:'## 1. Қарз олувчи ҳақида маълумот\n«Намуна Савдо» МЧЖ, 2020 йилда рўйхатдан ўтган. Фаолияти — қурилиш материаллари улгуржи савдоси. Таъсисчилар: А. Каримов (60%), Б. Алиев (40%). Раҳбар — А. Каримов.\n\n## 2. Кредит сўрови\n| Шарт | Қиймат |\n|---|---|\n| Сумма | 300 000 000 сўм |\n| Муддат | 36 ой |\n| Фоиз | йиллик 26% |\n| Мақсад | айланма маблағларни тўлдириш |\n\n## 3. Молиявий ҳолат таҳлили\n| Кўрсаткич | Қиймат |\n|---|---|\n| Тушум (9 ой) | 3,6 млрд сўм (+18%) |\n| Соф фойда | 234 млн сўм |\n| Мажбуриятлар ÷ капитал | 1,21 |\n| Жорий ликвидлик | 1,71 |\n\n## 4. Банк айланмалари\nЎртача ойлик кирим 411 млн сўм, барқарор ўсиш. Энг йирик тўловчи улуши 24%.\n\n## 5. Кредит тарихи\nКАТМ балли 312 (B1). 2 та фаол кредит, жами қолдиқ 290 млн сўм. Жиддий кечикиш йўқ.\n\n## 6. Тўлов қобилияти\nОйлик бўш пул оқими 43 млн сўм, жами тўловлар 30,1 млн сўм. DSCR — 1,43 (талаб 1,25).\n\n## 7. Таъминот\n[Гаров тури ва қиймати]. Талаб — кредит суммасининг камида 125%.\n\n## 8. Хавфлар ва чоралар\n- Битта мижозга боғлиқлик — тушумни банк орқали ўтказиш шарти\n- Қарз юки капиталдан юқори — қўшимча кафиллик\n\n## 9. Хулоса ва таклиф\nКредит **ажратиш таклиф этилади**: 300 млн сўм, 36 ой, 26%, камида 375 млн сўмлик гаров ва таъсисчилар кафиллиги билан.\n\nКредит менежери: [Ф.И.Ш.] · Сана: [__.__.2026]'
+};
+async function generate(kindKey, isMemo){
+  var c = results[active],outId = isMemo ? 'memoOut' : 'docOut', btnId = isMemo ? 'memoBtn' : 'docBtn', dlId = isMemo ? 'memoDl' : 'docDl', errId = isMemo ? 'memoErr' : 'docErr';
+  if (isSample || c.local){
+    var st = isSample && SAMPLE_DOCS[isMemo ? 'memo' : kindKey] ? SAMPLE_DOCS[isMemo ? 'memo' : kindKey] : tplDoc(isMemo ? 'memo' : kindKey, c), o = $(isMemo ? 'memoOut' : 'docOut');
+    if (isMemo) c.memo = st; else c.docs[kindKey] = st;
+    o.hidden = false; o.innerHTML = md(st); applyScript(o);
+    $(isMemo ? 'memoBtn' : 'docBtn').textContent = toScript('Қайта тайёрлаш'); $(isMemo ? 'memoDl' : 'docDl').disabled = false;
+    return;
+  } 
+  var out = $(outId), btn = $(btnId), err = $(errId);
+  err.hidden = true;
+  if (!AI){ err.textContent = toScript('AI хизматига уланиб бўлмади.'); err.hidden = false; return; }
+  btn.disabled = true; out.hidden = false; out.textContent = toScript('AI ёзмоқда…');
+  var l = c.loan;
+  var prompt = (isMemo ? MEMO_PROMPT : DOC_PROMPTS[kindKey] + (kindKey === 'reja' ? tplDoc('reja', c) : '')) + '\n\nУмумий қоидалар: ўзбек тилида, КИРИЛЛ ёзувида, расмий услубда. Фақат берилган маълумотлардан фойдалан, рақам ёки факт ўйлаб топма. Топилмаган маълумот ўрнига [квадрат қавс ичида изоҳ] қолдир. Сарлавҳалар учун ## , рўйхатлар учун - , жадваллар учун | белгиларидан фойдалан. Фақат ҳужжат матнини ёз.' +
+    (isMemo ? '\nБанк: ' + (l.bank || '[банк номи]') + '. Кредит менежери: ' + (l.manager || '[Ф.И.Ш.]') + '.' : '\nБанк: ' + (l.bank || '[банк номи]') + '.') +
+    '\n\nМАЪЛУМОТЛАР:\n' + factsFor(c);
+  try {
+    var r = await AI.text(prompt, { cache:false, modelTier:'default', doc:true, onText:function(u){ out.innerHTML = md(u.text); applyScript(out); } });
+    if (isMemo) c.memo = r.text; else c.docs[kindKey] = r.text;
+    out.innerHTML = md(r.text); applyScript(out);
+    btn.textContent = toScript('Қайта тайёрлаш'); $(dlId).disabled = false;
+  } catch(e){
+    if (e && e.text){ out.innerHTML = md(e.text); applyScript(out); } else out.hidden = true;
+    if (!(e && e.code === 'cancelled')){ err.textContent = toScript(e && e.code === 'need_code' ? 'Ҳужжат тайёрлаш пуллик тарифда ишлайди. «Тариф» бўлимида код киритинг.' : e && e.code === 'invalid_session' ? 'Сессия муддати тугади: ҳужжатлар таҳлилдан кейин 3 соат ичида тайёрланади. Таҳлилни қайта ўтказинг.' : (ERR[e && e.code] || 'Тайёрлаб бўлмади. Қайта уриниб кўринг.')); err.hidden = false; }
+  }
+  btn.disabled = false;
+}
+async function saveWord(filename, bodyHtml, errEl){
+  var dl = null;
+  try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch(e){ dl = null; }
+  var blob0 = function(d){ return new Blob([d], { type:'application/msword' }); };
+  var doc = '﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4}h1{font-size:15pt;text-align:center}h2,h3{font-size:13pt;margin-top:12pt}table{border-collapse:collapse}td,th{border:1px solid #777;padding:4pt 6pt;font-size:10.5pt;vertical-align:top}</style></head><body>' + bodyHtml + '</body></html>';
+  if (!dl){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob0(doc)); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 3000); return; }
+  try { await dl.save({ filename:filename, data:blob0(doc) }); }
+  catch(e){ if (e && e.code !== 'cancelled' && e.code !== 'declined'){ errEl.textContent = toScript('Файлни сақлаб бўлмади.'); errEl.hidden = false; } }
+}
+function latinIfNeeded(html){ if (!latin) return html; var d = document.createElement('div'); d.innerHTML = html; var w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT, null), n; while ((n = w.nextNode())) n.nodeValue = toLat(n.nodeValue); return d.innerHTML; }
+function bindResult(c){
+  if ($('docBtn')){
+    $('result').querySelectorAll('[data-doc]').forEach(function(b){ b.addEventListener('click', function(){ curDoc = b.dataset.doc; renderResult(); }); });
+    $('docBtn').addEventListener('click', function(){ generate(curDoc, false); });
+    $('docDl').addEventListener('click', function(){ saveWord(DOCS[curDoc].t.replace(/[^\wА-Яа-яЎўҚқҒғҲҳ]+/g, '-').slice(0, 40) + '.doc', latinIfNeeded('<h1>' + esc(DOCS[curDoc].t) + '</h1>' + md(c.docs[curDoc])), $('docErr')); });
+  }
+  if ($('memoBtn')){
+    $('memoBtn').addEventListener('click', function(){ generate(null, true); });
+    $('memoDl').addEventListener('click', function(){ saveWord('kredit-xulosasi.doc', latinIfNeeded('<h1>КРЕДИТ ХУЛОСАСИ</h1>' + md(c.memo)), $('memoErr')); });
+  }
+  $('dlBtn').addEventListener('click', function(){ saveWord('kredit-tahlili.doc', latinIfNeeded(reportHtml(c)), $('dlErr')); });
+}
+function reportHtml(c){
+  var ai = c.ai || {}, sc = c.sc, d = c.data, co = d.company || {};
+  var ul = function(a){ return '<ul>' + (a || []).filter(Boolean).map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'; };
+  var tbl = function(head, rows){ return '<table><tr>' + head.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' + rows.map(function(r){ return '<tr>' + r.map(function(v){ return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };
+  var h = '<h1>Кредит тайёргарлиги таҳлили</h1><p><b>' + esc(co.name || c.title) + '</b>' + (co.inn ? ' (СТИР ' + esc(co.inn) + ')' : '') + '<br>' + esc(d.period || '') + '</p>' +
+    '<p><b>Балл: ' + (sc.total == null ? '—' : sc.total + ' / 100 — ' + esc(sc.grade[0] + ', ' + sc.grade[1])) + '</b></p>' +
+    '<h2>Кредит қарори</h2><p><b>' + esc(sc.dec.title) + '.</b> ' + esc(sc.dec.text) + '</p>' + (ai.verdict_text ? '<p>' + esc(ai.verdict_text) + '</p>' : '') +
+    (sc.capacity > 0 ? tbl(['Муддат','Энг катта сумма, сўм','Ойлик тўлов, сўм'], sc.terms.map(function(t){ return [t.term + ' ой', fmt(t.max), fmt(t.pay)]; })) : '') +
+    ((ai.conditions || []).length ? '<p><b>Шартлар:</b></p>' + ul(ai.conditions) : '') +
+    '<h2>Хулоса</h2><p>' + esc(ai.summary || '') + '</p>' +
+    '<h2>Балл таркиби</h2>' + tbl(['Омил','Балл','Изоҳ'], sc.factors.map(function(f){ return [f.name, f.pts + ' / ' + f.max, f.val + '. ' + f.note]; }));
+  if (d.credit.loans.length) h += '<h2>Кредит тарихи (расмий КАТМ ҳисоботи эмас)</h2>' + tbl(['Кредитор','Сумма','Қолдиқ','Фоиз','Тўлов/ой','Тугаш','Кечикиш, кун','Ҳолат'], d.credit.loans.map(function(l){ return [l.lender || '', num(l.amount) != null ? fmt(num(l.amount)) : '—', num(l.outstanding) != null ? fmt(num(l.outstanding)) : '—', num(l.rate) != null ? l.rate + '%' : '—', num(l.monthly_payment) != null ? fmt(num(l.monthly_payment)) : '—', l.end || '', String(num(l.overdue_days_max) || 0), (num(l.overdue_amount) || 0) > 0 ? 'муддати ўтган' : isActive(l) ? 'фаол' : 'ёпилган']; }));
+  if (sc.ts) h += '<h2>Банк айланмалари</h2><p>Ўртача ойлик кирим: ' + fmt(sc.ts.avg) + ' сўм, чиқим: ' + fmt(sc.ts.avgOut) + ' сўм.</p>' + tbl(['Ой','Кирим','Чиқим'], sc.ts.months.map(function(m){ return [m.m, fmt(m.i), fmt(m.o)]; })) + (sc.ts.flags.length ? '<p><b>Хавф белгилари:</b> ' + esc(sc.ts.flags.join('; ')) + '</p>' : '');
+  h += '<h2>Кучли томонлар</h2>' + ul(ai.strengths) + '<h2>Хавфлар</h2>' + ul(ai.risks) + ((ai.inconsistencies || []).length ? '<h2>Номувофиқликлар</h2>' + ul(ai.inconsistencies) : '') +
+    '<h2>Тавсиялар</h2>' + ul(ai.recommendations) + '<h2>Етишмаётган ҳужжатлар</h2>' + ul(ai.missing_documents) + '<h2>Саволлар</h2>' + ul(ai.bank_questions);
+  if (FIG.some(function(f){ return num(d.figures[f[0]]) != null; })) h += '<h2>Рақамлар</h2>' + tbl(['Кўрсаткич','Сўм','Манба'], FIG.map(function(f){ var v = num(d.figures[f[0]]); return [f[1], v == null ? '—' : fmt(v), d.sources[f[0]] || '']; }));
+  return h + '<p style="color:#666;font-size:9pt">Балл ва қарор тахминий, банкнинг якуний қарори эмас. Банкчи Скоринг · @bankchimaslahati</p>';
+}
+
+/* ---------- намуна ---------- */
+function sampleResult(){
+  var data = {
+    company:{ name:'«Намуна Савдо» МЧЖ', inn:'—', address:'Тошкент ш.', director:'А. Каримов', founders:[{ name:'А. Каримов', share_pct:60 }, { name:'Б. Алиев', share_pct:40 }], charter_capital:100000000, registered:'2020', activity:'Қурилиш материаллари улгуржи савдоси' },
+    period:'2026 йил, 9 ой', period_months:9, docTypes:{ financial:2, statement:3, katm:1, charter:1 },
+    figures:{ revenue:3600000000, revenue_prev:3050000000, ebitda:390000000, net_profit:234000000, total_assets:2100000000, total_liabilities:1150000000, equity:950000000, current_assets:1400000000, current_liabilities:820000000, receivables:520000000, bank_loans_balance:290000000, existing_monthly_payments:18000000 },
+    sources:{ revenue:'F2.xlsx: 010-сатр', revenue_prev:'F2.xlsx: ўтган давр устуни', ebitda:'F2.xlsx: асосий фаолият фойдаси + амортизация', net_profit:'F2.xlsx: 270-сатр', total_assets:'F1.xlsx: 400-сатр', total_liabilities:'F1.xlsx: 770-сатр', equity:'F1.xlsx: 480-сатр', current_assets:'F1.xlsx: 390-сатр', current_liabilities:'F1.xlsx: жорий мажбуриятлар', receivables:'F1.xlsx: дебиторлар', bank_loans_balance:'F1.xlsx: банк кредитлари', existing_monthly_payments:'КАТМ ҳисоботи' },
+    turnover:{ months:[
+      { m:'2026-01', i:372000000, o:335000000 }, { m:'2026-02', i:381000000, o:348000000 }, { m:'2026-03', i:405000000, o:370000000 }, { m:'2026-04', i:398000000, o:381000000 },
+      { m:'2026-05', i:417000000, o:379000000 }, { m:'2026-06', i:426000000, o:390000000 }, { m:'2026-07', i:408000000, o:382000000 }, { m:'2026-08', i:439000000, o:398000000 }, { m:'2026-09', i:452000000, o:411000000 } ],
+      payers:[{ name:'«Шаҳар Қурилиш» МЧЖ', amount:885000000 }, { name:'«Янги Уй» МЧЖ', amount:553000000 }, { name:'Терминал орқали тушумлар', amount:405000000 }],
+      cash:221000000, loanRep:162000000, tax:310000000, taxMonths:9, flags:['Кириманинг 24% битта мижоздан'], accounts:['2020 8000 ...'], files:['aylanma.xlsx'] },
+    credit:{ source:'КАТМ ҳисоботи', katm_score:312, katm_class:'B1', inquiries_6m:2, overdue_now:false, overdue_past:false, loans:[
+      { lender:'А банк', type:'Айланма маблағ кредити', amount:300000000, outstanding:190000000, rate:24, monthly_payment:12000000, start:'2025-08', end:'2027-08', status:'active', overdue_days_max:0, overdue_amount:0 },
+      { lender:'Б лизинг компанияси', type:'Юк машинаси лизинги', amount:180000000, outstanding:100000000, rate:26, monthly_payment:6000000, start:'2024-11', end:'2027-11', status:'active', overdue_days_max:0, overdue_amount:0 },
+      { lender:'А банк', type:'Овердрафт', amount:80000000, outstanding:0, rate:25, monthly_payment:null, start:'2024-03', end:'2025-03', status:'closed', overdue_days_max:4, overdue_amount:0 } ] },
+    unitNotes:[], notes:[], coverage:{ files:7, units:11, ok:11, failed:[] }
+  };
+  var ai = {
+    summary:'Корхона 6 йилдан бери қурилиш материаллари савдоси билан шуғулланади. Тушум ўтган йилга нисбатан 18% ўсган, банк айланмаси ҳам ой сайин кўпаймоқда ва ҳисобот рақамларига мос. Мавжуд 2 та кредит ўз вақтида тўланмоқда, КАТМ балли яхши. Заиф томонлари: қарз юки ўз капиталидан юқорироқ ва кириманинг чорак қисми битта мижоздан.',
+    verdict_text:'Корхона 300 млн сўмлик кредитни 36 ой муддатга кўтара олади: ойлик тўлов бўш пул оқимининг тахминан учдан бирини ташкил қилади. Банк кредит суммасининг камида 125% қийматидаги гаров ва тушумнинг бир қисмини ўз ҳисоб рақами орқали ўтказишни сўраши мумкин.',
+    conditions:['Камида 375 млн сўмлик гаров (кўчмас мулк ёки транспорт)','Тушумнинг камида 50% ини кредит берувчи банк орқали ўтказиш','Таъсисчиларнинг шахсий кафиллиги','Ҳар чоракда молиявий ҳисобот тақдим этиш'],
+    docs_score:{ points:12, comment:'6 йиллик фаолият, баланс, молиявий натижалар ва банк айланмаси ўзаро мос. Аудит хулосаси юкланмаган.' },
+    strengths:['Тушум 18% ўсган, айланма барқарор','КАТМ балли 312 (B1), жиддий кечикиш йўқ','Ликвидлик яхши: жорий активлар жорий қарзлардан 1,7 баробар кўп'],
+    risks:['Мажбуриятлар ўз капиталидан 1,2 баробар кўп','Кириманинг 24% битта мижоздан','Гаров ҳали аниқланмаган'],
+    recommendations:['Гаров мулки ва баҳолаш ҳисоботини тайёрланг','Мижозлар базасини кенгайтириб, битта мижозга боғлиқликни камайтиринг','Дебиторлик қарзларини 30–60 кунга қисқартиринг'],
+    missing_documents:['Аудиторлик хулосаси','Гаров мулки ҳужжатлари ва баҳолаш ҳисоботи','Дебитор ва кредиторлар рўйхати'],
+    bank_questions:['Кредит қандай мақсадга сарфланади ва у қанча қўшимча тушум келтиради?','«Шаҳар Қурилиш» МЧЖ билан шартнома қачонгача амал қилади?','Дебиторлик қарзларининг қанчаси 90 кундан ошган?'],
+    inconsistencies:[]
+  };
+  var loan = { amount:300000000, term:36, rate:26, purpose:'Айланма маблағларни тўлдириш', bank:'', coll:'', collValue:0, manager:'' };
+  return { title:'Намуна', data:data, ai:ai, sc:analyzeAll(data, ai, loan), loan:loan, docs:{}, memo:'' };
+}
+results = [sampleResult()];
+
+/* ---------- кирилл ⇄ лотин ---------- */
+var MAP = {'а':'a','б':'b','в':'v','г':'g','ғ':'gʻ','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','о':'o','ў':'oʻ','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ҳ':'h','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'ʼ','ы':'i','ь':'','э':'e','ю':'yu','я':'ya'};
+var VOW = 'аеёиоуўэюяaeiou';
+function toLat(s){
+  var out = '';
+  for (var i = 0; i < s.length; i++){
+    var ch = s[i], lo = ch.toLowerCase(), m = MAP[lo];
+    if (m === undefined){ out += ch; continue; }
+    if (lo === 'е'){ var prev = (s[i-1] || ' ').toLowerCase(); if (!/[а-яёўқғҳ]/.test(prev) || VOW.indexOf(prev) >= 0 || prev === 'ъ' || prev === 'ь') m = 'ye'; }
+    if (ch !== lo){ var nx = s[i+1] || ''; m = (nx && nx !== nx.toLowerCase()) ? m.toUpperCase() : m.charAt(0).toUpperCase() + m.slice(1); }
+    out += m;
+  }
+  return out;
+}
+var latin = store.get('latin', false), orig = new WeakMap();
+function toScript(s){ return latin ? toLat(s) : s; }
+function applyScript(root){
+  if (!root) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+  while ((n = w.nextNode())){
+    if (n.parentNode && n.parentNode.closest && n.parentNode.closest('[data-keep]')) continue;
+    if (!orig.has(n)) orig.set(n, n.nodeValue);
+    n.nodeValue = latin ? toLat(orig.get(n)) : orig.get(n);
+  }
+  root.querySelectorAll && root.querySelectorAll('[placeholder],[aria-label]').forEach(function(el){
+    ['placeholder','aria-label'].forEach(function(a){ if (!el.hasAttribute(a)) return; var k = 'data-o-' + a; if (!el.hasAttribute(k)) el.setAttribute(k, el.getAttribute(a)); el.setAttribute(a, latin ? toLat(el.getAttribute(k)) : el.getAttribute(k)); });
+  });
+}
+function setScript(){
+  document.documentElement.lang = latin ? 'uz-Latn' : 'uz-Cyrl';
+  applyScript(document.querySelector('.app'));
+  $('scriptBtn').textContent = latin ? 'Кирилл' : 'Lotin';
+}
+$('scriptBtn').addEventListener('click', function(){ latin = !latin; setTimeout(function(){ setInput(inputMode); }, 0); store.set('latin', latin); renderAll(); renderFiles(); setScript(); setRole(role); if (STANDALONE) setPlan(planState); });
+
+$('consentChk').checked = store.get('consent', false) === true;
+if (store.get('mask', null) != null) $('maskChk').checked = store.get('mask', false) === true;
+$('consentChk').addEventListener('change', function(){ store.set('consent', this.checked); if (this.checked) showErr(''); });
+$('maskChk').addEventListener('change', function(){ store.set('mask', this.checked); });
+setRole(role);
+renderAll();
+renderFiles();
+setScript();
+})();
+</script>
+
+</body>
+</html>
