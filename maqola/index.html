@@ -51,7 +51,7 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
   var sec = isNews ? '/yangiliklar/' : '/maqolalar/', SEP = '<span aria-hidden="true">›</span>';
   document.getElementById('crumbs').innerHTML = '<a href="/">' + BM.esc(xt('home')) + '</a>' + SEP + '<a href="' + sec + '">' + BM.esc(xt(isNews ? 'news' : 'arts')) + '</a>' +
     (a.rubric ? SEP + '<a href="' + sec + '?r=' + encodeURIComponent(a.rubric) + '">' + BM.esc(BM.rub(a.rubric)) + '</a>' : '');
-  var sum = BM.summary(a), eu = encodeURIComponent(url), et = encodeURIComponent(title);
+  var sum = BM.summary(a), shareUrl = 'https://bmaslahatchi.uz/m/' + a.id + '/', eu = encodeURIComponent(shareUrl), et = encodeURIComponent(title);
   var by = isNews ? '' : '<span><b>' + BM.esc(BM.t('author')) + ':</b> ' + BM.esc(a.author || BM.t('bv')) + '</span>';
   var src = (a.source || a.source_url || a.translated) ? '<p class="src">' + (a.translated ? '<span class="npill">' + BM.esc(BM.t('translated')) + '</span> ' : '') +
     (a.source || a.source_url ? '<b>' + BM.esc(BM.t('source')) + ':</b> ' + (a.source_url ? '<a href="' + BM.esc(a.source_url) + '" target="_blank" rel="noopener">' + BM.esc(a.source || a.source_url) + '</a>' : BM.esc(a.source)) : '') + '</p>' : '';
@@ -83,7 +83,7 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
     '<button type="button" id="cpy">' + BM.esc(xt('copy')) + '</button></div>' +
     '<div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">' + BM.esc(BM.t('channel')) + '</a></div>';
   var cp = document.getElementById('cpy'); cp.onclick = function(){ var done = function(){ cp.textContent = xt('copied'); setTimeout(function(){ cp.textContent = xt('copy'); }, 2000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){}); else { var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch(e){} t.remove(); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(done, function(){}); else { var t = document.createElement('textarea'); t.value = shareUrl; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch(e){} t.remove(); } };
   document.getElementById('relWrap').hidden = !a.related.length;
   document.getElementById('rel').innerHTML = a.related.map(isNews ? BM.row : BM.card).join(''); document.getElementById('rel').className = isNews ? 'nlist' : 'ngrid'; document.getElementById('relT').textContent = BM.t(isNews ? 'relNews' : 'related'); }
 function load(){ var m = document.getElementById('msg');
