@@ -177,6 +177,17 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
   .bnav a.on{ color:var(--green); }
 }
 @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } .tool, .dir{ transition:none; } .tool:hover, .dir:hover{ transform:none; } }
+.conv{ border-top:1px solid #EEF2F7; padding-top:12px; display:grid; gap:8px; }
+.conv b{ font-size:14px; color:#2E4462; }
+.cvrow{ display:grid; grid-template-columns:1fr 92px; border:1.5px solid #D5DDE8; border-radius:11px; overflow:hidden; background:#fff; }
+.cvrow input, .cvrow select{ border:0; min-height:42px; padding:0 10px; font:700 15px var(--font); color:#0F2346; background:#fff; min-width:0; }
+.cvrow input{ font-variant-numeric:tabular-nums; }
+.cvrow select{ border-left:1.5px solid #D5DDE8; cursor:pointer; }
+.cvsw{ justify-self:center; width:38px; height:32px; border:0; border-radius:10px; background:var(--gold); color:#0F2346; font:800 16px var(--font); cursor:pointer; }
+.infl{ background:#FFF8E1; border:1px solid #F6DF9A; border-radius:12px; padding:9px 12px; font-size:13px; color:#2E4462; display:grid; gap:2px; }
+.infl b{ font-size:15px; color:#0F2346; }
+.infl a{ color:#1A56C4; font-weight:600; text-decoration:none; }
+.rk .real{ display:block; font-size:11.5px; font-weight:600; color:#55657C; text-align:right; }
 </style>
 </head>
 <body>
@@ -425,13 +436,36 @@ function setLang(l){
   if (typeof renderMarket === 'function') renderMarket();
 }
 var MK = {
-  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ҳар бир тур бўйича энг арзон 3 та банк', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', bot:'Ботда солиштириш →', all:'Барча таклифлар →', pick:'Кредит тури' },
-  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'3 самых дешёвых банка по каждому виду', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →', all:'Все предложения →', pick:'Вид кредита' },
-  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'3 cheapest banks for each loan type', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →', all:'All offers →', pick:'Loan type' }
+  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ҳар бир тур бўйича энг арзон 3 та банк', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', bot:'Ботда солиштириш →', all:'Барча таклифлар →', pick:'Кредит тури', conv:'Конвертер', infl:'Йиллик инфляция', real:'ҳақиқий ≈{r}', realNote:'Ҳақиқий даромад = омонат ставкаси инфляциядан қанча юқори', src:'Манба: Narx tahlili →' },
+  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'3 самых дешёвых банка по каждому виду', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →', all:'Все предложения →', pick:'Вид кредита', conv:'Конвертер', infl:'Годовая инфляция', real:'реально ≈{r}', realNote:'Реальный доход — насколько ставка вклада выше инфляции', src:'Источник: Narx tahlili →' },
+  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'3 cheapest banks for each loan type', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →', all:'All offers →', pick:'Loan type', conv:'Converter', infl:'Annual inflation', real:'real ≈{r}', realNote:'Real return — how far the deposit rate beats inflation', src:'Source: Narx tahlili →' }
 };
-var market = null, crKind = 'jismoniy', crProd = {};
+// === ИНФЛЯЦИЯ: ойига бир марта шу 2 қаторни янгиланг ===
+var INFL = { rate: 6.5, month: { cyr:'2026 йил октябрь', ru:'октябрь 2026', en:'October 2026' } };
+// =======================================================
+var market = null, crKind = 'jismoniy', crProd = {}, cv = { a:'1', f:'USD', t:'UZS' };
 function mt(k){ var l = get('bm_lang') || 'cyr', v = (MK[l === 'lat' ? 'cyr' : l] || MK.cyr)[k]; return l === 'lat' ? toLat(v) : v; }
 function fmt(n, d){ return Number(n).toLocaleString('ru-RU', { minimumFractionDigits:d, maximumFractionDigits:d }).replace(',', '.'); }
+function realTag(rate){ if (!INFL.rate || typeof rate !== 'number') return ''; var v = ((1 + rate / 100) / (1 + INFL.rate / 100) - 1) * 100; return '<span class="real">' + BM.esc(mt('real').replace('{r}', fmt(v, 1) + '%')) + '</span>'; }
+function inflBox(){ if (!INFL.rate) return ''; var l = get('bm_lang') || 'cyr', m = INFL.month[l === 'lat' ? 'cyr' : l] || INFL.month.cyr; if (l === 'lat') m = toLat(m); var e = BM.esc;
+  return '<div class="infl"><span>' + e(mt('infl')) + ' (' + e(m) + '): <b>' + fmt(INFL.rate, 1) + '%</b></span><span>' + e(mt('realNote')) + '</span><a href="https://www.narxtahlil.uz/" target="_blank" rel="noopener">' + e(mt('src')) + '</a></div>'; }
+function cvRates(){ var m = { UZS:1 }; (market && market.rates ? market.rates.items : []).forEach(function(r){ m[r.code] = r.rate / (r.nominal || 1); }); return m; }
+function cvCalc(){ var m = cvRates(), a = parseFloat(String(cv.a).replace(/\s/g, '').replace(',', '.')); if (isNaN(a) || !m[cv.f] || !m[cv.t]) return ''; var v = a * m[cv.f] / m[cv.t]; return fmt(v, v >= 1000 || cv.t === 'UZS' ? 0 : v >= 1 ? 2 : 4); }
+function convHtml(){
+  var codes = Object.keys(cvRates()), e = BM.esc;
+  function opts(sel){ return codes.map(function(c){ return '<option' + (c === sel ? ' selected' : '') + '>' + e(c) + '</option>'; }).join(''); }
+  return '<div class="conv"><b>' + e(mt('conv')) + '</b>' +
+    '<div class="cvrow"><input id="cvA" inputmode="decimal" value="' + e(cv.a) + '" aria-label="amount"><select id="cvF">' + opts(cv.f) + '</select></div>' +
+    '<button type="button" class="cvsw" id="cvSw" aria-label="swap">⇅</button>' +
+    '<div class="cvrow"><input id="cvB" readonly value="' + e(cvCalc()) + '" aria-label="result"><select id="cvT">' + opts(cv.t) + '</select></div></div>';
+}
+function cvBind(){
+  var A = document.getElementById('cvA'); if (!A) return;
+  var F = document.getElementById('cvF'), T = document.getElementById('cvT'), B = document.getElementById('cvB');
+  function upd(){ cv.a = A.value; cv.f = F.value; cv.t = T.value; B.value = cvCalc(); }
+  A.oninput = upd; F.onchange = upd; T.onchange = upd;
+  document.getElementById('cvSw').onclick = function(){ var x = F.value; F.value = T.value; T.value = x; upd(); };
+}
 function renderMarket(){
   if (!market || !window.BM) return;
   var e = BM.esc, html = '', BOT = '<span class="mlinks"><a class="mbot" href="/stavkalar/">' + e(mt('all')) + '</a><a class="mbot" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">' + e(mt('bot')) + '</a></span>';
@@ -441,12 +475,12 @@ function renderMarket(){
       market.rates.items.map(function(r){
         var cls = r.diff > 0 ? 'up' : r.diff < 0 ? 'dn' : '', arr = r.diff > 0 ? '▲' : r.diff < 0 ? '▼' : '';
         return '<li><span class="cc">' + (r.nominal > 1 ? r.nominal + ' ' : '') + e(r.code) + '</span><b>' + fmt(r.rate, 2) + '</b><span class="df ' + cls + '">' + (r.diff ? arr + ' ' + fmt(Math.abs(r.diff), 2) : '—') + '</span></li>';
-      }).join('') + '</ul>' + when(market.rates.date) + '</div>';
+      }).join('') + '</ul>' + convHtml() + when(market.rates.date) + '</div>';
   }
   if (market.deposits){
     html += '<div class="mcard"><div class="mh"><b>' + e(mt('dep')) + '</b><span>' + e(mt('depSrc')) + '</span></div><ol class="rk">' +
-      market.deposits.items.map(function(r){ return '<li><span class="bn">' + e(r.bank) + '<small>' + e(r.name) + (r.term && r.term !== '—' ? ' · ' + e(r.term) : '') + '</small></span><b class="g">' + e(r.rate_text || fmt(r.rate, r.rate % 1 ? 1 : 0) + '%') + '</b></li>'; }).join('') +
-      '</ol>' + when(market.deposits.date) + BOT + '</div>';
+      market.deposits.items.map(function(r){ return '<li><span class="bn">' + e(r.bank) + '<small>' + e(r.name) + (r.term && r.term !== '—' ? ' · ' + e(r.term) : '') + '</small></span><b class="g">' + e(r.rate_text || fmt(r.rate, r.rate % 1 ? 1 : 0) + '%') + realTag(r.rate) + '</b></li>'; }).join('') +
+      '</ol>' + inflBox() + when(market.deposits.date) + BOT + '</div>';
   }
   if (market.credits){
     var c = market.credits, kinds = ['jismoniy', 'yuridik'].filter(function(k){ return c[k] && c[k].length; });
@@ -465,6 +499,7 @@ function renderMarket(){
   var g = document.getElementById('mktGrid'); g.innerHTML = html;
   g.querySelectorAll('[data-kind]').forEach(function(b){ b.onclick = function(){ crKind = b.getAttribute('data-kind'); renderMarket(); }; });
   var sel = document.getElementById('crSel'); if (sel) sel.onchange = function(){ crProd[crKind] = market.credits[crKind][+sel.value].product; renderMarket(); };
+  cvBind();
   document.getElementById('market').hidden = false;
 }
 if (window.BM) BM.get('/api/market').then(function(j){ market = j; renderMarket(); }).catch(function(){});
