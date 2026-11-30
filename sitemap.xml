@@ -7,6 +7,57 @@
   <url><loc>https://bmaslahatchi.uz/hisoblagich/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/skoring/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/annuitet/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/differensial/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/asosiy-qarz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/foiz-stavka/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/samarali-stavka/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/grafik/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/muddatidan-oldin/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/garov/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kafillik/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/mikroqarz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/mmt/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/katm/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kredit-tarixi/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/skoring/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/qarz-yuki/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/muddati-otgan/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/penya/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/neustoyka/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/restrukturizatsiya/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kredit-tatili/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/ipoteka/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/boshlangich-badal/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/avtokredit/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/overdraft/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kredit-karta/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/debet-karta/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/imtiyozli-davr/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/limit/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/komissiya/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/p2p/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/3d-secure/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/sms-kod/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/firibgarlik/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/omonat/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/muddatli-omonat/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/talab-omonat/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kapitalizatsiya/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/murakkab-foiz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/real-daromad/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/inflyatsiya/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/asosiy-stavka/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/markaziy-bank/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kafolat-fondi/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/faktoring/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/debitorlik/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/kreditorlik/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/pul-oqimi/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/aylanma-mablag/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/lizing/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://bmaslahatchi.uz/lugat/sugurta/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bmaslahatchi.uz/maqola/?id=12</loc><lastmod>2026-11-30T08:17:27Z</lastmod></url>
   <url><loc>https://bmaslahatchi.uz/maqola/?id=11</loc><lastmod>2026-11-30T05:22:32Z</lastmod></url>
   <url><loc>https://bmaslahatchi.uz/maqola/?id=10</loc><lastmod>2026-11-30T04:31:56Z</lastmod></url>
