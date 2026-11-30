@@ -440,8 +440,8 @@ var MK = {
   ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'3 самых дешёвых банка по каждому виду', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →', all:'Все предложения →', pick:'Вид кредита', conv:'Конвертер', infl:'Годовая инфляция', real:'реально ≈{r}', realNote:'Реальный доход — насколько ставка вклада выше инфляции', src:'Источник: Narx tahlili →' },
   en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'3 cheapest banks for each loan type', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →', all:'All offers →', pick:'Loan type', conv:'Converter', infl:'Annual inflation', real:'real ≈{r}', realNote:'Real return — how far the deposit rate beats inflation', src:'Source: Narx tahlili →' }
 };
-// === ИНФЛЯЦИЯ: ойига бир марта шу 2 қаторни янгиланг ===
-var INFL = { rate: 6.7, month: { cyr:'2026 йил ноябрь', ru:'ноябрь 2026', en:'November 2026' } };
+// === ИНФЛЯЦИЯ: ойига бир марта шу қаторни янгиланг ===
+var INFL = { rate: 6.5, month: { cyr:'2026 йил октябрь', ru:'октябрь 2026', en:'October 2026' } };
 // =======================================================
 var market = null, crKind = 'jismoniy', crProd = {}, cv = { a:'1', f:'USD', t:'UZS' };
 function mt(k){ var l = get('bm_lang') || 'cyr', v = (MK[l === 'lat' ? 'cyr' : l] || MK.cyr)[k]; return l === 'lat' ? toLat(v) : v; }
