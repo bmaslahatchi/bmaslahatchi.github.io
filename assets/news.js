@@ -45,7 +45,7 @@ var BM = (function(){
   var EYE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   function card(a){
     return '<a class="ncard" href="/maqola/?id=' + a.id + '">' +
-      '<span class="nimg">' + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : '<img class="ph" src="/bv-savol.webp" alt="" loading="lazy">') + '</span>' +
+      '<span class="nimg">' + (a.image ? '<img src="' + esc(a.image) + '" alt="' + esc(title(a)) + '" loading="lazy">' : '<img class="ph" src="/bv-savol.webp" alt="" loading="lazy">') + '</span>' +
       '<span class="nbody"><span class="npill">' + esc(rub(a.rubric)) + '</span><b>' + esc(title(a)) + '</b><span class="nsum">' + esc(summary(a)) + '</span>' +
       '<span class="nmeta"><span>' + date(a.created) + '</span><span>' + EYE + ' ' + a.views + '</span></span></span></a>';
   }
@@ -53,7 +53,7 @@ var BM = (function(){
   function when(ms){ var d = new Date(ms), n = new Date(); return d.toDateString() === n.toDateString() ? hm(d) : date(ms) + ' ' + hm(d); }
   function row(a){
     return '<a class="nrow" href="/maqola/?id=' + a.id + '"><span class="nt"><time>' + when(a.created) + '</time><span class="npill">' + esc(rub(a.rubric)) + '</span></span>' +
-      '<b>' + esc(title(a)) + '</b>' + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : '') + '</a>';
+      '<b>' + esc(title(a)) + '</b>' + (a.image ? '<img src="' + esc(a.image) + '" alt="' + esc(title(a)) + '" loading="lazy">' : '') + '</a>';
   }
   function get(path){ return fetch(API + path).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
   return { title:title, summary:summary, body:body, untranslated:untranslated, row:row, when:when, API:API, toLat:toLat, lang:lang, setLang:setLang, t:t, rub:rub, tx:tx, esc:esc, date:date, latHtml:latHtml, card:card, get:get };
