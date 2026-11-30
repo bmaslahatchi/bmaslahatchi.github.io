@@ -2,8 +2,10 @@ name: Ulashish sahifalari va sitemap
 
 on:
   schedule:
-    - cron: '17 * * * *'   # ҳар соатда
+    - cron: '7,22,37,52 * * * *'   # ҳар 15 дақиқада
   workflow_dispatch:        # қўлда ишга тушириш тугмаси
+  repository_dispatch:      # келажакда админ-панелдан дарҳол ишга тушириш учун
+    types: [new-article]
 
 permissions:
   contents: write
