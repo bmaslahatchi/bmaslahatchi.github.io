@@ -60,6 +60,10 @@ for i, a in arts.items():
 static = [('/', '1.0', 'daily'), ('/yangiliklar/', '0.9', 'hourly'), ('/maqolalar/', '0.9', 'daily'), ('/stavkalar/', '0.8', 'daily'),
           ('/hisoblagich/', '0.7', 'monthly'), ('/skoring/', '0.7', 'monthly'), ('/privacy.html', '0.2', 'yearly')]
 rows = [f'  <url><loc>{SITE}{u}</loc><changefreq>{c}</changefreq><priority>{p}</priority></url>' for u, p, c in static]
+if os.path.exists('lugat/terms.json'):
+    rows.append(f'  <url><loc>{SITE}/lugat/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>')
+    for t in json.load(open('lugat/terms.json', encoding='utf-8')):
+        rows.append(f'  <url><loc>{SITE}/lugat/{e(t["slug"])}/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>')
 for i, a in sorted(arts.items(), key=lambda x: -int(x[1].get('created') or 0)):
     lm = iso(a.get('updated') or a.get('created'))
     rows.append(f'  <url><loc>{e(SITE)}/maqola/?id={e(i)}</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '') + '</url>')
