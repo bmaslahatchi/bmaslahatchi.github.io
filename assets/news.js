@@ -45,7 +45,7 @@ var BM = (function(){
   var EYE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   function card(a){
     return '<a class="ncard" href="/maqola/?id=' + a.id + '">' +
-      '<span class="nimg">' + (a.image ? '<img src="' + esc(a.image) + '" alt="' + esc(title(a)) + '" loading="lazy">' : '<img class="ph" src="/bv-savol.webp" alt="" loading="lazy">') + '</span>' +
+      (a.image ? '<span class="nimg fit" style="--bg:url(&quot;' + esc(a.image) + '&quot;)">' : '<span class="nimg">') + (a.image ? '<img src="' + esc(a.image) + '" alt="' + esc(title(a)) + '" loading="lazy">' : '<img class="ph" src="/bv-savol.webp" alt="" loading="lazy">') + '</span>' +
       '<span class="nbody"><span class="npill">' + esc(rub(a.rubric)) + '</span><b>' + esc(title(a)) + '</b><span class="nsum">' + esc(summary(a)) + '</span>' +
       '<span class="nmeta"><span>' + date(a.created) + '</span><span>' + EYE + ' ' + a.views + '</span></span></span></a>';
   }

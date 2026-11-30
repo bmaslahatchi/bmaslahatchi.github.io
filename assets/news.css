@@ -175,3 +175,10 @@
 .art .share a.fb{ background:#1877F2; } .art .share a.wa{ background:#25A244; }
 .art .share button{ min-height:46px; padding:0 18px; border-radius:13px; border:1.5px solid #D5DDE8; background:#fff; color:#2E4462; font:700 15px inherit; font-family:inherit; cursor:pointer; }
 @media (max-width:560px){ .art .txt{ font-size:17.5px; } .art .alead{ font-size:17.5px; } .art .share a, .art .share button{ flex:1 1 calc(50% - 10px); justify-content:center; } }
+
+/* расмлар кесилмасин: бутун расм кўринади, бўш жой шу расмнинг хира фони билан тўлади */
+.nimg.fit{ position:relative; background:#0F2A4A; }
+.nimg.fit::before{ content:""; position:absolute; inset:-20px; background:var(--bg) center/cover no-repeat; filter:blur(18px) brightness(.85); }
+.nimg.fit img{ position:relative; width:100%; height:100%; object-fit:contain; }
+.ncard.nbig .nimg.fit img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+@media (max-width:700px){ .ncard.nbig .nimg.fit img{ position:relative; } }
