@@ -43,7 +43,6 @@ for i, a in arts.items():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} — bmaslahatchi.uz</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="bmaslahatchi.uz">
 <meta property="og:title" content="{e(title)}">
@@ -52,7 +51,6 @@ for i, a in arts.items():
 <meta property="og:url" content="{e(SITE)}/m/{e(i)}/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0;url={e(url)}">
 <script>location.replace({json.dumps(url)});</script>
 </head><body><p><a href="{e(url)}">{e(title)}</a></p></body></html>
 '''
