@@ -1,6 +1,8 @@
 name: Ulashish sahifalari va sitemap
 
 on:
+  push:
+    paths: ['lugat/terms.json', 'tools/**']
   schedule:
     - cron: '7,22,37,52 * * * *'   # ҳар 15 дақиқада
   workflow_dispatch:        # қўлда ишга тушириш тугмаси
@@ -19,6 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python tools/build_lugat.py
       - run: python tools/build_share.py
       - name: O'zgarishlarni saqlash
         env:
@@ -26,7 +29,7 @@ jobs:
         run: |
           git config user.name "bmaslahatchi-bot"
           git config user.email "bankchivoy@bmaslahatchi.uz"
-          git add m sitemap.xml
+          git add m lugat sitemap.xml
           if git diff --cached --quiet; then echo "Ўзгариш йўқ"; exit 0; fi
           git commit -m "Ulashish sahifalari va sitemap yangilandi"
           git push
