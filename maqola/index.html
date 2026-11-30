@@ -20,7 +20,7 @@
   <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
 </div></header>
 <main class="wrap">
-<a class="back" id="back" href="/" data-t="home"></a>
+<nav class="crumbs" id="crumbs" aria-label="breadcrumb"></nav>
 <article class="art" id="art" aria-live="polite"><p class="nmsg" id="msg" data-t="loading"></p></article>
 <section class="art" id="relWrap" hidden><h2 class="rt" id="relT" data-t="related"></h2><div class="ngrid" id="rel"></div></section>
 </main>
@@ -33,20 +33,34 @@ function ui(){ document.querySelectorAll('[data-t]').forEach(function(el){ el.te
   document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); }); }
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); ui(); render(); }); });
 var a = null, id = parseInt(new URLSearchParams(location.search).get('id'), 10);
+var X = {
+  cyr:{ home:'Бош саҳифа', news:'Янгиликлар', arts:'Мақолалар', shareL:'Улашиш:', copy:'Ҳаволани нусхалаш', copied:'Нусхаланди ✓' },
+  ru:{ home:'Главная', news:'Новости', arts:'Статьи', shareL:'Поделиться:', copy:'Скопировать ссылку', copied:'Скопировано ✓' },
+  en:{ home:'Home', news:'News', arts:'Articles', shareL:'Share:', copy:'Copy link', copied:'Copied ✓' } };
+function xt(k){ var l = BM.lang(), v = (X[l === 'lat' ? 'cyr' : l] || X.cyr)[k]; return l === 'lat' ? BM.toLat(v) : v; }
 var EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function render(){ if (!a) return; var title = BM.title(a), url = location.href, isNews = a.kind === 'news';
-  var bk = document.getElementById('back'); bk.href = isNews ? '/yangiliklar/' : '/maqolalar/'; bk.textContent = BM.t(isNews ? 'backNews' : 'backArt');
+  var sec = isNews ? '/yangiliklar/' : '/maqolalar/', SEP = '<span aria-hidden="true">›</span>';
+  document.getElementById('crumbs').innerHTML = '<a href="/">' + BM.esc(xt('home')) + '</a>' + SEP + '<a href="' + sec + '">' + BM.esc(xt(isNews ? 'news' : 'arts')) + '</a>' +
+    (a.rubric ? SEP + '<a href="' + sec + '?r=' + encodeURIComponent(a.rubric) + '">' + BM.esc(BM.rub(a.rubric)) + '</a>' : '');
+  var sum = BM.summary(a), eu = encodeURIComponent(url), et = encodeURIComponent(title);
   var by = isNews ? '' : '<span><b>' + BM.esc(BM.t('author')) + ':</b> ' + BM.esc(a.author || BM.t('bv')) + '</span>';
   var src = (a.source || a.source_url || a.translated) ? '<p class="src">' + (a.translated ? '<span class="npill">' + BM.esc(BM.t('translated')) + '</span> ' : '') +
     (a.source || a.source_url ? '<b>' + BM.esc(BM.t('source')) + ':</b> ' + (a.source_url ? '<a href="' + BM.esc(a.source_url) + '" target="_blank" rel="noopener">' + BM.esc(a.source || a.source_url) + '</a>' : BM.esc(a.source)) : '') + '</p>' : '';
   document.title = title + ' — bmaslahatchi.uz';
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', BM.summary(a));
-  document.getElementById('art').innerHTML = '<span class="npill">' + BM.esc(BM.rub(a.rubric)) + '</span><h1 class="pt">' + BM.esc(title) + '</h1>' +
+  document.getElementById('art').innerHTML = '<span class="npill">' + BM.esc(BM.rub(a.rubric)) + '</span><h1 class="pt">' + BM.esc(title) + '</h1>' + (sum ? '<p class="alead">' + BM.esc(sum) + '</p>' : '') +
     '<div class="meta">' + by + '<span>' + (isNews ? BM.when(a.created) : BM.date(a.created)) + '</span><span style="display:inline-flex;gap:5px;align-items:center">' + EYE + ' ' + a.views + ' ' + BM.esc(BM.t('views')) + '</span></div>' +
-    (a.image ? '<div class="hero-img"><img src="' + BM.esc(a.image) + '" alt=""></div>' : '') +
+    (a.image ? '<figure class="hero-img" style="margin:0 0 20px"><img src="' + BM.esc(a.image) + '" alt="' + BM.esc(title) + '"></figure>' : '') +
     (BM.untranslated(a) ? '<p class="nmsg">' + BM.esc(BM.t('onlyUz')) + '</p>' : '') + '<div class="txt">' + BM.body(a) + src + '</div>' +
-    '<div class="share"><a href="https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title) + '" target="_blank" rel="noopener">' + BM.esc(BM.t('share')) + '</a>' +
-    '<a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">' + BM.esc(BM.t('channel')) + '</a></div>';
+    '<div class="share"><span class="sl">' + BM.esc(xt('shareL')) + '</span>' +
+    '<a href="https://t.me/share/url?url=' + eu + '&text=' + et + '" target="_blank" rel="noopener">Telegram</a>' +
+    '<a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '" target="_blank" rel="noopener">Facebook</a>' +
+    '<a class="wa" href="https://wa.me/?text=' + et + '%20' + eu + '" target="_blank" rel="noopener">WhatsApp</a>' +
+    '<button type="button" id="cpy">' + BM.esc(xt('copy')) + '</button></div>' +
+    '<div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">' + BM.esc(BM.t('channel')) + '</a></div>';
+  var cp = document.getElementById('cpy'); cp.onclick = function(){ var done = function(){ cp.textContent = xt('copied'); setTimeout(function(){ cp.textContent = xt('copy'); }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){}); else { var t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch(e){} t.remove(); } };
   document.getElementById('relWrap').hidden = !a.related.length;
   document.getElementById('rel').innerHTML = a.related.map(isNews ? BM.row : BM.card).join(''); document.getElementById('rel').className = isNews ? 'nlist' : 'ngrid'; document.getElementById('relT').textContent = BM.t(isNews ? 'relNews' : 'related'); }
 function load(){ var m = document.getElementById('msg');
