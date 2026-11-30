@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Мақола — bmaslahatchi.uz</title>
 <meta name="description" content="Банкчи маслаҳатчи мақоласи.">
+<meta property="og:title" content="Мақола — bmaslahatchi.uz">
+<meta property="og:description" content="Банкчи маслаҳатчи мақоласи.">
+<meta property="og:image" content="https://bmaslahatchi.uz/bankchivoy.webp">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="bmaslahatchi.uz">
+<meta property="og:locale" content="uz_UZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#1A56C4">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/icon-192.png">
@@ -49,6 +57,21 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
     (a.source || a.source_url ? '<b>' + BM.esc(BM.t('source')) + ':</b> ' + (a.source_url ? '<a href="' + BM.esc(a.source_url) + '" target="_blank" rel="noopener">' + BM.esc(a.source || a.source_url) + '</a>' : BM.esc(a.source)) : '') + '</p>' : '';
   document.title = title + ' — bmaslahatchi.uz';
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', BM.summary(a));
+  var CAN = 'https://bmaslahatchi.uz/maqola/?id=' + a.id;
+  function meta(sel, attr, key, val){ var m = document.head.querySelector(sel); if (!m){ m = document.createElement(sel.indexOf('link') === 0 ? 'link' : 'meta'); m.setAttribute(attr, key); document.head.appendChild(m); } m.setAttribute(sel.indexOf('link') === 0 ? 'href' : 'content', val); }
+  meta('link[rel=canonical]', 'rel', 'canonical', CAN);
+  meta('meta[property="og:url"]', 'property', 'og:url', CAN);
+  meta('meta[property="og:title"]', 'property', 'og:title', title);
+  meta('meta[property="og:description"]', 'property', 'og:description', BM.summary(a) || title);
+  if (a.image) meta('meta[property="og:image"]', 'property', 'og:image', new URL(a.image, location.href).href);
+  var ld = document.getElementById('ldjson'); if (!ld){ ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'ldjson'; document.head.appendChild(ld); }
+  var secName = isNews ? xt('news') : xt('arts'), secUrl = 'https://bmaslahatchi.uz' + (isNews ? '/yangiliklar/' : '/maqolalar/');
+  ld.textContent = JSON.stringify({ '@context':'https://schema.org', '@graph':[
+    { '@type': isNews ? 'NewsArticle' : 'Article', headline: title.slice(0, 110), description: BM.summary(a) || undefined, image: a.image ? [new URL(a.image, location.href).href] : ['https://bmaslahatchi.uz/bankchivoy.webp'],
+      datePublished: new Date(a.created).toISOString(), dateModified: new Date(a.updated || a.created).toISOString(), inLanguage: document.documentElement.lang, mainEntityOfPage: CAN,
+      author: { '@type': isNews ? 'Organization' : 'Person', name: isNews ? 'Банкчи маслаҳатчи' : (a.author || 'Банкчивой'), url: 'https://bmaslahatchi.uz/' },
+      publisher: { '@type':'Organization', name:'Банкчи маслаҳатчи', logo:{ '@type':'ImageObject', url:'https://bmaslahatchi.uz/icon-512.png' } } },
+    { '@type':'BreadcrumbList', itemListElement:[ { '@type':'ListItem', position:1, name:xt('home'), item:'https://bmaslahatchi.uz/' }, { '@type':'ListItem', position:2, name:secName, item:secUrl }, { '@type':'ListItem', position:3, name:title, item:CAN } ] } ] });
   document.getElementById('art').innerHTML = '<span class="npill">' + BM.esc(BM.rub(a.rubric)) + '</span><h1 class="pt">' + BM.esc(title) + '</h1>' + (sum ? '<p class="alead">' + BM.esc(sum) + '</p>' : '') +
     '<div class="meta">' + by + '<span>' + (isNews ? BM.when(a.created) : BM.date(a.created)) + '</span><span style="display:inline-flex;gap:5px;align-items:center">' + EYE + ' ' + a.views + ' ' + BM.esc(BM.t('views')) + '</span></div>' +
     (a.image ? '<figure class="hero-img" style="margin:0 0 20px"><img src="' + BM.esc(a.image) + '" alt="' + BM.esc(title) + '"></figure>' : '') +
