@@ -29,11 +29,11 @@ document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener
 </script>'''
 
 CSS = '''<style>
-.lg-search{ width:100%; min-height:50px; border:1.5px solid #D5DDE8; border-radius:14px; padding:0 16px; font:500 17px inherit; font-family:inherit; margin:6px 0 14px; background:#fff; }
-.lg-letter{ font-size:22px; font-weight:800; color:#1A56C4; margin:22px 0 8px; }
+.lg-search{ width:100%; min-height:50px; border:1.5px solid #E2D8C3; border-radius:14px; padding:0 16px; font:500 17px inherit; font-family:inherit; margin:6px 0 14px; background:#fff; }
+.lg-letter{ font-size:22px; font-weight:800; color:#0E2A5C; margin:22px 0 8px; }
 .lg-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:10px; }
-.lg-item{ display:block; background:#fff; border:1px solid #E2E9F3; border-radius:14px; padding:14px 16px; text-decoration:none; color:#0F2346; }
-.lg-item:hover{ border-color:#1A56C4; }
+.lg-item{ display:block; background:#fff; border:1px solid #ECE6D8; border-radius:14px; padding:14px 16px; text-decoration:none; color:#0F2346; }
+.lg-item:hover{ border-color:#0E2A5C; }
 .lg-item b{ display:block; font-size:17px; margin-bottom:4px; }
 .lg-item span{ display:block; font-size:14px; color:#55657C; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .lg-term{ max-width:760px; margin:0 auto; }
@@ -42,10 +42,10 @@ CSS = '''<style>
 .lg-ex{ background:#FFF8E1; border:1px solid #F6DF9A; border-radius:14px; padding:14px 16px; margin:18px 0; font-size:17px; line-height:1.6; }
 .lg-ex b{ display:block; margin-bottom:4px; }
 .lg-rel{ display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 22px; }
-.lg-rel a{ background:#EEF4FF; color:#1A56C4; border-radius:999px; padding:8px 14px; font-weight:600; text-decoration:none; font-size:15px; }
+.lg-rel a{ background:#F3ECDC; color:#0E2A5C; border-radius:999px; padding:8px 14px; font-weight:600; text-decoration:none; font-size:15px; }
 .lg-note{ color:#8A5A00; font-size:14px; }
 .crumbs.wide{ max-width:none; margin-left:0 !important; }
-.lg-term .lg-sub{ display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border-radius:13px; background:#22A447; color:#fff; font-weight:700; text-decoration:none; margin:6px 0 4px; }
+.lg-term .lg-sub{ display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border-radius:13px; background:#8A6420; color:#fff; font-weight:700; text-decoration:none; margin:6px 0 4px; }
 </style>'''
 
 def head(title, desc, url):
@@ -65,7 +65,7 @@ def head(title, desc, url):
 <meta property="og:site_name" content="bmaslahatchi.uz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#1A56C4">
+<meta name="theme-color" content="#0E2A5C">
 <link rel="icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,7 @@ def head(title, desc, url):
 TOP = '''</head>
 <body class="pg">
 <header class="top"><div class="wrap bar">
-  <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#2F7BEA"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#22A447"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#7EE081"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
+  <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#1C3F7A"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#8A6420"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
   <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
   <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
 </div></header>

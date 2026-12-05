@@ -22,16 +22,16 @@
 <body>
 <title>Банкчи Скоринг</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#0F2A4A">
+<meta name="theme-color" content="#0A1F45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: one narrow column, navy masthead with the live score, cards below. */
 :root{
-  --navy:#0F2A4A; --navy-2:#1A3A61; --navy-3:#2B4A70; --gold:#C9A24D; --gold-soft:#E6C77E; --gold-ink:#8A6516;
-  --bg:#F3F5F9; --card:#FFFFFF; --line:#E3E8EF; --field:#FFFFFF; --field-line:#D5DDE8;
-  --ink:#0F2A4A; --ink-2:#2E4462; --muted:#4A5D75; --soft:#E7EDF5; --on-navy-2:#AFC0D6;
+  --navy:#0A1F45; --navy-2:#1A3A61; --navy-3:#2B4A70; --gold:#C9A24D; --gold-soft:#E6C77E; --gold-ink:#8A6516;
+  --bg:#F3F5F9; --card:#FFFFFF; --line:#E3E8EF; --field:#FFFFFF; --field-line:#E2D8C3;
+  --ink:#0A1F45; --ink-2:#2E4462; --muted:#4A5D75; --soft:#E7EDF5; --on-navy-2:#AFC0D6;
   --tip-bg:#FFF9EC; --tip-ink:#5C4510; --good:#1D6B45; --good-bg:#EAF6EF; --warn-ink:#7A5A12; --warn-bg:#FFF4DA;
   --bad:#B4400B; --bad-bg:#FDEDE4; --bad-ink:#7A2A06; --bar-in:#1F4E9A; --bar-out:#C9A24D;
   --font:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -39,7 +39,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0B1626; --card:#13233A; --line:#22364F; --field:#0F1E33; --field-line:#2C4566;
-    --ink:#E8EEF6; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46; --gold-ink:#E6C77E;
+    --ink:#F0E9DA; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46; --gold-ink:#E6C77E;
     --tip-bg:#2A2412; --tip-ink:#EBD9A8; --good:#6BD19C; --good-bg:#12301F; --warn-ink:#F0CF7E; --warn-bg:#33290F;
     --bad:#FF9466; --bad-bg:#3A1C10; --bad-ink:#FFC4A6; --bar-in:#6E9BE0; --bar-out:#E6C77E;
     color-scheme: dark;
@@ -47,7 +47,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#0B1626; --card:#13233A; --line:#22364F; --field:#0F1E33; --field-line:#2C4566;
-  --ink:#E8EEF6; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46; --gold-ink:#E6C77E;
+  --ink:#F0E9DA; --ink-2:#C6D3E3; --muted:#9FB2C8; --soft:#182C46; --gold-ink:#E6C77E;
   --tip-bg:#2A2412; --tip-ink:#EBD9A8; --good:#6BD19C; --good-bg:#12301F; --warn-ink:#F0CF7E; --warn-bg:#33290F;
   --bad:#FF9466; --bad-bg:#3A1C10; --bad-ink:#FFC4A6; --bar-in:#6E9BE0; --bar-out:#E6C77E;
   color-scheme: dark;
@@ -227,7 +227,7 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
       <div class="top-row">
         <div class="brand">
           <div class="mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 13v6M15 13v6M3 21h18"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1F45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v9M19 10v9M9 13v6M15 13v6M3 21h18"/></svg>
           </div>
           <div><div class="brand-name">Банкчи Скоринг</div><div class="brand-sub" id="brandSub">Қанча кредит ола оласиз? Ҳисоб ва бизнес-режа</div></div>
         </div>
