@@ -1695,7 +1695,8 @@ async function saveWord(filename, bodyHtml, errEl){
   var dl = null;
   try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch(e){ dl = null; }
   var blob0 = function(d){ return new Blob([d], { type:'application/msword' }); };
-  var doc = '﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4}h1{font-size:15pt;text-align:center}h2,h3{font-size:13pt;margin-top:12pt}table{border-collapse:collapse}td,th{border:1px solid #777;padding:4pt 6pt;font-size:10.5pt;vertical-align:top}</style></head><body>' + bodyHtml + '</body></html>';
+  var doc = '﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4}h1{font-size:15pt;text-align:center}h2,h3{font-size:13pt;margin-top:12pt}table{border-collapse:collapse}td,th{border:1px solid #777;padding:4pt 6pt;font-size:10.5pt;vertical-align:top}</style></head><body>' + bodyHtml + '<script src="/assets/newyear.js" defer></script>
+</body></html>';
   if (!dl){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob0(doc)); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 3000); return; }
   try { await dl.save({ filename:filename, data:blob0(doc) }); }
   catch(e){ if (e && e.code !== 'cancelled' && e.code !== 'declined'){ errEl.textContent = toScript('Файлни сақлаб бўлмади.'); errEl.hidden = false; } }

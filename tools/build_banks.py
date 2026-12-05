@@ -186,6 +186,7 @@ def page(b, o, header, updated):
 <a class="rcta" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">Telegram ботда солиштириш →</a>
 </main>
 <footer><div class="wrap"><span>© 2026 bmaslahatchi.uz · Банкчи маслаҳатчи</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
+<script src="/assets/newyear.js" defer></script>
 </body>
 </html>
 '''
