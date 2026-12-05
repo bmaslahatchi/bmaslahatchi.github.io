@@ -30,9 +30,20 @@
     '.bm-ny .x::after{content:"";position:absolute;inset:-8px}' +
     'body:has(.bnav) .bm-ny,body:has(.bnav) .bm-tree{bottom:84px}' +
     '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .card{max-width:200px;padding:6px 8px 8px}.bm-ny .card img{width:48px}.bm-ny .card b{font-size:12.5px}.bm-ny .card span{font-size:12px}}' +
-    '.mascot.ny .bubble{right:calc(min(470px, 52vw) * .70);top:0;max-width:200px}' +
-    '@media (max-width:1100px) and (min-width:861px){.mascot.ny .bubble{right:calc(min(470px, 52vw) * .60);max-width:140px}}' +
-    '@media (max-width:860px){.mascot.ny .bubble{right:auto;top:auto}}' +
+    '.mascot.ny .bubble{background:#FBF6EA;border:2.5px solid #D9B25C;color:#0E2A5C;border-radius:30px;box-shadow:0 16px 36px rgba(6,24,70,.32)}' +
+    '.mascot.ny .bubble b{color:#0E2A5C}' +
+    '.mascot.ny .bubble span{color:#1F2F48}' +
+    '.mascot.ny .bubble::before{content:"\\2744";position:absolute;top:14px;right:16px;font-size:22px;line-height:1;color:#4A90E2}' +
+    '@media (min-width:861px){' +
+      '.mascot.ny{justify-content:flex-start}' +
+      '.mascot.ny img{height:min(400px,40vw);margin-left:-2%}' +
+      '.mascot.ny .bubble{left:auto;right:-34px;top:3%;max-width:222px;padding:16px 20px 16px 18px}' +
+      '.mascot.ny .bubble b{font-size:22px;line-height:1.12;margin:0 30px 8px 0}' +
+      '.mascot.ny .bubble span{font-size:16px;line-height:1.45}' +
+      '.mascot.ny .bubble::after{left:-13px;right:auto;bottom:34px;width:22px;height:22px;border:0;background:#FBF6EA;border-left:2.5px solid #D9B25C;border-bottom:2.5px solid #D9B25C;transform:rotate(45deg);border-radius:0 0 0 4px}' +
+    '}' +
+    '@media (max-width:1100px) and (min-width:861px){.mascot.ny img{height:min(340px,34vw)}.mascot.ny .bubble{max-width:168px;right:-26px}.mascot.ny .bubble b{font-size:19px}.mascot.ny .bubble span{display:block;font-size:14px}}' +
+    '@media (max-width:860px){.mascot.ny .bubble{right:auto;top:auto}.mascot.ny .bubble::before{font-size:16px;top:10px;right:10px}.mascot.ny .bubble b{padding-right:22px}}' +
     '@media print{.bm-snow,.bm-ny,.bm-tree{display:none}}';
   document.head.appendChild(css);
 
