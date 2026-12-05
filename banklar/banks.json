@@ -307,7 +307,9 @@
 "l": "Open bank",
 "site": "https://openbank.uz",
 "a": [
-"open"
+"open",
+"smart",
+"smartbank"
 ],
 "sys": 0
 },
@@ -346,7 +348,7 @@
 "id": "yangi",
 "n": "Янги банк",
 "l": "Yangi bank",
-"site": "",
+"site": "https://yangi.uz",
 "a": [
 "yangi"
 ],
@@ -356,19 +358,9 @@
 "id": "hayot",
 "n": "Ҳаёт банк",
 "l": "Hayot bank",
-"site": "",
+"site": "https://hayotbank.uz",
 "a": [
 "hayot"
-],
-"sys": 0
-},
-{
-"id": "smart",
-"n": "Смартбанк",
-"l": "Smartbank",
-"site": "",
-"a": [
-"smart"
 ],
 "sys": 0
 },
@@ -376,7 +368,7 @@
 "id": "mybank",
 "n": "Mybank",
 "l": "Mybank",
-"site": "",
+"site": "https://my-bank.uz",
 "a": [
 "my",
 "mybank"
@@ -387,7 +379,7 @@
 "id": "madad",
 "n": "Мадад Инвест банк",
 "l": "Madad Invest bank",
-"site": "",
+"site": "https://madadinvestbank.uz",
 "a": [
 "madad"
 ],
@@ -397,7 +389,7 @@
 "id": "soderot",
 "n": "Содерот банк",
 "l": "Soderot bank",
-"site": "",
+"site": "https://saderatbank.uz",
 "a": [
 "soderot",
 "saderat"
