@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ипотека калькулятори — bmaslahatchi.uz</title>
+<meta name="description" content="Ипотека калькулятори: уй нархи, бошланғич тўлов, муддат ва фоиз бўйича ойлик тўлов, ортиқча тўлов, аннуитет ва дифференциал тўловни солиштириш, йиллар бўйича тўлов жадвали.">
+<link rel="canonical" href="https://bmaslahatchi.uz/ipoteka/">
+<meta property="og:title" content="Ипотека калькулятори — bmaslahatchi.uz">
+<meta property="og:description" content="Ойлик тўлов, ортиқча тўлов ва керакли даромадни ҳисобланг.">
+<meta property="og:image" content="https://bmaslahatchi.uz/bv-kalk.webp">
+<meta property="og:url" content="https://bmaslahatchi.uz/ipoteka/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bmaslahatchi.uz">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1A56C4">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/news.css">
+<style>
+.ih{ display:grid; grid-template-columns:minmax(0,1fr) 170px; gap:20px; align-items:end; }
+.ih img{ width:100%; height:auto; }
+.ic{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; background:#fff; border:1px solid #E2E9F3; border-radius:20px; padding:18px; }
+.fld{ margin:0 0 14px; }
+.fld label{ display:flex; justify-content:space-between; gap:10px; font-weight:600; font-size:14px; margin-bottom:6px; color:#2E4462; }
+.fld input[type=number]{ width:100%; min-height:46px; font:16px Inter, sans-serif; padding:0 12px; border:1.5px solid #D5DDE8; border-radius:12px; color:#0F2346; }
+.fld input[type=range]{ width:100%; accent-color:#1A56C4; }
+.fld output{ font-weight:800; color:#1A56C4; white-space:nowrap; }
+.seg{ display:flex; gap:6px; flex-wrap:wrap; }
+.seg button{ flex:1 1 140px; min-height:44px; border-radius:12px; border:1.5px solid #D5DDE8; background:#fff; font:700 14px Inter, sans-serif; color:#2E4462; cursor:pointer; }
+.seg button[aria-pressed="true"]{ background:#1A56C4; border-color:#1A56C4; color:#fff; }
+.ires{ background:#0F2A4A; color:#fff; border-radius:16px; padding:18px; }
+.ires span{ font-size:13.5px; color:#B9C8DE; }
+.ires .big{ font-size:clamp(28px, 4vw, 38px); font-weight:800; line-height:1.1; margin:2px 0 4px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ires .sub{ font-size:13.5px; color:#B9C8DE; margin-bottom:12px; }
+.ires .row{ display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid rgba(255,255,255,.14); font-size:14.5px; }
+.ires .row b{ white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ibar{ display:flex; height:14px; border-radius:7px; overflow:hidden; margin:8px 0 6px; }
+.ibar i{ background:#4C8DF0; } .ibar u{ background:#F2B544; }
+.ilg{ display:flex; gap:12px; font-size:12.5px; color:#B9C8DE; flex-wrap:wrap; }
+.ilg em{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.isec{ margin:28px 0 0; }
+.isec h2{ font-size:clamp(21px, 2.4vw, 26px); margin:0 0 10px; }
+.vs{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+.vs div{ background:#fff; border:1px solid #E2E9F3; border-radius:16px; padding:14px 16px; }
+.vs b{ display:block; font-size:16px; margin-bottom:6px; }
+.vs p{ margin:3px 0; font-size:14.5px; color:#2E4462; display:flex; justify-content:space-between; gap:10px; }
+.vs p span:last-child{ font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.vs .win{ border:2px solid #22A447; }
+.tw{ overflow-x:auto; background:#fff; border:1px solid #E2E9F3; border-radius:16px; }
+.tw table{ width:100%; border-collapse:collapse; font-size:14px; }
+.tw th, .tw td{ padding:9px 12px; border-top:1px solid #EEF2F7; text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tw th:first-child, .tw td:first-child{ text-align:left; }
+.tw thead th{ border-top:0; background:#F6F9FD; color:#55657C; font-weight:600; }
+.tips{ display:grid; gap:8px; padding:0; margin:0; list-style:none; }
+.tips li{ background:#fff; border:1px solid #E2E9F3; border-radius:14px; padding:11px 14px 11px 40px; position:relative; font-size:15px; }
+.tips li::before{ content:"💡"; position:absolute; left:12px; top:10px; }
+@media (max-width:900px){ .ic{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:600px){ .ih{ grid-template-columns:minmax(0,1fr) 90px; } .vs{ grid-template-columns:minmax(0,1fr); } .tw table{ font-size:12.5px; } .tw th, .tw td{ padding:8px 6px; } }
+</style>
+</head>
+<body class="pg">
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#2F7BEA"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#22A447"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#7EE081"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
+  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
+  <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="/" data-t="home"></a>
+<div class="ih"><div><h1 class="pt" data-p="title"></h1><p class="lead" data-p="lead"></p></div><img src="/bv-kalk.webp" alt="" width="550" height="492"></div>
+
+<div class="ic">
+  <div>
+    <div class="fld"><label for="ip"><span data-p="price"></span><output id="op"></output></label><input type="number" id="ip" min="10000000" step="10000000" value="800000000" inputmode="numeric"></div>
+    <div class="fld"><label for="id"><span data-p="down"></span><output id="od"></output></label><input type="range" id="id" min="0" max="90" step="5" value="25"></div>
+    <div class="fld"><label for="iy"><span data-p="term"></span><output id="oy"></output></label><input type="range" id="iy" min="1" max="25" step="1" value="15"></div>
+    <div class="fld"><label for="ir"><span data-p="rate"></span><output id="or"></output></label><input type="range" id="ir" min="5" max="35" step="0.1" value="18"></div>
+    <div class="fld"><span style="display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:#2E4462" data-p="type"></span><div class="seg" role="group"><button type="button" data-m="a" aria-pressed="true" data-p="ann"></button><button type="button" data-m="d" aria-pressed="false" data-p="dif"></button></div></div>
+  </div>
+  <div class="ires" aria-live="polite">
+    <span id="lm"></span><div class="big" id="rm"></div><div class="sub" id="rsub"></div>
+    <div class="ibar"><i id="b1"></i><u id="b2"></u></div>
+    <div class="ilg"><span><em style="background:#4C8DF0"></em><span data-p="lP"></span></span><span><em style="background:#F2B544"></em><span data-p="lI"></span></span></div>
+    <div class="row" style="margin-top:8px"><span data-p="loan"></span><b id="rl"></b></div>
+    <div class="row"><span data-p="dpay"></span><b id="rd"></b></div>
+    <div class="row"><span data-p="over"></span><b id="ro"></b></div>
+    <div class="row"><span data-p="total"></span><b id="rt"></b></div>
+    <div class="row"><span data-p="inc"></span><b id="ri"></b></div>
+  </div>
+</div>
+<p class="rnote" data-p="note"></p>
+
+<section class="isec"><h2 data-p="vsT"></h2><div class="vs" id="vs"></div></section>
+<section class="isec"><h2 data-p="schT"></h2><div class="tw"><table><thead id="sh"></thead><tbody id="sb"></tbody></table></div></section>
+<section class="isec"><h2 data-p="tipT"></h2><ul class="tips" id="tips"></ul>
+<p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><a class="rcta" style="margin:0" href="/stavkalar/?t=cr" data-p="cta1"></a><a class="rcta" style="margin:0;background:#1A56C4" href="/hisoblagich/#uy" data-p="cta2"></a></p></section>
+</main>
+<footer><div class="wrap"><span>© 2026 bmaslahatchi.uz</span><a href="/privacy.html" data-t="privacy"></a></div></footer>
+<script src="/assets/news.js"></script>
+<script>
+(function(){
+var P = {
+cyr:{ title:'Ипотека калькулятори', lead:'Уй нархи, бошланғич тўлов, муддат ва фоизни киритинг — ойлик тўлов, ортиқча тўлов ва қанча даромад кераклигини кўрасиз.',
+  price:'Уй нархи', down:'Бошланғич тўлов', term:'Муддат', rate:'Йиллик фоиз', type:'Тўлов тури', ann:'Аннуитет (тенг)', dif:'Дифференциал (камаювчи)',
+  mA:'Ойлик тўлов', mD:'Биринчи ойлик тўлов', subD:'Охирги ой: {x}', subA:'{n} ой давомида бир хил', lP:'асосий қарз', lI:'фоизлар',
+  loan:'Кредит суммаси', dpay:'Бошланғич тўлов', over:'Ортиқча тўлов (фоизлар)', total:'Жами тўлов', inc:'Керакли ойлик даромад',
+  note:'ℹ️ Ҳисоб тахминий: суғурта, баҳолаш ва комиссиялар киритилмаган. Керакли даромад ойлик тўлов даромаднинг 50% идан ошмаслиги шарти билан ҳисобланган. Аниқ шартлар ва субсидия имкониятини банкдан сўранг.',
+  vsT:'Аннуитет ёки дифференциал?', vA:'Аннуитет', vD:'Дифференциал', first:'Биринчи ой', last:'Охирги ой', saves:'{x} тежайсиз', vsHint:'Дифференциалда бошида тўлов юқорироқ, лекин жами фоиз камроқ.',
+  schT:'Йиллар бўйича тўлов жадвали', yr:'Йил', paid:'Тўланган', prin:'Асосий қарз', intr:'Фоизлар', bal:'Қолдиқ', y:'йил', mo:'ой', sum:'сўм',
+  tipT:'Банкка боришдан олдин', tips:['Бошланғич тўловни кўпайтирсангиз, кредит ҳам, ортиқча тўлов ҳам камаяди.','Муддатни қисқартириш ойлик тўловни оширади, лекин жами фоизни сезиларли камайтиради.','Муддатидан олдин қисман тўлашда фоиз қайта ҳисобланишини ва жарима йўқлигини шартномадан текширинг.','Ипотека субсидияси ва имтиёзли дастурлар бўйича банкдан ёки расмий манбалардан маълумот олинг.'],
+  cta1:'Банклар кредит ставкалари →', cta2:'Қандай уй олишим мумкин? →' },
+ru:{ title:'Ипотечный калькулятор', lead:'Введите цену жилья, первый взнос, срок и ставку — увидите ежемесячный платёж, переплату и необходимый доход.',
+  price:'Цена жилья', down:'Первоначальный взнос', term:'Срок', rate:'Годовая ставка', type:'Тип платежа', ann:'Аннуитетный (равный)', dif:'Дифференцированный',
+  mA:'Ежемесячный платёж', mD:'Первый платёж', subD:'Последний месяц: {x}', subA:'Одинаковый {n} мес.', lP:'основной долг', lI:'проценты',
+  loan:'Сумма кредита', dpay:'Первоначальный взнос', over:'Переплата (проценты)', total:'Всего выплат', inc:'Нужный ежемесячный доход',
+  note:'ℹ️ Расчёт ориентировочный: без страховки, оценки и комиссий. Нужный доход рассчитан при условии, что платёж не превышает 50% дохода. Точные условия и возможность субсидии уточняйте в банке.',
+  vsT:'Аннуитет или дифференцированный?', vA:'Аннуитет', vD:'Дифференцированный', first:'Первый месяц', last:'Последний месяц', saves:'экономия {x}', vsHint:'При дифференцированном платеже вначале платите больше, но процентов в сумме меньше.',
+  schT:'График платежей по годам', yr:'Год', paid:'Выплачено', prin:'Основной долг', intr:'Проценты', bal:'Остаток', y:'лет', mo:'мес.', sum:'сум',
+  tipT:'Перед походом в банк', tips:['Больше первый взнос — меньше кредит и переплата.','Короче срок — выше платёж, но заметно меньше процентов в сумме.','Проверьте в договоре: при частичном досрочном погашении проценты пересчитываются и нет штрафа.','О субсидиях и льготных программах узнавайте в банке или из официальных источников.'],
+  cta1:'Ставки банков по кредитам →', cta2:'Какое жильё мне по силам? →' },
+en:{ title:'Mortgage calculator', lead:'Enter the home price, down payment, term and rate to see the monthly payment, total interest and the income you need.',
+  price:'Home price', down:'Down payment', term:'Term', rate:'Annual rate', type:'Payment type', ann:'Annuity (equal)', dif:'Differentiated (declining)',
+  mA:'Monthly payment', mD:'First payment', subD:'Last month: {x}', subA:'Same for {n} months', lP:'principal', lI:'interest',
+  loan:'Loan amount', dpay:'Down payment', over:'Total interest', total:'Total paid', inc:'Monthly income needed',
+  note:'ℹ️ An estimate: insurance, valuation and fees are not included. Income needed assumes the payment stays within 50% of income. Ask the bank for exact terms and subsidies.',
+  vsT:'Annuity or differentiated?', vA:'Annuity', vD:'Differentiated', first:'First month', last:'Last month', saves:'you save {x}', vsHint:'Differentiated payments start higher but cost less interest overall.',
+  schT:'Payments by year', yr:'Year', paid:'Paid', prin:'Principal', intr:'Interest', bal:'Balance', y:'years', mo:'months', sum:'UZS',
+  tipT:'Before you go to the bank', tips:['A bigger down payment cuts both the loan and the interest.','A shorter term raises the payment but saves a lot of interest.','Check the contract: early partial repayment should recalculate interest with no penalty.','Ask the bank or official sources about subsidies and preferential programmes.'],
+  cta1:'Bank loan rates →', cta2:'What home can I afford? →' }
+};
+function p(k){ var l = BM.lang(), v = (P[l === 'lat' ? 'cyr' : l] || P.cyr)[k]; if (l !== 'lat') return v; return typeof v === 'string' ? BM.toLat(v) : JSON.parse(BM.toLat(JSON.stringify(v))); }
+var e = BM.esc, $ = function(id){ return document.getElementById(id); }, mode = 'a';
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ') + ' ' + p('sum'); }
+function mln(n){ var v = n / 1e6; return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10).toString().replace('.', BM.lang() === 'en' ? '.' : ',') + (BM.lang() === 'en' ? ' mln' : BM.lang() === 'ru' ? ' млн' : BM.lang() === 'lat' ? ' mln' : ' млн'); }
+function sched(L, n, i, m){ var rows = [], bal = L, A = i ? L * i / (1 - Math.pow(1 + i, -n)) : L / n, first = 0, last = 0, tot = 0;
+  for (var k = 1; k <= n; k++){ var it = bal * i, pr = m === 'a' ? A - it : L / n; if (k === n) pr = bal; var pay = pr + it; bal -= pr; tot += it;
+    if (k === 1) first = pay; if (k === n) last = pay; rows.push([pay, pr, it, Math.max(0, bal)]); }
+  return { rows:rows, first:first, last:last, interest:tot }; }
+function calc(){
+  var price = Math.max(0, +$('ip').value || 0), dp = +$('id').value / 100, yrs = +$('iy').value, r = +$('ir').value, n = yrs * 12, i = r / 1200, L = price * (1 - dp);
+  $('op').textContent = fmt(price); $('od').textContent = Math.round(dp * 100) + '% · ' + mln(price * dp); $('oy').textContent = yrs + ' ' + p('y'); $('or').textContent = r.toFixed(1).replace('.', BM.lang() === 'en' ? '.' : ',') + '%';
+  var A = sched(L, n, i, 'a'), D = sched(L, n, i, 'd'), S = mode === 'a' ? A : D;
+  $('lm').textContent = p(mode === 'a' ? 'mA' : 'mD'); $('rm').textContent = fmt(S.first);
+  $('rsub').textContent = mode === 'a' ? p('subA').replace('{n}', n) : p('subD').replace('{x}', fmt(S.last));
+  $('rl').textContent = fmt(L); $('rd').textContent = fmt(price * dp); $('ro').textContent = fmt(S.interest); $('rt').textContent = fmt(L + S.interest); $('ri').textContent = fmt(S.first / 0.5);
+  var T = L + S.interest || 1; $('b1').style.width = L / T * 100 + '%'; $('b2').style.width = S.interest / T * 100 + '%';
+  var save = A.interest - D.interest;
+  $('vs').innerHTML = '<div class="' + (mode === 'a' ? 'win' : '') + '"><b>' + e(p('vA')) + '</b><p><span>' + e(p('first')) + '</span><span>' + e(fmt(A.first)) + '</span></p><p><span>' + e(p('last')) + '</span><span>' + e(fmt(A.last)) + '</span></p><p><span>' + e(p('over')) + '</span><span>' + e(fmt(A.interest)) + '</span></p></div>' +
+    '<div class="' + (mode === 'd' ? 'win' : '') + '"><b>' + e(p('vD')) + '</b><p><span>' + e(p('first')) + '</span><span>' + e(fmt(D.first)) + '</span></p><p><span>' + e(p('last')) + '</span><span>' + e(fmt(D.last)) + '</span></p><p><span>' + e(p('over')) + '</span><span>' + e(fmt(D.interest)) + ' · ' + e(p('saves').replace('{x}', mln(save))) + '</span></p></div>' +
+    '<p class="rnote" style="grid-column:1/-1;margin:0">ℹ️ ' + e(p('vsHint')) + '</p>';
+  $('sh').innerHTML = '<tr><th>' + e(p('yr')) + '</th><th>' + e(p('paid')) + '</th><th>' + e(p('prin')) + '</th><th>' + e(p('intr')) + '</th><th>' + e(p('bal')) + '</th></tr>';
+  var out = ''; for (var yI = 0; yI < yrs; yI++){ var s = [0, 0, 0], b = 0; S.rows.slice(yI * 12, yI * 12 + 12).forEach(function(rw){ s[0] += rw[0]; s[1] += rw[1]; s[2] += rw[2]; b = rw[3]; });
+    out += '<tr><td>' + (yI + 1) + '</td><td>' + mln(s[0]) + '</td><td>' + mln(s[1]) + '</td><td>' + mln(s[2]) + '</td><td>' + mln(b) + '</td></tr>'; }
+  $('sb').innerHTML = out;
+}
+function render(){
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = BM.t(el.getAttribute('data-t')); });
+  document.querySelectorAll('[data-p]').forEach(function(el){ el.textContent = p(el.getAttribute('data-p')); });
+  var l = BM.lang(); document.documentElement.lang = { cyr:'uz-Cyrl', lat:'uz-Latn', ru:'ru', en:'en' }[l] || 'uz'; document.title = p('title') + ' — bmaslahatchi.uz';
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+  $('tips').innerHTML = p('tips').map(function(t){ return '<li>' + e(t) + '</li>'; }).join('');
+  calc();
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); render(); }); });
+['ip', 'id', 'iy', 'ir'].forEach(function(id){ $(id).addEventListener('input', calc); });
+document.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); calc(); }); });
+render();
+})();
+</script>
+<script src="/assets/stat.js" defer></script>
+</body>
+</html>
