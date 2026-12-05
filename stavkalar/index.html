@@ -153,8 +153,8 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('change', function(ev){ if (ev.target.id === 'prod'){ st.prod = ev.target.value; cmp = []; render(); } });
 ui();
-var m = document.getElementById('msg'); m.hidden = false; m.textContent = BM.t('loading');
-BM.get('/api/rates').then(function(j){ data = j; render(); }).catch(function(){ m.textContent = BM.t('err'); });
+var m = document.getElementById('msg'), hasStatic = !!document.querySelector('#list .rcard'); if (!hasStatic){ m.hidden = false; m.textContent = BM.t('loading'); }
+BM.get('/api/rates').then(function(j){ data = j; render(); }).catch(function(){ if (hasStatic) return; m.hidden = false; m.textContent = { ru:'Не удалось загрузить ставки. Обновите страницу.', en:'Could not load rates. Please refresh the page.' }[BM.lang()] || (BM.lang() === 'lat' ? BM.toLat('Ставкаларни юклаб бўлмади. Саҳифани янгиланг.') : 'Ставкаларни юклаб бўлмади. Саҳифани янгиланг.'); });
 })();
 </script>
 <script src="/assets/stat.js" defer></script>
