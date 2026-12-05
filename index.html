@@ -62,11 +62,12 @@ nav.menu a:hover{ color:var(--blue); background:var(--soft); }
 .tg{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:12px; background:var(--green); color:#fff; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:0 6px 16px rgba(138,100,32,.25); }
 @media (max-width:1040px){ nav.menu{ display:none; } }
 .sub{ border-top:1px solid var(--line); }
-.sub .wrap{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding-top:6px; padding-bottom:6px; }
+.sub .wrap{ display:flex; gap:2px; justify-content:space-between; overflow-x:auto; scrollbar-width:none; padding-top:6px; padding-bottom:6px; }
 .sub .wrap::-webkit-scrollbar{ display:none; }
-.sub a{ flex:0 0 auto; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--ink-2); padding:7px 12px; border-radius:9px; white-space:nowrap; }
+.sub a{ flex:0 0 auto; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--ink-2); padding:7px 10px; border-radius:9px; white-space:nowrap; }
 .sub a:hover{ background:var(--soft); color:var(--blue); }
 .sub a:first-child{ color:var(--blue); }
+@media (max-width:1100px){ .sub .wrap{ justify-content:flex-start; } }
 
 @media (max-width:640px){ .tg{ display:none; } .brand small{ display:none; } }
 @media (max-width:420px){ .brand b{ font-size:16px; } .langs button{ min-width:34px; font-size:12px; } .bar{ gap:8px; } }
@@ -235,24 +236,18 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.5 1 12c-1.1-.3-1.1-1.1.2-1.6L20.6 3c.9-.3 1.7.2 1.3 1.3z"/></svg><span data-i="tgBtn">Каналга обуна бўлинг</span></a>
   </div>
   <nav class="sub" aria-label="Бўлимлар"><div class="wrap">
-    <a href="/yangiliklar/" data-i="sY">Янгиликлар</a>
-    <a href="/yangiliklar/?r=jahon" data-i="sJ">Жаҳон</a>
-    <a href="/yangiliklar/?r=bank" data-i="sB">Банклар ва молия</a>
-    <a href="/stavkalar/" data-i="sR">Ставкалар</a>
-    <a href="/reyting/" data-i="sRt">Рейтинг</a>
-    <a href="/banklar/" data-i="sBk">Банклар каталоги</a>
-    <a href="/faktoring/" data-i="sF">Факторинг</a>
-    <a href="/valyuta/" data-i="sV">Валюта курслари</a>
-    <a href="/omonat-hisoblagich/" data-i="sO">Омонат ҳисоблагичи</a>
-    <a href="/ipoteka/" data-i="sI">Ипотека калькулятори</a>
-    <a href="/biznes/" data-i="sBz">Бизнес</a>
-    <a href="/maqolalar/" data-i="sA">Мақолалар</a>
-    <a href="/maqolalar/?r=tahlil" data-i="sT">Таҳлил</a>
-    <a href="/maqolalar/?r=kredit" data-i="d1">Кредитлар</a>
-    <a href="/maqolalar/?r=omonat" data-i="d2">Омонатлар</a>
-    <a href="/maqolalar/?r=tadbirkor" data-i="d3">Тадбиркорлик</a>
-    <a href="/maqolalar/?r=mba" data-i="d6">Бепул MBA</a>
-    <a href="/lugat/" data-i="sL">Банк луғати</a>
+    <a href="/yangiliklar/" data-i="nv0">Янгиликлар</a>
+    <a href="/maqolalar/" data-i="nv1">Мақолалар</a>
+    <a href="/stavkalar/" data-i="nv2">Ставкалар</a>
+    <a href="/reyting/" data-i="nv3">Рейтинг</a>
+    <a href="/banklar/" data-i="nv4">Банклар</a>
+    <a href="/valyuta/" data-i="nv5">Валюта</a>
+    <a href="/omonat-hisoblagich/" data-i="nv6">Омонат</a>
+    <a href="/hisoblagich/" data-i="nv7">Кредит</a>
+    <a href="/ipoteka/" data-i="nv8">Ипотека</a>
+    <a href="/faktoring/" data-i="nv9">Факторинг</a>
+    <a href="/biznes/" data-i="nv10">Бизнес</a>
+    <a href="/lugat/" data-i="nv11">Луғат</a>
   </div></nav>
 </header>
 
@@ -390,7 +385,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 (function(){
 'use strict';
 var T = {
-  cyr:{ indep:'Мустақил лойиҳа, ҳеч бир банкка тегишли эмас', sRt:'Рейтинг', sV:'Валюта курслари', sO:'Омонат ҳисоблагичи', sI:'Ипотека калькулятори', sBz:'Бизнес', about:'Биз ҳақимизда', sF:'Факторинг', sBk:'Банклар каталоги', sL:'Банк луғати', sR:'Ставкалар', sY:'Янгиликлар', sJ:'Жаҳон', sB:'Банклар ва молия', sA:'Мақолалар', sT:'Таҳлил', arts:'Мақолалар', artsLead:'Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.', allArts:'Барча мақолалар →', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар', newsLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNews:'Барча янгиликлар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
+  cyr:{ nv0:'Янгиликлар', nv1:'Мақолалар', nv2:'Ставкалар', nv3:'Рейтинг', nv4:'Банклар', nv5:'Валюта', nv6:'Омонат', nv7:'Кредит', nv8:'Ипотека', nv9:'Факторинг', nv10:'Бизнес', nv11:'Луғат', indep:'Мустақил лойиҳа, ҳеч бир банкка тегишли эмас', sRt:'Рейтинг', sV:'Валюта курслари', sO:'Омонат ҳисоблагичи', sI:'Ипотека калькулятори', sBz:'Бизнес', about:'Биз ҳақимизда', sF:'Факторинг', sBk:'Банклар каталоги', sL:'Банк луғати', sR:'Ставкалар', sY:'Янгиликлар', sJ:'Жаҳон', sB:'Банклар ва молия', sA:'Мақолалар', sT:'Таҳлил', arts:'Мақолалар', artsLead:'Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.', allArts:'Барча мақолалар →', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар', newsLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNews:'Барча янгиликлар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
     sub:'Кредит, омонат, карта ва тадбиркорлик — молиявий қарорларингизда ишончли йўлкўрсаткич. Бепул ҳисоблагичлар ва банк ставкаларини солиштириш.',
     c1:'Тушунарли изоҳлар', c2:'Реал мисоллар', c3:'Амалий тавсиялар', cta1:'Кредитни ҳисоблаш', cta2:'Ставкаларни солиштириш',
     hello:'Ассалому алайкум! Мен — Банкчивой!', helloTxt:'Сизга шахсий молия ва банк хизматлари бўйича ишончли маслаҳатлар бераман.', bvAlt:'Банкчивой',
@@ -406,7 +401,7 @@ var T = {
     contact:'Алоқа', contactLead:'Савол, таклиф ёки ҳамкорлик бўйича ёзинг.', email:'Электрон почта', channel:'Telegram канал',
     bandT:'Каналимизга обуна бўлинг!', bandD:'Янги маслаҳатлар, таҳлиллар ва фойдали материалларни биринчилардан бўлиб олинг.', bandBtn:'Telegram каналга ўтиш →',
     disclaimer:'Ҳисоб-китоблар тахминий ва маълумот учун. Кредит ёки омонат бўйича якуний шартларни банкнинг ўзидан аниқланг.', brand:'Банкчи маслаҳатчи', privacy:'Махфийлик сиёсати' },
-  ru:{ indep:'Независимый проект, не принадлежит ни одному банку', sRt:'Рейтинг', sV:'Курсы валют', sO:'Калькулятор вкладов', sI:'Ипотечный калькулятор', sBz:'Бизнес', about:'О проекте', sF:'Факторинг', sBk:'Каталог банков', sL:'Словарь', sR:'Ставки', sY:'Новости', sJ:'В мире', sB:'Банки и финансы', sA:'Статьи', sT:'Аналитика', arts:'Статьи', artsLead:'Подробные советы, разборы и переводные статьи.', allArts:'Все статьи →', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости', newsLead:'Оперативные новости о банках, финансах и экономике.', allNews:'Все новости →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
+  ru:{ nv0:'Новости', nv1:'Статьи', nv2:'Ставки', nv3:'Рейтинг', nv4:'Банки', nv5:'Валюта', nv6:'Вклады', nv7:'Кредит', nv8:'Ипотека', nv9:'Факторинг', nv10:'Бизнес', nv11:'Словарь', indep:'Независимый проект, не принадлежит ни одному банку', sRt:'Рейтинг', sV:'Курсы валют', sO:'Калькулятор вкладов', sI:'Ипотечный калькулятор', sBz:'Бизнес', about:'О проекте', sF:'Факторинг', sBk:'Каталог банков', sL:'Словарь', sR:'Ставки', sY:'Новости', sJ:'В мире', sB:'Банки и финансы', sA:'Статьи', sT:'Аналитика', arts:'Статьи', artsLead:'Подробные советы, разборы и переводные статьи.', allArts:'Все статьи →', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости', newsLead:'Оперативные новости о банках, финансах и экономике.', allNews:'Все новости →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
     sub:'Кредиты, вклады, карты и предпринимательство — надёжный ориентир для ваших финансовых решений. Бесплатные калькуляторы и сравнение банковских ставок.',
     c1:'Понятные объяснения', c2:'Реальные примеры', c3:'Практические советы', cta1:'Рассчитать кредит', cta2:'Сравнить ставки',
     hello:'Ассалому алайкум! Я — Банкчивой!', helloTxt:'Даю надёжные советы по личным финансам и банковским услугам.', bvAlt:'Банкчивой',
@@ -422,7 +417,7 @@ var T = {
     contact:'Контакты', contactLead:'Пишите по вопросам, предложениям и сотрудничеству.', email:'Электронная почта', channel:'Telegram-канал',
     bandT:'Подписывайтесь на наш канал!', bandD:'Получайте новые советы, разборы и полезные материалы первыми.', bandBtn:'Перейти в Telegram-канал →',
     disclaimer:'Расчёты носят ориентировочный и информационный характер. Окончательные условия по кредиту или вкладу уточняйте в банке.', brand:'Банкчи маслахатчи', privacy:'Политика конфиденциальности' },
-  en:{ indep:'Independent project, not affiliated with any bank', sRt:'Top rates', sV:'Exchange rates', sO:'Deposit calculator', sI:'Mortgage calculator', sBz:'Business', about:'About', sF:'Factoring', sBk:'Bank directory', sL:'Glossary', sR:'Rates', sY:'News', sJ:'World', sB:'Banks & finance', sA:'Articles', sT:'Analysis', arts:'Articles', artsLead:'In-depth tips, analysis and translated articles.', allArts:'All articles →', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News', newsLead:'Latest news on banking, finance and the economy.', allNews:'All news →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
+  en:{ nv0:'News', nv1:'Articles', nv2:'Rates', nv3:'Top rates', nv4:'Banks', nv5:'Currency', nv6:'Deposits', nv7:'Loans', nv8:'Mortgage', nv9:'Factoring', nv10:'Business', nv11:'Glossary', indep:'Independent project, not affiliated with any bank', sRt:'Top rates', sV:'Exchange rates', sO:'Deposit calculator', sI:'Mortgage calculator', sBz:'Business', about:'About', sF:'Factoring', sBk:'Bank directory', sL:'Glossary', sR:'Rates', sY:'News', sJ:'World', sB:'Banks & finance', sA:'Articles', sT:'Analysis', arts:'Articles', artsLead:'In-depth tips, analysis and translated articles.', allArts:'All articles →', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News', newsLead:'Latest news on banking, finance and the economy.', allNews:'All news →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
     sub:'Loans, deposits, cards and entrepreneurship — a reliable guide for your financial decisions in Uzbekistan. Free calculators and bank rate comparison.',
     c1:'Clear explanations', c2:'Real examples', c3:'Practical tips', cta1:'Calculate a loan', cta2:'Compare rates',
     hello:'Assalomu alaykum! I’m Bankchivoy!', helloTxt:'I give trustworthy advice on personal finance and banking services.', bvAlt:'Bankchivoy',
@@ -563,5 +558,6 @@ setLang(saved && HTML_LANG[saved] ? saved : nav.indexOf('ru') === 0 ? 'ru' : nav
 </script>
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=3" defer></script>
+<script src="/assets/nav.js?v=1" defer></script>
 </body>
 </html>

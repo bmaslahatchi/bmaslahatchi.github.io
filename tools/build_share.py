@@ -106,6 +106,7 @@ for i, a in arts.items():
 <div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div>
 </article></main>
 <footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
+<script src="/assets/nav.js?v=1" defer></script>
 <script src="/assets/newyear.js?v=3" defer></script>
 </body></html>
 '''

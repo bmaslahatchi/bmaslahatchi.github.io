@@ -39,7 +39,7 @@
 <a class="back" href="/" data-t="home"></a>
 <h1 class="pt" data-t="newsT"></h1>
 <p class="lead" data-t="newsTLead"></p>
-<div class="chips" id="chips" role="group" aria-label="Рукнлар"></div>
+<div class="chips" id="chips" role="group" aria-label="Рукнлар" style="display:none"></div>
 <div class="nlist" id="grid" aria-live="polite"></div>
 <p class="nmsg" id="msg" hidden></p>
 <button class="morebtn" id="more" type="button" hidden data-t="more"></button>
@@ -52,7 +52,7 @@ function ui(){ document.querySelectorAll('[data-t]').forEach(function(el){ el.te
   var l = BM.lang(); document.documentElement.lang = { cyr:'uz-Cyrl', lat:'uz-Latn', ru:'ru', en:'en' }[l] || 'uz';
   document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); }); }
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); ui(); render(); }); });
-var items = [], rubrics = [], cur = new URLSearchParams(location.search).get('r') || '', more = false;
+var items = [], rubrics = [], cur = '', more = false;
 function chips(){ var all = [['', BM.t('allR')]].concat(rubrics.map(function(r){ return [r[0], BM.rub(r[0])]; }));
   document.getElementById('chips').innerHTML = all.map(function(r){ return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (r[0] === cur) + '">' + BM.esc(r[1]) + '</button>'; }).join(''); }
 function render(){ chips(); document.getElementById('grid').innerHTML = items.map(BM.row).join('');
@@ -69,5 +69,6 @@ ui(); load();
 </script>
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=3" defer></script>
+<script src="/assets/nav.js?v=1" defer></script>
 </body>
 </html>
