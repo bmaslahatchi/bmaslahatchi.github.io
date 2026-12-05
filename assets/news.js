@@ -30,7 +30,7 @@ var BM = (function(){
       r:{ yangilik:'Uzbekistan', jahon:'World', bank:'Banks & finance', kredit:'Loans', omonat:'Deposits', tadbirkor:'Business', ipoteka:'Housing and mortgage', xavfsizlik:'Financial safety', mba:'Free MBA', tahlil:'Analysis' } }
   };
   function lang(){ var l = null; try { l = localStorage.getItem('bm_lang'); } catch(e){} if (!l){ var n = (navigator.language || '').toLowerCase(); l = n.indexOf('ru') === 0 ? 'ru' : n.indexOf('en') === 0 ? 'en' : 'cyr'; } return l; }
-  function setLang(l){ try { localStorage.setItem('bm_lang', l); } catch(e){} }
+  function setLang(l){ try { localStorage.setItem('bm_lang', l); } catch(e){} try { var u = new URL(location.href); if (l === 'cyr') u.searchParams.delete('lang'); else u.searchParams.set('lang', l); history.replaceState(null, '', u); var c = document.querySelector('link[rel=canonical]'); if (c) c.href = c.href.split('?')[0] + (l === 'cyr' ? '' : '?lang=' + l); } catch(e){} }
   function t(k){ var l = lang(), d = UI[l === 'lat' ? 'cyr' : l] || UI.cyr, v = d[k]; return l === 'lat' && typeof v === 'string' ? toLat(v) : v; }
   function rub(k){ var l = lang(), d = (UI[l === 'lat' ? 'cyr' : l] || UI.cyr).r, v = d[k] || ''; return l === 'lat' ? toLat(v) : v; }
   function tx(s){ return lang() === 'lat' ? toLat(s || '') : (s || ''); }

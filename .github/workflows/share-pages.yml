@@ -21,18 +21,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: (sudo apt-get install -y -q fonts-dejavu-core >/dev/null || true) && pip install -q pillow
       - run: python tools/build_lugat.py
       - run: python tools/build_share.py
       - run: python tools/build_rates.py
       - run: python tools/build_kurs.py
       - run: python tools/build_banks.py
+      - run: python tools/build_reyting.py || true
+      - run: python tools/build_kunlik.py || true
       - name: O'zgarishlarni saqlash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "bmaslahatchi-bot"
           git config user.email "bankchivoy@bmaslahatchi.uz"
-          git add m lugat sitemap.xml stavkalar/index.html data banklar
+          git add m lugat sitemap.xml stavkalar/index.html data banklar reyting kunlik
           if git diff --cached --quiet; then echo "Ўзгариш йўқ"; exit 0; fi
           CHANGED=$(git diff --cached --name-only | grep -E '(index\.html|\.html)$' | sed -E 's#(^|/)index\.html$#\1#; s#^#https://bmaslahatchi.uz/#' | head -200)
           git commit -m "Ulashish sahifalari va sitemap yangilandi"
