@@ -57,7 +57,7 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
     (a.source || a.source_url ? '<b>' + BM.esc(BM.t('source')) + ':</b> ' + (a.source_url ? '<a href="' + BM.esc(a.source_url) + '" target="_blank" rel="noopener">' + BM.esc(a.source || a.source_url) + '</a>' : BM.esc(a.source)) : '') + '</p>' : '';
   document.title = title + ' — bmaslahatchi.uz';
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', BM.summary(a));
-  var CAN = 'https://bmaslahatchi.uz/maqola/?id=' + a.id;
+  var CAN = 'https://bmaslahatchi.uz/m/' + a.id + '/';
   function meta(sel, attr, key, val){ var m = document.head.querySelector(sel); if (!m){ m = document.createElement(sel.indexOf('link') === 0 ? 'link' : 'meta'); m.setAttribute(attr, key); document.head.appendChild(m); } m.setAttribute(sel.indexOf('link') === 0 ? 'href' : 'content', val); }
   meta('link[rel=canonical]', 'rel', 'canonical', CAN);
   meta('meta[property="og:url"]', 'property', 'og:url', CAN);

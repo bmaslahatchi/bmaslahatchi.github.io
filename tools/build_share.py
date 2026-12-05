@@ -1,6 +1,6 @@
 # Ҳар бир мақола учун /m/<id>/ улашиш саҳифаси ва sitemap.xml ни яратади.
 # GitHub Actions ҳар соатда ишга туширади. Қўлда ўзгартириш шарт эмас.
-import json, os, html, urllib.request, urllib.parse, datetime, shutil
+import json, os, re, html, urllib.request, urllib.parse, datetime, shutil
 
 API = 'https://bankchi.pythonanywhere.com'
 SITE = 'https://bmaslahatchi.uz'
@@ -33,26 +33,80 @@ def iso(ms):
     except Exception: return None
 
 e = lambda s: html.escape(str(s or ''), quote=True)
+
+def body_of(i, a):
+    """Мақола матни (HTML). Рўйхатда бўлмаса, алоҳида сўраймиз."""
+    h = a.get('html')
+    if not h:
+        try:
+            h = get(f'/api/news/{i}').get('html') or ''
+        except Exception:
+            h = ''
+    h = re.sub(r'(?is)<(script|style|iframe|object|embed)\b.*?</\1\s*>', '', h)
+    h = re.sub(r'(?i)\son\w+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)', '', h)
+    return h
+
+def human_date(ms):
+    try:
+        d = datetime.datetime.fromtimestamp(int(ms) / 1000, datetime.timezone(datetime.timedelta(hours=5)))
+        return f'{d.day:02d}.{d.month:02d}.{d.year}'
+    except Exception:
+        return ''
+
+HEADER = ('<header class="top"><div class="wrap bar"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">'
+          '<rect x="3" y="22" width="9" height="15" rx="3" fill="#1C3F7A"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#8A6420"/>'
+          '<rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg><span><b>bmaslahatchi.uz</b><small>Шахсий молия ва банк маслаҳатлари</small></span></a>'
+          '<a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div></header>')
+
 shutil.rmtree(OUT, ignore_errors=True)
 for i, a in arts.items():
-    url = f'{SITE}/maqola/?id={i}'
+    can = f'{SITE}/m/{i}/'
+    live = f'{SITE}/maqola/?id={i}'
     title = a.get('title') or 'bmaslahatchi.uz'
     desc = (a.get('summary') or '')[:300]
     img = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else SITE + '/bankchivoy.webp'
+    is_news = a.get('type') == 'news'
+    body = body_of(i, a)
+    pub = iso(a.get('created')); mod = iso(a.get('updated') or a.get('created'))
+    sec_url, sec_name = ('/yangiliklar/', 'Янгиликлар') if is_news else ('/maqolalar/', 'Мақолалар')
+    ld = {'@context': 'https://schema.org', '@type': 'NewsArticle' if is_news else 'Article', 'headline': title[:110],
+          'description': desc or None, 'image': [img], 'datePublished': pub, 'dateModified': mod, 'inLanguage': 'uz-Cyrl',
+          'mainEntityOfPage': can, 'author': {'@type': 'Organization' if is_news else 'Person', 'name': 'Банкчи маслаҳатчи' if is_news else (a.get('author') or 'Банкчивой')},
+          'publisher': {'@type': 'Organization', 'name': 'Банкчи маслаҳатчи', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}}
+    ld = {k: v for k, v in ld.items() if v}
     page = f'''<!doctype html><html lang="uz-Cyrl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} — bmaslahatchi.uz</title>
 <meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(can)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="bmaslahatchi.uz">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{e(img)}">
-<meta property="og:url" content="{e(SITE)}/m/{e(i)}/">
+<meta property="og:url" content="{e(can)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex,follow">
-<script>location.replace({json.dumps(url)});</script>
-</head><body><p><a href="{e(url)}">{e(title)}</a></p></body></html>
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0E2A5C">
+<link rel="icon" href="/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/news.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head><body class="pg">
+{HEADER}
+<main class="wrap"><article class="art">
+<p><a class="back" href="{sec_url}">← {sec_name}</a></p>
+<h1 class="pt">{e(title)}</h1>
+{f'<p class="alead">{e(desc)}</p>' if desc else ''}
+<div class="meta"><span>{e(human_date(a.get('created')))}</span></div>
+{f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
+<div class="txt">{body}</div>
+<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(can)}&text={urllib.parse.quote(title)}" target="_blank" rel="noopener">Telegram'да улашиш</a>
+<a href="{e(live)}">Бошқа тилларда ўқиш</a></div>
+<div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div>
+</article></main>
+<footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
+</body></html>
 '''
     os.makedirs(f'{OUT}/{i}', exist_ok=True)
     with open(f'{OUT}/{i}/index.html', 'w', encoding='utf-8') as f: f.write(page)
@@ -66,7 +120,7 @@ if os.path.exists('lugat/terms.json'):
         rows.append(f'  <url><loc>{SITE}/lugat/{e(t["slug"])}/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>')
 for i, a in sorted(arts.items(), key=lambda x: -int(x[1].get('created') or 0)):
     lm = iso(a.get('updated') or a.get('created'))
-    rows.append(f'  <url><loc>{e(SITE)}/maqola/?id={e(i)}</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '') + '</url>')
+    rows.append(f'  <url><loc>{e(SITE)}/m/{e(i)}/</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '') + '</url>')
 with open('sitemap.xml', 'w', encoding='utf-8') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(rows) + '\n</urlset>\n')
 print('Тайёр:', len(arts), 'та мақола')
