@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://bmaslahatchi.uz/#site", "url": "https://bmaslahatchi.uz/", "name": "Банкчи маслаҳатчи", "alternateName": ["bmaslahatchi.uz", "Bankchi Maslahatchi"], "inLanguage": ["uz", "ru", "en"], "publisher": {"@id": "https://bmaslahatchi.uz/#org"}}, {"@type": "Organization", "@id": "https://bmaslahatchi.uz/#org", "name": "Банкчи маслаҳатчи", "alternateName": ["bmaslahatchi.uz", "Bankchi Maslahatchi"], "url": "https://bmaslahatchi.uz/", "logo": "https://bmaslahatchi.uz/icon-512.png", "email": "bankchivoy@bmaslahatchi.uz", "description": "Шахсий молия ва банк маслаҳатлари бўйича мустақил лойиҳа. Ҳеч бир банкка тегишли эмас.", "founder": {"@id": "https://bmaslahatchi.uz/haqida/#founder"}, "sameAs": ["https://t.me/bankchimaslahati", "https://t.me/BankchiTanlovBot", "https://www.linkedin.com/in/xasan-jumagaldiyev-13b8b8450/"]}, {"@type": "Person", "@id": "https://bmaslahatchi.uz/haqida/#founder", "name": "Xasan Jumagaldiyev", "url": "https://bmaslahatchi.uz/haqida/", "sameAs": ["https://www.linkedin.com/in/xasan-jumagaldiyev-13b8b8450/", "https://t.me/bankchimaslahati"]}]}</script>
-<meta name="theme-color" content="#1A56C4">
+<meta name="theme-color" content="#0E2A5C">
 <meta name="color-scheme" content="light">
 <meta property="og:title" content="bmaslahatchi.uz — Банкчивой">
 <meta property="og:description" content="Пул, банк ва бизнес ҳақида оддий ва амалий маслаҳатлар.">
@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="/assets/news.css">
 <style>
 :root{
-  --blue:#1A56C4; --blue-2:#2F7BEA; --blue-3:#5FA3FF; --navy:#0F2A4A; --green:#22A447; --green-2:#1B8A3B; --lime:#7EE081; --gold:#F2B705;
-  --bg:#F5F8FC; --card:#FFFFFF; --line:#E2E9F3; --ink:#0F2346; --ink-2:#2E4462; --muted:#55657C; --soft:#EEF4FC; --mint:#EAF8EE;
+  --blue:#0E2A5C; --blue-2:#1C3F7A; --blue-3:#3A5E9E; --navy:#0A1F45; --green:#8A6420; --green-2:#6F4F17; --lime:#E6C47A; --gold:#C9A24A;
+  --bg:#FBF8F1; --card:#FFFFFF; --line:#ECE6D8; --ink:#0F2346; --ink-2:#2E4462; --muted:#55657C; --soft:#F3ECDC; --mint:#F6EFDF;
   --font:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *{ box-sizing:border-box; }
@@ -52,7 +52,7 @@ nav.menu a:hover{ color:var(--blue); background:var(--soft); }
 .langs{ display:flex; gap:3px; background:var(--soft); border-radius:11px; padding:3px; }
 .langs button{ min-width:40px; height:34px; border:0; border-radius:8px; background:transparent; color:var(--muted); font:600 12.5px var(--font); cursor:pointer; padding:0 6px; }
 .langs button[aria-pressed="true"]{ background:var(--blue); color:#fff; }
-.tg{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:12px; background:var(--green); color:#fff; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:0 6px 16px rgba(34,164,71,.25); }
+.tg{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:12px; background:var(--green); color:#fff; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:0 6px 16px rgba(138,100,32,.25); }
 @media (max-width:1040px){ nav.menu{ display:none; } }
 .sub{ border-top:1px solid var(--line); }
 .sub .wrap{ display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; padding-top:6px; padding-bottom:6px; }
@@ -66,14 +66,14 @@ nav.menu a:hover{ color:var(--blue); background:var(--soft); }
 
 /* бош блок */
 .hero{ position:relative; margin:16px auto 0; max-width:1160px; border-radius:28px; overflow:hidden; color:#fff;
-  background:radial-gradient(600px 400px at 85% 20%, rgba(95,163,255,.55), transparent 70%), linear-gradient(120deg, #1546AE 0%, #1A56C4 45%, #2F7BEA 100%); }
+  background:radial-gradient(600px 400px at 85% 20%, rgba(230,196,122,.55), transparent 70%), linear-gradient(120deg, #0A1F45 0%, #0E2A5C 45%, #1C3F7A 100%); }
 @media (max-width:1192px){ .hero{ margin:12px 16px 0; } }
 .hero-deco{ position:absolute; inset:0; pointer-events:none; }
 .hero-in{ position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:20px; align-items:center; padding:36px 40px 0; }
 .hero-in > div:first-child{ padding-bottom:20px; }
 .hero h1{ font-size:clamp(30px, 4.2vw, 48px); line-height:1.1; margin:0 0 16px; letter-spacing:-.02em; text-wrap:balance; }
 .hero h1 em{ font-style:normal; color:var(--lime); }
-.hero .sub{ color:#E3EEFF; font-size:clamp(16px, 1.7vw, 18px); margin:0 0 18px; max-width:560px; }
+.hero .sub{ color:#F3ECDC; font-size:clamp(16px, 1.7vw, 18px); margin:0 0 18px; max-width:560px; }
 .checks{ display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 26px; padding:0; list-style:none; }
 .checks li{ display:flex; align-items:center; gap:7px; font-weight:600; font-size:14.5px; }
 .checks svg{ color:var(--lime); flex-shrink:0; }
@@ -125,7 +125,7 @@ h2::after{ content:""; display:block; width:44px; height:4px; border-radius:2px;
 .dirs{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:14px; }
 @media (max-width:1040px){ .dirs{ grid-template-columns:repeat(3, minmax(0,1fr)); } }
 @media (max-width:520px){ .dirs{ grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; } }
-.dir{ background:linear-gradient(180deg, #F3F8FF, #FFFFFF); border:1px solid var(--line); border-radius:20px; padding:18px 12px 14px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:6px; transition:transform .15s, box-shadow .15s; }
+.dir{ background:linear-gradient(180deg, #FBF8F1, #FFFFFF); border:1px solid var(--line); border-radius:20px; padding:18px 12px 14px; text-align:center; text-decoration:none; display:flex; flex-direction:column; align-items:center; gap:6px; transition:transform .15s, box-shadow .15s; }
 .dir:hover{ transform:translateY(-3px); box-shadow:0 12px 26px rgba(15,35,70,.1); }
 .dir .e{ font-size:40px; line-height:1.1; }
 .dir b{ font-size:15px; }
@@ -137,7 +137,7 @@ h2::after{ content:""; display:block; width:44px; height:4px; border-radius:2px;
 @media (max-width:900px){ .tools{ grid-template-columns:minmax(0,1fr); } }
 .tool{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:20px; display:flex; flex-direction:column; gap:10px; text-decoration:none; transition:transform .15s, box-shadow .15s; }
 .tool:hover{ transform:translateY(-3px); box-shadow:0 12px 26px rgba(15,35,70,.1); }
-.tool .pose{ height:150px; border-radius:16px; background:linear-gradient(180deg,#EAF3FF,#F6FAFF); display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+.tool .pose{ height:150px; border-radius:16px; background:linear-gradient(180deg,#F3ECDC,#FBF8F1); display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
 .tool .pose img{ height:140px; width:auto; }
 .tool h3{ margin:0; font-size:18px; }
 .tool p{ margin:0; color:var(--muted); font-size:14.5px; flex:1; }
@@ -145,12 +145,12 @@ h2::after{ content:""; display:block; width:44px; height:4px; border-radius:2px;
 .tag{ align-self:flex-start; font-size:11.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; background:#FFF4D1; color:#8A6200; padding:3px 8px; border-radius:7px; }
 
 /* Банкчивой */
-.bv{ position:relative; background:linear-gradient(120deg, #EAF8EE, #F3F8FF); border-radius:26px; padding:24px 24px 0; display:grid; grid-template-columns:190px minmax(0,1fr); gap:24px; align-items:end; overflow:hidden; }
+.bv{ position:relative; background:linear-gradient(120deg, #F6EFDF, #FBF8F1); border-radius:26px; padding:24px 24px 0; display:grid; grid-template-columns:190px minmax(0,1fr); gap:24px; align-items:end; overflow:hidden; }
 .bv-pic{ position:relative; align-self:end; }
 .bv-pic img{ width:100%; }
 .bv-txt{ padding-bottom:26px; align-self:center; }
 .qs{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
-.qs span{ background:#fff; border:1.5px solid #BFE8CB; color:var(--green-2); font-weight:700; font-size:14px; padding:7px 12px; border-radius:14px; }
+.qs span{ background:#fff; border:1.5px solid #E6C47A; color:var(--green-2); font-weight:700; font-size:14px; padding:7px 12px; border-radius:14px; }
 .bv h3{ font-size:clamp(22px, 2.6vw, 30px); margin:0 0 6px; color:var(--blue); line-height:1.2; }
 .bv p{ margin:0; color:var(--ink-2); }
 .btn.sub{ background:var(--green); color:#fff; margin-top:18px; }
@@ -164,7 +164,7 @@ h2::after{ content:""; display:block; width:44px; height:4px; border-radius:2px;
 .contact .i{ width:44px; height:44px; border-radius:13px; background:var(--soft); color:var(--blue); display:grid; place-items:center; flex-shrink:0; }
 .note{ font-size:13.5px; color:var(--muted); background:var(--soft); border-radius:14px; padding:12px 14px; margin:18px 0 0; }
 
-.band{ margin-top:40px; background:#EAF3FF; border:1px solid #CFE2FF; border-radius:22px; padding:18px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.band{ margin-top:40px; background:#F3ECDC; border:1px solid #E9DCC0; border-radius:22px; padding:18px 22px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
 .band{ padding-top:0 !important; padding-bottom:0 !important; }
 .band .karnay{ width:110px; height:auto; align-self:flex-end; margin-top:8px; }
 .band .t{ padding:16px 0; }
@@ -194,7 +194,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 .cvsw{ justify-self:center; width:38px; height:32px; border:0; border-radius:10px; background:var(--gold); color:#0F2346; font:800 16px var(--font); cursor:pointer; }
 .infl{ background:#FFF8E1; border:1px solid #F6DF9A; border-radius:12px; padding:9px 12px; font-size:13px; color:#2E4462; display:grid; gap:2px; }
 .infl b{ font-size:15px; color:#0F2346; }
-.infl a{ color:#1A56C4; font-weight:600; text-decoration:none; }
+.infl a{ color:#0E2A5C; font-weight:600; text-decoration:none; }
 .rk .real{ display:block; font-size:11.5px; font-weight:600; color:#55657C; text-align:right; }
 </style>
 </head>
@@ -202,7 +202,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#2F7BEA"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#22A447"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#7EE081"/></svg>
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#1C3F7A"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#8A6420"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg>
       <span><b>bmaslahatchi.uz</b><small data-i="tagline">Шахсий молия ва банк маслаҳатлари</small></span>
     </a>
     <nav class="menu" aria-label="Меню">
@@ -241,8 +241,8 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 <section class="hero" aria-labelledby="h1">
   <svg class="hero-deco" viewBox="0 0 1160 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <g fill="#fff" opacity=".08"><rect x="760" y="300" width="46" height="220" rx="8"/><rect x="826" y="240" width="46" height="280" rx="8"/><rect x="892" y="170" width="46" height="350" rx="8"/><rect x="958" y="110" width="46" height="410" rx="8"/><rect x="1024" y="60" width="46" height="460" rx="8"/></g>
-    <path d="M700 330 C820 300 900 220 1010 120" stroke="#7EE081" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
-    <path d="M990 108 l30 4 -10 28" stroke="#7EE081" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+    <path d="M700 330 C820 300 900 220 1010 120" stroke="#E6C47A" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+    <path d="M990 108 l30 4 -10 28" stroke="#E6C47A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
     <circle cx="90" cy="470" r="140" fill="#fff" opacity=".05"/>
   </svg>
   <div class="hero-in">
