@@ -10,8 +10,47 @@
   <url><loc>https://bmaslahatchi.uz/ipoteka/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/biznes/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/hisoblagich/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/omonat-hisoblagich/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bmaslahatchi.uz/valyuta/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://bmaslahatchi.uz/skoring/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/milliy/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/agrobank/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/sqb/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/asaka/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/xalq/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/ipoteka/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/kapital/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/brb/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/mkb/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/turon/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/aloqa/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/hamkor/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/ipakyoli/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/ofb/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/infin/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/davr/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/trast/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/aab/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/universal/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/octo/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/garant/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/tenge/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/tbc/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/anor/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/uzum/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/avo/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/apex/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/open/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/poytaxt/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/ziraat/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/kdb/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/yangi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/hayot/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/mybank/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/madad/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/soderot/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/banklar/tayanch/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/lugat/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bmaslahatchi.uz/lugat/annuitet/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bmaslahatchi.uz/lugat/differensial/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
