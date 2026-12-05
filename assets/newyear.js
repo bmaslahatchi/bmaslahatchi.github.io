@@ -30,10 +30,9 @@
     '.bm-ny .x::after{content:"";position:absolute;inset:-8px}' +
     'body:has(.bnav) .bm-ny,body:has(.bnav) .bm-tree{bottom:84px}' +
     '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .card{max-width:200px;padding:6px 8px 8px}.bm-ny .card img{width:48px}.bm-ny .card b{font-size:12.5px}.bm-ny .card span{font-size:12px}}' +
-    '.mascot.ny{align-items:center}' +
-    '.mascot.ny img{height:min(350px,34vw);width:auto;max-width:100%;border-radius:28px;border:4px solid rgba(255,255,255,.9);margin:104px 0 78px;object-fit:cover;box-shadow:0 18px 40px rgba(6,24,70,.4)}' +
-    '.mascot.ny .bubble{left:auto;right:10px;top:0;max-width:270px}' +
-    '@media (max-width:860px){.mascot.ny{justify-content:center}.mascot.ny img{height:min(300px,72vw);margin:16px 0 70px}.mascot.ny .bubble{display:none}}' +
+    '.mascot.ny .bubble{right:calc(min(470px, 52vw) * .70);top:0;max-width:200px}' +
+    '@media (max-width:1100px) and (min-width:861px){.mascot.ny .bubble{right:calc(min(470px, 52vw) * .60);max-width:140px}}' +
+    '@media (max-width:860px){.mascot.ny .bubble{right:auto;top:auto}}' +
     '@media print{.bm-snow,.bm-ny,.bm-tree{display:none}}';
   document.head.appendChild(css);
 
@@ -48,7 +47,7 @@
   }
   function hero(){
     var m = document.querySelector('.hero .mascot'), img = m && m.querySelector('img'); if (!img) return false;
-    img.src = '/bv-qorbobo.webp'; img.width = 640; img.height = 771; img.alt = 'Банкчивой — Қорбобо кийимида'; img.removeAttribute('data-i-alt'); m.classList.add('ny');
+    img.src = '/bv-qorbobo.webp'; img.width = 760; img.height = 748; img.alt = 'Банкчивой — Қорбобо кийимида'; img.removeAttribute('data-i-alt'); m.classList.add('ny');
     var b = m.querySelector('.bubble'); if (b){ var h = b.querySelector('b'), sp = b.querySelector('span'); if (h){ h.removeAttribute('data-i'); h.textContent = T[0]; } if (sp){ sp.removeAttribute('data-i'); sp.textContent = T[3]; } }
     return true;
   }
