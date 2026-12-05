@@ -153,7 +153,7 @@ def page(b, o, header, updated):
 <meta property="og:site_name" content="Банкчи маслаҳатчи">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0E2A5C">
-<link rel="icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
