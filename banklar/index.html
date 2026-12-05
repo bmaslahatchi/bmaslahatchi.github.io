@@ -146,10 +146,10 @@ function profile(b){
     if (x.months) d.push(k('term') + ': ' + x.months + (BM.lang() === 'en' ? ' mo' : BM.lang() === 'ru' ? ' мес.' : BM.lang() === 'lat' ? ' oy' : ' ой'));
     if (x.min != null && x.min !== '') d.push(k('min') + ': ' + money(x.min, cur));
     if (x.topup && x.topup !== '—') d.push(k('topup') + ': ' + x.topup);
-    return '<div class="rcard' + (i ? '' : ' top') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>«' + e(x.name || '') + '»</b>' + (cur && cur !== 'UZS' ? '<span>' + e(cur) + '</span>' : '') + '</span><span class="r g">' + e(pct(x)) + '</span>' +
+    return '<div class="rcard' + (i ? '' : ' top') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>«' + e(x.name || '') + '»</b>' + (cur && cur !== 'UZS' ? '<span>' + e(cur) + '</span>' : '') + '</span><span class="r g' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
       (d.length ? '<div class="d">' + d.map(function(s){ return '<span>' + e(s) + '</span>'; }).join('') + '</div>' : '') +
       (x.date ? '<p class="x">' + e(k('at').replace('{d}', x.date)) + '</p>' : '') + '</div>'; }
-  function ccard(x, i){ return '<div class="rcard' + (i ? '' : ' top') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.product || x.name || '') + '</b><span>' + e(x.kind === 'yuridik' ? k('yur') : k('fiz')) + (x.name && x.product ? ' · «' + e(x.name) + '»' : '') + '</span></span><span class="r b">' + e(pct(x)) + '</span>' +
+  function ccard(x, i){ return '<div class="rcard' + (i ? '' : ' top') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.product || x.name || '') + '</b><span>' + e(x.kind === 'yuridik' ? k('yur') : k('fiz')) + (x.name && x.product ? ' · «' + e(x.name) + '»' : '') + '</span></span><span class="r b' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
       (x.cond ? '<p class="x">' + e(x.cond) + '</p>' : '') + (x.date ? '<p class="x">' + e(k('at').replace('{d}', x.date)) + '</p>' : '') + '</div>'; }
   if (o.dep.length) sec += '<section class="bsec"><h2>' + e(k('sDep')) + '</h2><div class="rlist">' + o.dep.map(function(x, i){ return dcard(x, i, 'UZS'); }).join('') + '</div></section>';
   if (o.val.length) sec += '<section class="bsec"><h2>' + e(k('sVal')) + '</h2><div class="rlist">' + o.val.map(function(x, i){ return dcard(x, i, x.cur); }).join('') + '</div></section>';
