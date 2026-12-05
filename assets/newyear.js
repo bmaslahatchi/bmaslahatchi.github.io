@@ -6,9 +6,11 @@
   var END = Date.UTC(2027, 0, 5, 19, 0, 0); // 6 январь 00:00, Тошкент (UTC+5)
   if (Date.now() >= END || window.__bmNY) return; window.__bmNY = 1;
   var lang = 'cyr'; try { lang = localStorage.getItem('bm_lang') || 'cyr'; } catch(e){}
-  var T = { cyr:['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш'], lat:['Yangi yil muborak!', '2027 ga qadam', 'Bezakni yopish'],
-            ru:['С Новым годом!', 'Шаг в 2027', 'Скрыть украшение'], en:['Happy New Year!', 'Step into 2027', 'Hide decoration'] }[lang] || [];
-  if (!T.length) T = ['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш'];
+  var T = { cyr:['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.'],
+            lat:['Yangi yil muborak!', '2027 ga qadam', 'Bezakni yopish', '2027-yilda ham pulingizni to‘g‘ri boshqarishga yordam beraman.'],
+            ru:['С Новым годом!', 'Шаг в 2027', 'Скрыть украшение', 'И в 2027 году помогу правильно распоряжаться деньгами.'],
+            en:['Happy New Year!', 'Step into 2027', 'Hide decoration', 'In 2027 I will keep helping you manage your money wisely.'] }[lang] || [];
+  if (!T.length) T = ['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.'];
   var hidden = false; try { hidden = sessionStorage.getItem('bm_ny_off') === '1'; } catch(e){}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -28,6 +30,10 @@
     '.bm-ny .x::after{content:"";position:absolute;inset:-8px}' +
     'body:has(.bnav) .bm-ny,body:has(.bnav) .bm-tree{bottom:84px}' +
     '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .card{max-width:200px;padding:6px 8px 8px}.bm-ny .card img{width:48px}.bm-ny .card b{font-size:12.5px}.bm-ny .card span{font-size:12px}}' +
+    '.mascot.ny{align-items:center}' +
+    '.mascot.ny img{height:min(300px,34vw);width:auto;max-width:100%;border-radius:28px;border:5px solid #fff;margin:120px 0 78px;object-fit:cover}' +
+    '.mascot.ny .bubble{left:auto;right:8px;top:0;max-width:260px}' +
+    '@media (max-width:860px){.mascot.ny{justify-content:center}.mascot.ny img{height:min(220px,56vw);margin:16px 0 70px}.mascot.ny .bubble{display:none}}' +
     '@media print{.bm-snow,.bm-ny,.bm-tree{display:none}}';
   document.head.appendChild(css);
 
@@ -40,10 +46,17 @@
       '<circle cx="66" cy="100" r="3.2" fill="#E6C47A"/><circle cx="42" cy="106" r="3.2" fill="#C2410C"/><circle cx="56" cy="50" r="2.6" fill="#F6EFDF"/>' +
       '<text x="50" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">2027</text></svg><span>' + T[1] + '</span></div>';
   }
-  function widget(){
+  function hero(){
+    var m = document.querySelector('.hero .mascot'), img = m && m.querySelector('img'); if (!img) return false;
+    img.src = '/bv-qorbobo.webp'; img.width = 548; img.height = 460; img.alt = 'Банкчивой — Қорбобо кийимида'; img.removeAttribute('data-i-alt'); m.classList.add('ny');
+    var b = m.querySelector('.bubble'); if (b){ var h = b.querySelector('b'), sp = b.querySelector('span'); if (h){ h.removeAttribute('data-i'); h.textContent = T[0]; } if (sp){ sp.removeAttribute('data-i'); sp.textContent = T[3]; } }
+    return true;
+  }
+  function widget(onHero){
     if (hidden || document.querySelector('.bm-ny')) return;
     var w = document.createElement('div'); w.className = 'bm-ny';
     var tr = document.createElement('div'); tr.innerHTML = tree(); tr = tr.firstChild; document.body.appendChild(tr);
+    if (onHero) return;
     w.innerHTML = '<div class="card"><img src="/bv-qorbobo.webp" width="274" height="230" alt="Банкчивой — Қорбобо"><div><b>' + T[0] + '</b><span>bmaslahatchi.uz</span></div>' +
       '<button type="button" class="x" aria-label="' + T[2] + '">×</button></div>';
     w.querySelector('.x').onclick = function(){ w.remove(); tr.remove(); var c = document.querySelector('.bm-snow'); if (c) c.remove(); stop = true; try { sessionStorage.setItem('bm_ny_off', '1'); } catch(e){} };
@@ -73,6 +86,6 @@
     }
     requestAnimationFrame(tick);
   }
-  function start(){ widget(); snow(); }
+  function start(){ var h = hero(); widget(h); snow(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
