@@ -1,0 +1,418 @@
+{
+"updated": "2026-12-05",
+"sources": [
+"cbu.uz — тижорат банклари рўйхати ва кўрсаткичлари (2026)",
+"cbu.uz — 2026 йил учун тизимли аҳамиятга молик банклар (4.11.2025)"
+],
+"banks": [
+{
+"id": "milliy",
+"n": "Ўзмиллийбанк",
+"l": "O‘zmilliybank",
+"site": "https://nbu.uz",
+"a": [
+"milliy",
+"uzmilliy",
+"ozmilliy",
+"nbu",
+"milliybank"
+],
+"sys": 1
+},
+{
+"id": "agrobank",
+"n": "Агробанк",
+"l": "Agrobank",
+"site": "https://agrobank.uz",
+"a": [
+"agro"
+],
+"sys": 1
+},
+{
+"id": "sqb",
+"n": "Ўзсаноатқурилишбанк (SQB)",
+"l": "O‘zsanoatqurilishbank (SQB)",
+"site": "https://sqb.uz",
+"a": [
+"sqb",
+"sanoatqurilish",
+"uzsanoatqurilish",
+"ozsanoatqurilish",
+"uzpromstroy"
+],
+"sys": 1
+},
+{
+"id": "asaka",
+"n": "Асакабанк",
+"l": "Asakabank",
+"site": "https://asakabank.uz",
+"a": [
+"asaka"
+],
+"sys": 1
+},
+{
+"id": "xalq",
+"n": "Халқ банки",
+"l": "Xalq banki",
+"site": "https://xb.uz",
+"a": [
+"xalq",
+"halq",
+"xb"
+],
+"sys": 1
+},
+{
+"id": "ipoteka",
+"n": "Ипотека-банк",
+"l": "Ipoteka-bank",
+"site": "https://ipotekabank.uz",
+"a": [
+"ipoteka"
+],
+"sys": 1
+},
+{
+"id": "kapital",
+"n": "Капиталбанк",
+"l": "Kapitalbank",
+"site": "https://kapitalbank.uz",
+"a": [
+"kapital",
+"capital"
+],
+"sys": 1
+},
+{
+"id": "brb",
+"n": "Бизнесни ривожлантириш банки",
+"l": "Biznesni rivojlantirish banki",
+"site": "https://brb.uz",
+"a": [
+"brb",
+"biznesnirivojlantirish",
+"biznesrivojlantirish"
+],
+"sys": 0
+},
+{
+"id": "mkb",
+"n": "Микрокредитбанк",
+"l": "Mikrokreditbank",
+"site": "https://mkbank.uz",
+"a": [
+"mikrokredit",
+"mkb"
+],
+"sys": 0
+},
+{
+"id": "turon",
+"n": "Туронбанк",
+"l": "Turonbank",
+"site": "https://turonbank.uz",
+"a": [
+"turon"
+],
+"sys": 0
+},
+{
+"id": "aloqa",
+"n": "Алоқабанк",
+"l": "Aloqabank",
+"site": "https://aloqabank.uz",
+"a": [
+"aloqa"
+],
+"sys": 0
+},
+{
+"id": "hamkor",
+"n": "Ҳамкорбанк",
+"l": "Hamkorbank",
+"site": "https://hamkorbank.uz",
+"a": [
+"hamkor"
+],
+"sys": 0
+},
+{
+"id": "ipakyoli",
+"n": "Ипак Йўли банки",
+"l": "Ipak Yo‘li banki",
+"site": "https://ipakyulibank.uz",
+"a": [
+"ipakyoli",
+"ipakyuli",
+"ipakyuli"
+],
+"sys": 0
+},
+{
+"id": "ofb",
+"n": "Ориент Финанс банк",
+"l": "Orient Finans bank",
+"site": "https://ofb.uz",
+"a": [
+"orientfinans",
+"ofb",
+"orient"
+],
+"sys": 0
+},
+{
+"id": "infin",
+"n": "Инфинбанк",
+"l": "InFinBank",
+"site": "https://infinbank.com",
+"a": [
+"infin",
+"investfinance"
+],
+"sys": 0
+},
+{
+"id": "davr",
+"n": "Давр банк",
+"l": "Davr bank",
+"site": "https://davrbank.uz",
+"a": [
+"davr"
+],
+"sys": 0
+},
+{
+"id": "trast",
+"n": "Трастбанк",
+"l": "Trastbank",
+"site": "https://trustbank.uz",
+"a": [
+"trast",
+"trust"
+],
+"sys": 0
+},
+{
+"id": "aab",
+"n": "Азия Альянс банк",
+"l": "Asia Alliance bank",
+"site": "https://aab.uz",
+"a": [
+"asiaalliance",
+"osiyoalyans",
+"aziyaalyans",
+"aab",
+"asiaaliance"
+],
+"sys": 0
+},
+{
+"id": "universal",
+"n": "Универсал банк",
+"l": "Universal bank",
+"site": "https://universalbank.uz",
+"a": [
+"universal"
+],
+"sys": 0
+},
+{
+"id": "octo",
+"n": "Октобанк",
+"l": "Octobank",
+"site": "https://octobank.uz",
+"a": [
+"octo",
+"okto",
+"ravnaq"
+],
+"sys": 0
+},
+{
+"id": "garant",
+"n": "Гарант банк",
+"l": "Garant bank",
+"site": "https://garantbank.uz",
+"a": [
+"garant"
+],
+"sys": 0
+},
+{
+"id": "tenge",
+"n": "Тенге банк",
+"l": "Tenge bank",
+"site": "https://tengebank.uz",
+"a": [
+"tenge"
+],
+"sys": 0
+},
+{
+"id": "tbc",
+"n": "TBC банк",
+"l": "TBC bank",
+"site": "https://tbcbank.uz",
+"a": [
+"tbc"
+],
+"sys": 0
+},
+{
+"id": "anor",
+"n": "Анорбанк",
+"l": "Anorbank",
+"site": "https://anorbank.uz",
+"a": [
+"anor"
+],
+"sys": 0
+},
+{
+"id": "uzum",
+"n": "Uzum банк",
+"l": "Uzum bank",
+"site": "https://uzumbank.uz",
+"a": [
+"uzum"
+],
+"sys": 0
+},
+{
+"id": "avo",
+"n": "AVO банк",
+"l": "AVO bank",
+"site": "https://avobank.uz",
+"a": [
+"avo"
+],
+"sys": 0
+},
+{
+"id": "apex",
+"n": "APEX банк",
+"l": "APEX bank",
+"site": "https://apexbank.uz",
+"a": [
+"apex"
+],
+"sys": 0
+},
+{
+"id": "open",
+"n": "Open банк",
+"l": "Open bank",
+"site": "https://openbank.uz",
+"a": [
+"open"
+],
+"sys": 0
+},
+{
+"id": "poytaxt",
+"n": "Пойтахт банк",
+"l": "Poytaxt bank",
+"site": "https://poytaxtbank.uz",
+"a": [
+"poytaxt",
+"poytaht"
+],
+"sys": 0
+},
+{
+"id": "ziraat",
+"n": "Зираат банк",
+"l": "Ziraat bank",
+"site": "https://ziraatbank.uz",
+"a": [
+"ziraat"
+],
+"sys": 0
+},
+{
+"id": "kdb",
+"n": "KDB банк Ўзбекистон",
+"l": "KDB bank O‘zbekiston",
+"site": "https://kdb.uz",
+"a": [
+"kdb"
+],
+"sys": 0
+},
+{
+"id": "yangi",
+"n": "Янги банк",
+"l": "Yangi bank",
+"site": "",
+"a": [
+"yangi"
+],
+"sys": 0
+},
+{
+"id": "hayot",
+"n": "Ҳаёт банк",
+"l": "Hayot bank",
+"site": "",
+"a": [
+"hayot"
+],
+"sys": 0
+},
+{
+"id": "smart",
+"n": "Смартбанк",
+"l": "Smartbank",
+"site": "",
+"a": [
+"smart"
+],
+"sys": 0
+},
+{
+"id": "mybank",
+"n": "Mybank",
+"l": "Mybank",
+"site": "",
+"a": [
+"my",
+"mybank"
+],
+"sys": 0
+},
+{
+"id": "madad",
+"n": "Мадад Инвест банк",
+"l": "Madad Invest bank",
+"site": "",
+"a": [
+"madad"
+],
+"sys": 0
+},
+{
+"id": "soderot",
+"n": "Содерот банк",
+"l": "Soderot bank",
+"site": "",
+"a": [
+"soderot",
+"saderat"
+],
+"sys": 0
+},
+{
+"id": "tayanch",
+"n": "Таянч микромолия банки",
+"l": "Tayanch mikromoliya banki",
+"site": "",
+"a": [
+"tayanch"
+],
+"sys": 0
+}
+]
+}

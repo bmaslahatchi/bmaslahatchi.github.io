@@ -35,6 +35,7 @@
 <p class="lead" data-r="lead"></p>
 <div class="rtabs" id="tabs" role="group"></div>
 <div class="rbar" id="bar"></div>
+<section class="cmp" id="cmp" hidden aria-live="polite"></section>
 <div class="rlist" id="list" aria-live="polite"></div>
 <p class="nmsg" id="msg" hidden></p>
 <p class="rnote" id="note" hidden></p>
@@ -49,17 +50,17 @@ var R = {
     dep:'Сўмда омонатлар', val:'Валютада омонатлар', cr:'Кредитлар', fiz:'Жисмоний шахслар', yur:'Юридик шахслар', all:'Ҳаммаси', t1:'12 ойгача', t2:'13–18 ой', t3:'19 ой ва кўп',
     usd:'АҚШ доллари', eur:'Евро', type:'Кредит тури:', min:'Минимал', topup:'Тўлдириш', part:'Қисман ечиш', site:'Банк сайти →', closed:'Ҳамма учун эмас',
     noteDep:'Фоиз энг юқорисидан бошлаб. Омонат очишдан олдин шартларни банкдан аниқлаштиринг.', noteMb:'Бу Марказий банк эълон қилган, амалда берилган кредитлар бўйича ўртача фоиз. Аниқ таклифни банкдан сўранг.',
-    noteBank:'Банкларнинг расмий сайтларидан. «…дан» — энг паст фоиз; кредитнинг тўлиқ қийматини (суғурта ва комиссия билан) банкдан сўранг.', at:'{d} ҳолатига', empty:'Бу бўлимда ҳали маълумот йўқ.', bot:'Telegram ботда солиштириш →' },
+    noteBank:'Банкларнинг расмий сайтларидан. «…дан» — энг паст фоиз; кредитнинг тўлиқ қийматини (суғурта ва комиссия билан) банкдан сўранг.', at:'{d} ҳолатига', empty:'Бу бўлимда ҳали маълумот йўқ.', bot:'Telegram ботда солиштириш →', cmp:'Солиштириш', cmpOn:'Танланди', cmpT:'Ёнма-ён солиштириш', cmpHint:'Солиштириш учун яна битта таклифни белгиланг (3 тагача).', clear:'Тозалаш', rate:'Ставка', term:'Муддат', note:'Изоҳ', date:'Сана', prod:'Кредит тури', cond:'Шартлар', best:'энг яхши', name:'Номи' },
   ru:{ title:'Ставки банков', lead:'Все предложения по вкладам и кредитам в одном месте. Данные — с официальных сайтов банков и Центрального банка.',
     dep:'Вклады в сумах', val:'Вклады в валюте', cr:'Кредиты', fiz:'Физлица', yur:'Юрлица', all:'Все', t1:'До 12 мес.', t2:'13–18 мес.', t3:'От 19 мес.',
     usd:'Доллар США', eur:'Евро', type:'Вид кредита:', min:'Минимум', topup:'Пополнение', part:'Частичное снятие', site:'Сайт банка →', closed:'Не для всех',
     noteDep:'Сначала самые высокие ставки. Перед открытием вклада уточните условия в банке.', noteMb:'Средняя ставка по фактически выданным кредитам по данным ЦБ. Точное предложение уточняйте в банке.',
-    noteBank:'С официальных сайтов банков. «от» — минимальная ставка; узнайте полную стоимость кредита (со страховкой и комиссиями).', at:'на {d}', empty:'В этом разделе пока нет данных.', bot:'Сравнить в Telegram-боте →' },
+    noteBank:'С официальных сайтов банков. «от» — минимальная ставка; узнайте полную стоимость кредита (со страховкой и комиссиями).', at:'на {d}', empty:'В этом разделе пока нет данных.', bot:'Сравнить в Telegram-боте →', cmp:'Сравнить', cmpOn:'Выбрано', cmpT:'Сравнение', cmpHint:'Отметьте ещё одно предложение (до 3).', clear:'Очистить', rate:'Ставка', term:'Срок', note:'Примечание', date:'Дата', prod:'Вид кредита', cond:'Условия', best:'лучшее', name:'Название' },
   en:{ title:'Bank rates', lead:'All deposit and loan offers in one place, from banks’ official websites and Central Bank data.',
     dep:'UZS deposits', val:'FX deposits', cr:'Loans', fiz:'Individuals', yur:'Businesses', all:'All', t1:'Up to 12 mo', t2:'13–18 mo', t3:'19+ mo',
     usd:'US dollar', eur:'Euro', type:'Loan type:', min:'Minimum', topup:'Top-up', part:'Partial withdrawal', site:'Bank website →', closed:'Not open to all',
     noteDep:'Highest rates first. Check the terms with the bank before opening a deposit.', noteMb:'Average rate on loans actually issued, per the Central Bank. Ask the bank for an exact offer.',
-    noteBank:'From banks’ official websites. “from” means the lowest rate; ask for the full cost of the loan (insurance and fees included).', at:'as of {d}', empty:'No data in this section yet.', bot:'Compare in the Telegram bot →' }
+    noteBank:'From banks’ official websites. “from” means the lowest rate; ask for the full cost of the loan (insurance and fees included).', at:'as of {d}', empty:'No data in this section yet.', bot:'Compare in the Telegram bot →', cmp:'Compare', cmpOn:'Selected', cmpT:'Side-by-side', cmpHint:'Tick one more offer to compare (up to 3).', clear:'Clear', rate:'Rate', term:'Term', note:'Note', date:'Date', prod:'Loan type', cond:'Conditions', best:'best', name:'Name' }
 };
 function r(k){ var l = BM.lang(), v = (R[l === 'lat' ? 'cyr' : l] || R.cyr)[k]; return l === 'lat' ? BM.toLat(v) : v; }
 var e = BM.esc, data = null, q = new URLSearchParams(location.search);
@@ -73,6 +74,22 @@ document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener
 function pct(x){ return x.rate_text || (Math.round(x.rate * 100) / 100 + '%'); }
 function money(v, cur){ if (v == null) return ''; var s = Number(v).toLocaleString('ru-RU').replace(/ /g, ' '); return cur === 'USD' ? s + ' $' : cur === 'EUR' ? s + ' €' : s + ' ' + (BM.lang() === 'ru' ? 'сум' : BM.lang() === 'en' ? 'UZS' : BM.lang() === 'lat' ? 'soʻm' : 'сўм'); }
 function chips(items, cur, attr){ return '<div class="chips" role="group">' + items.map(function(i){ return '<button type="button" ' + attr + '="' + i[0] + '" aria-pressed="' + (i[0] === cur) + '">' + e(i[1]) + '</button>'; }).join('') + '</div>'; }
+var cmp = [], shown = [];
+function cmpBtn(x){ if (x.mb) return ''; var on = cmp.indexOf(x) >= 0; return '<button type="button" class="rcmp" data-cmp="' + shown.indexOf(x) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '⚖ ') + e(r('cmp')) + '</button>'; }
+function cmpTable(){
+  var el = document.getElementById('cmp'); if (cmp.length < 1){ el.hidden = true; return; }
+  el.hidden = false;
+  if (cmp.length < 2){ el.innerHTML = '<p class="cmph">' + e(r('cmpOn')) + ': 1 · ' + e(r('cmpHint')) + ' <button type="button" class="rclr" data-clr="1">' + e(r('clear')) + '</button></p>'; return; }
+  var dep = st.tab !== 'cr', cur = st.tab === 'val' ? st.cur : 'UZS', bestR = dep ? Math.max.apply(null, cmp.map(function(x){ return x.rate; })) : Math.min.apply(null, cmp.map(function(x){ return x.rate; }));
+  var rows = dep ? [['name', function(x){ return '«' + e(x.name || '') + '»'; }], ['rate', function(x){ return '<b class="' + (x.rate === bestR ? 'bst' : '') + '">' + e(pct(x)) + (x.rate === bestR ? ' <small>' + e(r('best')) + '</small>' : '') + '</b>'; }],
+      ['term', function(x){ return e(x.term || '—'); }], ['min', function(x){ return x.min ? e(money(x.min, cur)) : '—'; }], ['topup', function(x){ return e(x.topup || '—'); }], ['part', function(x){ return e(x.partial || '—'); }],
+      ['note', function(x){ return e(x.note || (x.url ? '' : '—')) + (x.url ? ' <a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(r('site')) + '</a>' : ''); }], ['date', function(x){ return e(x.date || '—'); }]]
+    : [['prod', function(x){ return e(x.product || '—') + (x.name ? ' «' + e(x.name) + '»' : ''); }], ['rate', function(x){ return '<b class="' + (x.rate === bestR ? 'bst b' : '') + '">' + e(pct(x)) + (x.rate === bestR ? ' <small>' + e(r('best')) + '</small>' : '') + '</b>'; }],
+      ['cond', function(x){ return e(x.cond || '—'); }], ['date', function(x){ return e(x.date || '—'); }]];
+  el.innerHTML = '<div class="cmphd"><h2>' + e(r('cmpT')) + '</h2><button type="button" class="rclr" data-clr="1">' + e(r('clear')) + '</button></div><div class="cmpw"><table class="cmpt"><thead><tr><th></th>' +
+    cmp.map(function(x){ return '<th>' + e(x.bank) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    rows.map(function(rw){ return '<tr><th scope="row">' + e(r(rw[0])) + '</th>' + cmp.map(function(x){ return '<td>' + rw[1](x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
 function depCard(x, i, cur, green){
   var d = [];
   if (x.term && x.term !== '—') d.push(e(x.term));
@@ -81,11 +98,11 @@ function depCard(x, i, cur, green){
   if (x.partial && x.partial !== '—') d.push(e(r('part')) + ': ' + e(x.partial));
   var dd = d.map(function(s){ return '<span>' + s + '</span>'; }).join('') + (x.restricted ? '<span class="w">⚠️ ' + e(r('closed')) + '</span>' : '');
   return '<div class="rcard' + (i < 3 ? ' top' : '') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.bank) + '</b><span>«' + e(x.name) + '»</span></span><span class="r ' + (green ? 'g' : 'b') + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
-    (dd ? '<div class="d">' + dd + '</div>' : '') + ((x.note || x.url) ? '<p class="x">' + e(x.note || '') + (x.url ? ' <a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(r('site')) + '</a>' : '') + '</p>' : '') + '</div>';
+    (dd ? '<div class="d">' + dd + '</div>' : '') + ((x.note || x.url) ? '<p class="x">' + e(x.note || '') + (x.url ? ' <a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(r('site')) + '</a>' : '') + '</p>' : '') + cmpBtn(x) + '</div>';
 }
 function crCard(x, i){
   return '<div class="rcard' + (i < 3 ? ' top' : '') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.bank) + '</b>' + (x.name ? '<span>«' + e(x.name) + '»</span>' : '') + '</span><span class="r b' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
-    (x.cond ? '<p class="x">' + e(x.cond) + '</p>' : '') + '</div>';
+    (x.cond ? '<p class="x">' + e(x.cond) + '</p>' : '') + cmpBtn(x) + '</div>';
 }
 function lastDate(a){ var d = a.map(function(x){ return x.date; }).filter(Boolean).sort(); return d.length ? d[d.length - 1] : ''; }
 function render(){
@@ -97,13 +114,13 @@ function render(){
     var lo = TERMS[st.term][0], hi = TERMS[st.term][1];
     items = data.deposits.filter(function(x){ return lo == null || (x.months != null && x.months >= lo && x.months <= hi); })
       .sort(function(a, b){ return (a.restricted - b.restricted) || (b.rate - a.rate); });
-    html = items.map(function(x, i){ return depCard(x, i, 'UZS', true); }).join(''); note = r('noteDep');
+    shown = items; html = items.map(function(x, i){ return depCard(x, i, 'UZS', true); }).join(''); note = r('noteDep');
   } else if (st.tab === 'val'){
     var curs = ['USD', 'EUR'].filter(function(c){ return data.valyuta.some(function(x){ return x.cur === c; }); });
     if (curs.indexOf(st.cur) < 0) st.cur = curs[0] || 'USD';
     bar = chips(curs.map(function(c){ return [c, c === 'USD' ? r('usd') : r('eur')]; }), st.cur, 'data-cur');
     items = data.valyuta.filter(function(x){ return x.cur === st.cur; }).sort(function(a, b){ return (a.restricted - b.restricted) || (b.rate - a.rate); });
-    html = items.map(function(x, i){ return depCard(x, i, st.cur, true); }).join(''); note = r('noteDep');
+    shown = items; html = items.map(function(x, i){ return depCard(x, i, st.cur, true); }).join(''); note = r('noteDep');
   } else {
     var mine = data.credits.filter(function(x){ return x.kind === st.kind; }), prods = [];
     mine.forEach(function(x){ if (prods.indexOf(x.product) < 0) prods.push(x.product); });
@@ -112,23 +129,29 @@ function render(){
     bar = chips([['jismoniy', r('fiz')], ['yuridik', r('yur')]], st.kind, 'data-kind') +
       (prods.length ? '<label class="rsel">' + e(r('type')) + '<select id="prod">' + prods.map(function(p){ return '<option' + (p === st.prod ? ' selected' : '') + '>' + e(p) + '</option>'; }).join('') + '</select></label>' : '');
     items = mine.filter(function(x){ return x.product === st.prod; }).sort(function(a, b){ return a.rate - b.rate; });
-    html = items.map(crCard).join(''); note = items.length && items[0].mb ? r('noteMb') : r('noteBank');
+    shown = items; html = items.map(crCard).join(''); note = items.length && items[0].mb ? r('noteMb') : r('noteBank');
   }
   document.getElementById('bar').innerHTML = bar;
   document.getElementById('list').innerHTML = html;
+  cmpTable();
   var m = document.getElementById('msg'); m.hidden = !!items.length; m.textContent = r('empty');
   var d = lastDate(items), n = document.getElementById('note');
   n.hidden = !items.length; n.textContent = 'ℹ️ ' + note + (d ? ' ' + r('at').replace('{d}', d) + '.' : '');
 }
 document.addEventListener('click', function(ev){
+  var c = ev.target.closest('[data-cmp]'), cl = ev.target.closest('[data-clr]');
+  if (cl){ cmp = []; render(); return; }
+  if (c){ var x = shown[+c.dataset.cmp], at = cmp.indexOf(x); if (at >= 0) cmp.splice(at, 1); else { if (cmp.length >= 3) cmp.shift(); cmp.push(x); } render();
+    if (cmp.length === 2 && at < 0) document.getElementById('cmp').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   var b = ev.target.closest('[data-tab],[data-term],[data-cur],[data-kind]'); if (!b) return;
+  if (b.dataset.tab || b.dataset.cur || b.dataset.kind) cmp = [];
   if (b.dataset.tab){ st.tab = b.dataset.tab; history.replaceState(null, '', '?t=' + st.tab); }
   if (b.dataset.term) st.term = b.dataset.term;
   if (b.dataset.cur) st.cur = b.dataset.cur;
   if (b.dataset.kind){ st.kind = b.dataset.kind; st.prod = ''; }
   render();
 });
-document.addEventListener('change', function(ev){ if (ev.target.id === 'prod'){ st.prod = ev.target.value; render(); } });
+document.addEventListener('change', function(ev){ if (ev.target.id === 'prod'){ st.prod = ev.target.value; cmp = []; render(); } });
 ui();
 var m = document.getElementById('msg'); m.hidden = false; m.textContent = BM.t('loading');
 BM.get('/api/rates').then(function(j){ data = j; render(); }).catch(function(){ m.textContent = BM.t('err'); });
