@@ -127,7 +127,7 @@ function catalog(){
       if (o.cr.length) t.push('<span class="b">' + e(k('cr')) + ' ' + e(k('from').replace('{r}', num(o.cr[0].rate))) + '</span>');
       if (b.sys) t.push('<span class="s">' + e(k('sys')) + '</span>');
       t.push('<span class="m">' + e(o.n ? k('offers').replace('{n}', o.n) : k('none')) + '</span>');
-      return '<a class="bcard" href="?b=' + b.id + '">' + av(b) + '<b>' + e(nm(b)) + '</b><span class="bt">' + t.join('') + '</span></a>'; }).join('') + '</div>' +
+      return '<a class="bcard" href="/banklar/' + b.id + '/">' + av(b) + '<b>' + e(nm(b)) + '</b><span class="bt">' + t.join('') + '</span></a>'; }).join('') + '</div>' +
     (list.length ? '' : '<p class="nmsg">' + e(k('nofind')) + '</p>');
   var v = document.getElementById('view'), had = document.activeElement && document.activeElement.id === 'bq', pos = had ? document.activeElement.selectionStart : 0;
   v.innerHTML = html;

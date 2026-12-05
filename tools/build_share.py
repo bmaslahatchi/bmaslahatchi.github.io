@@ -112,8 +112,12 @@ for i, a in arts.items():
     with open(f'{OUT}/{i}/index.html', 'w', encoding='utf-8') as f: f.write(page)
 
 static = [('/', '1.0', 'daily'), ('/yangiliklar/', '0.9', 'hourly'), ('/maqolalar/', '0.9', 'daily'), ('/stavkalar/', '0.8', 'daily'), ('/banklar/', '0.8', 'weekly'), ('/faktoring/', '0.7', 'monthly'), ('/haqida/', '0.6', 'monthly'), ('/ipoteka/', '0.7', 'monthly'), ('/biznes/', '0.7', 'monthly'),
-          ('/hisoblagich/', '0.7', 'monthly'), ('/skoring/', '0.7', 'monthly'), ('/privacy.html', '0.2', 'yearly')]
+          ('/hisoblagich/', '0.7', 'monthly'), ('/omonat-hisoblagich/', '0.8', 'monthly'), ('/valyuta/', '0.8', 'daily'), ('/skoring/', '0.7', 'monthly'), ('/privacy.html', '0.2', 'yearly')]
 rows = [f'  <url><loc>{SITE}{u}</loc><changefreq>{c}</changefreq><priority>{p}</priority></url>' for u, p, c in static]
+if os.path.exists('banklar/banks.json'):
+    for b in json.load(open('banklar/banks.json', encoding='utf-8')).get('banks', []):
+        if os.path.exists(f"banklar/{b['id']}/index.html"):
+            rows.append(f'  <url><loc>{SITE}/banklar/{e(b["id"])}/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>')
 if os.path.exists('lugat/terms.json'):
     rows.append(f'  <url><loc>{SITE}/lugat/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>')
     for t in json.load(open('lugat/terms.json', encoding='utf-8')):
