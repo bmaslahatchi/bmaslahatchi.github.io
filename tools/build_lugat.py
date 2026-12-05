@@ -91,7 +91,7 @@ BOTTOM = '''</main>
 <script>ui();</script>
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/nav.js?v=1" defer></script>
-<script src="/assets/newyear.js?v=3" defer></script>
+<script src="/assets/newyear.js?v=4" defer></script>
 </body>
 </html>
 '''

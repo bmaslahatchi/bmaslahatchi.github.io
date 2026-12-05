@@ -183,6 +183,9 @@ details.acc[open] > summary .chev{ transform: rotate(180deg); }
 .tabs a[aria-current="page"] svg{ stroke:var(--gold); }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+.biz-cta{ display:flex; flex-direction:column; gap:6px; margin-top:14px; padding:16px 18px; border-radius:18px; background:var(--navy); color:#fff; text-decoration:none; border:1px solid var(--navy-3); }
+.biz-cta b{ font-size:16px; color:var(--gold-soft); } .biz-cta span{ font-size:14px; line-height:1.5; color:#E3E9F4; }
+.biz-cta em{ font-style:normal; font-weight:800; color:var(--navy); background:var(--gold-soft); align-self:flex-start; border-radius:12px; padding:10px 14px; margin-top:4px; }
 </style>
 </head>
 <body>
@@ -291,6 +294,7 @@ details.acc[open] > summary .chev{ transform: rotate(180deg); }
       </details>
 
       <button class="btn gold" type="button" id="toDebt">Шу кредит билан қарз юкини текшириш</button>
+      <a class="biz-cta" href="/skoring/"><b>Юридик шахсмисиз?</b><span>Бизнесингиз қанча кредит ола олишини «Банкчи Скоринг»да текширинг: ҳисоботларни юкланг ёки рақамларни киритинг — хулоса ва бизнес-режа лойиҳаси бир неча дақиқада. Бепул.</span><em>Скорингдан ўтиш →</em></a>
     </section>
 
     <!-- ҚАРЗ ЮКИ -->
@@ -833,7 +837,7 @@ setScript();
 })();
 </script>
 <script src="/assets/stat.js" defer></script>
-<script src="/assets/newyear.js?v=3" defer></script>
+<script src="/assets/newyear.js?v=4" defer></script>
 <script src="/assets/nav.js?v=1" defer></script>
 </body>
 </html>

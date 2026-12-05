@@ -22,14 +22,14 @@
     '.bm-tree{position:fixed;right:14px;bottom:10px;z-index:41;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;font-family:Inter,system-ui,sans-serif}' +
     '.bm-tree svg{width:104px;height:auto;filter:drop-shadow(0 6px 10px rgba(10,31,69,.25))}' +
     '.bm-tree span{background:#0E2A5C;color:#E6C47A;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(10,31,69,.2)}' +
-    '.bm-ny .card{position:relative;background:#fff;border:1px solid #ECE6D8;border-radius:18px;padding:8px 10px 10px;box-shadow:0 10px 26px rgba(10,31,69,.18);display:flex;gap:10px;align-items:center;max-width:250px}' +
-    '.bm-ny .card img{width:68px;height:auto;border-radius:12px;display:block}' +
-    '.bm-ny .card b{display:block;color:#0E2A5C;font-size:14px;line-height:1.25}' +
-    '.bm-ny .card span{display:inline-block;margin-top:4px;background:#0E2A5C;color:#E6C47A;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}' +
+    '.bm-ny .bm-card{position:relative;background:#fff;border:1px solid #ECE6D8;border-radius:18px;padding:8px 10px 10px;box-shadow:0 10px 26px rgba(10,31,69,.18);display:flex;gap:10px;align-items:center;max-width:250px}' +
+    '.bm-ny .bm-card img{width:68px;height:auto;border-radius:12px;display:block}' +
+    '.bm-ny .bm-card b{display:block;color:#0E2A5C;font-size:14px;line-height:1.25}' +
+    '.bm-ny .bm-card span{display:inline-block;margin-top:4px;background:#0E2A5C;color:#E6C47A;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}' +
     '.bm-ny .x{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:1px solid #ECE6D8;background:#fff;color:#0E2A5C;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}' +
     '.bm-ny .x::after{content:"";position:absolute;inset:-8px}' +
     'body:has(.bnav) .bm-ny,body:has(.bnav) .bm-tree{bottom:84px}' +
-    '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .card{max-width:200px;padding:6px 8px 8px}.bm-ny .card img{width:48px}.bm-ny .card b{font-size:12.5px}.bm-ny .card span{font-size:12px}}' +
+    '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .bm-card{max-width:200px;padding:6px 8px 8px}.bm-ny .bm-card img{width:48px}.bm-ny .bm-card b{font-size:12.5px}.bm-ny .bm-card span{font-size:12px}}' +
     '.mascot.ny .bubble{background:#FBF6EA;border:2.5px solid #D9B25C;color:#0E2A5C;border-radius:30px;box-shadow:0 16px 36px rgba(6,24,70,.32)}' +
     '.mascot.ny .bubble b{color:#0E2A5C}' +
     '.mascot.ny .bubble span{color:#1F2F48}' +
@@ -67,7 +67,7 @@
     var w = document.createElement('div'); w.className = 'bm-ny';
     var tr = document.createElement('div'); tr.innerHTML = tree(); tr = tr.firstChild; document.body.appendChild(tr);
     if (onHero) return;
-    w.innerHTML = '<div class="card"><img src="/bv-qorbobo-yuz.webp" width="280" height="280" alt="Банкчивой — Қорбобо"><div><b>' + T[0] + '</b><span>bmaslahatchi.uz</span></div>' +
+    w.innerHTML = '<div class="bm-card"><img src="/bv-qorbobo-yuz.webp" width="280" height="280" alt="Банкчивой — Қорбобо"><div><b>' + T[0] + '</b><span>bmaslahatchi.uz</span></div>' +
       '<button type="button" class="x" aria-label="' + T[2] + '">×</button></div>';
     w.querySelector('.x').onclick = function(){ w.remove(); tr.remove(); var c = document.querySelector('.bm-snow'); if (c) c.remove(); stop = true; try { sessionStorage.setItem('bm_ny_off', '1'); } catch(e){} };
     document.body.appendChild(w);

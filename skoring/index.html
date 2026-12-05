@@ -271,7 +271,7 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
         <div class="field"><label for="mAddr">Манзил</label><div class="input"><input id="mAddr" autocomplete="off"></div></div>
         <span class="sec-title">Молиявий ҳисобот</span>
         <div class="grid2">
-          <div class="field"><label for="mMonths">Ҳисобот даври</label><div class="input"><input id="mMonths" inputmode="numeric" autocomplete="off" value="12"><span>ой</span></div></div>
+          <div class="field"><label for="mMonths">Ҳисобот даври</label><div class="input"><input id="mMonths" maxlength="3" inputmode="numeric" autocomplete="off" value="12"><span>ой</span></div></div>
           <div class="field"><label for="mRev">Соф тушум (010-сатр)</label><div class="input"><input id="mRev" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
           <div class="field"><label for="mRevPrev">Ўтган йил шу давр тушуми</label><div class="input"><input id="mRevPrev" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
           <div class="field"><label for="mProfit">Соф фойда (270-сатр)</label><div class="input"><input id="mProfit" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
@@ -284,16 +284,16 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
         <span class="sec-title">Мавжуд кредитлар</span>
         <div class="grid2">
           <div class="field"><label for="mExPay">Ойлик тўловлар жами</label><div class="input"><input id="mExPay" class="money" inputmode="numeric" autocomplete="off" placeholder="0"><span>сўм</span></div></div>
-          <div class="field"><label for="mLoans">Фаол кредитлар сони</label><div class="input"><input id="mLoans" inputmode="numeric" autocomplete="off" placeholder="0"><span>та</span></div></div>
-          <div class="field"><label for="mOdDays">Энг узун кечикиш</label><div class="input"><input id="mOdDays" inputmode="numeric" autocomplete="off" placeholder="0"><span>кун</span></div></div>
+          <div class="field"><label for="mLoans">Фаол кредитлар сони</label><div class="input"><input id="mLoans" maxlength="2" inputmode="numeric" autocomplete="off" placeholder="0"><span>та</span></div></div>
+          <div class="field"><label for="mOdDays">Энг узун кечикиш</label><div class="input"><input id="mOdDays" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="0"><span>кун</span></div></div>
         </div>
         <label class="check"><input type="checkbox" id="mOdNow"><span><b>Ҳозир муддати ўтган қарз бор</b></span></label>
         <span class="sec-title">Банк айланмаси (ихтиёрий)</span>
         <div class="grid2">
           <div class="field"><label for="mIn">Ўртача ойлик кирим</label><div class="input"><input id="mIn" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
           <div class="field"><label for="mOut">Ўртача ойлик чиқим</label><div class="input"><input id="mOut" class="money" inputmode="numeric" autocomplete="off"><span>сўм</span></div></div>
-          <div class="field"><label for="mTop">Энг йирик тўловчи улуши</label><div class="input"><input id="mTop" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
-          <div class="field"><label for="mCash">Нақд пул ечиш улуши</label><div class="input"><input id="mCash" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+          <div class="field"><label for="mTop">Энг йирик тўловчи улуши</label><div class="input"><input id="mTop" maxlength="5" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+          <div class="field"><label for="mCash">Нақд пул ечиш улуши</label><div class="input"><input id="mCash" maxlength="5" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
         </div>
       </div>
       <div id="filesBox" style="display:flex;flex-direction:column;gap:12px">
@@ -1270,12 +1270,12 @@ var MEMO_PROMPT = 'Банк кредит бўлими учун белгилан�
 /* ---------- AI'сиз режим: қўлда киритилган рақамлар ---------- */
 function mv(id){ return num($(id).value); }
 function manualData(){
-  var months = Math.round(mv('mMonths') || 12);
+  var months = Math.min(120, Math.max(1, Math.round(mv('mMonths') || 12)));
   var fig = { revenue:mv('mRev'), revenue_prev:mv('mRevPrev'), ebitda:mv('mEbitda'), net_profit:mv('mProfit'), total_assets:mv('mAssets'), total_liabilities:mv('mLiab'), current_assets:mv('mCA'), current_liabilities:mv('mCL'), existing_monthly_payments:mv('mExPay') };
   if (fig.total_assets != null && fig.total_liabilities != null) fig.equity = fig.total_assets - fig.total_liabilities;
   var founders = $('mFounders').value.split(/[,;\n]+/).map(function(x){ x = x.trim(); if (!x) return null; var m = /^(.*?)[\s(]*(\d+(?:[.,]\d+)?)\s*%?\)?$/.exec(x); return m && m[1].trim() ? { name:m[1].trim(), share_pct:num(m[2]) } : { name:x, share_pct:null }; }).filter(Boolean);
   var company = { name:$('mName').value.trim(), inn:$('mInn').value.trim(), director:$('mDir').value.trim(), activity:$('mAct').value.trim(), address:$('mAddr').value.trim(), founders:founders };
-  var n = Math.round(mv('mLoans') || 0), exPay = fig.existing_monthly_payments || 0, od = Math.round(mv('mOdDays') || 0), odNow = $('mOdNow').checked, loans = [];
+  var n = Math.min(30, Math.max(0, Math.round(mv('mLoans') || 0))), exPay = fig.existing_monthly_payments || 0, od = Math.min(3650, Math.max(0, Math.round(mv('mOdDays') || 0))), odNow = $('mOdNow').checked, loans = [];
   var pc = parsed && parsed.credit, useK = pc && pc.loans.length && n === pc.count && Math.round(exPay) === Math.round(pc.pay || exPay);
   if (useK){ loans = pc.loans.map(function(l){ var o = {}; for (var q in l) o[q] = l[q]; return o; }); if (!pc.pay && exPay){ var a2 = loans.filter(isActive); a2.forEach(function(l){ l.monthly_payment = exPay / a2.length; }); } }
   var cnt = useK ? 0 : Math.max(n, (exPay > 0 || od > 0 || odNow) ? 1 : 0);
@@ -1283,7 +1283,7 @@ function manualData(){
   var avgIn = mv('mIn'), avgOut = mv('mOut'), turnover = null, real = false;
   if (parsed && parsed.turnover && avgIn === Math.round(parsed.turnover.avgIn) && avgOut === Math.round(parsed.turnover.avgOut)){ turnover = parsed.turnover.obj; real = true; }
   else if (avgIn){
-    var k = 6, out = avgOut != null ? avgOut : avgIn, top = mv('mTop'), cash = mv('mCash'), ms = [];
+    var k = 6, out = avgOut != null ? avgOut : avgIn, top = Math.min(100, Math.max(0, mv('mTop') || 0)), cash = Math.min(100, Math.max(0, mv('mCash') || 0)), ms = [];
     for (var j = 0; j < k; j++) ms.push({ m:'ўртача', i:avgIn, o:out });
     turnover = { months:ms, payers: top ? [{ name:'Энг йирик тўловчи', amount:top / 100 * avgIn * k }] : [], cash: cash ? cash / 100 * avgIn * k : 0, loanRep: exPay * k, tax:0, taxMonths:0, flags:[], accounts:[], files:[] };
   }
@@ -1571,8 +1571,9 @@ async function runLocalFiles(btn){
     found.push('банк айланмаси (' + n + ' ой)');
   }
   if (!found.length && !res.co.name && !res.credit){
+    setInput('manual', true);
     showErr("Ҳужжатлардан рақамларни ўқиб бўлмади. Excel'даги 1- ва 2-шакл ҳисоботлари ёки банк кўчирмасини юкланг, ёки рақамларни қўлда киритинг.");
-    setInput('manual', true); return;
+    return;
   }
   parsed.notes.push('Ҳужжатлардан олинди: ' + (found.length ? found.join(', ') : 'фақат корхона маълумотлари') + '. Рақамларни «Рақамларни киритиш» бўлимида текшириб, керак бўлса тузатиб, қайта ҳисобланг.');
   var miss = Object.keys(LBL).filter(function(k){ return F[k] == null; }).map(function(k){ return LBL[k]; });
@@ -1583,6 +1584,9 @@ async function runLocalFiles(btn){
   runManual();
 }
 function runManual(){
+  var chk = [['mLoans', 0, 30, 'Фаол кредитлар СОНИни ёзинг (масалан, 2), суммасини эмас.'], ['mMonths', 1, 120, 'Ҳисобот даврини ойларда ёзинг (1 дан 120 гача, масалан, 12).'],
+    ['mOdDays', 0, 3650, 'Энг узун кечикишни КУНларда ёзинг (масалан, 0 ёки 15).'], ['mTop', 0, 100, 'Энг йирик тўловчи улуши — фоизда, 0 дан 100 гача.'], ['mCash', 0, 100, 'Нақд пул ечиш улуши — фоизда, 0 дан 100 гача.']];
+  for (var c = 0; c < chk.length; c++){ var v = mv(chk[c][0]); if (v != null && (v < chk[c][1] || v > chk[c][2])){ showErr(chk[c][3]); var el = $(chk[c][0]); if (el){ el.focus(); if (el.scrollIntoView) el.scrollIntoView({ block:'center' }); } return; } }
   var data = manualData(), f = data.figures;
   if ([f.revenue, f.net_profit, f.ebitda, f.total_assets].every(function(v){ return v == null; }) && !data.turnover){ showErr('Камида тушум, соф фойда ёки ўртача ойлик кирим ёзинг.'); return; }
   var loan = readLoan(), sc0 = analyzeAll(data, null, loan), ai = localAI(data, sc0);
@@ -1695,9 +1699,7 @@ async function saveWord(filename, bodyHtml, errEl){
   var dl = null;
   try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch(e){ dl = null; }
   var blob0 = function(d){ return new Blob([d], { type:'application/msword' }); };
-  var doc = '﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4}h1{font-size:15pt;text-align:center}h2,h3{font-size:13pt;margin-top:12pt}table{border-collapse:collapse}td,th{border:1px solid #777;padding:4pt 6pt;font-size:10.5pt;vertical-align:top}</style></head><body>' + bodyHtml + '<script src="/assets/newyear.js?v=3" defer></script>
-<script src="/assets/nav.js?v=1" defer></script>
-</body></html>';
+  var doc = '﻿<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.4}h1{font-size:15pt;text-align:center}h2,h3{font-size:13pt;margin-top:12pt}table{border-collapse:collapse}td,th{border:1px solid #777;padding:4pt 6pt;font-size:10.5pt;vertical-align:top}</style></head><body>' + bodyHtml + '</body></html>';
   if (!dl){ var a = document.createElement('a'); a.href = URL.createObjectURL(blob0(doc)); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 3000); return; }
   try { await dl.save({ filename:filename, data:blob0(doc) }); }
   catch(e){ if (e && e.code !== 'cancelled' && e.code !== 'declined'){ errEl.textContent = toScript('Файлни сақлаб бўлмади.'); errEl.hidden = false; } }
@@ -1816,5 +1818,7 @@ setScript();
 </script>
 
 <script src="/assets/stat.js" defer></script>
+<script src="/assets/nav.js?v=1" defer></script>
+<script src="/assets/newyear.js?v=4" defer></script>
 </body>
 </html>
