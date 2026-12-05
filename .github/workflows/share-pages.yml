@@ -23,13 +23,14 @@ jobs:
           python-version: '3.12'
       - run: python tools/build_lugat.py
       - run: python tools/build_share.py
+      - run: python tools/build_rates.py
       - name: O'zgarishlarni saqlash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "bmaslahatchi-bot"
           git config user.email "bankchivoy@bmaslahatchi.uz"
-          git add m lugat sitemap.xml
+          git add m lugat sitemap.xml stavkalar/index.html
           if git diff --cached --quiet; then echo "Ўзгариш йўқ"; exit 0; fi
           git commit -m "Ulashish sahifalari va sitemap yangilandi"
           git push
