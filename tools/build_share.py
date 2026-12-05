@@ -57,7 +57,7 @@ for i, a in arts.items():
     os.makedirs(f'{OUT}/{i}', exist_ok=True)
     with open(f'{OUT}/{i}/index.html', 'w', encoding='utf-8') as f: f.write(page)
 
-static = [('/', '1.0', 'daily'), ('/yangiliklar/', '0.9', 'hourly'), ('/maqolalar/', '0.9', 'daily'), ('/stavkalar/', '0.8', 'daily'), ('/banklar/', '0.8', 'weekly'), ('/faktoring/', '0.7', 'monthly'),
+static = [('/', '1.0', 'daily'), ('/yangiliklar/', '0.9', 'hourly'), ('/maqolalar/', '0.9', 'daily'), ('/stavkalar/', '0.8', 'daily'), ('/banklar/', '0.8', 'weekly'), ('/faktoring/', '0.7', 'monthly'), ('/haqida/', '0.6', 'monthly'),
           ('/hisoblagich/', '0.7', 'monthly'), ('/skoring/', '0.7', 'monthly'), ('/privacy.html', '0.2', 'yearly')]
 rows = [f'  <url><loc>{SITE}{u}</loc><changefreq>{c}</changefreq><priority>{p}</priority></url>' for u, p, c in static]
 if os.path.exists('lugat/terms.json'):
