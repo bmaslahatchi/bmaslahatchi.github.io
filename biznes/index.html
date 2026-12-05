@@ -55,6 +55,16 @@
 .off a{ background:#F3ECDC; color:#0E2A5C; font-weight:700; font-size:14px; text-decoration:none; border-radius:10px; padding:9px 13px; }
 @media (max-width:900px){ .opts{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
 @media (max-width:600px){ .bh{ grid-template-columns:minmax(0,1fr) 100px; } .opts, .docs{ grid-template-columns:minmax(0,1fr); } .ans{ grid-template-columns:minmax(0,1fr); } }
+.sc{ display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:20px; align-items:center; background:#0E2A5C; color:#fff; border-radius:24px; padding:26px 28px; margin:22px 0 6px; box-shadow:0 14px 34px rgba(6,24,70,.22); }
+.sc h2{ color:#fff; font-size:clamp(22px,2.6vw,28px); margin:8px 0 8px; } .sc p{ margin:0 0 10px; color:#E3E9F4; line-height:1.55; }
+.sc-tag{ display:inline-block; background:#E6C47A; color:#0E2A5C; font-weight:800; font-size:12.5px; border-radius:999px; padding:4px 12px; }
+.sc ul{ margin:4px 0 12px; padding:0; list-style:none; display:grid; gap:7px; } .sc li{ padding-left:26px; position:relative; color:#fff; }
+.sc li::before{ content:"✓"; position:absolute; left:0; top:0; width:18px; height:18px; border-radius:50%; background:#E6C47A; color:#0E2A5C; font-weight:900; font-size:12px; display:grid; place-items:center; }
+.sc .sc-n{ font-size:13px; color:#B9C6DC; margin:0; }
+.sc-a{ display:flex; flex-direction:column; align-items:center; gap:12px; } .sc-a img{ width:100%; max-width:210px; height:auto; }
+.sc-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:50px; width:100%; border-radius:14px; background:#E6C47A; color:#0E2A5C; font-weight:800; text-decoration:none; font-size:16px; }
+.sc-btn:hover{ background:#F0D597; }
+@media (max-width:760px){ .sc{ grid-template-columns:minmax(0,1fr); padding:22px 18px; } .sc-a img{ max-width:150px; } }
 </style>
 </head>
 <body class="pg">
@@ -67,6 +77,7 @@
 <a class="back" href="/" data-t="home"></a>
 <div class="bh"><div><h1 class="pt" data-b="title"></h1><p class="lead" data-b="lead"></p></div><img src="/bv-noutbuk.webp" alt="Банкчивой ноутбук билан" width="596" height="447"></div>
 
+<section class="sc" aria-labelledby="scT"><div class="sc-t"><span class="sc-tag" data-b="scTag"></span><h2 id="scT" data-b="scT"></h2><p data-b="scTx"></p><ul><li data-b="sc1"></li><li data-b="sc2"></li><li data-b="sc3"></li></ul><p class="sc-n" data-b="scNote"></p></div><div class="sc-a"><img src="/bv-kalk.webp" alt="Банкчивой калькулятор билан" width="550" height="492" loading="lazy"><a class="sc-btn" href="/skoring/" data-b="scBtn"></a></div></section>
 <section class="bs"><h2 data-b="pickT"></h2><div class="pick"><div class="chips" id="needs" role="group"></div><div class="ans" id="ans" aria-live="polite"></div></div></section>
 <section class="bs"><h2 data-b="optT"></h2><div class="opts" id="opts"></div></section>
 <section class="bs"><h2 data-b="docT"></h2><ul class="docs" id="docs"></ul><p class="rnote" data-b="docNote"></p></section>
@@ -84,7 +95,7 @@
 <script>
 (function(){
 var B = {
-cyr:{ title:'Бизнес ва тадбиркорлик', lead:'Бизнесингизга пул керакми? Молиялаштириш йўлларини солиштиринг, ўзингизга мосини танланг ва банкка тайёр боринг.',
+cyr:{ scTag:'Тадбиркорлар учун · бепул', scT:'Банкчи Скоринг: бизнесингиз қанча кредит ола олади?', scTx:'Баланс, молиявий натижалар, банк айланмаси ва КАТМ ҳисоботини юкланг ёки рақамларни ўзингиз киритинг — бир неча дақиқада хулоса оласиз.', sc1:'Тахминий кредит имконияти: сумма, муддат ва фоиз', sc2:'Хавфлар ва банк нимага эътибор беришини кўрсатади', sc3:'Банкка тақдим этиш учун бизнес-режа лойиҳаси', scBtn:'Скорингни бошлаш →', scNote:'Натижа тахминий: бу расмий кредит скоринги ёки банк қарори эмас.', title:'Бизнес ва тадбиркорлик', lead:'Бизнесингизга пул керакми? Молиялаштириш йўлларини солиштиринг, ўзингизга мосини танланг ва банкка тайёр боринг.',
   pickT:'Сизга нима керак?', go:'Батафсил →',
   needs:[['ayl','Айланма маблағ (товар, хом ашё)','credit'],['usk','Ускуна ёки транспорт','lizing'],['deb','Харидорлар кечиктириб тўлайди','fact'],['kassa','Вақтинча пул узилиши','over'],['yangi','Янги бизнес очиш','gov']],
   optT:'Молиялаштириш йўллари',
@@ -98,7 +109,7 @@ cyr:{ title:'Бизнес ва тадбиркорлик', lead:'Бизнесин
   docNote:'ℹ️ Рўйхат банк ва кредит турига қараб фарқ қилади. Аввал банкдан ўз рўйхатини сўранг.',
   toolT:'Фойдали воситалар', tools:[['/skoring/','Банкчи Скоринг','кредит олиш эҳтимолини олдиндан текширинг'],['/hisoblagich/','Кредит ҳисоблагичи','ойлик тўлов ва қарз юки'],['/faktoring/#calc','Факторинг калькулятори','дебиторликни пулга айлантириш харажати'],['/lugat/','Банк луғати','гаров, кафиллик, пул оқими ва бошқалар'],['/maqolalar/?r=tadbirkor','Тадбиркорлик мақолалари','амалий маслаҳатлар']],
   offT:'Расмий манбалар', offNote:'ℹ️ Давлат дастурлари, солиқ ва рўйхатдан ўтиш бўйича маълумотни фақат расмий сайтлардан текширинг. Солиқ бўйича саволлар — «Солиқчи маслаҳати» каналида.' },
-ru:{ title:'Бизнес и предпринимательство', lead:'Нужны деньги для бизнеса? Сравните способы финансирования, выберите подходящий и идите в банк подготовленным.',
+ru:{ scTag:'Для предпринимателей · бесплатно', scT:'Bankchi Скоринг: сколько кредита может получить ваш бизнес?', scTx:'Загрузите баланс, отчёт о финрезультатах, банковские обороты и отчёт КАТМ или введите цифры вручную — заключение за несколько минут.', sc1:'Ориентировочная кредитоспособность: сумма, срок и ставка', sc2:'Риски и на что обратит внимание банк', sc3:'Черновик бизнес-плана для банка', scBtn:'Начать скоринг →', scNote:'Результат ориентировочный: это не официальный кредитный скоринг и не решение банка.', title:'Бизнес и предпринимательство', lead:'Нужны деньги для бизнеса? Сравните способы финансирования, выберите подходящий и идите в банк подготовленным.',
   pickT:'Что вам нужно?', go:'Подробнее →',
   needs:[['ayl','Оборотные средства (товар, сырьё)','credit'],['usk','Оборудование или транспорт','lizing'],['deb','Покупатели платят с отсрочкой','fact'],['kassa','Временный кассовый разрыв','over'],['yangi','Открыть новый бизнес','gov']],
   optT:'Способы финансирования',
@@ -112,7 +123,7 @@ ru:{ title:'Бизнес и предпринимательство', lead:'Ну�
   docNote:'ℹ️ Список зависит от банка и вида кредита. Сначала запросите перечень в банке.',
   toolT:'Полезные инструменты', tools:[['/skoring/','Банкчи Скоринг','заранее оцените шансы на кредит'],['/hisoblagich/','Кредитный калькулятор','платёж и долговая нагрузка'],['/faktoring/#calc','Калькулятор факторинга','стоимость финансирования дебиторки'],['/lugat/','Банковский словарь','залог, поручительство, денежный поток'],['/maqolalar/?r=tadbirkor','Статьи для предпринимателей','практические советы']],
   offT:'Официальные источники', offNote:'ℹ️ Информацию о госпрограммах, налогах и регистрации проверяйте только на официальных сайтах. Вопросы по налогам — в канале «Солиқчи маслаҳати».' },
-en:{ title:'Business and entrepreneurship', lead:'Need money for your business? Compare the ways to finance it, pick the right one and go to the bank prepared.',
+en:{ scTag:'For businesses · free', scT:'Bankchi Scoring: how much can your business borrow?', scTx:'Upload your balance sheet, income statement, bank turnover and credit bureau (KATM) report, or type the figures in — get a conclusion in minutes.', sc1:'Estimated borrowing capacity: amount, term and rate', sc2:'Risks and what the bank will look at', sc3:'A draft business plan to take to the bank', scBtn:'Start scoring →', scNote:'This is an estimate, not an official credit score or a bank decision.', title:'Business and entrepreneurship', lead:'Need money for your business? Compare the ways to finance it, pick the right one and go to the bank prepared.',
   pickT:'What do you need?', go:'Learn more →',
   needs:[['ayl','Working capital (stock, materials)','credit'],['usk','Equipment or vehicles','lizing'],['deb','Buyers pay late','fact'],['kassa','A short cash gap','over'],['yangi','Starting a new business','gov']],
   optT:'Ways to finance',
