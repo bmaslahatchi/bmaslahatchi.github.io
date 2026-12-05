@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Факторинг маркази — bmaslahatchi.uz</title>
+<meta name="description" content="Факторинг нима, қандай ишлайди, турлари, керакли ҳужжатлар ва факторинг калькулятори: дебиторлик қарзини пулга айлантириш харажатини ҳисобланг.">
+<link rel="canonical" href="https://bmaslahatchi.uz/faktoring/">
+<meta property="og:title" content="Факторинг маркази — bmaslahatchi.uz">
+<meta property="og:description" content="Факторинг оддий тилда ва факторинг калькулятори.">
+<meta property="og:image" content="https://bmaslahatchi.uz/bv-noutbuk.webp">
+<meta property="og:url" content="https://bmaslahatchi.uz/faktoring/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bmaslahatchi.uz">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1A56C4">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/news.css">
+<style>
+.fhero{ display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:20px; align-items:end; }
+.fhero img{ width:100%; height:auto; }
+.fsec{ margin:30px 0 0; }
+.fsec h2{ font-size:clamp(22px, 2.6vw, 28px); margin:0 0 12px; line-height:1.2; }
+.steps{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; counter-reset:s; }
+.step{ background:#fff; border:1px solid #E2E9F3; border-radius:18px; padding:16px; position:relative; counter-increment:s; }
+.step::before{ content:counter(s); display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:#1A56C4; color:#fff; font-weight:800; margin-bottom:10px; }
+.step b{ display:block; font-size:16px; margin-bottom:4px; }
+.step p{ margin:0; font-size:14.5px; color:#55657C; }
+.step .who{ display:inline-block; font-size:12px; font-weight:700; border-radius:8px; padding:2px 8px; margin-top:10px; }
+.who.a{ background:#EAF1FD; color:#1A56C4; } .who.b{ background:#E6F6EA; color:#1E7A3A; } .who.c{ background:#FFF4D6; color:#7A5600; }
+.fcalc{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; background:#fff; border:1px solid #E2E9F3; border-radius:20px; padding:18px; }
+.fld{ margin:0 0 14px; }
+.fld label{ display:flex; justify-content:space-between; gap:10px; font-weight:600; font-size:14px; margin-bottom:6px; color:#2E4462; }
+.fld input[type=number]{ width:100%; min-height:46px; font:16px Inter, sans-serif; padding:0 12px; border:1.5px solid #D5DDE8; border-radius:12px; color:#0F2346; }
+.fld input[type=range]{ width:100%; accent-color:#1A56C4; }
+.fld select{ width:100%; min-height:46px; font:16px Inter, sans-serif; padding:0 12px; border:1.5px solid #D5DDE8; border-radius:12px; color:#0F2346; background:#fff; }
+.fld output{ font-weight:800; color:#1A56C4; white-space:nowrap; }
+.fhint{ font-size:12.5px; color:#8592A6; margin-top:4px; }
+.fres{ background:#0F2A4A; color:#fff; border-radius:16px; padding:18px; }
+.fres span{ font-size:13.5px; color:#B9C8DE; }
+.fres .big{ font-size:clamp(28px, 4vw, 38px); font-weight:800; line-height:1.1; margin:2px 0 12px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.fres .row{ display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid rgba(255,255,255,.14); font-size:14.5px; }
+.fres .row b{ white-space:nowrap; font-variant-numeric:tabular-nums; }
+.fbar{ display:flex; height:14px; border-radius:7px; overflow:hidden; margin:6px 0 8px; background:#24456F; }
+.fbar i{ background:#4C8DF0; } .fbar u{ background:#7EE081; } .fbar s{ background:#F2B544; }
+.flg{ display:flex; flex-wrap:wrap; gap:10px; font-size:12.5px; color:#B9C8DE; margin-bottom:6px; }
+.flg em{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+.fform{ font-size:12.5px; color:#B9C8DE; margin:10px 0 0; }
+.types{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
+.type{ background:#fff; border:1px solid #E2E9F3; border-radius:18px; padding:16px; }
+.type b{ display:block; font-size:16px; margin-bottom:4px; }
+.type p{ margin:0; font-size:14.5px; color:#55657C; }
+.cmpf{ overflow-x:auto; background:#fff; border:1px solid #E2E9F3; border-radius:18px; }
+.cmpf table{ width:100%; border-collapse:collapse; font-size:14.5px; min-width:0; }
+.cmpf th, .cmpf td{ text-align:left; vertical-align:top; padding:11px 14px; border-top:1px solid #EEF2F7; }
+.cmpf thead th{ border-top:0; background:#F6F9FD; }
+.cmpf tbody th{ color:#55657C; font-weight:600; }
+.docs{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 20px; margin:0; padding:0; list-style:none; }
+.docs li{ background:#fff; border:1px solid #E2E9F3; border-radius:14px; padding:11px 14px 11px 40px; position:relative; font-size:14.5px; }
+.docs li::before{ content:"✓"; position:absolute; left:14px; top:10px; color:#22A447; font-weight:800; }
+.faq details{ background:#fff; border:1px solid #E2E9F3; border-radius:14px; padding:12px 16px; margin:0 0 8px; }
+.faq summary{ font-weight:700; cursor:pointer; }
+.faq p{ margin:8px 0 0; color:#2E4462; font-size:15px; }
+.flinks{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.flinks a{ background:#EAF1FD; color:#1A56C4; font-weight:700; font-size:14px; text-decoration:none; border-radius:10px; padding:8px 12px; }
+@media (max-width:900px){ .steps{ grid-template-columns:repeat(2, minmax(0,1fr)); } .fcalc{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:600px){ .fhero{ grid-template-columns:minmax(0,1fr) 110px; } .steps, .types, .docs{ grid-template-columns:minmax(0,1fr); } .cmpf table{ font-size:13px; } .cmpf th, .cmpf td{ padding:9px 8px; } }
+</style>
+</head>
+<body class="pg">
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#2F7BEA"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#22A447"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#7EE081"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
+  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
+  <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
+</div></header>
+<main class="wrap">
+<a class="back" href="/" data-t="home"></a>
+<div class="fhero"><div><h1 class="pt" data-f="title"></h1><p class="lead" data-f="lead"></p></div><img src="/bv-noutbuk.webp" alt="" width="596" height="447"></div>
+
+<section class="fsec"><h2 data-f="howT"></h2><div class="steps" id="steps"></div></section>
+
+<section class="fsec" id="calc"><h2 data-f="calcT"></h2>
+<div class="fcalc">
+  <div>
+    <div class="fld"><label for="fs"><span data-f="cS"></span><output id="os"></output></label><input type="number" id="fs" min="1000000" step="1000000" value="500000000" inputmode="numeric"><div class="fhint" data-f="cSh"></div></div>
+    <div class="fld"><label for="fa"><span data-f="cA"></span><output id="oa"></output></label><input type="range" id="fa" min="50" max="100" step="5" value="80"><div class="fhint" data-f="cAh"></div></div>
+    <div class="fld"><label for="fd"><span data-f="cD"></span><output id="od"></output></label><select id="fd"></select></div>
+    <div class="fld"><label for="fr"><span data-f="cR"></span><output id="or"></output></label><select id="fr"></select><div class="fhint" data-f="cRh"></div></div>
+    <div class="fld"><label for="fc"><span data-f="cC"></span><output id="oc"></output></label><input type="range" id="fc" min="0" max="3" step="0.1" value="0.5"><div class="fhint" data-f="cCh"></div></div>
+  </div>
+  <div class="fres" aria-live="polite">
+    <span data-f="rNow"></span><div class="big" id="rnow"></div>
+    <div class="fbar"><i id="b1"></i><u id="b2"></u><s id="b3"></s></div>
+    <div class="flg"><span><em style="background:#4C8DF0"></em><span data-f="lNow"></span></span><span><em style="background:#7EE081"></em><span data-f="lLater"></span></span><span><em style="background:#F2B544"></em><span data-f="lCost"></span></span></div>
+    <div class="row"><span data-f="rLater"></span><b id="rlater"></b></div>
+    <div class="row"><span data-f="rDisc"></span><b id="rdisc"></b></div>
+    <div class="row"><span data-f="rCom"></span><b id="rcom"></b></div>
+    <div class="row"><span data-f="rCost"></span><b id="rcost"></b></div>
+    <div class="row"><span data-f="rEff"></span><b id="reff"></b></div>
+    <p class="fform" data-f="form"></p>
+  </div>
+</div>
+<p class="rnote" data-f="calcNote"></p>
+</section>
+
+<section class="fsec"><h2 data-f="typesT"></h2><div class="types" id="types"></div></section>
+<section class="fsec"><h2 data-f="vsT"></h2><div class="cmpf"><table><thead id="vsh"></thead><tbody id="vsb"></tbody></table></div></section>
+<section class="fsec"><h2 data-f="docsT"></h2><ul class="docs" id="docs"></ul><p class="rnote" data-f="docsNote"></p></section>
+<section class="fsec faq"><h2 data-f="faqT"></h2><div id="faq"></div>
+<div class="flinks"><a href="/lugat/faktoring/" data-f="l1"></a><a href="/lugat/debitorlik/" data-f="l2"></a><a href="/lugat/pul-oqimi/" data-f="l3"></a><a href="/maqolalar/?r=tadbirkor" data-f="l4"></a></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 bmaslahatchi.uz</span><a href="/privacy.html" data-t="privacy"></a></div></footer>
+<script src="/assets/news.js"></script>
+<script>
+(function(){
+var F = {
+cyr:{ title:'Факторинг маркази', lead:'Товарни кечиктирилган тўлов билан сотдингизми? Факторинг харидор тўлашини кутмасдан пулингизнинг катта қисмини ҳозироқ олиш имконини беради. Бу ерда — қандай ишлаши, турлари, ҳужжатлар ва харажатни ҳисоблаш.',
+  howT:'Факторинг қандай ишлайди', steps:[['Товарни етказасиз','Харидорга (дебиторга) товар ёки хизматни 30–180 кунлик тўлов муддати билан берасиз.','Сиз'],['Талаб ҳуқуқини берасиз','Пулни ундириш ҳуқуқини факторинг ташкилотига ўтказасиз ва ҳужжатларни топширасиз.','Сиз → Фактор'],['Пулни ҳозир оласиз','Фактор сумманинг 70–90 фоизини одатда бир неча кун ичида тўлайди.','Фактор → Сиз'],['Қолганини оласиз','Харидор муддатида факторга тўлайди. Фактор хизмат ҳақини ушлаб, қолганини сизга қайтаради.','Харидор → Фактор → Сиз']],
+  calcT:'Факторинг калькулятори', cS:'Дебиторлик суммаси', cSh:'Харидор сизга тўлаши керак бўлган сумма (счёт-фактура бўйича).', cA:'Олдиндан тўлов улуши', cAh:'Фактор ҳозир тўлайдиган қисм. Одатда 70–90%.', cD:'Тўлов муддати', cR:'Дисконт (ҳар 30 кун учун)', cRh:'Олдиндан тўланган пулдан. Масалан, 90 кунга ҳар 30 кун учун 2% танланса — жами 6%.', cC:'Бир марталик хизмат ҳақи', cCh:'Дебиторлик суммасидан. Баъзи ташкилотлар олмайди.',
+  rNow:'Ҳозир оласиз', rLater:'Харидор тўлагач оласиз', rDisc:'Дисконт', rCom:'Хизмат ҳақи', rCost:'Жами факторинг харажати', rEff:'Йиллик самарали қиймат', lNow:'ҳозир', lLater:'кейин', lCost:'харажат',
+  form:'Дисконт = олдиндан тўлов × (30 кунлик % × кун ÷ 30). Хизмат ҳақи = сумма × фоиз. Самарали қиймат = жами харажат ÷ олдиндан тўлов × 365 ÷ кун.',
+  calcNote:'ℹ️ Ҳисоб тахминий. Ҳар бир ташкилот шартлари ҳар хил: дисконт олдиндан ёки кейин ушланиши, қўшимча тўловлар бўлиши мумкин. Аниқ шартларни шартномадан текширинг.', day:'кун', sum:'сўм', tot:'жами',
+  typesT:'Факторинг турлари', types:[['Регресс билан','Харидор тўламаса, фактор пулни сиздан қайтариб талаб қилади. Нархи арзонроқ, хавф сизда қолади.'],['Регресссиз','Харидор тўламаслик хавфини фактор ўз зиммасига олади. Нархи қимматроқ, лекин баланс тозароқ.'],['Очиқ','Харидор талаб факторга ўтганини билади ва пулни тўғридан-тўғри факторга тўлайди. Энг кенг тарқалган тури.'],['Ёпиқ','Харидор хабардор қилинмайди, пулни сизга тўлайди, сиз эса факторга ўтказасиз.'],['Тескари (харид) факторинги','Ташаббус йирик харидордан чиқади: у ўз етказиб берувчиларига факторинг орқали эртароқ пул олишга ёрдам беради.'],['Экспорт факторинги','Чет эллик харидорга сотилган товар учун. Валюта ва ташқи савдо ҳужжатлари талаб қилинади.']],
+  vsT:'Факторинг ва кредит: фарқи', vs:[['','Факторинг','Кредит'],['Нима асосида','Харидорнинг сизга қарзи (дебиторлик)','Сизнинг тўлов қобилиятингиз'],['Гаров','Одатда талаб қилинмайди, гаров — дебиторликнинг ўзи','Кўп ҳолатда гаров ёки кафиллик керак'],['Ким тўлайди','Харидор (дебитор)','Сиз'],['Миқдори','Сотувингиз ўсгани сари ўсади','Белгиланган лимит'],['Муддати','Харидорнинг тўлов муддатигача (30–180 кун)','Ойлар ва йиллар']],
+  docsT:'Одатда керакли ҳужжатлар', docs:['Харидор билан тузилган олди-сотди ёки хизмат шартномаси','Счёт-фактуралар (ЭҲФ) ва юк хатлари','Бажарилган иш далолатномаси (хизмат учун)','Харидор билан ўзаро ҳисоб-китоб солиштирма далолатномаси','Корхонанинг охирги молиявий ҳисоботи (1 ва 2-шакл)','Таъсис ҳужжатлари ва раҳбар ваколати'],
+  docsNote:'ℹ️ Рўйхат ташкилотга қараб фарқ қилади. Аввал фактордан ўз рўйхатини сўранг.',
+  faqT:'Кўп бериладиган саволлар', faq:[['Факторинг кимга мос?','Товар ёки хизматни кечиктирилган тўлов билан сотадиган, ишончли харидорлари бор, лекин айланма маблағи етишмайдиган корхоналарга.'],['Харидорим кичик корхона бўлса-чи?','Фактор асосан харидорнинг тўлов интизомига қарайди. Харидор қанча ишончли бўлса, шартлар шунча яхши.'],['Факторинг кредит тарихига таъсир қиладими?','Факторинг кредит эмас, лекин регресс билан факторингда мажбурият сизда қолади. Шартномани диққат билан ўқинг.'],['Самарали қиймат нега ставкадан юқори?','Чунки хизмат ҳақи ва бошқа тўловлар ҳам ҳисобга олинади, фоиз эса сиз ҳақиқатда олган пулга нисбатан ҳисобланади.']],
+  l1:'Факторинг — луғатда', l2:'Дебиторлик қарзи', l3:'Пул оқими', l4:'Тадбиркорлик мақолалари' },
+ru:{ title:'Центр факторинга', lead:'Продали товар с отсрочкой платежа? Факторинг позволяет получить большую часть денег сразу, не дожидаясь оплаты покупателя. Здесь — как это работает, виды, документы и расчёт стоимости.',
+  howT:'Как работает факторинг', steps:[['Поставляете товар','Отгружаете товар или оказываете услугу покупателю (дебитору) с отсрочкой 30–180 дней.','Вы'],['Уступаете право требования','Передаёте факторинговой организации право получить оплату и сдаёте документы.','Вы → Фактор'],['Получаете деньги сразу','Фактор обычно за несколько дней выплачивает 70–90% суммы.','Фактор → Вы'],['Получаете остаток','Покупатель в срок платит фактору. Фактор удерживает вознаграждение и возвращает остаток вам.','Покупатель → Фактор → Вы']],
+  calcT:'Калькулятор факторинга', cS:'Сумма дебиторской задолженности', cSh:'Сумма, которую покупатель должен вам заплатить (по счёт-фактуре).', cA:'Доля финансирования', cAh:'Часть, которую фактор платит сразу. Обычно 70–90%.', cD:'Срок отсрочки', cR:'Дисконт (за каждые 30 дней)', cRh:'От суммы финансирования. Например, на 90 дней при 2% за 30 дней — всего 6%.', cC:'Разовая комиссия', cCh:'От суммы задолженности. Некоторые организации не берут.',
+  rNow:'Получаете сейчас', rLater:'Получите после оплаты покупателем', rDisc:'Дисконт', rCom:'Комиссия', rCost:'Итого стоимость факторинга', rEff:'Эффективная годовая стоимость', lNow:'сейчас', lLater:'позже', lCost:'расходы',
+  form:'Дисконт = финансирование × (% за 30 дней × дни ÷ 30). Комиссия = сумма × %. Эффективная стоимость = все расходы ÷ финансирование × 365 ÷ дни.',
+  calcNote:'ℹ️ Расчёт ориентировочный. Условия у организаций разные: дисконт может удерживаться заранее или позже, бывают доп. платежи. Проверяйте условия договора.', day:'дн.', sum:'сум', tot:'итого',
+  typesT:'Виды факторинга', types:[['С регрессом','Если покупатель не заплатит, фактор потребует деньги с вас. Дешевле, риск остаётся у вас.'],['Без регресса','Риск неплатежа покупателя берёт на себя фактор. Дороже, но баланс чище.'],['Открытый','Покупатель знает об уступке и платит напрямую фактору. Самый распространённый вид.'],['Закрытый','Покупатель не уведомляется и платит вам, а вы перечисляете фактору.'],['Обратный (закупочный)','Инициатор — крупный покупатель: он помогает своим поставщикам получить деньги раньше через факторинг.'],['Экспортный','Для товара, проданного иностранному покупателю. Нужны валютные и внешнеторговые документы.']],
+  vsT:'Факторинг и кредит: в чём разница', vs:[['','Факторинг','Кредит'],['Основа','Долг покупателя перед вами (дебиторка)','Ваша платёжеспособность'],['Залог','Обычно не нужен — залогом служит сама дебиторка','Часто нужен залог или поручительство'],['Кто платит','Покупатель (дебитор)','Вы'],['Объём','Растёт вместе с продажами','Фиксированный лимит'],['Срок','До срока оплаты покупателя (30–180 дней)','Месяцы и годы']],
+  docsT:'Обычно нужные документы', docs:['Договор купли-продажи или услуг с покупателем','Счёт-фактуры (ЭСФ) и накладные','Акт выполненных работ (для услуг)','Акт сверки взаиморасчётов с покупателем','Последняя финансовая отчётность (формы 1 и 2)','Учредительные документы и полномочия руководителя'],
+  docsNote:'ℹ️ Список зависит от организации. Сначала запросите перечень у фактора.',
+  faqT:'Частые вопросы', faq:[['Кому подходит факторинг?','Компаниям, которые продают с отсрочкой надёжным покупателям, но которым не хватает оборотных средств.'],['А если покупатель — небольшая компания?','Фактор в первую очередь смотрит на платёжную дисциплину покупателя. Чем надёжнее покупатель, тем лучше условия.'],['Влияет ли факторинг на кредитную историю?','Факторинг — не кредит, но при факторинге с регрессом обязательство остаётся за вами. Внимательно читайте договор.'],['Почему эффективная стоимость выше ставки?','Потому что учитываются комиссии и другие платежи, а процент считается от фактически полученной суммы.']],
+  l1:'Факторинг — в словаре', l2:'Дебиторская задолженность', l3:'Денежный поток', l4:'Статьи для предпринимателей' },
+en:{ title:'Factoring centre', lead:'Sold goods on deferred payment? Factoring lets you get most of the money now instead of waiting for the buyer to pay. Here: how it works, types, documents and a cost calculator.',
+  howT:'How factoring works', steps:[['You deliver','You ship goods or provide a service to the buyer (debtor) with 30–180 days to pay.','You'],['You assign the claim','You transfer the right to collect payment to a factoring company and hand over the documents.','You → Factor'],['You get paid now','The factor usually pays 70–90% of the amount within a few days.','Factor → You'],['You get the rest','The buyer pays the factor on time. The factor keeps its fee and returns the rest to you.','Buyer → Factor → You']],
+  calcT:'Factoring calculator', cS:'Receivable amount', cSh:'What the buyer owes you (per invoice).', cA:'Advance rate', cAh:'Share the factor pays now. Usually 70–90%.', cD:'Payment term', cR:'Discount (per 30 days)', cRh:'On the advance. E.g. 90 days at 2% per 30 days — 6% in total.', cC:'One-off fee', cCh:'Of the receivable. Some companies charge none.',
+  rNow:'You get now', rLater:'You get after the buyer pays', rDisc:'Discount', rCom:'Fee', rCost:'Total factoring cost', rEff:'Effective annual cost', lNow:'now', lLater:'later', lCost:'cost',
+  form:'Discount = advance × (% per 30 days × days ÷ 30). Fee = amount × %. Effective cost = total cost ÷ advance × 365 ÷ days.',
+  calcNote:'ℹ️ An estimate. Terms differ: the discount may be deducted upfront or later, and extra charges may apply. Check the contract.', day:'days', sum:'UZS', tot:'total',
+  typesT:'Types of factoring', types:[['With recourse','If the buyer doesn’t pay, the factor claims the money back from you. Cheaper; the risk stays with you.'],['Without recourse','The factor takes the buyer’s non-payment risk. Costlier, but a cleaner balance sheet.'],['Disclosed','The buyer is notified and pays the factor directly. The most common type.'],['Undisclosed','The buyer isn’t notified and pays you; you pass the money to the factor.'],['Reverse (supply-chain)','A large buyer sets it up so its suppliers can get paid earlier.'],['Export factoring','For goods sold to a foreign buyer. Requires FX and trade documents.']],
+  vsT:'Factoring vs a loan', vs:[['','Factoring','Loan'],['Based on','The buyer’s debt to you (receivables)','Your ability to repay'],['Collateral','Usually none — the receivable is the security','Often collateral or a guarantee'],['Who pays','The buyer (debtor)','You'],['Amount','Grows with your sales','Fixed limit'],['Term','Until the buyer’s due date (30–180 days)','Months to years']],
+  docsT:'Documents usually needed', docs:['Sales or service contract with the buyer','Invoices (e-invoices) and waybills','Acceptance certificate (for services)','Reconciliation statement with the buyer','Latest financial statements (forms 1 and 2)','Founding documents and director’s authority'],
+  docsNote:'ℹ️ The list varies by company. Ask the factor for its own list first.',
+  faqT:'FAQ', faq:[['Who is factoring for?','Businesses that sell on deferred terms to reliable buyers but are short of working capital.'],['What if my buyer is a small company?','The factor looks mainly at the buyer’s payment record. The more reliable the buyer, the better the terms.'],['Does factoring affect my credit history?','Factoring isn’t a loan, but with recourse the obligation stays with you. Read the contract carefully.'],['Why is the effective cost above the rate?','Fees count too, and interest is measured against the money you actually receive.']],
+  l1:'Factoring in the glossary', l2:'Accounts receivable', l3:'Cash flow', l4:'Business articles' }
+};
+function f(k){ var l = BM.lang(), v = (F[l === 'lat' ? 'cyr' : l] || F.cyr)[k]; if (l !== 'lat') return v; return typeof v === 'string' ? BM.toLat(v) : JSON.parse(BM.toLat(JSON.stringify(v))); }
+var e = BM.esc, $ = function(id){ return document.getElementById(id); };
+function fmt(n){ return Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ') + ' ' + f('sum'); }
+function pctf(n, d){ return n.toFixed(d).replace('.', BM.lang() === 'en' ? '.' : ',') + '%'; }
+function calc(){
+  var S = Math.max(0, +$('fs').value || 0), a = +$('fa').value / 100, d = +$('fd').value, r = +$('fr').value, c = +$('fc').value, dp = r * d / 30;
+  var adv = S * a, disc = adv * dp / 100, com = S * c / 100, cost = disc + com, later = S - adv - cost, eff = adv ? cost / adv * 365 / d * 100 : 0;
+  $('os').textContent = fmt(S); $('oa').textContent = pctf(a * 100, 0); $('od').textContent = d + ' ' + f('day'); $('or').textContent = f('tot') + ' ' + pctf(dp, 1); $('oc').textContent = pctf(c, 1);
+  $('rnow').textContent = fmt(adv); $('rlater').textContent = fmt(Math.max(0, later)); $('rdisc').textContent = pctf(dp, 1) + ' · ' + fmt(disc); $('rcom').textContent = fmt(com); $('rcost').textContent = fmt(cost); $('reff').textContent = pctf(eff, 1);
+  var t = S || 1; $('b1').style.width = adv / t * 100 + '%'; $('b2').style.width = Math.max(0, later) / t * 100 + '%'; $('b3').style.width = cost / t * 100 + '%';
+}
+function render(){
+  document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = BM.t(el.getAttribute('data-t')); });
+  document.querySelectorAll('[data-f]').forEach(function(el){ el.textContent = f(el.getAttribute('data-f')); });
+  var l = BM.lang(); document.documentElement.lang = { cyr:'uz-Cyrl', lat:'uz-Latn', ru:'ru', en:'en' }[l] || 'uz'; document.title = f('title') + ' — bmaslahatchi.uz';
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
+  var who = ['a', 'a', 'b', 'c'];
+  $('steps').innerHTML = f('steps').map(function(s, i){ return '<div class="step"><b>' + e(s[0]) + '</b><p>' + e(s[1]) + '</p><span class="who ' + who[i] + '">' + e(s[2]) + '</span></div>'; }).join('');
+  $('types').innerHTML = f('types').map(function(s){ return '<div class="type"><b>' + e(s[0]) + '</b><p>' + e(s[1]) + '</p></div>'; }).join('');
+  var vs = f('vs'); $('vsh').innerHTML = '<tr>' + vs[0].map(function(h){ return '<th>' + e(h) + '</th>'; }).join('') + '</tr>';
+  $('vsb').innerHTML = vs.slice(1).map(function(rw){ return '<tr><th scope="row">' + e(rw[0]) + '</th><td>' + e(rw[1]) + '</td><td>' + e(rw[2]) + '</td></tr>'; }).join('');
+  $('docs').innerHTML = f('docs').map(function(d){ return '<li>' + e(d) + '</li>'; }).join('');
+  $('faq').innerHTML = f('faq').map(function(q){ return '<details><summary>' + e(q[0]) + '</summary><p>' + e(q[1]) + '</p></details>'; }).join('');
+  var fd = $('fd'), fr = $('fr'), dv = fd.value || '90', rv = fr.value || '1.5';
+  fd.innerHTML = [30, 60, 90, 120, 150, 180].map(function(n){ return '<option value="' + n + '"' + (String(n) === dv ? ' selected' : '') + '>' + n + ' ' + e(f('day')) + '</option>'; }).join('');
+  var ro = []; for (var x = 0.5; x <= 5.001; x += 0.25) ro.push(Math.round(x * 100) / 100);
+  fr.innerHTML = ro.map(function(n){ return '<option value="' + n + '"' + (String(n) === rv ? ' selected' : '') + '>' + e(pctf(n, 2).replace(/0%$/, '%').replace(/[.,]0%$/, '%')) + ' / 30 ' + e(f('day')) + '</option>'; }).join('');
+  calc();
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); render(); }); });
+['fs', 'fa', 'fd', 'fr', 'fc'].forEach(function(id){ $(id).addEventListener('input', calc); });
+render();
+})();
+</script>
+<script src="/assets/stat.js" defer></script>
+</body>
+</html>
