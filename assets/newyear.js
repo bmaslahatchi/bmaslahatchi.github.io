@@ -31,9 +31,9 @@
     'body:has(.bnav) .bm-ny,body:has(.bnav) .bm-tree{bottom:84px}' +
     '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .card{max-width:200px;padding:6px 8px 8px}.bm-ny .card img{width:48px}.bm-ny .card b{font-size:12.5px}.bm-ny .card span{font-size:12px}}' +
     '.mascot.ny{align-items:center}' +
-    '.mascot.ny img{height:min(300px,34vw);width:auto;max-width:100%;border-radius:28px;border:5px solid #fff;margin:120px 0 78px;object-fit:cover}' +
-    '.mascot.ny .bubble{left:auto;right:8px;top:0;max-width:260px}' +
-    '@media (max-width:860px){.mascot.ny{justify-content:center}.mascot.ny img{height:min(220px,56vw);margin:16px 0 70px}.mascot.ny .bubble{display:none}}' +
+    '.mascot.ny img{height:min(350px,34vw);width:auto;max-width:100%;border-radius:28px;border:4px solid rgba(255,255,255,.9);margin:104px 0 78px;object-fit:cover;box-shadow:0 18px 40px rgba(6,24,70,.4)}' +
+    '.mascot.ny .bubble{left:auto;right:10px;top:0;max-width:270px}' +
+    '@media (max-width:860px){.mascot.ny{justify-content:center}.mascot.ny img{height:min(300px,72vw);margin:16px 0 70px}.mascot.ny .bubble{display:none}}' +
     '@media print{.bm-snow,.bm-ny,.bm-tree{display:none}}';
   document.head.appendChild(css);
 
@@ -48,7 +48,7 @@
   }
   function hero(){
     var m = document.querySelector('.hero .mascot'), img = m && m.querySelector('img'); if (!img) return false;
-    img.src = '/bv-qorbobo.webp'; img.width = 548; img.height = 460; img.alt = 'Банкчивой — Қорбобо кийимида'; img.removeAttribute('data-i-alt'); m.classList.add('ny');
+    img.src = '/bv-qorbobo.webp'; img.width = 640; img.height = 771; img.alt = 'Банкчивой — Қорбобо кийимида'; img.removeAttribute('data-i-alt'); m.classList.add('ny');
     var b = m.querySelector('.bubble'); if (b){ var h = b.querySelector('b'), sp = b.querySelector('span'); if (h){ h.removeAttribute('data-i'); h.textContent = T[0]; } if (sp){ sp.removeAttribute('data-i'); sp.textContent = T[3]; } }
     return true;
   }
@@ -57,7 +57,7 @@
     var w = document.createElement('div'); w.className = 'bm-ny';
     var tr = document.createElement('div'); tr.innerHTML = tree(); tr = tr.firstChild; document.body.appendChild(tr);
     if (onHero) return;
-    w.innerHTML = '<div class="card"><img src="/bv-qorbobo.webp" width="274" height="230" alt="Банкчивой — Қорбобо"><div><b>' + T[0] + '</b><span>bmaslahatchi.uz</span></div>' +
+    w.innerHTML = '<div class="card"><img src="/bv-qorbobo-yuz.webp" width="280" height="280" alt="Банкчивой — Қорбобо"><div><b>' + T[0] + '</b><span>bmaslahatchi.uz</span></div>' +
       '<button type="button" class="x" aria-label="' + T[2] + '">×</button></div>';
     w.querySelector('.x').onclick = function(){ w.remove(); tr.remove(); var c = document.querySelector('.bm-snow'); if (c) c.remove(); stop = true; try { sessionStorage.setItem('bm_ny_off', '1'); } catch(e){} };
     document.body.appendChild(w);
