@@ -149,7 +149,7 @@ def main():
 <p style="margin-top:18px"><a class="rcta" href="/omonat-hisoblagich/">Омонатдан қанча даромад? Ҳисоблаш →</a></p>
 </main>
 <footer><div class="wrap"><span>© {now.year} bmaslahatchi.uz · Банкчи маслаҳатчи</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
-<script src="/assets/newyear.js" defer></script>
+<script src="/assets/newyear.js?v=3" defer></script>
 </body>
 </html>
 '''
