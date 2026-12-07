@@ -117,6 +117,9 @@ def page(b, o, header, updated):
         secs += '<section class="bsec"><h2>Валютада омонатлар</h2><div class="rlist">' + ''.join(card(x, i, 'val', x.get('cur')) for i, x in enumerate(o['val'])) + '</div></section>'
     if o['cr']:
         secs += '<section class="bsec"><h2>Кредитлар</h2><div class="rlist">' + ''.join(card(x, i, 'cr') for i, x in enumerate(o['cr'])) + '</div></section>'
+    if o.get('mb'):
+        secs += ('<section class="bsec"><h2>Марказий банк маълумоти: ўртача ставкалар</h2><div class="rlist">' + ''.join(card(x, i, 'cr') for i, x in enumerate(o['mb'])) +
+                 '</div><p class="rnote">ℹ️ Бу Марказий банк эълон қилган, амалда берилган кредитлар бўйича ўртача фоиз (охирги 10 иш куни). Аниқ таклифни банкдан сўранг.</p></section>')
     if not n:
         secs = '<p class="rnote">ℹ️ Бу банк таклифлари ҳали жадвалимизга киритилмаган. Шартларни банкнинг расмий сайтида кўринг.</p>'
     summ = ''
@@ -212,19 +215,18 @@ def main():
     header = header.replace('data-t="channel"></a>', '>Каналга обуна бўлинг</a>')
     header = header.replace('<small data-t="brandTag"></small>', '<small>Шахсий молия ва банк маслаҳатлари</small>')
     for b in banks:
-        o = {'dep': [], 'val': [], 'cr': []}
+        o = {'dep': [], 'val': [], 'cr': [], 'mb': []}
         if rates:
             for key, lst in (('deposits', 'dep'), ('valyuta', 'val'), ('credits', 'cr')):
                 for x in rates.get(key) or []:
-                    if lst == 'cr' and x.get('mb'):
-                        continue
                     if bank_of(x.get('bank'), banks) is b:
-                        o[lst].append(x)
+                        o['mb' if lst == 'cr' and x.get('mb') else lst].append(x)
         num = lambda x: float(x.get('rate') or 0)
         o['dep'].sort(key=num, reverse=True)
         o['val'].sort(key=num, reverse=True)
         o['cr'].sort(key=num)
-        o['n'] = len(o['dep']) + len(o['val']) + len(o['cr'])
+        o['mb'].sort(key=num)
+        o['n'] = len(o['dep']) + len(o['val']) + len(o['cr']) + len(o['mb'])
         d = ROOT / 'banklar' / b['id']
         d.mkdir(exist_ok=True)
         new = page(b, o, header, meta.get('updated'))
