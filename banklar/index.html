@@ -78,21 +78,21 @@ var K = {
   cyr:{ title:'Банклар каталоги', lead:'Ўзбекистондаги тижорат банклари: расмий сайти, омонат ва кредит таклифлари. Банкни босинг — барча таклифлари очилади.',
     find:'Банк номини ёзинг…', all:'Ҳаммаси', sys:'Тизимли аҳамиятга молик', has:'Таклифи борлар', dep:'Омонат', cr:'Кредит', upto:'{r} гача', from:'{r} дан', offers:'{n} та таклиф', none:'Таклиф ҳали киритилмаган',
     sysL:'Тизимли аҳамиятга молик банк (2026)', site:'Расмий сайт →', noSite:'Расмий сайт кейинроқ қўшилади', back:'← Барча банклар',
-    sDep:'Сўмда омонатлар', sVal:'Валютада омонатлар', sCr:'Кредитлар', bestDep:'Энг юқори омонат', bestVal:'Валюта омонати', bestCr:'Энг арзон кредит', nOff:'Жами таклифлар',
+    sDep:'Сўмда омонатлар', sVal:'Валютада омонатлар', sCr:'Кредитлар', sMb:'Марказий банк маълумоти: ўртача ставкалар', noteMb:'Бу Марказий банк эълон қилган, амалда берилган кредитлар бўйича ўртача фоиз (охирги 10 иш куни). Аниқ таклифни банкдан сўранг.', bestDep:'Энг юқори омонат', bestVal:'Валюта омонати', bestCr:'Энг арзон кредит', nOff:'Жами таклифлар',
     min:'Минимал', term:'Муддат', topup:'Тўлдириш', fiz:'Жисмоний', yur:'Юридик', empty:'Бу банк бўйича таклифлар ҳали жадвалга киритилмаган. Шартларни банкнинг расмий сайтидан кўринг.',
     nofind:'Бундай банк топилмади.', notfound:'Банк топилмади.', bot:'Telegram ботда солиштириш →', compare:'Барча банклар ставкаларини солиштириш →',
     src:'Манба: банклар рўйхати — Марказий банк (cbu.uz), {d}; таклифлар — банкларнинг расмий сайтлари («Bankchi Tanlov» жадвали). Шартларни банк билан аниқлаштиринг.', at:'{d} ҳолатига' },
   ru:{ title:'Каталог банков', lead:'Коммерческие банки Узбекистана: официальный сайт, предложения по вкладам и кредитам. Нажмите на банк — откроются все его предложения.',
     find:'Введите название банка…', all:'Все', sys:'Системно значимые', has:'С предложениями', dep:'Вклад', cr:'Кредит', upto:'до {r}', from:'от {r}', offers:'предложений: {n}', none:'Предложения пока не внесены',
     sysL:'Системно значимый банк (2026)', site:'Официальный сайт →', noSite:'Официальный сайт будет добавлен', back:'← Все банки',
-    sDep:'Вклады в сумах', sVal:'Вклады в валюте', sCr:'Кредиты', bestDep:'Лучший вклад', bestVal:'Вклад в валюте', bestCr:'Самый дешёвый кредит', nOff:'Всего предложений',
+    sDep:'Вклады в сумах', sVal:'Вклады в валюте', sCr:'Кредиты', sMb:'Данные ЦБ: средние ставки', noteMb:'Средняя ставка по фактически выданным кредитам за последние 10 рабочих дней, по данным ЦБ. Точное предложение уточняйте в банке.', bestDep:'Лучший вклад', bestVal:'Вклад в валюте', bestCr:'Самый дешёвый кредит', nOff:'Всего предложений',
     min:'Минимум', term:'Срок', topup:'Пополнение', fiz:'Физлица', yur:'Юрлица', empty:'Предложения этого банка пока не внесены. Условия смотрите на официальном сайте банка.',
     nofind:'Банк не найден.', notfound:'Банк не найден.', bot:'Сравнить в Telegram-боте →', compare:'Сравнить ставки всех банков →',
     src:'Источник: список банков — Центральный банк (cbu.uz), {d}; предложения — официальные сайты банков (таблица «Bankchi Tanlov»). Уточняйте условия в банке.', at:'на {d}' },
   en:{ title:'Bank directory', lead:'Commercial banks of Uzbekistan: official website, deposit and loan offers. Tap a bank to see all its offers.',
     find:'Type a bank name…', all:'All', sys:'Systemically important', has:'With offers', dep:'Deposit', cr:'Loan', upto:'up to {r}', from:'from {r}', offers:'{n} offers', none:'No offers added yet',
     sysL:'Systemically important bank (2026)', site:'Official website →', noSite:'Official website coming soon', back:'← All banks',
-    sDep:'UZS deposits', sVal:'FX deposits', sCr:'Loans', bestDep:'Top deposit', bestVal:'FX deposit', bestCr:'Cheapest loan', nOff:'Offers in total',
+    sDep:'UZS deposits', sVal:'FX deposits', sCr:'Loans', sMb:'Central Bank data: average rates', noteMb:'Average rate on loans actually issued in the last 10 business days, per the Central Bank. Ask the bank for an exact offer.', bestDep:'Top deposit', bestVal:'FX deposit', bestCr:'Cheapest loan', nOff:'Offers in total',
     min:'Minimum', term:'Term', topup:'Top-up', fiz:'Individuals', yur:'Businesses', empty:'This bank’s offers are not in our table yet. See the terms on the bank’s official website.',
     nofind:'No such bank.', notfound:'Bank not found.', bot:'Compare in the Telegram bot →', compare:'Compare rates of all banks →',
     src:'Sources: list of banks — Central Bank of Uzbekistan (cbu.uz), {d}; offers — banks’ official websites (“Bankchi Tanlov” table). Check the terms with the bank.', at:'as of {d}' }
@@ -112,12 +112,12 @@ function av(b){ var s = b.l.replace(/[^A-Za-z0-9]/g, ''); return '<span class="b
 function pct(x){ return x.rate_text || (Math.round(x.rate * 100) / 100 + '%'); }
 function num(r){ return (Math.round(r * 100) / 100 + '%').replace('.', BM.lang() === 'en' ? '.' : ','); }
 function money(v, cur){ if (v == null || v === '') return ''; var s = Number(v).toLocaleString('ru-RU').replace(/ /g, ' '); return cur === 'USD' ? s + ' $' : cur === 'EUR' ? s + ' €' : s + ' ' + (BM.lang() === 'ru' ? 'сум' : BM.lang() === 'en' ? 'UZS' : BM.lang() === 'lat' ? 'soʻm' : 'сўм'); }
-function offersOf(b){ var o = { dep:[], val:[], cr:[] }; if (!rates) return o;
+function offersOf(b){ var o = { dep:[], val:[], cr:[], mb:[] }; if (!rates) return o;
   (rates.deposits || []).forEach(function(x){ if (bankOf(x.bank) === b) o.dep.push(x); });
   (rates.valyuta || []).forEach(function(x){ if (bankOf(x.bank) === b) o.val.push(x); });
-  (rates.credits || []).forEach(function(x){ if (!x.mb && bankOf(x.bank) === b) o.cr.push(x); });
-  o.dep.sort(function(a, c){ return c.rate - a.rate; }); o.val.sort(function(a, c){ return c.rate - a.rate; }); o.cr.sort(function(a, c){ return a.rate - c.rate; });
-  o.n = o.dep.length + o.val.length + o.cr.length; return o; }
+  (rates.credits || []).forEach(function(x){ if (bankOf(x.bank) === b) (x.mb ? o.mb : o.cr).push(x); });
+  o.dep.sort(function(a, c){ return c.rate - a.rate; }); o.val.sort(function(a, c){ return c.rate - a.rate; }); o.cr.sort(function(a, c){ return a.rate - c.rate; }); o.mb.sort(function(a, c){ return a.rate - c.rate; });
+  o.n = o.dep.length + o.val.length + o.cr.length + o.mb.length; return o; }
 function lastDate(a){ var d = a.map(function(x){ return x.date; }).filter(Boolean).sort(); return d.length ? d[d.length - 1] : ''; }
 
 function catalog(){
@@ -160,6 +160,7 @@ function profile(b){
   if (o.dep.length) sec += '<section class="bsec"><h2>' + e(k('sDep')) + '</h2><div class="rlist">' + o.dep.map(function(x, i){ return dcard(x, i, 'UZS'); }).join('') + '</div></section>';
   if (o.val.length) sec += '<section class="bsec"><h2>' + e(k('sVal')) + '</h2><div class="rlist">' + o.val.map(function(x, i){ return dcard(x, i, x.cur); }).join('') + '</div></section>';
   if (o.cr.length) sec += '<section class="bsec"><h2>' + e(k('sCr')) + '</h2><div class="rlist">' + o.cr.map(ccard).join('') + '</div></section>';
+  if (o.mb.length) sec += '<section class="bsec"><h2>' + e(k('sMb')) + '</h2><div class="rlist">' + o.mb.map(ccard).join('') + '</div><p class="rnote">ℹ️ ' + e(k('noteMb')) + '</p></section>';
   if (!o.n) sec = '<p class="rnote">ℹ️ ' + e(k('empty')) + '</p>';
   document.getElementById('view').innerHTML = '<div class="bhead">' + av(b) + '<div><h1 class="pt">' + e(nm(b)) + '</h1><div class="bl">' +
     (b.site ? '<a href="' + e(b.site) + '" target="_blank" rel="noopener">' + e(k('site')) + '</a>' : '<span style="background:#F6F1E6;color:#55657C">' + e(k('noSite')) + '</span>') +
