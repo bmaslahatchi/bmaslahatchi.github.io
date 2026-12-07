@@ -107,7 +107,7 @@ for i, a in arts.items():
 </article></main>
 <footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
 <script src="/assets/nav.js?v=1" defer></script>
-<script src="/assets/newyear.js?v=4" defer></script>
+<script src="/assets/newyear.js?v=5" defer></script>
 </body></html>
 '''
     os.makedirs(f'{OUT}/{i}', exist_ok=True)

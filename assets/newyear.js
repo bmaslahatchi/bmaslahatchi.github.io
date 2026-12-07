@@ -6,11 +6,11 @@
   var END = Date.UTC(2027, 0, 5, 19, 0, 0); // 6 январь 00:00, Тошкент (UTC+5)
   if (Date.now() >= END || window.__bmNY) return; window.__bmNY = 1;
   var lang = 'cyr'; try { lang = localStorage.getItem('bm_lang') || 'cyr'; } catch(e){}
-  var T = { cyr:['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.'],
-            lat:['Yangi yil muborak!', '2027 ga qadam', 'Bezakni yopish', '2027-yilda ham pulingizni to‘g‘ri boshqarishga yordam beraman.'],
-            ru:['С Новым годом!', 'Шаг в 2027', 'Скрыть украшение', 'И в 2027 году помогу правильно распоряжаться деньгами.'],
-            en:['Happy New Year!', 'Step into 2027', 'Hide decoration', 'In 2027 I will keep helping you manage your money wisely.'] }[lang] || [];
-  if (!T.length) T = ['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.'];
+  var T = { cyr:['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.', 'Банкчивой'],
+            lat:['Yangi yil muborak!', '2027 ga qadam', 'Bezakni yopish', '2027-yilda ham pulingizni to‘g‘ri boshqarishga yordam beraman.', 'Bankchivoy'],
+            ru:['С Новым годом!', 'Шаг в 2027', 'Скрыть украшение', 'И в 2027 году помогу правильно распоряжаться деньгами.', 'Банкчивой'],
+            en:['Happy New Year!', 'Step into 2027', 'Hide decoration', 'In 2027 I will keep helping you manage your money wisely.', 'Bankchivoy'] }[lang] || [];
+  if (!T.length) T = ['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.', 'Банкчивой'];
   var hidden = false; try { hidden = sessionStorage.getItem('bm_ny_off') === '1'; } catch(e){}
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -33,6 +33,7 @@
     '.mascot.ny .bubble{background:#FBF6EA;border:2.5px solid #D9B25C;color:#0E2A5C;border-radius:30px;box-shadow:0 16px 36px rgba(6,24,70,.32)}' +
     '.mascot.ny .bubble b{color:#0E2A5C}' +
     '.mascot.ny .bubble span{color:#1F2F48}' +
+    '.mascot.ny .bubble i.bm-nm{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:14px;background:#0E2A5C;color:#E6C47A;border-radius:999px;padding:4px 12px;white-space:nowrap}' +
     '.mascot.ny .bubble::before{content:"\\2744";position:absolute;top:14px;right:16px;font-size:22px;line-height:1;color:#4A90E2}' +
     '@media (min-width:861px){' +
       '.mascot.ny{justify-content:flex-start}' +
@@ -59,7 +60,7 @@
   function hero(){
     var m = document.querySelector('.hero .mascot'), img = m && m.querySelector('img'); if (!img) return false;
     img.src = '/bv-qorbobo.webp'; img.width = 760; img.height = 748; img.alt = 'Банкчивой — Қорбобо кийимида'; img.removeAttribute('data-i-alt'); m.classList.add('ny');
-    var b = m.querySelector('.bubble'); if (b){ var h = b.querySelector('b'), sp = b.querySelector('span'); if (h){ h.removeAttribute('data-i'); h.textContent = T[0]; } if (sp){ sp.removeAttribute('data-i'); sp.textContent = T[3]; } }
+    var b = m.querySelector('.bubble'); if (b){ var h = b.querySelector('b'), sp = b.querySelector('span'); if (h){ h.removeAttribute('data-i'); h.textContent = T[0]; } if (sp){ sp.removeAttribute('data-i'); sp.textContent = T[3]; } if (!b.querySelector('.bm-nm')){ var nm = document.createElement('i'); nm.className = 'bm-nm'; nm.textContent = '— ' + T[4]; b.appendChild(nm); } }
     return true;
   }
   function widget(onHero){

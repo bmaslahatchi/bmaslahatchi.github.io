@@ -8,6 +8,7 @@
     '.bm-pv .x{position:absolute;top:-11px;left:-11px;width:26px;height:26px;border-radius:50%;border:1px solid #ECE6D8;background:#fff;color:#0E2A5C;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}'+
     '.bm-pv-full{position:fixed;inset:0;z-index:100;background:rgba(6,18,42,.86);display:flex;align-items:center;justify-content:center;padding:16px}'+
     '.bm-pv-full video{max-height:92vh;max-width:100%;border-radius:18px;border:2px solid #E6C47A}'+
+    '@media (max-width:1300px) and (min-width:601px){.bm-pv{width:84px;bottom:160px}}'+
     '@media (max-width:600px){.bm-pv{width:84px;bottom:214px;right:10px;border-radius:12px}.bm-pv video{border-radius:10px}}';
   document.head.appendChild(css);
   var box=document.createElement('div'); box.className='bm-pv';
