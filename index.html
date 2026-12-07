@@ -462,9 +462,9 @@ function setLang(l){
   if (typeof renderMarket === 'function') renderMarket();
 }
 var MK = {
-  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ҳар бир тур бўйича энг арзон 3 та банк', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', bot:'Ботда солиштириш →', all:'Барча таклифлар →', pick:'Кредит тури', conv:'Конвертер', infl:'Йиллик инфляция', real:'ҳақиқий ≈{r}', realNote:'Ҳақиқий даромад = омонат ставкаси инфляциядан қанча юқори', src:'Манба: Narx tahlili →' },
-  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'3 самых дешёвых банка по каждому виду', fiz:'Физлица', yur:'Юрлица', at:'на {d}', bot:'Сравнить в боте →', all:'Все предложения →', pick:'Вид кредита', conv:'Конвертер', infl:'Годовая инфляция', real:'реально ≈{r}', realNote:'Реальный доход — насколько ставка вклада выше инфляции', src:'Источник: Narx tahlili →' },
-  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'3 cheapest banks for each loan type', fiz:'Individuals', yur:'Businesses', at:'as of {d}', bot:'Compare in the bot →', all:'All offers →', pick:'Loan type', conv:'Converter', infl:'Annual inflation', real:'real ≈{r}', realNote:'Real return — how far the deposit rate beats inflation', src:'Source: Narx tahlili →' }
+  cyr:{ fx:'Валюта курслари', fxSrc:'Марказий банк курси', dep:'Энг юқори омонатлар', depSrc:'Сўмда, йиллик', cr:'Энг арзон кредитлар', crSrc:'Ҳар бир тур бўйича энг арзон 3 та банк', fiz:'Жисмоний', yur:'Юридик', at:'{d} ҳолатига', fxAt:'{d} дан амалда · МБ янги курсни иш кунлари эълон қилади', bot:'Ботда солиштириш →', all:'Барча таклифлар →', pick:'Кредит тури', conv:'Конвертер', infl:'Йиллик инфляция', real:'ҳақиқий ≈{r}', realNote:'Ҳақиқий даромад = омонат ставкаси инфляциядан қанча юқори', src:'Манба: Narx tahlili →' },
+  ru:{ fx:'Курсы валют', fxSrc:'Курс Центрального банка', dep:'Самые доходные вклады', depSrc:'В сумах, годовых', cr:'Самые дешёвые кредиты', crSrc:'3 самых дешёвых банка по каждому виду', fiz:'Физлица', yur:'Юрлица', at:'на {d}', fxAt:'действует с {d} · ЦБ обновляет курс по рабочим дням', bot:'Сравнить в боте →', all:'Все предложения →', pick:'Вид кредита', conv:'Конвертер', infl:'Годовая инфляция', real:'реально ≈{r}', realNote:'Реальный доход — насколько ставка вклада выше инфляции', src:'Источник: Narx tahlili →' },
+  en:{ fx:'Exchange rates', fxSrc:'Central Bank rate', dep:'Top deposits', depSrc:'In UZS, per year', cr:'Cheapest loans', crSrc:'3 cheapest banks for each loan type', fiz:'Individuals', yur:'Businesses', at:'as of {d}', fxAt:'valid from {d} · CBU sets new rates on working days', bot:'Compare in the bot →', all:'All offers →', pick:'Loan type', conv:'Converter', infl:'Annual inflation', real:'real ≈{r}', realNote:'Real return — how far the deposit rate beats inflation', src:'Source: Narx tahlili →' }
 };
 // === ИНФЛЯЦИЯ: ойига бир марта шу қаторни янгиланг ===
 var INFL = { rate: 6.5, month: { cyr:'2026 йил октябрь', ru:'октябрь 2026', en:'October 2026' } };
@@ -495,13 +495,13 @@ function cvBind(){
 function renderMarket(){
   if (!market || !window.BM) return;
   var e = BM.esc, html = '', BOT = '<span class="mlinks"><a class="mbot" href="/stavkalar/">' + e(mt('all')) + '</a><a class="mbot" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">' + e(mt('bot')) + '</a></span>';
-  function when(d){ return d ? '<small>' + e(mt('at').replace('{d}', d)) + '</small>' : ''; }
+  function when(d, k){ return d ? '<small>' + e(mt(k || 'at').replace('{d}', d)) + '</small>' : ''; }
   if (market.rates){
     html += '<div class="mcard"><div class="mh"><b>' + e(mt('fx')) + '</b><span>' + e(mt('fxSrc')) + '</span></div><ul class="fx">' +
       market.rates.items.map(function(r){
         var cls = r.diff > 0 ? 'up' : r.diff < 0 ? 'dn' : '', arr = r.diff > 0 ? '▲' : r.diff < 0 ? '▼' : '';
         return '<li><span class="cc">' + (r.nominal > 1 ? r.nominal + ' ' : '') + e(r.code) + '</span><b>' + fmt(r.rate, 2) + '</b><span class="df ' + cls + '">' + (r.diff ? arr + ' ' + fmt(Math.abs(r.diff), 2) : '—') + '</span></li>';
-      }).join('') + '</ul>' + convHtml() + when(market.rates.date) + '</div>';
+      }).join('') + '</ul>' + convHtml() + when(market.rates.date, 'fxAt') + '</div>';
   }
   if (market.deposits){
     html += '<div class="mcard"><div class="mh"><b>' + e(mt('dep')) + '</b><span>' + e(mt('depSrc')) + '</span></div><ol class="rk">' +
