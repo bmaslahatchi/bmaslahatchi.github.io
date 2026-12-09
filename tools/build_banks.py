@@ -3,6 +3,7 @@
 Манбалар: banklar/banks.json (Марказий банк рўйхати) ва /api/rates (банкларнинг расмий сайтларидан олинган таклифлар).
 API ишламаса, таклифларсиз саҳифалар ёзилади ёки мавжудлари ўзгармайди.
 """
+import datetime
 import html
 import json
 import re
@@ -98,6 +99,9 @@ def card(x, i, kind, cur='UZS'):
     return out + '</div>'
 
 
+WARN = {}
+
+
 def page(b, o, header, updated):
     url = f"{SITE}/banklar/{b['id']}/"
     n = o['n']
@@ -183,7 +187,7 @@ def page(b, o, header, updated):
 <main class="wrap">
 <a class="back" href="/banklar/">← Банклар каталоги</a>
 <div class="bhead"><span class="bav" style="background:{col(b)}" aria-hidden="true">{e(ini)}</span><div><h1 class="pt">{e(b['n'])}</h1><div class="bl">{site}{sysb}</div></div></div>
-{summ}{secs}
+{('<p style="background:#FFF6E0;border:1px solid #E6C47A;border-radius:14px;padding:12px 14px;color:#7A4A00;font-weight:600;margin:14px 0">' + e(WARN[b['id']]) + '</p>') if b['id'] in WARN else ''}{summ}{secs}
 <div class="more"><a href="/stavkalar/">Барча банклар ставкаларини солиштириш →</a><a href="/omonat-hisoblagich/">Омонат ҳисоблагичи →</a><a href="/hisoblagich/">Кредит ҳисоблагичи →</a></div>
 <p class="bsrc">Манба: банклар рўйхати — Марказий банк (cbu.uz){', ' + e(updated) if updated else ''}; таклифлар — банкларнинг расмий сайтлари («Bankchi Tanlov» жадвали). Шартларни банк билан аниқлаштиринг. Бу саҳифа банкка тегишли эмас.</p>
 <a class="rcta" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">Telegram ботда солиштириш →</a>
@@ -214,6 +218,15 @@ def main():
     header = re.sub(r'<div class="langs".*?</div>', '', header, flags=re.S)
     header = header.replace('data-t="channel"></a>', '>Каналга обуна бўлинг</a>')
     header = header.replace('<small data-t="brandTag"></small>', '<small>Шахсий молия ва банк маслаҳатлари</small>')
+    try:
+        nd = json.loads((ROOT / 'data' / 'eslatma.json').read_text(encoding='utf-8'))
+        if datetime.date.today().isoformat() < nd.get('until', '0'):
+            for k, v in (nd.get('cr') or {}).items():
+                bb = bank_of(k, banks)
+                if bb:
+                    WARN[bb['id']] = v['cyr']
+    except Exception as err:
+        print('Эслатмалар ўқилмади:', err)
     for b in banks:
         o = {'dep': [], 'val': [], 'cr': [], 'mb': []}
         if rates:

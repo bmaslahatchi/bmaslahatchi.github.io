@@ -518,7 +518,7 @@ function renderMarket(){
         for (var i = 0; i < list.length; i++) if (list[i].product === crProd[crKind]) cur = i;
         var p = list[cur], top = p.top || [{ bank:p.bank, rate:p.rate }];
         return '<label class="msel"><span>' + e(mt('pick')) + '</span><select id="crSel">' + list.map(function(x, i){ return '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + e(x.product) + '</option>'; }).join('') + '</select></label>' +
-          '<ol class="rk">' + top.map(function(r){ return '<li><span class="bn">' + e(r.bank) + (r.name ? '<small>' + e(r.name) + (r.cond ? ' · ' + e(r.cond) : '') + '</small>' : '') + '</span><b class="b' + ((r.rate_text || '').length > 10 ? ' lng' : '') + '">' + e(r.rate_text || fmt(r.rate, r.rate % 1 ? 1 : 0) + '%') + '</b></li>'; }).join('') + '</ol>';
+          '<ol class="rk">' + top.map(function(r){ return '<li><span class="bn">' + e(r.bank) + (r.name ? '<small>' + e(r.name) + (r.cond ? ' · ' + e(r.cond) : '') + '</small>' : '') + noteFor(r.bank) + '</span><b class="b' + ((r.rate_text || '').length > 10 ? ' lng' : '') + '">' + e(r.rate_text || fmt(r.rate, r.rate % 1 ? 1 : 0) + '%') + '</b></li>'; }).join('') + '</ol>';
       })() + when(c.date) + BOT + '</div>';
   }
   if (!html) return;
@@ -528,6 +528,9 @@ function renderMarket(){
   cvBind();
   document.getElementById('market').hidden = false;
 }
+var NOTES = {};
+function noteFor(b){ var n = NOTES[b]; if (!n) return ''; var l = get('bm_lang') || 'cyr', t = l === 'lat' ? toLat(n.cyr) : (n[l] || n.cyr); return '<small style="color:#9A5B00;font-weight:600;white-space:normal">' + String(t).replace(/[&<>"]/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; }) + '</small>'; }
+fetch('/data/eslatma.json', { cache:'no-cache' }).then(function(x){ return x.ok ? x.json() : null; }).then(function(j){ if (j && new Date().toISOString().slice(0, 10) < j.until) { NOTES = j.cr || {}; if (market && market.credits) renderMarket(); } }).catch(function(){});
 function kursFallback(){ fetch('/data/kurs.json', { cache:'no-cache' }).then(function(x){ if (!x.ok) throw 0; return x.json(); }).then(function(k){
   market = { rates: { date: k.date, items: k.items.filter(function(x){ return ['USD','EUR','RUB','CNY'].indexOf(x.ccy) >= 0; }).map(function(x){ return { code:x.ccy, rate:x.rate, diff:x.diff, nominal:x.nominal }; }) } }; renderMarket(); }).catch(function(){}); }
 if (window.BM) BM.get('/api/market').then(function(j){ market = j; if (!j || !j.rates) { kursFallback(); return; } renderMarket(); }).catch(kursFallback); else kursFallback();

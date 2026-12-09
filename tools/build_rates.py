@@ -5,6 +5,7 @@ API'дан /api/rates олинади ва stavkalar/index.html ичидаги
 Браузерда JavaScript ишга тушгач, бу рўйхат одатдагидек интерактив рўйхат билан алмашади.
 API ишламаса, файл ўзгармайди.
 """
+import datetime
 import html
 import json
 import re
@@ -28,7 +29,23 @@ def pct(x):
     return '' if r is None else f"{round(float(r), 2):g}%"
 
 
+def notes():
+    try:
+        d = json.loads((Path(__file__).resolve().parent.parent / 'data' / 'eslatma.json').read_text(encoding='utf-8'))
+        if datetime.date.today().isoformat() >= d.get('until', '9999'):
+            return {}
+        return d.get('cr', {})
+    except Exception:
+        return {}
+
+
+NOTES = None
+
+
 def card(x, i, kind):
+    global NOTES
+    if NOTES is None:
+        NOTES = notes()
     lng = ' lng' if len(pct(x)) > 10 else ''
     color = 'b' if kind == 'cr' else 'g'
     title = x.get('bank', '')
@@ -50,6 +67,8 @@ def card(x, i, kind):
         out.append('<div class="d">' + ''.join(f'<span>{e(d)}</span>' for d in details) + '</div>')
     if extra:
         out.append(f'<p class="x">{e(extra)}</p>')
+    if kind == 'cr' and title in NOTES:
+        out.append(f'<p class="x" style="color:#9A5B00;font-weight:600">{e(NOTES[title]["cyr"])}</p>')
     if date:
         out.append(f'<p class="x">{e(date)} ҳолатига</p>')
     out.append('</div>')
