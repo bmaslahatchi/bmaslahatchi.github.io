@@ -7,7 +7,7 @@
   if (Date.now() >= END || window.__bmNY) return; window.__bmNY = 1;
   var lang = 'cyr'; try { lang = localStorage.getItem('bm_lang') || 'cyr'; } catch(e){}
   var T = { cyr:['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.', 'Банкчивой'],
-            lat:['Yangi yil muborak!', '2027 ga qadam', 'Bezakni yopish', '2027-yilda ham pulingizni to‘g‘ri boshqarishga yordam beraman.', 'Bankchivoy'],
+            lat:['Yangi yil muborak!', '2027 ga qadam', 'Bezakni yopish', '2027-yilda ham pulingizni töğri boşqarişga yordam beraman.', 'Bankchivoy'],
             ru:['С Новым годом!', 'Шаг в 2027', 'Скрыть украшение', 'И в 2027 году помогу правильно распоряжаться деньгами.', 'Банкчивой'],
             en:['Happy New Year!', 'Step into 2027', 'Hide decoration', 'In 2027 I will keep helping you manage your money wisely.', 'Bankchivoy'] }[lang] || [];
   if (!T.length) T = ['Янги йил муборак!', '2027 га қадам', 'Безакни ёпиш', '2027 йилда ҳам пулингизни тўғри бошқаришга ёрдам бераман.', 'Банкчивой'];

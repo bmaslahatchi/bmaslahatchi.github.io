@@ -61,7 +61,7 @@
 <body class="pg">
 <header class="top"><div class="wrap bar">
   <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#1C3F7A"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#8A6420"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
-  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
+  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">Özb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
   <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
 </div></header>
 <main class="wrap" id="main">
@@ -99,7 +99,7 @@ var K = {
 };
 function k(x){ var l = BM.lang(), v = (K[l === 'lat' ? 'cyr' : l] || K.cyr)[x]; return l === 'lat' ? BM.toLat(v) : v; }
 var e = BM.esc, banks = [], meta = {}, rates = null, q = '', flt = 'all', COL = ['#0E2A5C','#8A6420','#0E7C86','#7A3FB8','#C2410C','#0F2346','#B4237A','#3B6D11'];
-var CYR = {'а':'a','б':'b','в':'v','г':'g','ғ':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','о':'o','ў':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ҳ':'h','ц':'s','ч':'ch','ш':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya'};
+var CYR = {'а':'a','б':'b','в':'v','г':'g','ғ':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','қ':'q','л':'l','м':'m','н':'n','о':'o','ў':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ҳ':'h','ц':'s','ч':'ç','ш':'ş','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya'};
 function norm(s){ s = String(s || '').toLowerCase().split('').map(function(c){ return CYR[c] != null ? CYR[c] : c; }).join('');
   return s.replace(/[^a-z0-9]/g, '').replace(/(atib|atb|aj|aitb|jsc)$/, '').replace(/(banki|bank)/g, ''); }
 function bankOf(name){ var key = norm(name); if (!key) return null;

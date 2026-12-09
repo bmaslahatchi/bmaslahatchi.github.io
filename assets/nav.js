@@ -8,7 +8,7 @@
   var lang = curLang();
   var ALL = {
     cyr: ['Янгиликлар','Мақолалар','Ставкалар','Рейтинг','Банклар','Валюта','Омонат','Кредит','Ипотека','Факторинг','Бизнес','Луғат','Бўлимлар'],
-    lat: ['Yangiliklar','Maqolalar','Stavkalar','Reyting','Banklar','Valyuta','Omonat','Kredit','Ipoteka','Faktoring','Biznes','Lug‘at','Bo‘limlar'],
+    lat: ['Yangiliklar','Maqolalar','Stavkalar','Reyting','Banklar','Valyuta','Omonat','Kredit','Ipoteka','Faktoring','Biznes','Luğat','Bölimlar'],
     ru:  ['Новости','Статьи','Ставки','Рейтинг','Банки','Валюта','Вклады','Кредит','Ипотека','Факторинг','Бизнес','Словарь','Разделы'],
     en:  ['News','Articles','Rates','Top rates','Banks','Currency','Deposits','Loans','Mortgage','Factoring','Business','Glossary','Sections']
   };

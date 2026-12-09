@@ -60,7 +60,7 @@ details summary{ cursor:pointer; font-weight:700; color:#0E2A5C; min-height:44px
 <body class="pg">
 <header class="top"><div class="wrap bar">
   <a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#1C3F7A"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#8A6420"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg><span><b>bmaslahatchi.uz</b><small data-t="brandTag"></small></span></a>
-  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">O'zb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
+  <div class="langs" role="group" aria-label="Тил / Language"><button type="button" data-lang="cyr">Ўзб</button><button type="button" data-lang="lat">Özb</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div>
   <a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener" data-t="channel"></a>
 </div></header>
 
@@ -117,7 +117,7 @@ function ui(){ document.querySelectorAll('[data-t]').forEach(function(el){ el.te
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); ui(); calc(); }); });
 function fmt(v, d){ return Number(v).toLocaleString('ru-RU', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).replace(/\u00a0/g, ' '); }
 function num(id){ return parseFloat(String(document.getElementById(id).value).replace(/\s/g, '').replace(',', '.')) || 0; }
-function sum(){ return { ru:' сум', en:' UZS' }[BM.lang()] || (BM.lang() === 'lat' ? ' so‘m' : ' сўм'); }
+function sum(){ return { ru:' сум', en:' UZS' }[BM.lang()] || (BM.lang() === 'lat' ? ' söm' : ' сўм'); }
 
 function calc(){
   var d = Calc.deposit({ amount:num('amount'), rate:num('rate'), months:Math.min(num('months'), 600), topup:num('topup'), cap:document.getElementById('cap').checked });
