@@ -131,6 +131,31 @@ html.milk .hero h1 + p, html.milk .hero .sub{ border-color:#E2D8C3; }
 @media (max-width:420px){ .trust{ grid-template-columns:minmax(0,1fr); } }
 
 main section{ padding:44px 0 6px; }
+.lay{ max-width:1360px; margin:0 auto; padding:0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:24px; align-items:start; }
+.lay .hero{ max-width:none; }
+.lay .trust{ max-width:calc(100% - 48px); }
+.lay main.wrap{ max-width:none; padding-left:0; padding-right:0; }
+.side{ position:sticky; top:128px; margin-top:16px; max-height:calc(100vh - 300px); overflow:auto; scrollbar-width:thin; background:#fff; border:1px solid #ECE6D8; border-radius:20px; padding:16px 18px 6px; box-shadow:0 6px 18px rgba(14,42,92,.06); }
+.side-h{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; }
+.side-h b{ font-size:18px; color:var(--navy, #0E2A5C); }
+.side-h a{ font-size:13px; color:#8A8F9C; text-decoration:none; }
+.side ol{ list-style:none; margin:0; padding:0; }
+.side li a{ display:block; padding:9px 0; border-top:1px solid #F1ECE1; font-size:14px; line-height:1.38; color:#1F2F48; text-decoration:none; }
+.side li:first-child a{ border-top:0; }
+.side li a:hover{ color:#B0852F; }
+.side time{ color:#9AA0AC; font-size:13px; margin-right:7px; font-variant-numeric:tabular-nums; }
+.arts-big{ display:grid; gap:14px; }
+.arts-big .ngrid{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+@media (max-width:1000px){
+  .lay{ display:flex; flex-direction:column; gap:0; }
+  .lay .lc{ display:contents; }
+  .lay .hero, .lay .trust{ order:1; } .side{ order:2; position:static; max-height:none; margin-top:20px; } .lay main.wrap{ order:3; }
+  .lay .trust{ max-width:none; }
+  .side li:nth-child(n+7){ display:none; }
+}
+@media (min-width:1001px){ .bm-tree{ bottom:10px !important; } .bm-tree svg{ width:74px !important; } .bm-tree span{ font-size:12px !important; } }
+@media (max-width:700px){ .arts-big .ngrid{ grid-template-columns:minmax(0,1fr); } }
+
 .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
 h2{ font-size:clamp(22px, 2.8vw, 28px); margin:0; letter-spacing:-.01em; display:inline-block; }
 h2::after{ content:""; display:block; width:44px; height:4px; border-radius:2px; background:var(--green); margin-top:6px; }
@@ -251,6 +276,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
   </div></nav>
 </header>
 
+<div class="lay"><div class="lc">
 <section class="hero" aria-labelledby="h1">
   <svg class="hero-deco" viewBox="0 0 1160 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
     <g fill="#fff" opacity=".08"><rect x="760" y="300" width="46" height="220" rx="8"/><rect x="826" y="240" width="46" height="280" rx="8"/><rect x="892" y="170" width="46" height="350" rx="8"/><rect x="958" y="110" width="46" height="410" rx="8"/><rect x="1024" y="60" width="46" height="460" rx="8"/></g>
@@ -287,23 +313,16 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 </div>
 
 <main class="wrap">
+  <section id="arts" aria-labelledby="t-arts" hidden>
+    <div class="sec-head"><div><h2 id="t-arts" data-i="arts">Мақолалар</h2><p class="lead" data-i="artsLead">Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.</p></div><a class="more" href="/maqolalar/" data-i="allArts">Барча мақолалар →</a></div>
+    <div id="artGrid"></div>
+  </section>
   <section id="market" aria-labelledby="t-market" hidden>
     <div class="sec-head"><div><h2 id="t-market" data-i="mkt">Бугун</h2><p class="lead" data-i="mktLead">Валюта курслари ва банклардаги энг яхши ставкалар.</p></div><a class="more" href="/stavkalar/" data-i="mktMore">Барча ставкалар →</a></div>
     <div class="mgrid" id="mktGrid"></div>
   </section>
 
-  <section id="news" aria-labelledby="t-news" hidden>
-    <div class="sec-head"><div><h2 id="t-news" data-i="news">Янгиликлар</h2><p class="lead" data-i="newsLead">Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.</p></div><a class="more" href="/yangiliklar/" data-i="allNews">Барча янгиликлар →</a></div>
-    <div class="nlay">
-      <div class="nmain"><div id="newsTop"></div><div class="nlist" id="newsList" hidden></div></div>
-      <aside class="npop" id="newsPop" hidden><b data-i="pop">Энг кўп ўқилган</b><ol id="popList"></ol></aside>
-    </div>
-  </section>
 
-  <section id="arts" aria-labelledby="t-arts" hidden>
-    <div class="sec-head"><div><h2 id="t-arts" data-i="arts">Мақолалар</h2><p class="lead" data-i="artsLead">Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.</p></div><a class="more" href="/maqolalar/" data-i="allArts">Барча мақолалар →</a></div>
-    <div class="ngrid" id="artGrid"></div>
-  </section>
 
   <section id="dirs" aria-labelledby="t-dirs">
     <div class="sec-head"><div><h2 id="t-dirs" data-i="dirs">Асосий йўналишлар</h2><p class="lead" data-i="dirsLead">Мавзуни танланг — шу йўналишдаги мақолалар очилади.</p></div><a class="more" href="/maqolalar/" data-i="allPosts">Барча маслаҳатлар →</a></div>
@@ -365,6 +384,9 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     <p class="note" data-i="disclaimer">Ҳисоб-китоблар тахминий ва маълумот учун. Кредит ёки омонат бўйича якуний шартларни банкнинг ўзидан аниқланг.</p>
   </section>
 </main>
+</div>
+<aside class="side" id="side" hidden><div class="side-h"><b data-i="lastNews">Сўнгги янгиликлар</b><a href="/yangiliklar/" data-i="allShort">Барча ›</a></div><ol id="sideList"></ol></aside>
+</div>
 
 <footer>
   <div class="wrap">
@@ -385,7 +407,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 (function(){
 'use strict';
 var T = {
-  cyr:{ nv0:'Янгиликлар', nv1:'Мақолалар', nv2:'Ставкалар', nv3:'Рейтинг', nv4:'Банклар', nv5:'Валюта', nv6:'Омонат', nv7:'Кредит', nv8:'Ипотека', nv9:'Факторинг', nv10:'Бизнес', nv11:'Луғат', indep:'Мустақил лойиҳа, ҳеч бир банкка тегишли эмас', sRt:'Рейтинг', sV:'Валюта курслари', sO:'Омонат ҳисоблагичи', sI:'Ипотека калькулятори', sBz:'Бизнес', about:'Биз ҳақимизда', sF:'Факторинг', sBk:'Банклар каталоги', sL:'Банк луғати', sR:'Ставкалар', sY:'Янгиликлар', sJ:'Жаҳон', sB:'Банклар ва молия', sA:'Мақолалар', sT:'Таҳлил', arts:'Мақолалар', artsLead:'Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.', allArts:'Барча мақолалар →', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар', newsLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNews:'Барча янгиликлар →', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
+  cyr:{ nv0:'Янгиликлар', nv1:'Мақолалар', nv2:'Ставкалар', nv3:'Рейтинг', nv4:'Банклар', nv5:'Валюта', nv6:'Омонат', nv7:'Кредит', nv8:'Ипотека', nv9:'Факторинг', nv10:'Бизнес', nv11:'Луғат', indep:'Мустақил лойиҳа, ҳеч бир банкка тегишли эмас', sRt:'Рейтинг', sV:'Валюта курслари', sO:'Омонат ҳисоблагичи', sI:'Ипотека калькулятори', sBz:'Бизнес', about:'Биз ҳақимизда', sF:'Факторинг', sBk:'Банклар каталоги', sL:'Банк луғати', sR:'Ставкалар', sY:'Янгиликлар', sJ:'Жаҳон', sB:'Банклар ва молия', sA:'Мақолалар', sT:'Таҳлил', arts:'Мақолалар', artsLead:'Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.', allArts:'Барча мақолалар →', pop:'Энг кўп ўқилган', mkt:'Бугун', mktLead:'Валюта курслари ва банклардаги энг яхши ставкалар.', mktMore:'Барча ставкалар →', nNews:'Мақолалар', news:'Янгиликлар', newsLead:'Банк, молия ва иқтисодиёт бўйича тезкор хабарлар.', allNews:'Барча янгиликлар →', lastNews:'Сўнгги янгиликлар', allShort:'Барча ›', tgBtn:'Каналга обуна бўлинг', d7:'Уй-жой ва ипотека', d7d:'Ўз уйингизга ишончли қадам', bnHome:'Бош саҳифа', bnCalc:'Ҳисоблагич', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Сизнинг мақсадларингиз учун', tr4d:'Ўзбекистон шароитида', title:'Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик', tagline:'Шахсий молия ва банк маслаҳатлари', nTools:'Ҳисоб-китоблар', nDirs:'Йўналишлар', nBv:'Банкчивой', nContact:'Алоқа', kicker:'Банкчи маслаҳати', h1a:'Пул, банк ва бизнес ҳақида', h1b:'оддий ва амалий маслаҳатлар',
     sub:'Кредит, омонат, карта ва тадбиркорлик — молиявий қарорларингизда ишончли йўлкўрсаткич. Бепул ҳисоблагичлар ва банк ставкаларини солиштириш.',
     c1:'Тушунарли изоҳлар', c2:'Реал мисоллар', c3:'Амалий тавсиялар', cta1:'Кредитни ҳисоблаш', cta2:'Ставкаларни солиштириш',
     hello:'Ассалому алайкум! Мен — Банкчивой!', helloTxt:'Сизга шахсий молия ва банк хизматлари бўйича ишончли маслаҳатлар бераман.', bvAlt:'Банкчивой',
@@ -401,7 +423,7 @@ var T = {
     contact:'Алоқа', contactLead:'Савол, таклиф ёки ҳамкорлик бўйича ёзинг.', email:'Электрон почта', channel:'Telegram канал',
     bandT:'Каналимизга обуна бўлинг!', bandD:'Янги маслаҳатлар, таҳлиллар ва фойдали материалларни биринчилардан бўлиб олинг.', bandBtn:'Telegram каналга ўтиш →',
     disclaimer:'Ҳисоб-китоблар тахминий ва маълумот учун. Кредит ёки омонат бўйича якуний шартларни банкнинг ўзидан аниқланг.', brand:'Банкчи маслаҳатчи', privacy:'Махфийлик сиёсати' },
-  ru:{ nv0:'Новости', nv1:'Статьи', nv2:'Ставки', nv3:'Рейтинг', nv4:'Банки', nv5:'Валюта', nv6:'Вклады', nv7:'Кредит', nv8:'Ипотека', nv9:'Факторинг', nv10:'Бизнес', nv11:'Словарь', indep:'Независимый проект, не принадлежит ни одному банку', sRt:'Рейтинг', sV:'Курсы валют', sO:'Калькулятор вкладов', sI:'Ипотечный калькулятор', sBz:'Бизнес', about:'О проекте', sF:'Факторинг', sBk:'Каталог банков', sL:'Словарь', sR:'Ставки', sY:'Новости', sJ:'В мире', sB:'Банки и финансы', sA:'Статьи', sT:'Аналитика', arts:'Статьи', artsLead:'Подробные советы, разборы и переводные статьи.', allArts:'Все статьи →', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости', newsLead:'Оперативные новости о банках, финансах и экономике.', allNews:'Все новости →', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
+  ru:{ nv0:'Новости', nv1:'Статьи', nv2:'Ставки', nv3:'Рейтинг', nv4:'Банки', nv5:'Валюта', nv6:'Вклады', nv7:'Кредит', nv8:'Ипотека', nv9:'Факторинг', nv10:'Бизнес', nv11:'Словарь', indep:'Независимый проект, не принадлежит ни одному банку', sRt:'Рейтинг', sV:'Курсы валют', sO:'Калькулятор вкладов', sI:'Ипотечный калькулятор', sBz:'Бизнес', about:'О проекте', sF:'Факторинг', sBk:'Каталог банков', sL:'Словарь', sR:'Ставки', sY:'Новости', sJ:'В мире', sB:'Банки и финансы', sA:'Статьи', sT:'Аналитика', arts:'Статьи', artsLead:'Подробные советы, разборы и переводные статьи.', allArts:'Все статьи →', pop:'Самое читаемое', mkt:'Сегодня', mktLead:'Курсы валют и лучшие ставки банков.', mktMore:'Все ставки →', nNews:'Статьи', news:'Новости', newsLead:'Оперативные новости о банках, финансах и экономике.', allNews:'Все новости →', lastNews:'Последние новости', allShort:'Все ›', tgBtn:'Подписаться на канал', d7:'Жильё и ипотека', d7d:'Надёжный шаг к своему дому', bnHome:'Главная', bnCalc:'Калькулятор', bnScore:'Скоринг', bnChannel:'Канал', tr4:'Для ваших целей', tr4d:'В условиях Узбекистана', title:'Банкчи маслахатчи — финансовая грамотность с Банкчивоем', tagline:'Личные финансы и банковские советы', nTools:'Калькуляторы', nDirs:'Темы', nBv:'Банкчивой', nContact:'Контакты', kicker:'Банкчи маслахати', h1a:'О деньгах, банках и бизнесе —', h1b:'просто и по делу',
     sub:'Кредиты, вклады, карты и предпринимательство — надёжный ориентир для ваших финансовых решений. Бесплатные калькуляторы и сравнение банковских ставок.',
     c1:'Понятные объяснения', c2:'Реальные примеры', c3:'Практические советы', cta1:'Рассчитать кредит', cta2:'Сравнить ставки',
     hello:'Ассалому алайкум! Я — Банкчивой!', helloTxt:'Даю надёжные советы по личным финансам и банковским услугам.', bvAlt:'Банкчивой',
@@ -417,7 +439,7 @@ var T = {
     contact:'Контакты', contactLead:'Пишите по вопросам, предложениям и сотрудничеству.', email:'Электронная почта', channel:'Telegram-канал',
     bandT:'Подписывайтесь на наш канал!', bandD:'Получайте новые советы, разборы и полезные материалы первыми.', bandBtn:'Перейти в Telegram-канал →',
     disclaimer:'Расчёты носят ориентировочный и информационный характер. Окончательные условия по кредиту или вкладу уточняйте в банке.', brand:'Банкчи маслахатчи', privacy:'Политика конфиденциальности' },
-  en:{ nv0:'News', nv1:'Articles', nv2:'Rates', nv3:'Top rates', nv4:'Banks', nv5:'Currency', nv6:'Deposits', nv7:'Loans', nv8:'Mortgage', nv9:'Factoring', nv10:'Business', nv11:'Glossary', indep:'Independent project, not affiliated with any bank', sRt:'Top rates', sV:'Exchange rates', sO:'Deposit calculator', sI:'Mortgage calculator', sBz:'Business', about:'About', sF:'Factoring', sBk:'Bank directory', sL:'Glossary', sR:'Rates', sY:'News', sJ:'World', sB:'Banks & finance', sA:'Articles', sT:'Analysis', arts:'Articles', artsLead:'In-depth tips, analysis and translated articles.', allArts:'All articles →', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News', newsLead:'Latest news on banking, finance and the economy.', allNews:'All news →', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
+  en:{ nv0:'News', nv1:'Articles', nv2:'Rates', nv3:'Top rates', nv4:'Banks', nv5:'Currency', nv6:'Deposits', nv7:'Loans', nv8:'Mortgage', nv9:'Factoring', nv10:'Business', nv11:'Glossary', indep:'Independent project, not affiliated with any bank', sRt:'Top rates', sV:'Exchange rates', sO:'Deposit calculator', sI:'Mortgage calculator', sBz:'Business', about:'About', sF:'Factoring', sBk:'Bank directory', sL:'Glossary', sR:'Rates', sY:'News', sJ:'World', sB:'Banks & finance', sA:'Articles', sT:'Analysis', arts:'Articles', artsLead:'In-depth tips, analysis and translated articles.', allArts:'All articles →', pop:'Most read', mkt:'Today', mktLead:'Exchange rates and the best bank rates.', mktMore:'All rates →', nNews:'Articles', news:'News', newsLead:'Latest news on banking, finance and the economy.', allNews:'All news →', lastNews:'Latest news', allShort:'All ›', tgBtn:'Subscribe', d7:'Housing and mortgage', d7d:'A sure step to your own home', bnHome:'Home', bnCalc:'Calculator', bnScore:'Scoring', bnChannel:'Channel', tr4:'For your goals', tr4d:'Made for Uzbekistan', title:'Bankchi Maslahatchi — financial literacy with Bankchivoy', tagline:'Personal finance and banking advice', nTools:'Calculators', nDirs:'Topics', nBv:'Bankchivoy', nContact:'Contact', kicker:'Bankchi Maslahati', h1a:'Money, banking and business —', h1b:'simple, practical advice',
     sub:'Loans, deposits, cards and entrepreneurship — a reliable guide for your financial decisions in Uzbekistan. Free calculators and bank rate comparison.',
     c1:'Clear explanations', c2:'Real examples', c3:'Practical tips', cta1:'Calculate a loan', cta2:'Compare rates',
     hello:'Assalomu alaykum! I’m Bankchivoy!', helloTxt:'I give trustworthy advice on personal finance and banking services.', bvAlt:'Bankchivoy',
@@ -534,25 +556,21 @@ fetch('/data/eslatma.json', { cache:'no-cache' }).then(function(x){ return x.ok 
 function kursFallback(){ fetch('/data/kurs.json', { cache:'no-cache' }).then(function(x){ if (!x.ok) throw 0; return x.json(); }).then(function(k){
   market = { rates: { date: k.date, items: k.items.filter(function(x){ return ['USD','EUR','RUB','CNY'].indexOf(x.ccy) >= 0; }).map(function(x){ return { code:x.ccy, rate:x.rate, diff:x.diff, nominal:x.nominal }; }) } }; renderMarket(); }).catch(function(){}); }
 if (window.BM) BM.get('/api/market').then(function(j){ market = j; if (!j || !j.rates) { kursFallback(); return; } renderMarket(); }).catch(kursFallback); else kursFallback();
-var newsItems = [], popItems = [], artItems = [];
+var newsItems = [], artItems = [];
 function renderNews(){
   if (!window.BM) return;
   if (newsItems.length){
-    document.getElementById('newsTop').innerHTML = BM.card(newsItems[0]).replace('class="ncard"', 'class="ncard nbig"');
-    var nl = document.getElementById('newsList'); nl.innerHTML = newsItems.slice(1).map(BM.row).join(''); nl.hidden = newsItems.length < 2;
-    var pop = document.getElementById('newsPop');
-    if (popItems.length > 1){
-      document.getElementById('popList').innerHTML = popItems.map(function(a){ return '<li><a href="/maqola/?id=' + a.id + '">' + BM.esc(BM.title(a)) + '</a><small>' + BM.esc(BM.rub(a.rubric)) + ' · ' + a.views + ' 👁</small></li>'; }).join('');
-      pop.hidden = false;
-    } else pop.hidden = true;
-    document.getElementById('news').hidden = false;
+    document.getElementById('sideList').innerHTML = newsItems.map(function(a){ return '<li><a href="/maqola/?id=' + a.id + '"><time>' + BM.when(a.created) + '</time>' + BM.esc(BM.title(a)) + '</a></li>'; }).join('');
+    document.getElementById('side').hidden = false;
   }
-  if (artItems.length){ document.getElementById('artGrid').innerHTML = artItems.map(BM.card).join(''); document.getElementById('arts').hidden = false; }
+  if (artItems.length){
+    document.getElementById('artGrid').innerHTML = '<div class="arts-big">' + BM.card(artItems[0]).replace('class="ncard"', 'class="ncard nbig"') + (artItems.length > 1 ? '<div class="ngrid">' + artItems.slice(1, 4).map(BM.card).join('') + '</div>' : '') + '</div>';
+    document.getElementById('arts').hidden = false;
+  }
 }
 if (window.BM){
-  BM.get('/api/news?type=news&limit=6').then(function(j){ newsItems = j.items || []; renderNews(); }).catch(function(){});
-  BM.get('/api/news?type=article&limit=3').then(function(j){ artItems = j.items || []; renderNews(); }).catch(function(){});
-  BM.get('/api/news?limit=5&sort=popular').then(function(j){ popItems = j.items || []; renderNews(); }).catch(function(){});
+  BM.get('/api/news?type=news&limit=14').then(function(j){ newsItems = j.items || []; renderNews(); }).catch(function(){});
+  BM.get('/api/news?type=article&limit=4').then(function(j){ artItems = j.items || []; renderNews(); }).catch(function(){});
 }
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
 var saved = get('bm_lang'), nav = (navigator.language || '').toLowerCase();
@@ -561,7 +579,7 @@ setLang(saved && HTML_LANG[saved] ? saved : nav.indexOf('ru') === 0 ? 'ru' : nav
 </script>
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=5" defer></script>
-<script src="/assets/promo.js?v=2" defer></script>
+<script src="/assets/promo.js?v=3" defer></script>
 <script src="/assets/nav.js?v=1" defer></script>
 </body>
 </html>

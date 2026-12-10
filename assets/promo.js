@@ -9,11 +9,14 @@
     '.bm-pv-full{position:fixed;inset:0;z-index:100;background:rgba(6,18,42,.86);display:flex;align-items:center;justify-content:center;padding:16px}'+
     '.bm-pv-full video{max-height:92vh;max-width:100%;border-radius:18px;border:2px solid #E6C47A}'+
     '@media (max-width:1300px) and (min-width:601px){.bm-pv{width:84px;bottom:160px}}'+
+    '.bm-pv.in{position:absolute;right:18px;bottom:22px;left:auto;width:92px;z-index:3;border-radius:14px}.bm-pv.in video{border-radius:12px}'+
     '@media (max-width:600px){.bm-pv{width:84px;bottom:214px;right:10px;border-radius:12px}.bm-pv video{border-radius:10px}}';
   document.head.appendChild(css);
   var box=document.createElement('div'); box.className='bm-pv';
   box.innerHTML='<video src="/media/promo.mp4" poster="/media/promo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="bmaslahatchi.uz"></video><button class="x" type="button" aria-label="close">×</button>';
-  document.body.appendChild(box);
+  var host = document.querySelector('.hero-in > div:first-child');
+  if (host && window.matchMedia && matchMedia('(min-width:1001px)').matches){ box.className = 'bm-pv in'; host.style.position = 'relative'; host.appendChild(box); }
+  else document.body.appendChild(box);
   var v=box.querySelector('video'); var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
   box.querySelector('.x').onclick=function(e){ e.stopPropagation(); box.remove(); try{sessionStorage.setItem('bm_promo_off','1')}catch(_){} };
   box.onclick=function(){
