@@ -34,7 +34,7 @@ def e(v):
 
 
 def read():
-    files = sorted((ROOT / 'data' / 'nobank').glob('*.xlsx'), key=lambda p: p.stat().st_mtime)
+    files = sorted((ROOT / 'data' / 'nobank').glob('boshqa*.xlsx'), key=lambda p: p.stat().st_mtime)
     if not files:
         raise SystemExit('xlsx йўқ')
     ws = openpyxl.load_workbook(files[-1], data_only=True).worksheets[0]
@@ -49,6 +49,43 @@ def read():
             continue
         out[key] = [float(r[i] or 0) for i in cols]
     return dates, out
+
+
+def balans(name):
+    """Жамланма баланс: (ўтган йил, жорий сана сарлавҳаси, {кўрсаткич: (ўтган йил, жорий)})."""
+    f = ROOT / 'data' / 'nobank' / name
+    if not f.exists():
+        return None
+    rows = [r for r in openpyxl.load_workbook(f, data_only=True).worksheets[0].iter_rows(values_only=True) if any(c is not None for c in r)]
+    head = next(r for r in rows if r[0] and str(r[0]).startswith('Кўрсаткич'))
+    dates = [str(c).replace(' й.', '').strip() for c in head[1:] if c and re.match(r'\d', str(c))]
+    out = {}
+    for r in rows:
+        if isinstance(r[0], str) and isinstance(r[1], (int, float)) and isinstance(r[3], (int, float)):
+            out[r[0].strip()] = (float(r[1]), float(r[3]))
+    return dates, out
+
+
+def npl(name):
+    f = ROOT / 'data' / 'nobank' / name
+    if not f.exists():
+        return None
+    rows = [r for r in openpyxl.load_workbook(f, data_only=True).worksheets[0].iter_rows(values_only=True) if any(c is not None for c in r)]
+    date = next((re.search(r'\d\d\.\d\d\.\d{4}', str(c)).group(0) for r in rows for c in r if c and re.search(r'\d\d\.\d\d\.\d{4}', str(c))), '')
+    total = next(r for r in rows if any(isinstance(c, str) and c.strip().startswith('Жами') for c in r))
+    label = next(c for c in total if isinstance(c, str))
+    nums = [float(c) for c in total if isinstance(c, (int, float))]
+    orgs = [(str(r[1]).strip(), float(r[2] or 0), float(r[3] or 0)) for r in rows if isinstance(r[0], int) and r[1]]
+    cnt = re.search(r'(\d+)', label)
+    return {'date': date, 'loans': nums[0], 'npl': nums[1], 'n': int(cnt.group(1)) if cnt else len(orgs), 'orgs': orgs}
+
+
+def bln(v):
+    return f'{v:,.0f}'.replace(',', ' ')
+
+
+def pchg(a, b):
+    return ch(a, b) if b else ''
 
 
 def qname(d):
@@ -125,6 +162,41 @@ def main():
              f'Суғурта захиралари {trln(d["ins"][last])} трлн сўм, бир йилда {ch(d["ins"][last], d["ins"][yago])}.']
     if gov_pos:
         facts.append('Ҳукуматга соф талаблар 2019 йилдан бери илк бор мусбат бўлди: нобанк ташкилотлар давлат қимматли қоғозларига кўпроқ маблағ жойлаштирмоқда.')
+    mb, nb, lb = balans('mmt-balans.xlsx'), npl('mmt-npl.xlsx'), balans('lombard-balans.xlsx')
+    monthly = ''
+    if mb and nb:
+        md, m = mb
+        g = lambda k: next((v for kk, v in m.items() if kk.startswith(k)), (0, 0))
+        A, L, D, C, P = g('Жами активлар'), g('Кредитлар'), g('Тўланиши лозим бўлган кредит'), g('Жами капитал'), g('Жорий йил фойдаси')
+        share = nb['npl'] / nb['loans'] * 100 if nb['loans'] else 0
+        top = sorted(nb['orgs'], key=lambda o: -o[1])[:10]
+        top1 = top[0][1] / nb['loans'] * 100 if top else 0
+        top5 = sum(o[1] for o in top[:5]) / nb['loans'] * 100 if top else 0
+        mx = top[0][1] if top else 1
+        trs2 = ''.join(f'<tr><td>{i + 1}</td><td>{e(o[0].title())}</td><td><span class="bar" style="--w:{o[1] / mx * 100:.1f}%"></span>{bln(o[1])}</td><td>{(o[2] / o[1] * 100 if o[1] else 0):.1f}%</td></tr>'.replace('.', ',', 1) if False else
+                       f'<tr><td>{i + 1}</td><td>{e(o[0])}</td><td><div class="bw"><i style="width:{o[1] / mx * 100:.1f}%"></i><span>{bln(o[1])}</span></div></td><td>{str(round(o[2] / o[1] * 100, 1)).replace(".", ",") if o[1] else "0"}%</td></tr>' for i, o in enumerate(top))
+        mtiles = (f'<div class="tile"><span>Микромолия: кредит портфели</span><b>{trln(L[1])} <small>трлн сўм</small></b><em>йилда {pchg(L[1], L[0])}</em></div>'
+                  f'<div class="tile"><span>Муаммоли кредитлар (NPL)</span><b>{str(round(share, 1)).replace(".", ",")}% <small>{bln(nb["npl"])} млрд</small></b><em>{nb["n"]} та ташкилот бўйича</em></div>'
+                  f'<div class="tile"><span>Микромолия: жалб қилинган қарзлар</span><b>{trln(D[1])} <small>трлн сўм</small></b><em>йилда {pchg(D[1], D[0])} · капитал {trln(C[1])} трлн</em></div>')
+        mfacts = [f'Микромолия ташкилотлари активлари бир йилда {pchg(A[1], A[0])} ўсиб, {trln(A[1])} трлн сўмга етди.',
+                  f'Ўсиш асосан қарз ҳисобига: жалб қилинган кредитлар {pchg(D[1], D[0])}, капитал эса {pchg(C[1], C[0])} ўсди.',
+                  f'Бозор жуда жамланган: энг йирик ташкилот портфелнинг {str(round(top1)).replace(".", ",")}%ига, биринчи бешталик {str(round(top5)).replace(".", ",")}%ига эга.',
+                  f'Жорий йил фойдаси: {bln(P[1])} млрд сўм (ўтган йил шу пайтда {bln(P[0])} млрд).']
+        lomb = ''
+        if lb:
+            ld_, l = lb
+            gl = lambda k: next((v for kk, v in l.items() if kk.startswith(k)), (0, 0))
+            LA, LL, LC = gl('Жами активлар'), gl('Кредитлар'), gl('Жами капитал')
+            lomb = (f'<h2 class="h2">Ломбардлар</h2><div class="tiles">'
+                    f'<div class="tile"><span>Жами активлар</span><b>{bln(LA[1])} <small>млрд сўм</small></b><em>йилда {pchg(LA[1], LA[0])}</em></div>'
+                    f'<div class="tile"><span>Берилган қарзлар</span><b>{bln(LL[1])} <small>млрд сўм</small></b><em>йилда {pchg(LL[1], LL[0])}</em></div>'
+                    f'<div class="tile"><span>Капитал</span><b>{bln(LC[1])} <small>млрд сўм</small></b><em>йилда {pchg(LC[1], LC[0])}</em></div></div>')
+        monthly = (f'<h2 class="h2">Микромолия ташкилотлари — {e(nb["date"])} ҳолатига</h2><p class="lead">Ойлик маълумот, ҳар ой 25-санада янгиланади. Ўзгариш — ўтган йилнинг шу санасига нисбатан.</p>'
+                   f'<div class="tiles">{mtiles}</div><ul class="facts">{"".join(f"<li>{e(x)}</li>" for x in mfacts)}</ul>'
+                   f'<h3 class="h3">Кредит портфели бўйича энг йирик 10 та микромолия ташкилоти, млрд сўм</h3>'
+                   f'<div class="tw"><table class="rt mt"><thead><tr><th>№</th><th>Ташкилот</th><th>Кредит портфели</th><th>NPL улуши</th></tr></thead><tbody>{trs2}</tbody></table></div>{lomb}')
+        summary['mmt'] = {'date': nb['date'], 'loans': trln(L[1]), 'y': pchg(L[1], L[0]), 'npl': str(round(share, 1)).replace('.', ',')}
+        (ROOT / 'data' / 'nobank.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')
     title = f'Нобанк молия сектори рақамларда — {q}'
     desc = f'Суғурта, лизинг, микромолия, ломбард ва факторинг ташкилотлари: иқтисодиётга берилган маблағлар {trln(d["econ"][last])} трлн сўм ({asof_t} ҳолатига). Чизмалар ва жадвал, манба — Марказий банк.'
     url = SITE + '/nobank/'
@@ -167,6 +239,9 @@ def main():
 .rt{{ width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; }}
 .rt th,.rt td{{ padding:9px 12px; border-bottom:1px solid #F0E9DA; text-align:right; white-space:nowrap; }} .rt td:first-child,.rt th:first-child{{ text-align:left; white-space:normal; min-width:180px; }}
 .rt th{{ font-size:12.5px; color:#55657C; font-weight:600; background:#FBF8F1; }} .rt td.c{{ font-weight:700; color:#0E2A5C; }} .rt tr:last-child td{{ border-bottom:0; }}
+.h2{{ margin:30px 0 4px; font-size:22px; }} .h3{{ margin:18px 0 0; font-size:16px; color:#2E4462; }}
+.mt td:nth-child(2){{ text-align:left; white-space:normal; }} .mt td:first-child,.mt th:first-child{{ min-width:0; width:28px; color:#6B7689; }} .mt td:nth-child(2){{ min-width:120px; }} .mt th:nth-child(2){{ text-align:left; }}
+.bw{{ position:relative; min-width:110px; height:22px; }} .bw i{{ position:absolute; left:0; top:3px; bottom:3px; background:#E8DDC3; border-radius:0 4px 4px 0; }} .bw span{{ position:relative; line-height:22px; }}
 .note{{ background:#FFF4D6; color:#5C4300; border-radius:14px; padding:12px 14px; font-size:14px; margin:18px 0 0; }}
 @media (max-width:800px){{ .tiles,.charts{{ grid-template-columns:minmax(0,1fr); }} }}
 </style>
@@ -180,9 +255,10 @@ def main():
 <div class="tiles">{tiles}</div>
 <ul class="facts">{''.join(f'<li>{e(f)}</li>' for f in facts)}</ul>
 <div class="charts">{charts}</div>
-<h2 style="margin:28px 0 0;font-size:22px">Охирги 5 чорак, трлн сўм</h2>
+<h2 class="h2">Охирги 5 чорак, трлн сўм</h2>
 <div class="tw"><table class="rt"><thead><tr><th>Кўрсаткич</th>{th}<th>Йиллик ўзгариш</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note">Манба: Ўзбекистон Республикаси Марказий банки, «Бошқа молиявий ташкилотлар шарҳи». Ҳисоб-китоблар (ўзгариш фоизлари) — bmaslahatchi.uz. Маълумот чоракда бир марта янгиланади. Охирги устун олтин рангда.</p>
+{monthly}
+<p class="note">Манба: Ўзбекистон Республикаси Марказий банки — «Бошқа молиявий ташкилотлар шарҳи» (чоракда бир марта), микромолия ташкилотлари ва ломбардлар жамланма баланслари ва NPL маълумоти (ҳар ой). Ҳисоб-китоблар (ўзгариш фоизлари) — bmaslahatchi.uz. Охирги устун олтин рангда.</p>
 </main>
 <footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz · Банкчи маслаҳатчи</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
 <script src="/assets/nav.js?v=1" defer></script>
