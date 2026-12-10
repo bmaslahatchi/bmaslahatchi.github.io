@@ -28,6 +28,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/news.css">
+<style>
+.tpromo{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:6px 0 22px; }
+.tpromo a{ display:flex; gap:12px; align-items:center; background:#fff; border:1.5px solid #ECE6D8; border-radius:18px; padding:14px 16px; text-decoration:none; color:#0E2A5C; }
+.tpromo a:first-child{ background:linear-gradient(160deg,#0E2A5C,#1C3F7A); color:#fff; border:0; } .tpromo a:first-child small{ color:#C9D4E6; }
+.tpromo i{ font-style:normal; font-size:28px; } .tpromo b{ display:block; font-size:15.5px; } .tpromo small{ display:block; font-size:13px; color:#6B7689; margin-top:2px; }
+@media (max-width:760px){ .tpromo{ grid-template-columns:minmax(0,1fr); } }
+</style>
 </head>
 <body class="pg">
 <header class="top"><div class="wrap bar">
@@ -40,6 +47,7 @@
 <h1 class="pt" data-t="articles"></h1>
 <p class="lead" data-t="articlesLead"></p>
 <div class="chips" id="chips" role="group" aria-label="Рукнлар"></div>
+<div class="tpromo" id="tpromo" hidden></div>
 <div class="ngrid" id="grid" aria-live="polite"></div>
 <p class="nmsg" id="msg" hidden></p>
 <button class="morebtn" id="more" type="button" hidden data-t="more"></button>
@@ -55,7 +63,13 @@ document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener
 var items = [], rubrics = [], cur = new URLSearchParams(location.search).get('r') || '', more = false;
 function chips(){ var all = [['', BM.t('allR')]].concat(rubrics.map(function(r){ return [r[0], BM.rub(r[0])]; }));
   document.getElementById('chips').innerHTML = all.map(function(r){ return '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (r[0] === cur) + '">' + BM.esc(r[1]) + '</button>'; }).join(''); }
-function render(){ chips(); document.getElementById('grid').innerHTML = items.map(BM.card).join('');
+var TP = { cyr:[['📊','Бизнес-режа тузувчи','Ҳисоб-китоб ва тайёр режа — бепул','/biznes-reja/'],['🎯','Банкчи Скоринг','Банк сизни қандай баҳолайди','/skoring/'],['💼','Бизнес бўлими','Тадбиркорлар учун ҳамма воситалар','/biznes/']],
+  ru:[['📊','Конструктор бизнес-плана','Расчёты и готовый план — бесплатно','/biznes-reja/'],['🎯','Банкчи Скоринг','Как вас оценит банк','/skoring/'],['💼','Раздел «Бизнес»','Все инструменты для предпринимателей','/biznes/']],
+  en:[['📊','Business plan builder','Numbers and a ready plan — free','/biznes-reja/'],['🎯','Bankchi Scoring','How a bank will assess you','/skoring/'],['💼','Business section','All tools for entrepreneurs','/biznes/']] };
+function tpromo(){ var el = document.getElementById('tpromo'); if (cur !== 'tadbirkor'){ el.hidden = true; return; }
+  var l = BM.lang(), a = TP[l === 'lat' ? 'cyr' : l] || TP.cyr, tl = function(x){ return l === 'lat' && BM.toLat ? BM.toLat(x) : x; };
+  el.innerHTML = a.map(function(x){ return '<a href="' + x[3] + '"><i>' + x[0] + '</i><span><b>' + BM.esc(tl(x[1])) + '</b><small>' + BM.esc(tl(x[2])) + '</small></span></a>'; }).join(''); el.hidden = false; }
+function render(){ chips(); tpromo(); document.getElementById('grid').innerHTML = items.map(BM.card).join('');
   var m = document.getElementById('msg'); if (!items.length && !m.dataset.err){ m.hidden = false; m.textContent = BM.t('empty'); } else if (!m.dataset.err) m.hidden = true;
   document.getElementById('more').hidden = !more; }
 function load(append){ var m = document.getElementById('msg'); if (!append){ items = []; m.hidden = false; m.textContent = BM.t('loading'); }
