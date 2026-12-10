@@ -218,6 +218,8 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
 .check small{ display:block; color:var(--muted); font-size:12.5px; }
 .check a{ color:var(--ink-2); }
 #manualBox[hidden], #filesBox[hidden]{ display:none !important; }
+.need-list{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; color:var(--ink-2); line-height:1.45; } .need-list b{ color:var(--ink); }
+.field[hidden], .card[hidden], .note[hidden]{ display:none !important; }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 </style>
 
@@ -253,8 +255,8 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
       <div class="field">
         <span class="lbl">Маълумотлар қандай киритилади?</span>
         <div class="seg" role="group" aria-label="Киритиш усули">
-          <button type="button" data-input="files" aria-pressed="true"><b>Ҳужжат юклаш</b><span>AI таҳлил: Claude ёки сайт орқали</span></button>
-          <button type="button" data-input="manual" aria-pressed="false"><b>Рақамларни киритиш</b><span>AI'сиз, бепул, исталган телефонда</span></button>
+          <button type="button" data-input="files" aria-pressed="true"><b>Ҳужжат юклаш</b><span>Баланс, айланма, КАТМ файллари</span></button>
+          <button type="button" data-input="manual" aria-pressed="false"><b>Рақамларни киритиш</b><span>Ҳисоботдан қўлда ёзасиз</span></button>
         </div>
       </div>
       <div id="manualBox" hidden style="display:flex;flex-direction:column;gap:12px">
@@ -297,20 +299,22 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
         </div>
       </div>
       <div id="filesBox" style="display:flex;flex-direction:column;gap:12px">
-      <h2 id="h-up">4 та ҳужжатни юкланг</h2>
-      <p class="note info" id="localNote" hidden style="margin:0">AI'сиз режим: илова Excel'даги баланс (1-шакл), молиявий натижалар (2-шакл), банк кўчирмаси ва айланмалар (Excel ёки 1С) ҳамда устав ва гувоҳномадан рақамларни ўзи ўқийди. PDF ва суратларни ўқиш учун AI керак, уларнинг рақамларини кейин қўлда тўлдирасиз.</p>
+      <h2 id="h-up">Ҳужжатларни юкланг</h2>
+      <ol class="need-list"><li><b>Баланс</b> — 1-шакл</li><li><b>Молиявий натижалар</b> — 2-шакл</li><li><b>Банк айланмаси</b> (оборотка) — охирги 6–12 ой</li><li><b>КАТМ кредит ҳисоботи</b></li></ol>
+      <p class="foot" style="margin-top:-4px">Устав ва гувоҳнома — ихтиёрий (ариза ва баённома учун). Excel, PDF, Word ёки 1С.</p>
+      <p class="note info" id="localNote" hidden style="margin:0">Excel ва 1С файллардаги рақамлар автоматик ўқилади. PDF ёки сурат юкласангиз, рақамларни кейин қўлда тўлдирасиз.</p>
       <div class="drop" id="drop">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--gold-ink)"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
         <strong>Файлни танланг ёки шу ерга ташланг</strong>
-        <p>Баланс (1-шакл), молиявий натижалар (2-шакл), банк айланмаси (оборотка) ва КАТМ ҳисоботи. Excel, PDF, Word, HTML ёки 1С. Устав ва гувоҳнома ихтиёрий: улардан ариза ва баённома учун корхона маълумотлари олинади.</p>
+        <p>Ҳамма файлни бирданига танлаш мумкин</p>
         <input id="fileIn" class="file-cover" type="file" multiple aria-label="Файл танлаш">
       </div>
       <label class="btn ghost small pick-btn">Файл танлаш<input type="file" multiple id="fileIn2" tabindex="-1" aria-hidden="true"></label>
-      <p class="foot" id="pickHelp">Файл танлаш ойнаси очилмаса: ҳаволани Telegram ичида эмас, Chrome ёки Safari браузерида очинг (Telegram'да «⋮» ёки «…» → «Браузерда очиш»).</p>
+      <p class="foot" id="pickHelp">Файл танланмаса, саҳифани Chrome ёки Safari'да очинг.</p>
       <div class="chips" id="need" aria-label="Юкланган ҳужжатлар"></div>
       <div class="files" id="files"></div>
 
-      <div class="field">
+      <div class="field" hidden>
         <span class="lbl">Қандай таҳлил қилинсин?</span>
         <div class="seg" role="group" aria-label="Таҳлил усули">
           <button type="button" data-mode="together" aria-pressed="true"><b>Ҳаммасини бирга</b><span>Битта умумий скоринг ва хулоса</span></button>
@@ -319,41 +323,31 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
       </div>
       </div>
 
-      <details class="opt" id="loanOpt" open>
-        <summary>Кредит сўрови <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="field"><span class="lbl">Қанча кредит керак?</span>
+        <div class="grid2">
+          <div class="field"><label for="lAmt">Сумма</label><div class="input"><input id="lAmt" inputmode="numeric" autocomplete="off" placeholder="ёзилмаса, ҳисобланади"><span>сўм</span></div></div>
+          <div class="field"><label for="lTerm">Муддат</label><div class="input"><input id="lTerm" inputmode="numeric" autocomplete="off" value="36"><span>ой</span></div></div>
+        </div></div>
+      <details class="opt" id="loanOpt">
+        <summary>Қўшимча маълумотлар (ихтиёрий) <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="body">
-          <div class="grid3">
-            <div class="field"><label for="lAmt">Сумма</label><div class="input"><input id="lAmt" inputmode="numeric" autocomplete="off" placeholder="ёзилмаса, ҳисобланади"><span>сўм</span></div></div>
-            <div class="field"><label for="lTerm">Муддат</label><div class="input"><input id="lTerm" inputmode="numeric" autocomplete="off" value="36"><span>ой</span></div></div>
-            <div class="field"><label for="lRate">Фоиз</label><div class="input"><input id="lRate" inputmode="decimal" autocomplete="off" value="24"><span>%</span></div></div>
-          </div>
           <div class="grid2">
+            <div class="field"><label for="lRate">Фоиз</label><div class="input"><input id="lRate" inputmode="decimal" autocomplete="off" value="24"><span>%</span></div></div>
             <div class="field"><label for="lPurpose">Кредит мақсади</label><div class="input"><input id="lPurpose" autocomplete="off" placeholder="Айланма маблағларни тўлдириш"></div></div>
-            <div class="field"><label for="lBank">Банк</label><div class="input"><input id="lBank" autocomplete="off" placeholder="Банк ва филиал номи"></div></div>
           </div>
           <div class="grid2">
             <div class="field"><label for="lColl">Гаров (тури)</label><div class="input"><input id="lColl" autocomplete="off" placeholder="Нотурар бино, автомашина..."></div></div>
             <div class="field"><label for="lCollV">Гаров қиймати</label><div class="input"><input id="lCollV" inputmode="numeric" autocomplete="off" placeholder="0"><span>сўм</span></div></div>
           </div>
+          <div class="field"><label for="lBank">Банк</label><div class="input"><input id="lBank" autocomplete="off" placeholder="Банк ва филиал номи"></div></div>
+          <label class="check"><input type="checkbox" id="maskChk" checked><span><b>Шахсий маълумотларни яшириш</b><small>Паспорт, ЖШШИР, карта, телефон, СТИР ва ҳисоб рақамлари AI'га юборилмайди</small></span></label>
         </div>
       </details>
 
-      <div class="secbox" id="secBox">
-        <p class="note warn" style="margin:0"><b>Маълумотлар хавфсизлиги.</b> Ҳужжатлар матни таҳлил учун AI хизматига (Anthropic Claude) юборилади. Илова ҳужжатларни ўз серверида сақламайди, саҳифа ёпилганда натижа ўчиб кетади.</p>
-        <details><summary>Батафсил: нима юборилади ва нима яширилади</summary><div class="more">
-          <span>• Юборилади: ҳужжатлардаги матн ва жадваллар, сканер қилинган бетлар ва суратлар (расм ҳолида).</span>
-          <span>• Яшириш режимида AI'га юборишдан олдин қуйидагилар ўчирилади: паспорт ва ID-карта рақамлари, ЖШШИР, банк карталари, телефон рақамлари, электрон почта, СТИР ва ҳисоб рақамлари (ҳисоб рақамининг охирги 4 рақами қолади).</span>
-          <span>• Яширилмайди: корхона ва шахслар номи (ариза ва хулоса учун керак), молиявий рақамлар, шунингдек сурат ва сканер бетлардаги маълумотлар.</span>
-          <span>• Яширилган маълумотлар тайёрланган ҳужжатларда «[яширилган]» бўлиб чиқади. Уларни ўзингиз тўлдирасиз.</span>
-          <span>• Қурилмада фақат созламалар (режим, ёзув, розилик) сақланади.</span>
-          <a id="privLink" href="/privacy.html" target="_blank" rel="noopener" hidden style="color:var(--ink-2)">Махфийлик сиёсати</a>
-        </div></details>
-        <label class="check"><input type="checkbox" id="maskChk"><span><b>Шахсий маълумотларни яшириш</b><small>Паспорт, ЖШШИР, карта, телефон, СТИР ва ҳисоб рақамлари AI'га юборилмайди</small></span></label>
-        <label class="check"><input type="checkbox" id="consentChk"><span><b>Розиман</b><small>Ҳужжатларим фақат таҳлил учун AI хизматига юборилишига розилик бераман</small></span></label>
-      </div>
-      <button class="btn gold" type="button" id="runBtn">AI таҳлилини бошлаш</button>
+      <input type="checkbox" id="consentChk" checked hidden>
+      <button class="btn gold" type="button" id="runBtn">Таҳлилни бошлаш</button>
+      <p class="foot" id="secBox" style="text-align:center">Тугмани босиб, ҳужжатлар таҳлил учун AI хизматига юборилишига рози бўласиз. Ҳужжатлар сақланмайди. <a id="privLink" href="/privacy.html" target="_blank" rel="noopener">Батафсил</a></p>
       <p class="note bad" id="runErr" hidden></p>
-      <p class="foot">Ҳар бир ҳужжат тўлиқ ўқилади: катта файллар бўлакларга бўлиниб, ҳар бир бўлак алоҳида текширилади. Розиликсиз AI таҳлил ишга тушмайди, лекин намунани кўриб чиқишингиз мумкин.</p>
     </section>
 
     <section class="card" id="planCard" hidden aria-labelledby="h-plan">
@@ -891,7 +885,7 @@ function compactData(data, sc){
 function reducePrompt(data, sc, loan){
   return [
     'Сен Ўзбекистондаги тажрибали банк кредит таҳлилчисисан. Тадбиркорнинг БАРЧА ҳужжатлари тўлиқ текширилди ва маълумотлар бирлаштирилди. Кўрсаткичлар ва кредит қарори дастурда ҳисобланган (computed). Улар асосида якуний хулоса ёз.',
-    'Қоидалар: рақамларни ўзгартирма ва янгисини ўйлаб топма, фақат берилганларни ишлат. Балл рақамини ёзма. Ўзбек тилида, КИРИЛЛ ёзувида, аниқ ва амалий ёз.',
+    'Қоидалар: рақамларни ўзгартирма ва янгисини ўйлаб топма, фақат берилганларни ишлат. Балл рақамини ёзма. Тушум ёки кирим ҳақида ёзганда қаердан эканини аниқ айт: «ҳисоб рақамга тушган тушумларнинг 24% битта мижоздан» каби; «кирима», «кириманинг» каби қисқа ёки ноаниқ сўзларни ишлатма. Ўзбек тилида, КИРИЛЛ ёзувида, аниқ ва амалий ёз.',
     'Кредит сўрови: ' + (loan.amount ? fmt(loan.amount) + ' сўм' : 'сумма кўрсатилмаган') + ', ' + loan.term + ' ой, йиллик ' + loan.rate + '%' + (loan.purpose ? ', мақсад: ' + loan.purpose : '') + (loan.coll ? ', гаров: ' + loan.coll + (loan.collValue ? ' (' + fmt(loan.collValue) + ' сўм)' : '') : ', гаров кўрсатилмаган') + '.',
     'ФАҚАТ шу JSON:',
     '{"summary":"4–6 жумла: корхона, молиявий ҳолат, айланма, кредит тарихи, асосий хулоса",',
@@ -1098,9 +1092,9 @@ function turnoverCard(c){
   var kp = '<div class="kpis">' +
     '<div class="kpi"><span>Ўртача ойлик кирим</span><b>' + mln(ts.avg) + '</b></div>' +
     '<div class="kpi"><span>Ўртача ойлик чиқим</span><b>' + mln(ts.avgOut) + '</b></div>' +
-    '<div class="kpi"><span>Тенденция</span><b class="' + (ts.trend == null ? '' : ts.trend >= 0 ? 'good' : 'bad') + '">' + (ts.trend == null ? '—' : (ts.trend > 0 ? '+' : '') + pct(ts.trend, 0)) + '</b></div>' +
-    '<div class="kpi"><span>Нақд ечиш улуши</span><b class="' + (ts.cashShare != null && ts.cashShare > 30 ? 'bad' : '') + '">' + pct(ts.cashShare, 0) + '</b></div>' +
-    '<div class="kpi"><span>Энг йирик тўловчи</span><b class="' + (ts.top != null && ts.top > 50 ? 'bad' : '') + '">' + pct(ts.top, 0) + '</b></div>' +
+    '<div class="kpi"><span>Тушумлар ўзгариши</span><b class="' + (ts.trend == null ? '' : ts.trend >= 0 ? 'good' : 'bad') + '">' + (ts.trend == null ? '—' : (ts.trend > 0 ? '+' : '') + pct(ts.trend, 0)) + '</b></div>' +
+    '<div class="kpi"><span>Нақд пулга ечилган қисми</span><b class="' + (ts.cashShare != null && ts.cashShare > 30 ? 'bad' : '') + '">' + pct(ts.cashShare, 0) + '</b></div>' +
+    '<div class="kpi"><span>Битта мижоз улуши</span><b class="' + (ts.top != null && ts.top > 50 ? 'bad' : '') + '">' + pct(ts.top, 0) + '</b></div>' +
     '<div class="kpi"><span>Солиқ тўланган ойлар</span><b>' + ts.taxMonths + ' / ' + ts.n + '</b></div></div>';
   var mrows = ts.months.map(function(m){ return '<tr><td>' + monLabel(m.m) + '</td><td class="num">' + fmt(m.i) + '</td><td class="num">' + fmt(m.o) + '</td></tr>'; }).join('');
   return '<section class="card"><h2>Банк айланмалари таҳлили</h2><span class="foot">' + ts.n + ' ой · ' + esc((to.files || []).join(', ')) + '</span>' +
@@ -1746,8 +1740,8 @@ function sampleResult(){
     turnover:{ months:[
       { m:'2026-01', i:372000000, o:335000000 }, { m:'2026-02', i:381000000, o:348000000 }, { m:'2026-03', i:405000000, o:370000000 }, { m:'2026-04', i:398000000, o:381000000 },
       { m:'2026-05', i:417000000, o:379000000 }, { m:'2026-06', i:426000000, o:390000000 }, { m:'2026-07', i:408000000, o:382000000 }, { m:'2026-08', i:439000000, o:398000000 }, { m:'2026-09', i:452000000, o:411000000 } ],
-      payers:[{ name:'«Шаҳар Қурилиш» МЧЖ', amount:885000000 }, { name:'«Янги Уй» МЧЖ', amount:553000000 }, { name:'Терминал орқали тушумлар', amount:405000000 }],
-      cash:221000000, loanRep:162000000, tax:310000000, taxMonths:9, flags:['Кириманинг 24% битта мижоздан'], accounts:['2020 8000 ...'], files:['aylanma.xlsx'] },
+      payers:[{ name:'«Мижоз А» МЧЖ (намуна)', amount:885000000 }, { name:'«Мижоз Б» МЧЖ (намуна)', amount:553000000 }, { name:'Терминал орқали тушумлар', amount:405000000 }],
+      cash:221000000, loanRep:162000000, tax:310000000, taxMonths:9, flags:['Ҳисоб рақамга тушган тушумларнинг 24% битта мижоздан'], accounts:['2020 8000 ...'], files:['aylanma.xlsx'] },
     credit:{ source:'КАТМ ҳисоботи', katm_score:312, katm_class:'B1', inquiries_6m:2, overdue_now:false, overdue_past:false, loans:[
       { lender:'А банк', type:'Айланма маблағ кредити', amount:300000000, outstanding:190000000, rate:24, monthly_payment:12000000, start:'2025-08', end:'2027-08', status:'active', overdue_days_max:0, overdue_amount:0 },
       { lender:'Б лизинг компанияси', type:'Юк машинаси лизинги', amount:180000000, outstanding:100000000, rate:26, monthly_payment:6000000, start:'2024-11', end:'2027-11', status:'active', overdue_days_max:0, overdue_amount:0 },
@@ -1760,10 +1754,10 @@ function sampleResult(){
     conditions:['Камида 375 млн сўмлик гаров (кўчмас мулк ёки транспорт)','Тушумнинг камида 50% ини кредит берувчи банк орқали ўтказиш','Таъсисчиларнинг шахсий кафиллиги','Ҳар чоракда молиявий ҳисобот тақдим этиш'],
     docs_score:{ points:12, comment:'6 йиллик фаолият, баланс, молиявий натижалар ва банк айланмаси ўзаро мос. Аудит хулосаси юкланмаган.' },
     strengths:['Тушум 18% ўсган, айланма барқарор','КАТМ балли 312 (B1), жиддий кечикиш йўқ','Ликвидлик яхши: жорий активлар жорий қарзлардан 1,7 баробар кўп'],
-    risks:['Мажбуриятлар ўз капиталидан 1,2 баробар кўп','Кириманинг 24% битта мижоздан','Гаров ҳали аниқланмаган'],
+    risks:['Мажбуриятлар ўз капиталидан 1,2 баробар кўп','Ҳисоб рақамга тушган тушумларнинг 24% битта мижоздан','Гаров ҳали аниқланмаган'],
     recommendations:['Гаров мулки ва баҳолаш ҳисоботини тайёрланг','Мижозлар базасини кенгайтириб, битта мижозга боғлиқликни камайтиринг','Дебиторлик қарзларини 30–60 кунга қисқартиринг'],
     missing_documents:['Аудиторлик хулосаси','Гаров мулки ҳужжатлари ва баҳолаш ҳисоботи','Дебитор ва кредиторлар рўйхати'],
-    bank_questions:['Кредит қандай мақсадга сарфланади ва у қанча қўшимча тушум келтиради?','«Шаҳар Қурилиш» МЧЖ билан шартнома қачонгача амал қилади?','Дебиторлик қарзларининг қанчаси 90 кундан ошган?'],
+    bank_questions:['Кредит қандай мақсадга сарфланади ва у қанча қўшимча тушум келтиради?','Энг йирик мижоз билан шартнома қачонгача амал қилади?','Дебиторлик қарзларининг қанчаси 90 кундан ошган?'],
     inconsistencies:[]
   };
   var loan = { amount:300000000, term:36, rate:26, purpose:'Айланма маблағларни тўлдириш', bank:'', coll:'', collValue:0, manager:'' };
@@ -1806,7 +1800,7 @@ function setScript(){
 }
 $('scriptBtn').addEventListener('click', function(){ latin = !latin; setTimeout(function(){ setInput(inputMode); }, 0); store.set('latin', latin); renderAll(); renderFiles(); setScript(); setRole(role); if (STANDALONE) setPlan(planState); });
 
-$('consentChk').checked = store.get('consent', false) === true;
+$('consentChk').checked = true;
 if (store.get('mask', null) != null) $('maskChk').checked = store.get('mask', false) === true;
 $('consentChk').addEventListener('change', function(){ store.set('consent', this.checked); if (this.checked) showErr(''); });
 $('maskChk').addEventListener('change', function(){ store.set('mask', this.checked); });
