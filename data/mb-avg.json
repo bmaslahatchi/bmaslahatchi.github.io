@@ -1,0 +1,994 @@
+{
+ "date": "7-dekabr 2026",
+ "source": "Ўзбекистон Республикаси Марказий банки",
+ "avg": {
+  "Aylanma mablag'larni to'ldirish": 22.6,
+  "Asosiy vositalar xaridi": 22.2,
+  "Ipoteka": 21.6,
+  "Avtokredit": 21.7,
+  "Mikroqarz": 28.3
+ },
+ "items": [
+  {
+   "bank_id": "turon",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 19.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "infin",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 20.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "asaka",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "mkb",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "milliy",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "agrobank",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "ipakyoli",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "trast",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "aloqa",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "aab",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 21.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "ipoteka",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 22.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "hamkor",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 22.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "apex",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 22.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "brb",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 22.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "xalq",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 22.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "ofb",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 22.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "tenge",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 23.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "poytaxt",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 23.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "universal",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 24.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "kapital",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 25.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "sqb",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 26.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "davr",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 26.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "garant",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 27.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "hayot",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 27.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "anor",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 28.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "tayanch",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 31.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "tbc",
+   "product": "Aylanma mablag'larni to'ldirish",
+   "kind": "yuridik",
+   "rate": 32.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,6%"
+  },
+  {
+   "bank_id": "milliy",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 19.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "brb",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 19.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "asaka",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 20.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "mkb",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 20.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "aab",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 21.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "sqb",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 21.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "xalq",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 21.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "aloqa",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 22.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "ipoteka",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 22.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "trast",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 22.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "ipakyoli",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 22.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "kapital",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 23.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "hamkor",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 23.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "infin",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 23.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "agrobank",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 23.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "davr",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 25.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "ofb",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 27.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "universal",
+   "product": "Asosiy vositalar xaridi",
+   "kind": "yuridik",
+   "rate": 28.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 22,2%"
+  },
+  {
+   "bank_id": "octo",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 18.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "asaka",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 19.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "brb",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 20.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "milliy",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 20.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "ofb",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 20.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "sqb",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 21.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "kapital",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 21.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "trast",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 21.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "agrobank",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 21.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "hamkor",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 21.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "ipoteka",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 21.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "xalq",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 22.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "infin",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 23.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "universal",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 24.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "turon",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 24.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "mkb",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 24.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "ipakyoli",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 24.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "aab",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 26.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "davr",
+   "product": "Ipoteka",
+   "kind": "jismoniy",
+   "rate": 26.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,6%"
+  },
+  {
+   "bank_id": "brb",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 18.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "ipoteka",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 18.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "asaka",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 19.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "milliy",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 20.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "aloqa",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 20.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "ipakyoli",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 21.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "sqb",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 21.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "aab",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 21.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "tbc",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 21.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "turon",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 22.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "poytaxt",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 22.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "ofb",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 22.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "mkb",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 23.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "trast",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 23.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "davr",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 23.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "garant",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 24.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "infin",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 25.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "hamkor",
+   "product": "Avtokredit",
+   "kind": "jismoniy",
+   "rate": 27.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 21,7%"
+  },
+  {
+   "bank_id": "mkb",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 22.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "asaka",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 22.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "ziraat",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 23.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "trast",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 23.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "infin",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 24.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "aab",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 24.2,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "aloqa",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 24.5,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "xalq",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 25.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "sqb",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 25.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "universal",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 25.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "milliy",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 25.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "agrobank",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 25.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "kapital",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 27.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "poytaxt",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 27.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "ofb",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 27.6,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "hamkor",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 28.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "brb",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 28.9,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "apex",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 29.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "ipoteka",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 31.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "garant",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 32.3,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "tbc",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 32.4,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "tenge",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 34.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "anor",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 34.1,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "davr",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 34.7,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "ipakyoli",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 36.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "uzum",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 38.0,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  },
+  {
+   "bank_id": "avo",
+   "product": "Mikroqarz",
+   "kind": "jismoniy",
+   "rate": 44.8,
+   "date": "7-dekabr 2026",
+   "mb": true,
+   "cond": "Барча банклар бўйича ўртача: 28,3%"
+  }
+ ]
+}

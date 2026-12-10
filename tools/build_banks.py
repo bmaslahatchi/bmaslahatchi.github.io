@@ -227,13 +227,29 @@ def main():
                     WARN[bb['id']] = v['cyr']
     except Exception as err:
         print('Эслатмалар ўқилмади:', err)
+    UZM = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr']
+
+    def dkey(t):
+        m = re.match(r'(\d+)-(\w+) (\d{4})', str(t or ''))
+        return (int(m.group(3)), UZM.index(m.group(2)) + 1 if m.group(2) in UZM else 0, int(m.group(1))) if m else (0, 0, 0)
+    local = None
+    try:
+        local = json.loads((ROOT / 'data' / 'mb-avg.json').read_text(encoding='utf-8'))
+    except Exception:
+        pass
+    api_mb_date = max((dkey(x.get('date')) for x in (rates or {}).get('credits') or [] if x.get('mb')), default=(0, 0, 0))
+    use_local = bool(local) and dkey(local.get('date')) >= api_mb_date
     for b in banks:
         o = {'dep': [], 'val': [], 'cr': [], 'mb': []}
         if rates:
             for key, lst in (('deposits', 'dep'), ('valyuta', 'val'), ('credits', 'cr')):
                 for x in rates.get(key) or []:
                     if bank_of(x.get('bank'), banks) is b:
+                        if lst == 'cr' and x.get('mb') and use_local:
+                            continue
                         o['mb' if lst == 'cr' and x.get('mb') else lst].append(x)
+        if use_local:
+            o['mb'] = [x for x in local['items'] if x['bank_id'] == b['id']]
         num = lambda x: float(x.get('rate') or 0)
         o['dep'].sort(key=num, reverse=True)
         o['val'].sort(key=num, reverse=True)
