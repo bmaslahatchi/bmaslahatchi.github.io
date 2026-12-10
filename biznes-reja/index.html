@@ -17,32 +17,69 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/news.css">
 <style>
-.br-q{ display:flex; gap:10px; } .br-q input{ flex:1; font:inherit; font-size:17px; padding:14px 16px; border:2px solid #E2D9C6; border-radius:14px; background:#fff; }
-.br-q input:focus{ outline:none; border-color:#C9A24A; }
-.br-q button,.br-actions button{ font:inherit; font-weight:700; background:#0E2A5C; color:#fff; border:0; border-radius:14px; padding:0 22px; cursor:pointer; }
-.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; } .chips button{ font:inherit; font-size:14px; background:#fff; border:1px solid #E2D9C6; border-radius:999px; padding:8px 14px; cursor:pointer; color:#0E2A5C; }
-.chips button.on{ background:#0E2A5C; color:#fff; border-color:#0E2A5C; }
-.br-miss{ background:#FFF4D6; color:#5C4300; border-radius:12px; padding:10px 14px; margin:12px 0 0; }
-.br-name{ margin:26px 0 0; font-size:24px; color:#0E2A5C; }
-.br-card{ background:#fff; border:1px solid #ECE6D8; border-radius:18px; padding:18px 20px; margin:18px 0 0; } .br-card h2{ margin:0 0 12px; font-size:20px; }
-.grid3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; }
-.grid3 label{ display:flex; flex-direction:column; gap:5px; font-size:13px; color:#55657C; font-weight:600; }
-.grid3 input,.grid3 select,.et input{ font:inherit; font-size:15px; color:#1F2F48; padding:9px 11px; border:1px solid #E2D9C6; border-radius:10px; background:#FDFBF6; width:100%; box-sizing:border-box; }
-.br-kpi{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0 0; }
-.br-kpi .k{ background:#0E2A5C; color:#fff; border-radius:16px; padding:14px 16px; } .br-kpi .k.bad{ background:#7A1F1A; }
-.br-kpi span{ display:block; font-size:13px; opacity:.8; } .br-kpi b{ display:block; font-size:24px; margin:4px 0 2px; color:#F3D58A; } .br-kpi em{ font-style:normal; font-size:12.5px; opacity:.85; }
-.br-verdict{ margin:12px 0 0; border-radius:14px; padding:14px 16px; line-height:1.5; } .br-verdict.ok{ background:#E7F4EA; color:#1B5E2A; } .br-verdict.mid{ background:#FFF4D6; color:#6B4E00; } .br-verdict.bad{ background:#FBE6E4; color:#8A1C14; }
+.br-hero{ position:relative; display:grid; grid-template-columns:1.25fr .75fr; align-items:end; gap:10px; background:linear-gradient(135deg,#0E2A5C 0%,#1C3F7A 100%); color:#fff; border-radius:26px; padding:34px 36px 0; margin:6px 0 26px; overflow:hidden; }
+.br-hero::after{ content:''; position:absolute; right:-120px; top:-120px; width:360px; height:360px; border-radius:50%; background:radial-gradient(circle,rgba(230,196,122,.25),transparent 70%); }
+.br-hero-t{ padding-bottom:34px; position:relative; z-index:1; }
+.br-tag{ display:inline-block; background:rgba(230,196,122,.18); color:#F3D58A; border:1px solid rgba(230,196,122,.45); border-radius:999px; padding:5px 12px; font-size:13px; font-weight:700; }
+.br-hero h1{ font-size:clamp(30px,4vw,46px); line-height:1.1; margin:14px 0 10px; letter-spacing:-.02em; }
+.br-hero p{ color:#D6DEEB; font-size:16.5px; line-height:1.5; margin:0 0 20px; max-width:560px; }
+.br-hero-i{ width:100%; max-width:330px; height:auto; justify-self:center; position:relative; z-index:1; display:block; }
+.br-q{ display:flex; gap:8px; background:#fff; border-radius:16px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.18); max-width:600px; }
+.br-q input{ flex:1; min-width:0; font:inherit; font-size:16.5px; padding:12px 12px; border:0; background:none; color:#1F2F48; } .br-q input:focus{ outline:none; }
+.br-q button{ font:inherit; font-weight:800; background:linear-gradient(180deg,#D9B25C,#B98E35); color:#0E2A5C; border:0; border-radius:12px; padding:0 20px; cursor:pointer; white-space:nowrap; }
+.br-miss{ background:#FFF4D6 !important; color:#5C4300 !important; border-radius:12px; padding:10px 14px; margin:12px 0 0 !important; font-size:14.5px !important; }
+.br-sub{ font-size:20px; color:#0E2A5C; margin:30px 0 12px; }
+.tiles{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.tiles button{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; font:inherit; background:#fff; border:1.5px solid #ECE6D8; border-radius:18px; padding:14px 16px; cursor:pointer; transition:border-color .15s, box-shadow .15s, transform .15s; }
+.tiles button:hover{ border-color:#D9B25C; box-shadow:0 8px 22px rgba(14,42,92,.08); transform:translateY(-1px); }
+.tiles button.on{ border-color:#C9A24A; background:#FFFBF0; box-shadow:0 0 0 3px rgba(201,162,74,.18); }
+.tiles .i{ font-size:28px; line-height:1; width:46px; height:46px; display:grid; place-items:center; background:#F6F1E4; border-radius:14px; margin-bottom:6px; }
+.tiles b{ font-size:15.5px; color:#0E2A5C; } .tiles small{ font-size:13px; color:#6B7689; }
+.br-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:14px; flex-wrap:wrap; margin:34px 0 14px; padding-top:22px; border-top:1px solid #ECE6D8; }
+.br-head > div{ display:flex; align-items:center; gap:14px; } .br-head small{ color:#B0852F; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+.br-ico{ font-size:34px; width:62px; height:62px; display:grid; place-items:center; background:#0E2A5C; border-radius:18px; }
+.br-name{ margin:2px 0 0; font-size:28px; color:#0E2A5C; letter-spacing:-.01em; }
+.br-reg{ display:flex; flex-direction:column; gap:5px; font-size:13px; color:#55657C; font-weight:600; }
+.br-reg select{ font:inherit; font-size:15px; padding:10px 12px; border:1.5px solid #E2D9C6; border-radius:12px; background:#fff; color:#0E2A5C; font-weight:700; min-width:220px; }
+.br-kpi{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.br-kpi .k{ background:#fff; border:1px solid #ECE6D8; border-radius:18px; padding:16px 18px; }
+.br-kpi .k.p{ background:linear-gradient(160deg,#0E2A5C,#1C3F7A); border:0; color:#fff; }
+.br-kpi span{ display:block; font-size:13px; color:#6B7689; font-weight:600; } .br-kpi .p span{ color:#C9D4E6; }
+.br-kpi b{ display:block; font-size:27px; margin:6px 0 3px; color:#0E2A5C; font-variant-numeric:tabular-nums; letter-spacing:-.01em; } .br-kpi .p b{ color:#F3D58A; font-size:30px; }
+.br-kpi em{ font-style:normal; font-size:13px; color:#55657C; } .br-kpi .p em{ color:#C9D4E6; }
+.br-kpi .k.bad b{ color:#B3261E; } .br-kpi .p.bad b{ color:#FFB4AB; }
+.br-verdict{ margin:12px 0 0; border-radius:18px; padding:16px 18px; line-height:1.5; display:grid; grid-template-columns:1fr 260px; gap:18px; align-items:center; }
+.br-verdict.ok{ background:#E9F5EC; color:#1B5E2A; } .br-verdict.mid{ background:#FFF4D6; color:#6B4E00; } .br-verdict.bad{ background:#FBE8E6; color:#8A1C14; }
 .br-verdict span{ display:block; margin-top:6px; }
-.et{ width:100%; border-collapse:collapse; } .et th{ text-align:left; font-size:12.5px; color:#55657C; padding:0 6px 6px; } .et td{ padding:3px 6px 3px 0; } .et input.n{ text-align:right; } .et input.s{ max-width:70px; }
-.et .del{ border:0; background:none; font-size:20px; color:#9AA0AC; cursor:pointer; } .add{ margin-top:8px; font:inherit; font-size:14px; background:none; border:1px dashed #C9A24A; color:#7A5A12; border-radius:10px; padding:7px 12px; cursor:pointer; }
-.rt{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } .rt td{ padding:8px 4px; border-bottom:1px solid #F0E9DA; } .rt td:last-child{ text-align:right; white-space:nowrap; } .rt tr.b td{ font-weight:700; color:#0E2A5C; }
-.hint{ color:#55657C; font-size:14px; margin:-4px 0 10px; }
-.plan h3{ font-size:16px; margin:16px 0 4px; color:#0E2A5C; } .plan p,.plan li{ line-height:1.55; }
-.br-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:18px 0 0; } .br-actions button{ padding:13px 20px; } .br-actions a{ color:#0E2A5C; font-weight:700; }
-.note{ background:#FFF4D6; color:#5C4300; border-radius:14px; padding:12px 14px; font-size:14px; margin:18px 0 30px; }
-@media (max-width:760px){ .grid3,.br-kpi{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .br-kpi b{ font-size:19px; } }
-@media (max-width:460px){ .grid3{ grid-template-columns:minmax(0,1fr); } .br-q{ flex-direction:column; } .br-q button{ padding:13px; } }
-@media print{ header,nav,.br-start,.back,.br-actions,.add,.del,.bm-sub,.bm-tree,.bm-ny,.bm-pv,footer,canvas{ display:none !important; } body{ background:#fff; } .br-card,.br-kpi .k{ break-inside:avoid; } .grid3 input,.grid3 select,.et input{ border:0; background:none; padding:2px 0; } }
+.dscr small{ display:block; font-size:12.5px; font-weight:700; margin-bottom:6px; } .dscr .dbar{ position:relative; height:10px; border-radius:6px; background:linear-gradient(90deg,#E5A49B 0%,#E5A49B 40%,#F1D58C 40%,#F1D58C 60%,#9FD3AC 60%); }
+.dscr .dbar i{ position:absolute; top:-4px; width:4px; height:18px; border-radius:2px; background:#0E2A5C; transform:translateX(-2px); } .dscr .sc{ position:relative; height:16px; font-size:11.5px; margin-top:5px; opacity:.8; } .dscr .sc span{ position:absolute; top:0; } .dscr .sc span:nth-child(2),.dscr .sc span:nth-child(3){ transform:translateX(-50%); }
+.br-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; } .br-grid.two{ grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:14px; }
+.br-card{ background:#fff; border:1px solid #ECE6D8; border-radius:18px; padding:18px 18px 16px; min-width:0; }
+.br-card h3{ margin:0 0 12px; font-size:16px; color:#0E2A5C; }
+.br-card > label{ display:flex; flex-direction:column; gap:5px; font-size:13px; color:#55657C; font-weight:600; margin:0 0 10px; }
+.br-card input,.et input{ font:inherit; font-size:15px; color:#1F2F48; padding:10px 12px; border:1.5px solid #ECE6D8; border-radius:11px; background:#FDFBF6; width:100%; box-sizing:border-box; transition:border-color .15s, background .15s; font-variant-numeric:tabular-nums; }
+.br-card input:focus,.et input:focus{ outline:none; border-color:#C9A24A; background:#fff; }
+.et{ width:100%; border-collapse:collapse; } .et th{ text-align:left; font-size:12px; color:#6B7689; padding:0 6px 6px 0; font-weight:600; } .et td{ padding:3px 6px 3px 0; } .et input.n{ text-align:right; } .et input.s{ max-width:64px; text-align:center; }
+.et .del{ border:0; background:none; font-size:20px; color:#B9BFC9; cursor:pointer; padding:0 2px; } .et .del:hover{ color:#B3261E; }
+.add{ margin-top:8px; font:inherit; font-size:14px; font-weight:600; background:none; border:1.5px dashed #D9B25C; color:#7A5A12; border-radius:11px; padding:8px 12px; cursor:pointer; }
+.rt{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14.5px; } .rt td{ padding:8px 2px; border-bottom:1px solid #F3EEE2; } .rt td:last-child{ text-align:right; white-space:nowrap; }
+.rt tr.b td{ font-weight:800; color:#0E2A5C; } .rt tr.b:last-child td{ border-bottom:0; background:#F6F1E4; } .rt tr.b:last-child td:first-child{ border-radius:10px 0 0 10px; padding-left:10px; } .rt tr.b:last-child td:last-child{ border-radius:0 10px 10px 0; padding-right:10px; } .rt .neg{ color:#55657C; }
+.hint{ color:#6B7689; font-size:13.5px; margin:-4px 0 10px; line-height:1.45; }
+.paper{ background:#fff; border:1px solid #ECE6D8; border-radius:20px; padding:34px 40px; box-shadow:0 14px 40px rgba(14,42,92,.06); }
+.paper .ph{ display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0E2A5C; padding-bottom:12px; margin-bottom:14px; font-size:13px; color:#6B7689; } .paper .ph b{ color:#0E2A5C; font-size:15px; }
+.paper h2{ font-size:26px; margin:6px 0 10px; color:#0E2A5C; } .paper h3{ font-size:16px; margin:20px 0 6px; color:#0E2A5C; padding-left:10px; border-left:3px solid #C9A24A; }
+.paper p,.paper li{ line-height:1.6; color:#2E3A4D; } .paper ul{ margin:4px 0; padding-left:22px; }
+.br-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:18px 0 0; }
+.br-actions button{ font:inherit; font-weight:800; background:#0E2A5C; color:#fff; border:0; border-radius:14px; padding:14px 22px; cursor:pointer; } .br-actions .ghost{ color:#0E2A5C; font-weight:700; padding:12px 6px; }
+.note{ background:#FFF4D6; color:#5C4300; border-radius:14px; padding:12px 14px; font-size:13.5px; margin:18px 0 34px; line-height:1.5; }
+@media (max-width:980px){ .tiles{ grid-template-columns:repeat(2,minmax(0,1fr)); } .br-grid,.br-grid.two{ grid-template-columns:minmax(0,1fr); } .br-verdict{ grid-template-columns:1fr; } }
+@media (max-width:760px){ .br-hero{ grid-template-columns:1fr; padding:26px 20px 0; } .br-hero-i{ max-width:220px; margin-top:-10px; } .br-hero-t{ padding-bottom:6px; }
+  .br-kpi{ grid-template-columns:repeat(2,minmax(0,1fr)); } .br-kpi b{ font-size:20px; } .br-kpi .p b{ font-size:22px; } .paper{ padding:22px 18px; } .br-reg,.br-reg select{ width:100%; } }
+@media (max-width:560px){ .br-hero-i{ display:none; } .br-hero-t{ padding-bottom:24px; } }
+@media (max-width:420px){ .br-q{ flex-direction:column; } .br-q button{ padding:13px; } .tiles .i{ width:40px; height:40px; font-size:24px; } }
+@media print{ header,nav,.bm-sub,.bm-tree,.bm-ny,.bm-pv,footer,canvas,.back,.br-hero,.tiles,.br-sub,.br-actions,.add,.del,.br-reg,.note{ display:none !important; }
+  body{ background:#fff !important; } .br-kpi .k.p{ background:#fff !important; color:#0E2A5C; border:1px solid #ccc; } .br-kpi .p b{ color:#0E2A5C !important; } .br-kpi .p span,.br-kpi .p em{ color:#55657C !important; }
+  .br-card,.paper,.br-kpi .k,.br-verdict{ break-inside:avoid; box-shadow:none !important; } .br-card input,.et input{ border:0; background:none; padding:2px 0; } .paper{ border:0; padding:0; } }
 </style>
 </head>
 <body class="pg">
@@ -53,64 +90,59 @@
 </div></header>
 <main class="wrap">
 <a class="back" href="/biznes/">← Бизнес</a>
-<h1 class="pt">Бизнес-режа тузувчи</h1>
-<p class="lead">Қандай бизнес очмоқчисиз? Ёзинг ёки танланг — инвестиция, ойлик даромад ва харажат, фойда, ўзини оқлаш муддати ва кредит тўлови бир зумда ҳисобланади. Ҳамма рақамни ўзгартириш мумкин. Бепул, рўйхатдан ўтмасдан.</p>
-
-<section class="br-start">
-  <div class="br-q"><input id="q" type="search" placeholder="Масалан: сомсахона, автосервис, дўкон, нонвойхона…" aria-label="Бизнес тури" autocomplete="off"><button id="go" type="button">Ҳисоблаш</button></div>
-  <div class="chips" id="chips"></div>
-  <p class="br-miss" id="miss" hidden></p>
+<section class="br-hero">
+  <div class="br-hero-t">
+    <span class="br-tag">Бепул · рўйхатдан ўтмасдан</span>
+    <h1>Бизнес-режа тузувчи</h1>
+    <p>Қандай бизнес очмоқчисиз? Ёзинг ёки пастдан танланг — инвестиция, фойда, кредит тўлови ва тайёр бизнес-режа бир зумда.</p>
+    <div class="br-q"><input id="q" type="search" placeholder="Масалан: сомсахона очмоқчиман" aria-label="Бизнес тури" autocomplete="off"><button id="go" type="button">Ҳисоблаш →</button></div>
+    <p class="br-miss" id="miss" hidden></p>
+  </div>
+  <img class="br-hero-i" src="/bv-noutbuk.webp" alt="Банкчивой ноутбук билан" width="550" height="492">
 </section>
 
+<h2 class="br-sub">1. Бизнес турини танланг</h2>
+<div class="tiles" id="chips"></div>
+
 <div id="out" hidden>
-  <h2 id="tName" class="br-name"></h2>
+  <div class="br-head"><div><span class="br-ico" id="tIco"></span><div><small>2. Натижа</small><h2 id="tName" class="br-name"></h2></div></div>
+    <label class="br-reg">Ҳудуд<select id="reg"><option value="tash">Тошкент шаҳри</option><option value="center">Вилоят маркази</option><option value="district">Туман / кичик шаҳар</option></select></label></div>
   <section class="br-kpi" id="kpi"></section>
   <section class="br-verdict" id="verdict"></section>
-  <section class="br-card">
-    <h2>Асосий рақамлар — ўзингизга мослаб ўзгартиринг</h2>
-    <div class="grid3">
-      <label>Ҳудуд<select id="reg"><option value="tash">Тошкент шаҳри</option><option value="center">Вилоят маркази</option><option value="district">Туман / кичик шаҳар</option></select></label>
+
+  <h2 class="br-sub">3. Рақамларни ўзингизга мосланг</h2>
+  <div class="br-grid">
+    <section class="br-card"><h3>💰 Молиялаштириш</h3>
       <label>Ўз маблағингиз, сўм<input id="own" inputmode="numeric"></label>
       <label>Кредит фоизи, йиллик %<input id="rate" inputmode="decimal"></label>
       <label>Кредит муддати, ой<input id="term" inputmode="numeric"></label>
+    </section>
+    <section class="br-card"><h3>🛒 Савдо</h3>
       <label>Кунига мижоз / сотув сони<input id="cust" inputmode="numeric"></label>
       <label>Ўртача чек (1 сотув), сўм<input id="chk" inputmode="numeric"></label>
       <label>Ойда иш кунлари<input id="days" inputmode="numeric"></label>
       <label>Хомашё / товар таннархи, тушумнинг %<input id="varp" inputmode="decimal"></label>
+    </section>
+    <section class="br-card"><h3>🏠 Доимий харажатлар</h3>
       <label>Ижара, ойига сўм<input id="rent" inputmode="numeric"></label>
       <label>Коммунал (газ, свет, сув), ойига<input id="util" inputmode="numeric"></label>
-      <label>Бошқа харажат (реклама, интернет…), ойига<input id="oth" inputmode="numeric"></label>
+      <label>Бошқа (реклама, интернет…), ойига<input id="oth" inputmode="numeric"></label>
       <label>Айланма солиқ, тушумнинг %<input id="tax" inputmode="decimal"></label>
-    </div>
-  </section>
+    </section>
+  </div>
+  <div class="br-grid two">
+    <section class="br-card"><h3>🧰 Бошланғич харажатлар</h3><table class="et" id="capT"></table><button class="add" type="button" data-add="cap">+ Қатор қўшиш</button></section>
+    <section class="br-card"><h3>👥 Ходимлар</h3><table class="et" id="stfT"></table><button class="add" type="button" data-add="stf">+ Ходим қўшиш</button></section>
+  </div>
+  <div class="br-grid two">
+    <section class="br-card"><h3>📊 Ойлик ҳисоб (тўлиқ қувватда)</h3><table class="rt" id="mon"></table></section>
+    <section class="br-card"><h3>📈 24 ой: жамғарилган пул оқими</h3><p class="hint">Бошида ўз маблағингиз сарфланади, кейин ҳар ойнинг соф пул оқими қўшилади. Биринчи ойларда мижоз камроқ: 50% → 70% → 85% → 100%.</p><div id="chart"></div></section>
+  </div>
 
-  <section class="br-card">
-    <h2>Бошланғич харажатлар (инвестиция)</h2>
-    <table class="et" id="capT"></table>
-    <button class="add" type="button" data-add="cap">+ Қатор қўшиш</button>
-  </section>
-
-  <section class="br-card">
-    <h2>Ходимлар</h2>
-    <table class="et" id="stfT"></table>
-    <button class="add" type="button" data-add="stf">+ Ходим қўшиш</button>
-  </section>
-
-  <section class="br-card">
-    <h2>Ойлик ҳисоб (тўлиқ қувватда)</h2>
-    <table class="rt" id="mon"></table>
-  </section>
-
-  <section class="br-card">
-    <h2>Биринчи 24 ой: жамғарилган пул оқими</h2>
-    <p class="hint">Бошида ўз маблағингиз сарфланади, кейин ҳар ойнинг соф пул оқими қўшилади. Чизиқ нолдан ўтган ой — ўз пулингиз қайтган ой. Биринчи ойларда мижоз кам бўлади: 1-ой 50%, 2-ой 70%, 3-ой 85%, кейин 100%.</p>
-    <div id="chart"></div>
-  </section>
-
-  <section class="br-card plan" id="plan"></section>
-
-  <div class="br-actions"><button id="print" type="button">📄 PDF қилиб сақлаш / чоп этиш</button><a href="/skoring/">Банкчи Скоринг: банк сизни қандай баҳолайди →</a></div>
-  <p class="note">Барча рақамлар тахминий ва ўртача бозор нархлари асосида олинган (2026 йил охири). Ўз шароитингизга мослаб ўзгартиринг. Солиқ режими ва ставкалар фаолият турига қараб фарқ қилади — солиқ маслаҳатчиси ёки ДСИ билан аниқлаштиринг. Бу ҳисоб тавсия ёки кафолат эмас.</p>
+  <h2 class="br-sub">4. Тайёр бизнес-режа</h2>
+  <article class="paper" id="plan"></article>
+  <div class="br-actions"><button id="print" type="button">📄 PDF қилиб сақлаш / чоп этиш</button><a class="ghost" href="/skoring/">Банкчи Скоринг: банк сизни қандай баҳолайди →</a></div>
+  <p class="note">Барча рақамлар тахминий ва ўртача бозор нархлари асосида олинган (2026 йил охири). Ўз шароитингизга мослаб ўзгартиринг. Солиқ режими ва ставкалар фаолият турига қараб фарқ қилади — солиқ маслаҳатчиси билан аниқлаштиринг. Бу ҳисоб тавсия ёки кафолат эмас.</p>
 </div>
 </main>
 
@@ -183,6 +215,7 @@ var T = {
   risk:['Ёғингарчиликда мижоз камайиши','Сув ва свет нархи','Экология талаблари'],
   doc:['ЯТТ ёки МЧЖ рўйхатдан ўтказиш','Оқова сувни тозалаш бўйича рухсат','Ёнғин хавфсизлиги']}
 };
+var ICO = {avto:'🔧', somsa:'🥟', dokon:'🛒', non:'🍞', kafe:'🍔', sartarosh:'💈', tikuv:'🧵', moyka:'🚿'};
 var REG = {tash:{n:'Тошкент шаҳри', rent:1, wage:1, chk:1}, center:{n:'вилоят маркази', rent:.55, wage:.8, chk:.85}, district:{n:'туман', rent:.35, wage:.7, chk:.75}};
 var RAMP = [.5, .7, .85];
 var SOC = 0.12, S = null, key = null;
@@ -201,11 +234,11 @@ function load(k){
   key = k; var t = T[k];
   S = JSON.parse(JSON.stringify(t)); S.reg = 'tash'; S.rate = 24; S.term = 36; S.tax = 4;
   S.own = Math.round(sumCap() * 0.3 / M) * M;
-  $('tName').textContent = t.n; $('out').hidden = false; $('miss').hidden = true;
+  $('tName').textContent = t.n; $('tIco').textContent = ICO[k]; $('out').hidden = false; $('miss').hidden = true;
   ['own','rate','term','cust','days','varp','tax'].forEach(function(f){ $(f).value = f === 'own' ? fmt(S[f]) : String(S[f]).replace('.', ','); });
   $('chk').value = fmt(S.chk); $('rent').value = fmt(S.rent); $('util').value = fmt(S.util); $('oth').value = fmt(S.oth); $('reg').value = 'tash';
   drawTables(); calc();
-  [].forEach.call(document.querySelectorAll('.chips button'), function(b){ b.classList.toggle('on', b.dataset.k === k); });
+  [].forEach.call(document.querySelectorAll('.tiles button'), function(b){ b.classList.toggle('on', b.dataset.k === k); });
   setTimeout(function(){ $('out').scrollIntoView({ behavior:'smooth', block:'start' }); }, 50);
 }
 function sumCap(){ return S.cap.reduce(function(a, r){ return a + (+r[1] || 0); }, 0); }
@@ -241,14 +274,16 @@ function calc(){
     cum += e; pts.push(cum); if (back === null && cum >= 0) back = i;
   }
   var payback = ebit > 0 ? inv / ebit : Infinity;
-  $('kpi').innerHTML = [
+  var K = [
     ['Жами инвестиция', mln(inv) + ' сўм', 'жиҳоз ' + mln(capex) + ' + 1 ойлик айланма маблағ ' + mln(wc)],
     ['Кредит керак', loan > 0 ? mln(loan) + ' сўм' : 'шарт эмас', loan > 0 ? 'ойлик тўлов ' + mln(pay) + ' (' + S.term + ' ой, ' + String(S.rate).replace('.', ',') + '%)' : 'ўз маблағингиз етади'],
     ['Ойлик тушум', mln(rev) + ' сўм', 'тўлиқ қувватда'],
     ['Ойлик фойда (кредитгача)', mln(ebit) + ' сўм', 'рентабеллик ' + (rev ? Math.round(ebit / rev * 100) : 0) + '%'],
     ['Кредитдан кейин қўлда қолади', mln(net) + ' сўм', 'ойига'],
     ['Инвестиция қайтиши', isFinite(payback) && payback > 0 ? Math.ceil(payback) + ' ой' : 'қайтмайди', back ? 'ўз пулингиз ' + back + '-ойда қайтади' : 'ўз пулингиз 24 ойда қайтмайди']
-  ].map(function(x, j){ return '<div class="k' + (j === 4 && net < 0 || j === 3 && ebit < 0 ? ' bad' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b><em>' + x[2] + '</em></div>'; }).join('');
+  ];
+  var ord = [0, 3, 5, 1, 2, 4];
+  $('kpi').innerHTML = ord.map(function(j, n){ var x = K[j]; return '<div class="k' + (n < 3 ? ' p' : '') + ((j === 4 && net < 0) || (j === 3 && ebit < 0) ? ' bad' : '') + '"><span>' + x[0] + '</span><b>' + x[1] + '</b><em>' + x[2] + '</em></div>'; }).join('');
   var lv, txt;
   if (ebit <= 0){ lv = 'bad'; txt = 'Ҳозирги рақамларда бизнес зарарда ишлайди. Мижоз сонини ёки ўртача чекни оширинг, ижара ва ходим харажатини камайтиринг.'; }
   else if (!loan){ lv = 'ok'; txt = 'Кредит шарт эмас: ўз маблағингиз етади. Шунга қарамай, биринчи ойлар учун захира пул сақланг.'; }
@@ -257,7 +292,9 @@ function calc(){
   else { lv = 'bad'; txt = 'Хавфли: фойда кредит тўловини атиги ' + (isFinite(dscr) ? dscr.toFixed(1).replace('.', ',') : '0') + ' баравар қоплайди. Банк бундай режани рад этиши мумкин. Ўз маблағини кўпайтиринг ёки кредит муддатини узайтиринг.'; }
   $('verdict').className = 'br-verdict ' + lv;
   $('verdict').innerHTML = '<b>' + (lv === 'ok' ? '✅ ' : lv === 'mid' ? '⚠️ ' : '⛔ ') + 'Банк нуқтаи назаридан:</b> ' + txt + (isFinite(be) ? ' <span>Зарарсизлик нуқтаси: кунига камида <b>' + Math.ceil(be) + '</b> мижоз/сотув (ҳозир ' + fmt(S.cust) + ').</span>' : '');
-  var row = function(a, b, c){ return '<tr' + (c ? ' class="' + c + '"' : '') + '><td>' + a + '</td><td>' + fmt(b) + '</td></tr>'; };
+  var pos = loan > 0 && isFinite(dscr) ? Math.max(0, Math.min(100, dscr / 2.5 * 100)) : (loan ? 0 : 100);
+  $('verdict').innerHTML = '<div>' + $('verdict').innerHTML + '</div><div class="dscr"><small>Фойда / кредит тўлови: ' + (loan ? (isFinite(dscr) ? dscr.toFixed(2).replace('.', ',') : '—') : 'кредитсиз') + '</small><div class="dbar"><i style="left:' + pos + '%"></i></div><div class="sc"><span style="left:0">0</span><span style="left:40%">1,0</span><span style="left:60%">1,5</span><span style="right:0">2,5+</span></div></div>';
+  var row = function(a, b, c){ return '<tr' + (c ? ' class="' + c + '"' : '') + '><td>' + a + '</td><td' + (b < 0 && !c ? ' class="neg"' : '') + '>' + (b < 0 ? '−' + fmt(-b) : fmt(b)) + '</td></tr>'; };
   $('mon').innerHTML = row('Тушум (' + fmt(S.cust) + ' × ' + fmt(S.chk * g.chk) + ' сўм × ' + S.days + ' кун)', rev, 'b') + row('Хомашё / товар (' + S.varp + '%)', -varc) + row('Иш ҳақи', -wages) + row('Ижтимоий солиқ (12%)', -soc) + row('Ижара', -rent) + row('Коммунал', -S.util) + row('Бошқа харажатлар', -S.oth) + row('Айланма солиқ (' + S.tax + '%)', -tax) + row('Фойда (кредитгача)', ebit, 'b') + row('Кредит тўлови', -pay) + row('Қўлда қолади', net, 'b');
   chart(pts);
   plan({g:g, rev:rev, ebit:ebit, inv:inv, capex:capex, wc:wc, loan:loan, pay:pay, net:net, wages:wages, back:back, payback:payback, be:be, dscr:dscr});
@@ -271,12 +308,15 @@ function chart(p){
   g += '<line x1="' + L + '" x2="' + W + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="#9AA0AC" stroke-width="1.2"/>';
   [1, 6, 12, 18, 24].forEach(function(m){ g += '<text x="' + x(m - 1).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#6B7689">' + m + '-ой</text>'; });
   var dots = p.map(function(v, i){ return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="6" fill="transparent"><title>' + (i + 1) + '-ой: ' + mln(v) + ' сўм</title></circle>'; }).join('');
-  $('chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto" role="img" aria-label="Жамғарилган пул оқими">' + g + '<path d="' + d + '" fill="none" stroke="#0E2A5C" stroke-width="2"/>' + dots + '</svg>';
+  var area = d + ' L' + x(p.length - 1).toFixed(1) + ',' + y(0).toFixed(1) + ' L' + x(0).toFixed(1) + ',' + y(0).toFixed(1) + ' Z';
+  var bi = -1; for (var q = 0; q < p.length; q++) if (p[q] >= 0) { bi = q; break; }
+  var mark = bi >= 0 ? '<circle cx="' + x(bi).toFixed(1) + '" cy="' + y(p[bi]).toFixed(1) + '" r="5" fill="#C9A24A" stroke="#fff" stroke-width="2"/><text x="' + Math.min(W - 6, x(bi) + 8).toFixed(1) + '" y="' + (y(p[bi]) - 10).toFixed(1) + '" font-size="12" font-weight="700" fill="#7A5A12" text-anchor="' + (bi > 18 ? 'end' : 'start') + '">' + (bi + 1) + '-ой: пул қайтди</text>' : '';
+  $('chart').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto" role="img" aria-label="Жамғарилган пул оқими">' + g + '<path d="' + area + '" fill="#0E2A5C" fill-opacity=".07"/><path d="' + d + '" fill="none" stroke="#0E2A5C" stroke-width="2" stroke-linejoin="round"/>' + mark + dots + '</svg>';
 }
 function plan(o){
   var t = T[key], li = function(a){ return '<ul>' + a.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>'; };
   var staffN = S.stf.reduce(function(a, r){ return a + (+r[1] || 0); }, 0);
-  $('plan').innerHTML = '<h2>Бизнес-режа: ' + esc(t.n) + '</h2>' +
+  var dt = new Date(); $('plan').innerHTML = '<div class="ph"><b>bmaslahatchi.uz</b><span>Бизнес-режа · ' + dt.toLocaleDateString('ru-RU') + '</span></div><h2>' + ICO[key] + ' ' + esc(t.n) + '</h2>' +
    '<h3>1. Лойиҳа ҳақида</h3><p>' + esc(t.d) + ' Жойлашуви: ' + esc(o.g.n) + '. Лойиҳа ' + staffN + ' та иш ўрни яратади. Жами инвестиция — ' + mln(o.inv) + ' сўм, шундан ўз маблағи ' + mln(Math.min(S.own, o.inv)) + ', кредит ' + mln(o.loan) + ' сўм.</p>' +
    '<h3>2. Мижозлар ва бозор</h3><p>' + esc(t.who) + ' Режада кунига ' + fmt(S.cust) + ' та мижоз (сотув), ўртача чек ' + fmt(S.chk * o.g.chk) + ' сўм деб олинган.</p>' +
    '<h3>3. Маркетинг режаси</h3>' + li(t.mkt) +
@@ -288,7 +328,7 @@ function plan(o){
 }
 // events
 var ch = $('chips');
-ch.innerHTML = Object.keys(T).map(function(k){ return '<button type="button" data-k="' + k + '">' + esc(T[k].n) + '</button>'; }).join('');
+ch.innerHTML = Object.keys(T).map(function(k){ var c = T[k].cap.reduce(function(a, r){ return a + r[1]; }, 0); return '<button type="button" data-k="' + k + '"><span class="i">' + ICO[k] + '</span><b>' + esc(T[k].n) + '</b><small>жиҳоз ≈ ' + Math.round(c / M) + ' млн</small></button>'; }).join('');
 ch.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) { $('q').value = T[b.dataset.k].n; load(b.dataset.k); } });
 function go(){ var k = find($('q').value); if (k) load(k); else { $('miss').hidden = false; $('miss').textContent = 'Бу бизнес тури учун тайёр шаблон ҳали йўқ. Энг яқинини танланг — рақамларни ўзингизга мослаб ўзгартириш мумкин.'; } }
 $('go').addEventListener('click', go);
