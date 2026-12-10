@@ -193,7 +193,7 @@ def main():
                     f'<div class="tile"><span>Капитал</span><b>{bln(LC[1])} <small>млрд сўм</small></b><em>йилда {pchg(LC[1], LC[0])}</em></div></div>')
         monthly = (f'<h2 class="h2">Микромолия ташкилотлари — {e(nb["date"])} ҳолатига</h2><p class="lead">Ойлик маълумот, ҳар ой 25-санада янгиланади. Ўзгариш — ўтган йилнинг шу санасига нисбатан.</p>'
                    f'<div class="tiles">{mtiles}</div><ul class="facts">{"".join(f"<li>{e(x)}</li>" for x in mfacts)}</ul>'
-                   f'<h3 class="h3">Кредит портфели бўйича энг йирик 10 та микромолия ташкилоти, млрд сўм</h3>'
+                   f'<h3 class="h3">Кредит портфели бўйича энг йирик 10 та микромолия ташкилоти, млрд сўм · <a href="/nobank/mmt/">Барча {nb["n"]} та ташкилот: манзил ва лицензия →</a></h3>'
                    f'<div class="tw"><table class="rt mt"><thead><tr><th>№</th><th>Ташкилот</th><th>Кредит портфели</th><th>NPL улуши</th></tr></thead><tbody>{trs2}</tbody></table></div>{lomb}')
         summary['mmt'] = {'date': nb['date'], 'loans': trln(L[1]), 'y': pchg(L[1], L[0]), 'npl': str(round(share, 1)).replace('.', ',')}
         (ROOT / 'data' / 'nobank.json').write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding='utf-8')

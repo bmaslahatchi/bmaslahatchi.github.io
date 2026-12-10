@@ -30,6 +30,7 @@ jobs:
       - run: python tools/build_reyting.py || true
       - run: python tools/build_kunlik.py || true
       - run: python tools/build_nobank.py || true
+      - run: python tools/build_mmt.py || true
       - name: O'zgarishlarni saqlash
         env:
           GH_TOKEN: ${{ github.token }}
