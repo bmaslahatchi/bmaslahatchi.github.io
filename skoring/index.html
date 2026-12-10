@@ -302,7 +302,7 @@ ul.list{ margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6
       <h2 id="h-up">Ҳужжатларни юкланг</h2>
       <ol class="need-list"><li><b>Баланс</b> — 1-шакл</li><li><b>Молиявий натижалар</b> — 2-шакл</li><li><b>Банк айланмаси</b> (оборотка) — охирги 6–12 ой</li><li><b>КАТМ кредит ҳисоботи</b></li></ol>
       <p class="foot" style="margin-top:-4px">Устав ва гувоҳнома — ихтиёрий (ариза ва баённома учун). Excel, PDF, Word ёки 1С.</p>
-      <p class="note info" id="localNote" hidden style="margin:0">Excel ва 1С файллардаги рақамлар автоматик ўқилади. PDF ёки сурат юкласангиз, рақамларни кейин қўлда тўлдирасиз.</p>
+      <p class="note info" id="localNote" hidden style="margin:0">Excel, 1С ва PDF файллардаги рақамлар автоматик ўқилади. Скан ва суратлар ҳам ўқилади, лекин секинроқ — натижани текшириб чиқинг. Ҳужжатлар ҳеч қаерга юборилмайди.</p>
       <div class="drop" id="drop">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--gold-ink)"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
         <strong>Файлни танланг ёки шу ерга ташланг</strong>
@@ -414,6 +414,21 @@ document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener
 var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
 var LIBS = { xlsx:[CDN + 'xlsx/0.18.5/xlsx.full.min.js'], zip:[CDN + 'jszip/3.10.1/jszip.min.js'], pdf:[CDN + 'pdf.js/3.11.174/pdf.min.js', CDN + 'pdf.js/3.11.174/pdf.worker.min.js'] };
 var loaded = {};
+/* ---------- OCR: скан PDF ва суратлар, бепул, браузернинг ўзида ---------- */
+var OCRMODE = false, MAX_OCR_PAGES = 8, ocrWorker = null, ocrProgress = null;
+/* OCR матнини жадвалга яқинлаштириш: катта бўшлиқ = устун чегараси */
+function ocrTidy(t){ return t.split('\n').map(function(l){ return l.replace(/[{}_\[\]]/g, ' ').replace(/[(|]\s?(\d{3})(?=\s)/g, '   $1').replace(/(^|\s)[xх×](?=\s|$)/gi, '   ').replace(/\s*\|\s*/g, '   ').replace(/(\S)[.,:;]+(?=\s{2,})/g, '$1').trim().replace(/\s{2,}/g, ' | '); }).join('\n'); }
+async function ocrImages(blobs){
+  if (!window.Tesseract) await loadScript((window.OCR_OPTS && window.OCR_OPTS.lib) || 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  if (!ocrWorker){ ocrWorker = await window.Tesseract.createWorker(['rus', 'uzb_cyrl', 'eng'], 1, window.OCR_OPTS || {}); await ocrWorker.setParameters({ preserve_interword_spaces:'1', tessedit_pageseg_mode:'4' }); }
+  var out = [];
+  for (var i = 0; i < blobs.length; i++){
+    if (ocrProgress) ocrProgress(i + 1, blobs.length);
+    var r = await ocrWorker.recognize(blobs[i]);
+    out.push('--- ' + (i + 1) + '-бет ---\n' + (r.data.text || ''));
+  }
+  return out.join('\n');
+}
 function loadScript(src){
   if (!loaded[src]) loaded[src] = new Promise(function(res, rej){ var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function(){ delete loaded[src]; rej(new Error('lib')); }; document.head.appendChild(s); });
   return loaded[src];
@@ -538,8 +553,8 @@ async function pdfText(buf, images, notes, name){
   }
   var text = out.join('\n');
   if (text.replace(/---.*---|\s/g,'').length >= 100 * pages) return text;
-  if (!imgLimit){ notes.push(name + ': сканер қилинган PDF, бу ерда расмни ўқиб бўлмайди. Excel ёки Word нусхасини юкланг.'); return ''; }
-  var n = Math.min(pages, MAX_PDF_PAGES);
+  if (!imgLimit && !OCRMODE){ notes.push(name + ': сканер қилинган PDF, бу ерда расмни ўқиб бўлмайди. Excel ёки Word нусхасини юкланг.'); return ''; }
+  var n = Math.min(pages, imgLimit ? MAX_PDF_PAGES : MAX_OCR_PAGES);
   for (var q = 1; q <= n; q++){
     var pg = await pdf.getPage(q), v0 = pg.getViewport({ scale:1 }), vp = pg.getViewport({ scale:Math.min(2, 1600 / v0.width) });
     var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
@@ -558,7 +573,7 @@ async function extractOne(name, blob, depth){
   else if (e === 'rtf' || /^\{\\rtf/.test(decodeText(bytes.subarray(0, 8)))) t = rtfText(decodeText(bytes));
   else if (k === 'doc') t = await officeZipText(buf, e);
   else if (k === 'img'){
-    if (!imgLimit) res.notes.push(name + ': расмни бу ерда таҳлил қилиб бўлмайди.');
+    if (!imgLimit && !OCRMODE) res.notes.push(name + ': расмни бу ерда таҳлил қилиб бўлмайди.');
     else if (/^(jpe?g|png|webp|gif)$/.test(e)) res.images.push(blob);
     else { try { res.images.push(await toJpeg(blob)); } catch(err){ res.notes.push(name + ': бу расм форматини очиб бўлмади (JPG ёки PNG юкланг).'); } }
   }
@@ -1490,7 +1505,7 @@ function parseCompany(text, res){
   if (!c.address && (m = /(?:манзил|адрес|manzil)[^\n:]{0,10}[:\s]+([^\n]{8,120})/i.exec(text))) c.address = m[1].trim();
 }
 async function localParse(list){
-  var res = { fig:{}, src:{}, months:{}, payers:{}, cash:0, loanRep:0, taxM:{}, co:{}, used:[], skipped:[], dup:[] }, stmts = [];
+  var res = { fig:{}, src:{}, months:{}, payers:{}, cash:0, loanRep:0, taxM:{}, co:{}, used:[], skipped:[], dup:[], ocr:[] }, stmts = [];
   for (var i = 0; i < list.length; i++){
     var x = list[i], f = x.file, name = f.name, k = kind(name), ok = false;
     var st = { name:name, months:{}, payers:{}, cash:0, loanRep:0, taxM:{} };
@@ -1507,7 +1522,9 @@ async function localParse(list){
           else if (parseStatementRows(rows, name, st)) ok = true;
         });
       } else {
+        if (OCRMODE && (k === 'pdf' || k === 'img') && x.cache && !x.cache.parts.length && !x.cache.images.length) x.cache = null;
         var c = await extractFile(x), text = c.parts.map(function(p){ return p.text; }).join('\n');
+        if (!text.trim() && c.images.length && OCRMODE){ try { text = ocrTidy(await ocrImages(c.images)); if (text.trim()) res.ocr.push(name); } catch(err){ text = ''; } }
         if (k !== 'doc' && k !== 'pdf' && k !== 'img' && parse1C(decodeText(bytes), st)) ok = true;
         else if (text){
           var trows = text.split('\n').map(function(l){ if (l.indexOf('|') < 0 && !/[\t;]/.test(l)){ var sp = splitNumLine(l); if (sp) return sp; } return (l.indexOf('|') >= 0 ? l.split('|') : l.split(/\t|;/)).map(function(c){ return c.trim(); }); }).filter(function(r){ return r.join('').length; });
@@ -1536,6 +1553,7 @@ function setVal(id, v, money){ if (v == null || !isFinite(v)) return false; $(id
 async function runLocalFiles(btn){
   if (!files.length){ showErr('Аввал камида битта ҳужжат юкланг.'); return; }
   btn.disabled = true; btn.textContent = toScript('Ўқилмоқда…');
+  OCRMODE = true; ocrProgress = function(i, n){ btn.textContent = toScript('Суратдан ўқилмоқда: ' + i + ' / ' + n + ' бет…'); };
   var res = await localParse(files.filter(function(x){ return x.file.size <= MAX_BYTES; }));
   btn.disabled = false; setInput(inputMode);
   renderFiles();
@@ -1572,6 +1590,7 @@ async function runLocalFiles(btn){
   parsed.notes.push('Ҳужжатлардан олинди: ' + (found.length ? found.join(', ') : 'фақат корхона маълумотлари') + '. Рақамларни «Рақамларни киритиш» бўлимида текшириб, керак бўлса тузатиб, қайта ҳисобланг.');
   var miss = Object.keys(LBL).filter(function(k){ return F[k] == null; }).map(function(k){ return LBL[k]; });
   if (miss.length) parsed.notes.push('Топилмади: ' + miss.join(', ') + '. Уларни ҳисоботдан қўлда киритсангиз, ҳисоб аниқроқ бўлади.');
+  if (res.ocr.length) parsed.notes.push('Сурат ёки скандан ўқилди: ' + res.ocr.join(', ') + '. Скандан ўқишда рақамлар хато чиқиши мумкин — «Рақамларни киритиш» бўлимида ҳужжат билан солиштириб текширинг.');
   if (res.dup.length) parsed.notes.push('Бир хил даврга тегишли айланма такрор ҳисобланмади: ' + res.dup.join(', ') + '.');
   if (res.skipped.length) parsed.notes.push('AI\'сиз ўқилмаган файллар: ' + res.skipped.join(', ') + ' (сканер қилинган PDF, сурат ёки нотаниш тузилиш). Уларнинг рақамларини «Рақамларни киритиш» бўлимига қўлда ёзинг.');
   if (!res.credit) parsed.notes.push('КАТМ ҳисоботи юкланмади ёки ўқилмади: мавжуд кредитлар ойлик тўловини қўлда ёзинг. Усиз «қанча кредит олиш мумкин» ҳисоби тўлиқ бўлмайди.');
