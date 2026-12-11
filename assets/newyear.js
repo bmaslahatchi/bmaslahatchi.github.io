@@ -20,7 +20,7 @@
     '.bm-ny{position:fixed;left:14px;bottom:14px;z-index:41;display:flex;align-items:flex-end;gap:8px;font-family:Inter,system-ui,sans-serif;pointer-events:none}' +
     '.bm-ny>*{pointer-events:auto}' +
     '.bm-tree{position:fixed;right:14px;bottom:10px;z-index:41;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;font-family:Inter,system-ui,sans-serif}' +
-    '.bm-tree svg{width:104px;height:auto;filter:drop-shadow(0 6px 10px rgba(10,31,69,.25))}' +
+    '.bm-tree img{width:96px;height:auto;filter:drop-shadow(0 6px 10px rgba(10,31,69,.22))}' +
     '.bm-tree span{background:#0E2A5C;color:#E6C47A;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 4px 12px rgba(10,31,69,.2)}' +
     '.bm-ny .bm-card{position:relative;background:#fff;border:1px solid #ECE6D8;border-radius:18px;padding:8px 10px 10px;box-shadow:0 10px 26px rgba(10,31,69,.18);display:flex;gap:10px;align-items:center;max-width:250px}' +
     '.bm-ny .bm-card img{width:68px;height:auto;border-radius:12px;display:block}' +
@@ -29,7 +29,7 @@
     '.bm-ny .x{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;border:1px solid #ECE6D8;background:#fff;color:#0E2A5C;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12)}' +
     '.bm-ny .x::after{content:"";position:absolute;inset:-8px}' +
     'body:has(.bnav) .bm-ny,body:has(.bnav) .bm-tree{bottom:84px}' +
-    '@media (max-width:640px){.bm-tree{right:6px}.bm-tree svg{width:58px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .bm-card{max-width:200px;padding:6px 8px 8px}.bm-ny .bm-card img{width:48px}.bm-ny .bm-card b{font-size:12.5px}.bm-ny .bm-card span{font-size:12px}}' +
+    '@media (max-width:640px){.bm-tree{right:6px}.bm-tree img{width:56px}.bm-tree span{font-size:11px;padding:3px 8px}.bm-ny .bm-card{max-width:200px;padding:6px 8px 8px}.bm-ny .bm-card img{width:48px}.bm-ny .bm-card b{font-size:12.5px}.bm-ny .bm-card span{font-size:12px}}' +
     '.mascot.ny .bubble{background:#FBF6EA;border:2.5px solid #D9B25C;color:#0E2A5C;border-radius:30px;box-shadow:0 16px 36px rgba(6,24,70,.32)}' +
     '.mascot.ny .bubble b{color:#0E2A5C}' +
     '.mascot.ny .bubble span{color:#1F2F48}' +
@@ -49,13 +49,7 @@
   document.head.appendChild(css);
 
   function tree(){
-    return '<div class="bm-tree"><svg viewBox="0 0 100 130" aria-hidden="true">' +
-      '<polygon points="50,6 54,16 65,16 56,22 60,33 50,26 40,33 44,22 35,16 46,16" fill="#E6C47A"/>' +
-      '<polygon points="50,24 78,62 22,62" fill="#1F6B3A"/><polygon points="50,44 86,90 14,90" fill="#18592F"/><polygon points="50,66 94,118 6,118" fill="#124A26"/>' +
-      '<rect x="43" y="118" width="14" height="10" rx="2" fill="#8A6420"/>' +
-      '<circle cx="40" cy="56" r="3.2" fill="#E6C47A"/><circle cx="60" cy="74" r="3.2" fill="#C2410C"/><circle cx="34" cy="84" r="3.2" fill="#F6EFDF"/>' +
-      '<circle cx="66" cy="100" r="3.2" fill="#E6C47A"/><circle cx="42" cy="106" r="3.2" fill="#C2410C"/><circle cx="56" cy="50" r="2.6" fill="#F6EFDF"/>' +
-      '<text x="50" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="15" fill="#fff">2027</text></svg><span>' + T[1] + '</span></div>';
+    return '<div class="bm-tree"><img src="/archa-2027.webp" width="238" height="320" alt="" aria-hidden="true"><span>' + T[1] + '</span></div>';
   }
   function hero(){
     var m = document.querySelector('.hero .mascot'), img = m && m.querySelector('img'); if (!img) return false;
