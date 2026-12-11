@@ -89,6 +89,26 @@ def main():
         by_prod.setdefault(x.get('product') or 'Бошқа', []).append(x)
     for prod, lst in sorted(by_prod.items(), key=lambda kv: -len(kv[1]))[:6]:
         cr_html += f'<h3>{e(prod)}</h3>' + table(sorted(lst, key=num)[:5], 'cr')
+    mb_html = ''
+    try:
+        R = json.loads((ROOT / 'data' / 'mb-reyting.json').read_text(encoding='utf-8'))
+        lnk = lambda bid, n: f'<a href="/banklar/{e(bid)}/">{e(n)}</a>'
+        segs = ''
+        for g in R['segments']:
+            top = ''.join(f'<li><b>{i + 1}</b>{lnk(b, n)}</li>' for i, (b, n) in enumerate(g['top']))
+            blk = ''.join(f'<span><small>{e(a)}</small>{e(b)}</span>' for a, b in g['blocks'])
+            drs = ''.join(f'<tr><td>{e(a)}</td><td>{lnk(b, n)}</td></tr>' for a, b, n in g['dirs'])
+            segs += (f'<div class="mbseg"><h3>{e(g["name"])} <small>{g["banks"]} та банк</small></h3><ol class="mbtop">{top}</ol>'
+                     f'<div class="mbblk"><em>Блоклар бўйича биринчи ўрин</em>{blk}</div>'
+                     f'<table class="mbdir"><tr><th>Йўналиш</th><th>Етакчи банк</th></tr>{drs}</table></div>')
+        facts = ''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in R['facts'])
+        mb_html = (f'<section class="rsec mb" id="mb"><span class="mbtag">Марказий банк · пилот нашр · {e(R["asof"])} ҳолатига</span>'
+                   f'<h2>{e(R["title"])}</h2><p class="mbnote">⚠ {e(R["note"])}</p><div class="mbsegs">{segs}</div>'
+                   f'<h3>Рақамлар нимани кўрсатди?</h3><div class="mbfacts">{facts}</div>'
+                   f'<details class="mbm"><summary>Рейтинг қандай тузилган?</summary><p>{e(R["method"])}</p></details>'
+                   f'<p class="rnote">Манба: {e(R["source"])}.</p></section>')
+    except Exception as err:
+        print('МБ рейтинги ўқилмади:', err)
     dates = sorted(d for d in (x.get('date') for x in deps) if d)
     last = dates[-1] if dates else ''
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5)))
@@ -133,6 +153,19 @@ def main():
 .note{{ background:#FFF4D6; color:#5C4300; border-radius:14px; padding:12px 14px; font-size:14px; margin:18px 0 0; }}
 .alert{{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:#0E2A5C; color:#fff; border-radius:18px; padding:16px 18px; margin:22px 0 0; }}
 .alert a{{ background:#E6C47A; color:#0E2A5C; font-weight:800; text-decoration:none; border-radius:12px; padding:12px 16px; }}
+.mb{{ background:#fff; border:1px solid #ECE6D8; border-radius:20px; padding:22px 22px 14px; }}
+.mbtag{{ display:inline-block; background:#0E2A5C; color:#F3D58A; border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:700; }}
+.mb h2{{ margin:12px 0 6px; }} .mbnote{{ background:#FFF4D6; color:#5C4300; border-radius:12px; padding:10px 12px; font-size:14px; }}
+.mbsegs{{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:12px; }}
+.mbseg{{ border:1px solid #F0E9DA; border-radius:16px; padding:14px 16px; }} .mbseg h3{{ margin:0 0 8px; font-size:17px; }} .mbseg h3 small{{ color:#6B7689; font-weight:600; font-size:13px; }}
+.mbtop{{ list-style:none; margin:0; padding:0; }} .mbtop li{{ display:flex; gap:10px; align-items:center; padding:7px 10px; border-radius:10px; margin:0 0 4px; background:#F6F1E4; }}
+.mbtop li:first-child{{ background:linear-gradient(90deg,#E6C47A,#D9B25C); }} .mbtop b{{ width:18px; color:#7A5A12; }} .mbtop li:first-child b{{ color:#0E2A5C; }} .mbtop a{{ color:#0E2A5C; font-weight:700; text-decoration:none; }}
+.mbblk{{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:10px 0; }} .mbblk em{{ grid-column:1/-1; font-style:normal; font-size:12px; color:#6B7689; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }}
+.mbblk span{{ border:1px solid #ECE6D8; border-radius:10px; padding:6px 8px; font-size:13px; font-weight:700; color:#0E2A5C; }} .mbblk small{{ display:block; font-weight:500; color:#6B7689; font-size:11.5px; }}
+.mbdir{{ width:100%; border-collapse:collapse; font-size:13.5px; }} .mbdir th{{ text-align:left; font-size:12px; color:#6B7689; padding:4px 0; }} .mbdir td{{ padding:6px 0; border-top:1px solid #F3EEE2; }} .mbdir td:last-child{{ text-align:right; font-weight:700; }} .mbdir a{{ color:#0E2A5C; text-decoration:none; }}
+.mbfacts{{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }} .mbfacts div{{ background:#F6F1E4; border-radius:14px; padding:12px 14px; }} .mbfacts b{{ display:block; font-size:22px; color:#0E2A5C; }} .mbfacts span{{ font-size:13px; color:#2E3A4D; }}
+.mbm{{ margin:12px 0 0; }} .mbm summary{{ cursor:pointer; font-weight:700; color:#0E2A5C; }}
+@media (max-width:760px){{ .mbsegs,.mbfacts{{ grid-template-columns:minmax(0,1fr); }} .mb{{ padding:16px 14px 10px; }} }}
 </style>
 </head>
 <body class="pg">
@@ -142,6 +175,7 @@ def main():
 <h1 class="pt">{e(title)}</h1>
 <p class="lead">Банкларнинг расмий сайтларида эълон қилинган ставкалар тартиби. Бу банкка баҳо эмас: шартлар (минимал сумма, тўлдириш, муддатидан олдин ечиш) ҳам муҳим.</p>
 <div class="alert"><span><b>Ставка ошса, хабар олинг.</b> Telegram ботимиз ҳар куни текшириб, сизга ёзади.</span><a href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">Ботда обуна бўлиш →</a></div>
+{mb_html}
 <section class="rsec"><h2>Сўмдаги омонатлар — энг юқори ставкалар</h2>{dep_html}</section>
 <section class="rsec"><h2>Валютадаги омонатлар</h2>{table(val, 'dep')}</section>
 <section class="rsec"><h2>Жисмоний шахсларга кредитлар — энг паст ставкалар</h2>{cr_html or '<p class="rnote">Ҳозирча маълумот йўқ.</p>'}</section>

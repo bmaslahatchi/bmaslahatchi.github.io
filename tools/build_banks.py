@@ -100,6 +100,7 @@ def card(x, i, kind, cur='UZS'):
 
 
 WARN = {}
+MBR = {}
 
 
 def page(b, o, header, updated):
@@ -187,7 +188,7 @@ def page(b, o, header, updated):
 <main class="wrap">
 <a class="back" href="/banklar/">← Банклар каталоги</a>
 <div class="bhead"><span class="bav" style="background:{col(b)}" aria-hidden="true">{e(ini)}</span><div><h1 class="pt">{e(b['n'])}</h1><div class="bl">{site}{sysb}</div></div></div>
-{('<p style="background:#FFF6E0;border:1px solid #E6C47A;border-radius:14px;padding:12px 14px;color:#7A4A00;font-weight:600;margin:14px 0">' + e(WARN[b['id']]) + '</p>') if b['id'] in WARN else ''}{summ}{secs}
+{('<p style="background:#FFF6E0;border:1px solid #E6C47A;border-radius:14px;padding:12px 14px;color:#7A4A00;font-weight:600;margin:14px 0">' + e(WARN[b['id']]) + '</p>') if b['id'] in WARN else ''}{MBR.get(b['id'], '')}{summ}{secs}
 <div class="more"><a href="/stavkalar/">Барча банклар ставкаларини солиштириш →</a><a href="/omonat-hisoblagich/">Омонат ҳисоблагичи →</a><a href="/hisoblagich/">Кредит ҳисоблагичи →</a></div>
 <p class="bsrc">Манба: банклар рўйхати — Марказий банк (cbu.uz){', ' + e(updated) if updated else ''}; таклифлар — банкларнинг расмий сайтлари («Bankchi Tanlov» жадвали). Шартларни банк билан аниқлаштиринг. Бу саҳифа банкка тегишли эмас.</p>
 <a class="rcta" href="https://t.me/BankchiTanlovBot" target="_blank" rel="noopener">Telegram ботда солиштириш →</a>
@@ -239,6 +240,21 @@ def main():
         pass
     api_mb_date = max((dkey(x.get('date')) for x in (rates or {}).get('credits') or [] if x.get('mb')), default=(0, 0, 0))
     use_local = bool(local) and dkey(local.get('date')) >= api_mb_date
+    try:
+        R = json.loads((ROOT / 'data' / 'mb-reyting.json').read_text(encoding='utf-8'))
+        acc = {}
+        for g in R['segments']:
+            for i, (bid, _) in enumerate(g['top']):
+                acc.setdefault(bid, []).append(f'{g["name"]}: {i + 1}-ўрин ({g["banks"]} та банк орасида)')
+            for d, bid, _ in g['dirs']:
+                acc.setdefault(bid, []).append(f'{g["name"]} — «{d}» йўналишида 1-ўрин')
+        for bid, items in acc.items():
+            MBR[bid] = ('<div style="background:#fff;border:1px solid #E6C47A;border-radius:14px;padding:12px 14px;margin:14px 0">'
+                        '<b style="color:#0E2A5C">🏅 Марказий банкнинг молиявий оммабоплик бўйича пилот рейтинги</b>'
+                        '<ul style="margin:6px 0 4px;padding-left:20px;line-height:1.55">' + ''.join(f'<li>{e(x)}</li>' for x in items) + '</ul>'
+                        f'<small style="color:#6B7689">{e(R["asof"])} ҳолатига. Кредит рейтинги эмас. <a href="/reyting/#mb">Батафсил →</a></small></div>')
+    except Exception as err:
+        print('МБ рейтинги ўқилмади:', err)
     for b in banks:
         o = {'dep': [], 'val': [], 'cr': [], 'mb': []}
         if rates:
