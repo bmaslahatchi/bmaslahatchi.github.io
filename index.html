@@ -6,7 +6,7 @@
 <title>Банкчи маслаҳатчи — Банкчивой билан молиявий саводхонлик</title>
 <meta name="description" content="Пул, банк ва бизнес ҳақида оддий ва амалий маслаҳатлар. Бепул кредит ҳисоблагичи, тадбиркорлар учун кредит скоринги ва банк ставкаларини солиштириш.">
 <link rel="canonical" href="https://bmaslahatchi.uz/">
-<script>if (Date.now() >= Date.UTC(2027, 0, 5, 19, 0, 0) || /[?&]milk\b/.test(location.search)) document.documentElement.classList.add("milk"); if (/[?&]sketch\b/.test(location.search)) document.documentElement.classList.add("milk", "sketch");</script>
+<script>if (Date.now() >= Date.UTC(2027, 0, 5, 19, 0, 0) || /[?&]milk\b/.test(location.search)) document.documentElement.classList.add("milk"); document.documentElement.classList.add("milk", "sketch"); if (Date.now() < Date.UTC(2027, 0, 5, 19, 0, 0) && !/[?&]milk\b/.test(location.search)) document.documentElement.classList.add("sketch-ny");</script>
 <link rel="alternate" hreflang="uz-Cyrl" href="https://bmaslahatchi.uz/">
 <link rel="alternate" hreflang="uz-Latn" href="https://bmaslahatchi.uz/?lang=lat">
 <link rel="alternate" hreflang="ru" href="https://bmaslahatchi.uz/?lang=ru">
@@ -88,7 +88,8 @@ html.sketch .hero-deco, html.sketch .hero .mascot{ display:none !important; }
 html.sketch .hero-in{ min-height:clamp(380px, 44vw, 540px); grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); padding-bottom:36px; }
 html.sketch .hero .btn.ghost, html.sketch .hero .btn-ghost{ color:#0E2A5C; border-color:#0E2A5C; }
 html.sketch .hero h1 + p, html.sketch .hero .sub{ text-shadow:0 1px 0 rgba(255,248,235,.6); }
-@media (max-width:760px){ html.sketch .hero{ background:#F8E4C3 url(/hero-sketch-m.webp) top center / 100% auto no-repeat; } html.sketch .hero-in{ min-height:0; padding-top:calc(56vw + 8px); grid-template-columns:minmax(0,1fr); } }
+html.sketch-ny .hero{ background-image:url(/hero-sketch-ny.webp); }
+@media (max-width:760px){ html.sketch .hero{ background:#F8E4C3 url(/hero-sketch-m.webp) top center / 100% auto no-repeat; } html.sketch-ny .hero{ background-image:url(/hero-sketch-ny-m.webp); } html.sketch .hero-in{ min-height:0; padding-top:calc(56vw + 8px); grid-template-columns:minmax(0,1fr); } }
 
 .hero-deco{ position:absolute; inset:0; pointer-events:none; }
 .hero-in{ position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:20px; align-items:center; padding:36px 40px 0; }
@@ -602,7 +603,7 @@ setLang(saved && HTML_LANG[saved] ? saved : nav.indexOf('ru') === 0 ? 'ru' : nav
 </script>
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=5" defer></script>
-<script src="/assets/promo.js?v=3" defer></script>
+<script src="/assets/promo.js?v=5" defer></script>
 <script src="/assets/nav.js?v=1" defer></script>
 </body>
 </html>
