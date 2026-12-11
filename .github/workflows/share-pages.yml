@@ -17,16 +17,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: (sudo apt-get install -y -q fonts-dejavu-core >/dev/null || true) && pip install -q pillow openpyxl
-      - run: python tools/build_lugat.py
-      - run: python tools/build_share.py
-      - run: python tools/build_rates.py
-      - run: python tools/build_kurs.py
-      - run: python tools/build_banks.py
+      - run: python tools/build_lugat.py || true
+      - run: python tools/build_share.py || true
+      - run: python tools/build_rates.py || true
+      - run: python tools/build_kurs.py || true
+      - run: python tools/build_banks.py || true
       - run: python tools/build_reyting.py || true
       - run: python tools/build_kunlik.py || true
       - run: python tools/build_nobank.py || true

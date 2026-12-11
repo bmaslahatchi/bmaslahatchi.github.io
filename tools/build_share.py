@@ -7,9 +7,17 @@ SITE = 'https://bmaslahatchi.uz'
 OUT = 'm'
 
 def get(path):
-    req = urllib.request.Request(API + path, headers={'User-Agent': 'bmaslahatchi-build'})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    # API баъзан секин жавоб беради — 3 марта уриниб кўрамиз
+    import time
+    for i in range(3):
+        try:
+            req = urllib.request.Request(API + path, headers={'User-Agent': 'bmaslahatchi-build'})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception as ex:
+            print('API хато', path, ex)
+            if i == 2: raise SystemExit('API жавоб бермади — бу сафар ўтказиб юборилди')
+            time.sleep(10 * (i + 1))
 
 def items_of(d):
     if isinstance(d, list): return d
