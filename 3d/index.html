@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Банкчи маслаҳатчи — 3Д</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#E8B84A;--gold2:#FFE08A;--ink:#F4EFE3;--mut:#A9B2C7;--bg:#070B16}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;background:radial-gradient(80% 60% at 70% 40%,#1A2547 0%,#0B1226 45%,#070B16 100%)}
+#glow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at var(--gx,60%) var(--gy,45%),rgba(232,184,74,.18),transparent 70%);transition:background .2s}
+canvas#c{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+#fallback{position:fixed;inset:0;z-index:1;display:none;align-items:center;justify-content:center;pointer-events:none}
+#fallback img{width:min(60vw,360px)}
+.no3d #fallback{display:flex}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px)}
+.logo{font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none;font-size:15px}
+.logo b{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:#1a1204;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 30px rgba(232,184,74,.3)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.15)}
+main{position:relative;z-index:2}
+section{min-height:100vh;display:flex;align-items:center;padding:0 clamp(18px,6vw,96px)}
+.panel{max-width:520px;opacity:0;transform:translateY(40px);will-change:transform,opacity}
+.r .panel{margin-left:auto}
+.c{justify-content:center;text-align:center}
+.c .panel{max-width:720px}
+.last{align-items:flex-end;padding-bottom:12vh}
+.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+h1{font-size:clamp(44px,7.5vw,104px)}
+h2{font-size:clamp(36px,5.2vw,72px)}
+h1 em,h2 em{font-style:normal;background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B07E1E);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.l{margin-top:20px;font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--mut)}
+.acts{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.c .acts{justify-content:center}
+.stat{margin-top:26px;display:flex;gap:28px;flex-wrap:wrap}
+.stat div{font-size:13px;color:var(--mut)}
+.stat b{display:block;font-size:26px;color:var(--ink);font-weight:800;margin-bottom:2px}
+.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.2em;color:var(--mut);text-transform:uppercase;transition:opacity .4s}
+.hint i{display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:d 1.6s infinite}
+@keyframes d{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.bar{position:fixed;left:0;top:0;height:2px;z-index:6;background:var(--gold);width:0}
+@media (max-width:760px){
+  section{align-items:flex-end;padding-bottom:12vh}
+  .r .panel{margin-left:0}
+  .panel{max-width:none}
+  .stat b{font-size:22px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"/assets/three/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div id="bg"></div><div id="glow"></div>
+<canvas id="c"></canvas>
+<div id="fallback"><img src="/3d/coin.webp" alt=""></div>
+<header><a class="logo" href="/">Банкчи <b>маслаҳатчи</b></a><a class="btn ghost" href="/">Сайтга ўтиш →</a></header>
+<main>
+  <section><div class="panel">
+    <span class="kick">bmaslahatchi.uz</span>
+    <h1>Пулингиз <em>ақлли</em><br>маслаҳатга лойиқ</h1>
+    <p class="l">Курслар, кредитлар, омонатлар ва банклар — бир жойда, холис ва тушунарли.</p>
+  </div></section>
+  <section><div class="panel">
+    <span class="kick">01 · Валюта</span>
+    <h2>Курсни <em>ҳар куни</em> биласиз</h2>
+    <p class="l">Марказий банк расмий курси ва банкларнинг олиш-сотиш нархлари — автомат янгиланиб туради.</p>
+    <div class="acts"><a class="btn" href="/valyuta/">Курсларни кўриш</a></div>
+  </div></section>
+  <section class="r"><div class="panel">
+    <span class="kick">02 · Кредит ва омонат</span>
+    <h2>Банкларни <em>солиштиринг</em></h2>
+    <p class="l">Қайси банкда кредит арзон, қаерда омонат фоизи юқори — ставкалар битта жадвалда.</p>
+    <div class="stat"><div><b>30+</b>банк</div><div><b>5</b>кредит тури</div><div><b>136</b>МММ</div></div>
+    <div class="acts"><a class="btn" href="/stavkalar/">Ставкалар</a><a class="btn ghost" href="/banklar/">Банклар</a></div>
+  </div></section>
+  <section><div class="panel">
+    <span class="kick">03 · Ҳисоблагичлар</span>
+    <h2>Ҳисоблаб, <em>кейин</em> қарор қилинг</h2>
+    <p class="l">Кредит, ипотека ва омонат ҳисоблагичлари, бизнес-режа тузувчи — бепул ва рўйхатдан ўтмасдан.</p>
+    <div class="acts"><a class="btn" href="/hisoblagich/">Ҳисоблагич</a><a class="btn ghost" href="/biznes-reja/">Бизнес-режа</a></div>
+  </div></section>
+  <section class="c last"><div class="panel">
+    <span class="kick">Банкчи маслаҳатчи</span>
+    <h2>Ҳар бир <em>сўм</em><br>ҳисобда</h2>
+    <p class="l">Янгиликлар, мақолалар ва банкчи маслаҳати — ҳар куни.</p>
+    <div class="acts"><a class="btn" href="/">Сайтга ўтиш</a><a class="btn ghost" href="/yangiliklar/">Янгиликлар</a></div>
+  </div></section>
+</main>
+<div class="hint" id="hint">Пастга суринг<i></i></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from '/assets/three/RoomEnvironment.js';
+
+const cv = document.getElementById('c');
+const panels = [...document.querySelectorAll('.panel')];
+const secs = [...document.querySelectorAll('section')];
+const hint = document.getElementById('hint'), bar = document.getElementById('bar');
+let prog = 0;
+
+function onScroll(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  prog = max > 0 ? scrollY / max : 0;
+  bar.style.width = (prog*100)+'%';
+  hint.style.opacity = scrollY > 40 ? 0 : 1;
+  const mid = innerHeight/2;
+  secs.forEach((s,i)=>{
+    const r = s.getBoundingClientRect();
+    const d = (r.top + r.height/2 - mid) / innerHeight;   // 0 = марказда
+    const a = Math.max(0, 1 - Math.abs(d)*1.8);
+    panels[i].style.opacity = a.toFixed(3);
+    panels[i].style.transform = `translateY(${(d*80).toFixed(1)}px)`;
+  });
+}
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', onScroll);
+onScroll();
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'}); }
+catch(e){ document.documentElement.classList.add('no3d'); }
+
+if (renderer) {
+  const mob = () => innerWidth < 760;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mob()?1.6:2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  cam.position.set(0,0,10);
+
+  const key = new THREE.DirectionalLight(0xfff1cc, 2.2); key.position.set(4,5,6); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x6f8cff, 1.2); rim.position.set(-6,-2,-4); scene.add(rim);
+
+  // --- танга юзи (canvas текстуралар) ---
+  function face(back){
+    const S=1024, c=document.createElement('canvas'); c.width=c.height=S;
+    const g=c.getContext('2d'), m=S/2;
+    g.fillStyle='#000'; g.fillRect(0,0,S,S);
+    if(back){g.translate(S,0);g.scale(-1,1);}
+    g.fillStyle='#fff'; g.strokeStyle='#fff';
+    g.lineWidth=26; g.beginPath(); g.arc(m,m,486,0,7); g.stroke();       // ташқи гардиш
+    g.lineWidth=6;  g.beginPath(); g.arc(m,m,400,0,7); g.stroke();
+    for(let i=0;i<72;i++){const a=i/72*Math.PI*2; g.beginPath(); g.arc(m+Math.cos(a)*382,m+Math.sin(a)*382,5,0,7); g.fill();}
+    // айлана ёзув
+    const txt = back ? 'ЎЗБЕКИСТОН • 2027 • ЎЗБЕКИСТОН • 2027 • ' : 'BANKCHI MASLAHATCHI • BMASLAHATCHI.UZ • ';
+    g.font='700 46px Inter, Arial'; g.textAlign='center'; g.textBaseline='middle';
+    const n=txt.length;
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2-Math.PI/2; g.save(); g.translate(m+Math.cos(a)*440,m+Math.sin(a)*440); g.rotate(a+Math.PI/2); g.fillText(txt[i],0,0); g.restore();}
+    if(!back){
+      g.font='800 330px "Playfair Display", Georgia, serif'; g.fillText('BM',m,m+14);
+      g.font='700 52px Inter, Arial'; g.fillText('★  ★  ★',m,m+220);
+    } else {
+      g.font='800 300px "Playfair Display", Georgia, serif'; g.fillText('1',m,m-50);
+      g.font='800 120px Inter, Arial'; g.fillText('СЎМ',m,m+150);
+    }
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.NoColorSpace; t.anisotropy=8; t.center.set(.5,.5); t.rotation=Math.PI/2; if(back){t.wrapS=THREE.RepeatWrapping;t.repeat.set(-1,1);} return t;
+  }
+  function edge(){
+    const c=document.createElement('canvas'); c.width=512; c.height=16;
+    const g=c.getContext('2d');
+    for(let x=0;x<512;x+=8){g.fillStyle='#fff';g.fillRect(x,0,4,16);g.fillStyle='#000';g.fillRect(x+4,0,4,16);}
+    const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.repeat.set(6,1); return t;
+  }
+  const goldBase = {color:0xE9B949, metalness:1, roughness:.28, clearcoat:.4, clearcoatRoughness:.2};
+  const mats = [];
+  function build(){
+    const fF=face(false), fB=face(true);
+    mats.forEach(m=>m.dispose()); mats.length=0;
+    mats.push(new THREE.MeshPhysicalMaterial({...goldBase, bumpMap:edge(), bumpScale:3}));
+    mats.push(new THREE.MeshPhysicalMaterial({...goldBase, bumpMap:fF, bumpScale:6, roughnessMap:fF}));
+    mats.push(new THREE.MeshPhysicalMaterial({...goldBase, bumpMap:fB, bumpScale:6, roughnessMap:fB}));
+    coin.material = mats;
+  }
+  const geo = new THREE.CylinderGeometry(1.6,1.6,.2,160,1);
+  // пастки юзнинг UV ини ойнадек ағдарамиз (ёзув тескари чиқмасин)
+  const coin = new THREE.Mesh(geo);
+  const pivot = new THREE.Group(); pivot.add(coin); scene.add(pivot);
+  coin.rotation.x = Math.PI/2;
+  build();
+  document.fonts && document.fonts.ready.then(build);
+
+  // --- учқунлар ---
+  const N=mob()?120:240, pos=new Float32Array(N*3), sp=new Float32Array(N);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*6-1;sp[i]=.2+Math.random()*.6;}
+  const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pt=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,230,160,1)');r.addColorStop(1,'rgba(255,200,80,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+  const dust=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,map:pt,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.8}));
+  scene.add(dust);
+
+  // --- сурилишга боғланган ҳаракат (ҳар бўлим учун калит ҳолат) ---
+  // x, y, scale, ry (айланиш), rx (қийшайиш)
+  const KD = [
+    {x:2.3, y:0,   s:1.35, ry:0,          rx:.2},
+    {x:2.4, y:0,   s:1.0,  ry:Math.PI*1,  rx:-.35},
+    {x:-2.4,y:0,   s:1.0,  ry:Math.PI*2.5,rx:.45},
+    {x:2.4, y:.1,  s:.95,  ry:Math.PI*3,  rx:-.2},
+    {x:0,   y:1.05,s:.95,  ry:Math.PI*4,  rx:.15},
+  ];
+  const KM = KD.map((k,i)=>({...k, x:0, y:i===4?1.75:1.85, s:i===4?.82:.66}));
+  const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+  function at(p){
+    const K = mob()?KM:KD, f=p*(K.length-1), i=Math.min(K.length-2,Math.floor(f)), t=ease(f-i), a=K[i], b=K[i+1];
+    const o={}; for(const k in a) o[k]=a[k]+(b[k]-a[k])*t; return o;
+  }
+
+  let mx=0,my=0;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+  function resize(){
+    renderer.setSize(innerWidth,innerHeight,false);
+    cam.aspect=innerWidth/innerHeight;
+    cam.fov = cam.aspect<1 ? 44 : 32;
+    cam.updateProjectionMatrix();
+  }
+  addEventListener('resize',resize); resize();
+
+  const cur = at(0), clock = new THREE.Clock(), v = new THREE.Vector3();
+  const glow = document.getElementById('glow');
+  function tick(){
+    const dt=Math.min(clock.getDelta(),.05), T=clock.elapsedTime;
+    const tg=at(prog), k=1-Math.pow(.0015,dt);         // юмшоқ етиб бориш
+    for(const q in cur) cur[q]+= (tg[q]-cur[q])*k;
+    pivot.position.set(cur.x, cur.y + (reduce?0:Math.sin(T*1.2)*.06), 0);
+    pivot.scale.setScalar(cur.s);
+    pivot.rotation.set(cur.rx + my*.25, cur.ry + (reduce?0:T*.35) + mx*.4, Math.sin(T*.7)*.05);
+    const a=pg.attributes.position.array;
+    if(!reduce) for(let i=0;i<N;i++){a[i*3+1]+=sp[i]*dt*.25; if(a[i*3+1]>4.5)a[i*3+1]=-4.5;}
+    pg.attributes.position.needsUpdate=true;
+    dust.rotation.y = prog*1.2;
+    key.position.x = 4 + Math.sin(T*.5)*2;
+    v.copy(pivot.position).project(cam);
+    glow.style.setProperty('--gx',((v.x+1)/2*100).toFixed(1)+'%');
+    glow.style.setProperty('--gy',((1-v.y)/2*100).toFixed(1)+'%');
+    renderer.render(scene,cam);
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+</script>
+</body>
+</html>
