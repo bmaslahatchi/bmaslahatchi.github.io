@@ -129,6 +129,7 @@ if os.path.exists('banklar/banks.json'):
     for b in json.load(open('banklar/banks.json', encoding='utf-8')).get('banks', []):
         if os.path.exists(f"banklar/{b['id']}/index.html"):
             rows.append(f'  <url><loc>{SITE}/banklar/{e(b["id"])}/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>')
+rows.append(f'  <url><loc>{SITE}/faktlar/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>')
 rows.append(f'  <url><loc>{SITE}/vakansiyalar/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>')
 if os.path.exists('lugat/terms.json'):
     rows.append(f'  <url><loc>{SITE}/lugat/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>')
