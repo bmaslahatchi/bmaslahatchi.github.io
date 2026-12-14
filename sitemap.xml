@@ -55,6 +55,7 @@
   <url><loc>https://bmaslahatchi.uz/banklar/madad/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/banklar/soderot/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/banklar/tayanch/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bmaslahatchi.uz/vakansiyalar/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://bmaslahatchi.uz/lugat/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://bmaslahatchi.uz/lugat/annuitet/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://bmaslahatchi.uz/lugat/differensial/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
