@@ -1,0 +1,302 @@
+{
+ "date": "14-dekabr 2026",
+ "source": "hh.uz",
+ "banks": [
+  {
+   "name": "Uzum (ekotizim)",
+   "id": "9173883",
+   "total": 136,
+   "noexp": 54
+  },
+  {
+   "name": "Ipoteka bank",
+   "id": "3702770",
+   "total": 75,
+   "noexp": 15
+  },
+  {
+   "name": "AVO bank",
+   "id": "9060247",
+   "total": 37,
+   "noexp": 22
+  },
+  {
+   "name": "TBC bank",
+   "id": "12707826",
+   "total": 32,
+   "noexp": 7
+  },
+  {
+   "name": "Xalq banki",
+   "id": "4462936",
+   "total": 32,
+   "noexp": 8
+  },
+  {
+   "name": "NBU",
+   "id": "3831368",
+   "total": 23,
+   "noexp": 2
+  },
+  {
+   "name": "Hayot bank",
+   "id": "9730310",
+   "total": 22,
+   "noexp": 0
+  },
+  {
+   "name": "Hamkorbank",
+   "id": "3303228",
+   "total": 21,
+   "noexp": 1
+  },
+  {
+   "name": "Anorbank",
+   "id": "4898403",
+   "total": 19,
+   "noexp": 0
+  },
+  {
+   "name": "Kapitalbank",
+   "id": "2552465",
+   "total": 19,
+   "noexp": 0
+  },
+  {
+   "name": "Tenge bank",
+   "id": "4084893",
+   "total": 18,
+   "noexp": 0
+  },
+  {
+   "name": "Ipak Yo‘li banki",
+   "id": "3459496",
+   "total": 17,
+   "noexp": 1
+  },
+  {
+   "name": "SQB",
+   "id": "3537093",
+   "total": 17,
+   "noexp": 0
+  },
+  {
+   "name": "Open bank",
+   "id": "11058872",
+   "total": 15,
+   "noexp": 0
+  },
+  {
+   "name": "BRB",
+   "id": "5543310",
+   "total": 12,
+   "noexp": 2
+  },
+  {
+   "name": "Tayanch bank",
+   "id": "11871906",
+   "total": 12,
+   "noexp": 0
+  },
+  {
+   "name": "Agrobank",
+   "id": "3926783",
+   "total": 10,
+   "noexp": 1
+  },
+  {
+   "name": "Orient Finans bank",
+   "id": "3180778",
+   "total": 10,
+   "noexp": 0
+  },
+  {
+   "name": "Garant bank",
+   "id": "6167349",
+   "total": 8,
+   "noexp": 0
+  },
+  {
+   "name": "Octobank",
+   "id": "4173004",
+   "total": 8,
+   "noexp": 0
+  },
+  {
+   "name": "Asakabank",
+   "id": "4128276",
+   "total": 7,
+   "noexp": 0
+  },
+  {
+   "name": "Davr bank",
+   "id": "3348343",
+   "total": 7,
+   "noexp": 0
+  },
+  {
+   "name": "Asia Alliance bank",
+   "id": "4426776",
+   "total": 6,
+   "noexp": 0
+  },
+  {
+   "name": "Ziraat bank",
+   "id": "4487423",
+   "total": 6,
+   "noexp": 1
+  },
+  {
+   "name": "Apex bank",
+   "id": "10603172",
+   "total": 5,
+   "noexp": 0
+  },
+  {
+   "name": "Infinbank",
+   "id": "2648253",
+   "total": 5,
+   "noexp": 1
+  },
+  {
+   "name": "Mikrokreditbank",
+   "id": "4553560",
+   "total": 3,
+   "noexp": 0
+  },
+  {
+   "name": "KDB bank",
+   "id": "1979551",
+   "total": 2,
+   "noexp": 0
+  },
+  {
+   "name": "Turonbank",
+   "id": "4348161",
+   "total": 2,
+   "noexp": 1
+  },
+  {
+   "name": "Aloqabank",
+   "id": "4102494",
+   "total": 1,
+   "noexp": 0
+  },
+  {
+   "name": "Poytaxt bank",
+   "id": "9115825",
+   "total": 1,
+   "noexp": 0
+  },
+  {
+   "name": "Saderat bank",
+   "id": "4245759",
+   "total": 1,
+   "noexp": 0
+  }
+ ],
+ "regions": [
+  [
+   "Тошкент шаҳри",
+   [
+    2759
+   ]
+  ],
+  [
+   "Тошкент вилояти",
+   [
+    2767,
+    2766,
+    2887,
+    2914,
+    2943,
+    2787,
+    2770
+   ]
+  ],
+  [
+   "Қорақалпоғистон",
+   [
+    2780,
+    2898
+   ]
+  ],
+  [
+   "Андижон",
+   [
+    2768,
+    2769,
+    2893
+   ]
+  ],
+  [
+   "Бухоро",
+   [
+    2781,
+    2862
+   ]
+  ],
+  [
+   "Фарғона",
+   [
+    2782,
+    2785,
+    2784
+   ]
+  ],
+  [
+   "Жиззах",
+   [
+    2786
+   ]
+  ],
+  [
+   "Наманган",
+   [
+    2779
+   ]
+  ],
+  [
+   "Навоий",
+   [
+    2790
+   ]
+  ],
+  [
+   "Қашқадарё",
+   [
+    2783,
+    2791
+   ]
+  ],
+  [
+   "Самарқанд",
+   [
+    2778
+   ]
+  ],
+  [
+   "Сирдарё",
+   [
+    2870,
+    2911
+   ]
+  ],
+  [
+   "Сурхондарё",
+   [
+    2789,
+    2872,
+    2772
+   ]
+  ],
+  [
+   "Хоразм",
+   [
+    2788,
+    2922,
+    17530
+   ]
+  ]
+ ]
+}
