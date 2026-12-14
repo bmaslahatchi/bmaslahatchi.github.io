@@ -1359,7 +1359,7 @@
   {
    "bank": "Asakabank",
    "cond": "ish haqi loyihasida; rasmiy daromadda 26–30%; 60 oygacha, 200 mln so'mgacha",
-   "date": "26-noyabr 2026",
+   "date": "14-dekabr 2026",
    "kind": "jismoniy",
    "mb": false,
    "name": "Iste'mol krediti",
@@ -2739,7 +2739,7 @@
   {
    "bank": "Asakabank",
    "cond": "boshlang'ich to'lov 15% dan, 20 yilgacha, 480 mln so'mgacha",
-   "date": "2-dekabr 2026",
+   "date": "14-dekabr 2026",
    "kind": "jismoniy",
    "mb": false,
    "name": "Qulay Makon",
@@ -2833,16 +2833,16 @@
    "source": "Banklarning rasmiy saytlari (@Bankxabar jamlamasi)"
   },
   {
-   "bank": "Asaka bank",
-   "cond": "1 mlrd so'mgacha, 1–5 yil, badal 20–50%. Manba: bank.uz (bank sahifasida shartlar ko'rsatilmagan)",
-   "date": "07-dekabr 2026",
+   "bank": "Asakabank",
+   "cond": "84 oygacha, boshlang'ich to'lov 20% dan",
+   "date": "14-dekabr 2026",
    "kind": "jismoniy",
    "mb": false,
-   "name": "Avtokrediti 2.6",
+   "name": "Avtokredit 2.6",
    "product": "Avtokredit (bank takliflari)",
    "rate": 18.9,
    "rate_text": "18,9% dan",
-   "source": "Banklarning rasmiy saytlari (@Bankxabar jamlamasi)"
+   "source": "Asakabank rasmiy sayti"
   },
   {
    "bank": "Mikrokreditbank",
@@ -2951,6 +2951,78 @@
    "rate": 24.0,
    "rate_text": "24% dan",
    "source": "Banklarning rasmiy saytlari (@Bankxabar jamlamasi)"
+  },
+  {
+   "bank": "Asakabank",
+   "cond": "60 oygacha, boshlang'ich to'lov 30% dan, onlayn",
+   "date": "14-dekabr 2026",
+   "kind": "jismoniy",
+   "mb": false,
+   "name": "Onlayn Avtokredit",
+   "product": "Avtokredit (bank takliflari)",
+   "rate": 18.9,
+   "rate_text": "18,9% dan",
+   "source": "Asakabank rasmiy sayti"
+  },
+  {
+   "bank": "Asakabank",
+   "cond": "Chevrolet avtomobillari, 60 oygacha, boshlang'ich to'lov 20% dan; 0% faqat aksiyadagi modellarga",
+   "date": "14-dekabr 2026",
+   "kind": "jismoniy",
+   "mb": false,
+   "name": "Avtokredit UzAuto Motors",
+   "product": "Avtokredit: zavod hamkorligida (0% dan)",
+   "rate": 0.0,
+   "rate_text": "0% dan",
+   "source": "Asakabank rasmiy sayti"
+  },
+  {
+   "bank": "Asakabank",
+   "cond": "Kaiyi avtomobillari, boshlang'ich to'lov 40% dan; 0% faqat aksiyadagi modellarga",
+   "date": "14-dekabr 2026",
+   "kind": "jismoniy",
+   "mb": false,
+   "name": "Avtokredit Kaiyi",
+   "product": "Avtokredit: zavod hamkorligida (0% dan)",
+   "rate": 0.0,
+   "rate_text": "0% dan",
+   "source": "Asakabank rasmiy sayti"
+  },
+  {
+   "bank": "Asakabank",
+   "cond": "Volkswagen avtomobillari, boshlang'ich to'lov 30% dan; 0% faqat aksiyadagi modellarga",
+   "date": "14-dekabr 2026",
+   "kind": "jismoniy",
+   "mb": false,
+   "name": "Avtokredit 2.6 Volkswagen",
+   "product": "Avtokredit: zavod hamkorligida (0% dan)",
+   "rate": 0.0,
+   "rate_text": "0% dan",
+   "source": "Asakabank rasmiy sayti"
+  },
+  {
+   "bank": "Asakabank",
+   "cond": "1 mlrd so'mgacha, 240 oygacha",
+   "date": "14-dekabr 2026",
+   "kind": "jismoniy",
+   "mb": false,
+   "name": "Yangi Toshkent",
+   "product": "Ipoteka (bank takliflari)",
+   "rate": 16.0,
+   "rate_text": "16% dan",
+   "source": "Asakabank rasmiy sayti"
+  },
+  {
+   "bank": "Asakabank",
+   "cond": "faqat pedagoglar uchun, boshlang'ich to'lov 15% dan, 20 yilgacha",
+   "date": "14-dekabr 2026",
+   "kind": "jismoniy",
+   "mb": false,
+   "name": "Ipoteka Muallim",
+   "product": "Ipoteka (bank takliflari)",
+   "rate": 17.0,
+   "rate_text": "17%",
+   "source": "Asakabank rasmiy sayti"
   }
  ],
  "deposits": [
@@ -3357,7 +3429,7 @@
   {
    "bank": "Asakabank",
    "cur": "UZS",
-   "date": "25-noyabr 2026",
+   "date": "14-dekabr 2026",
    "min": 100000.0,
    "months": 13.0,
    "name": "Maksimal foyda",
@@ -3366,7 +3438,7 @@
    "rate": 14.0,
    "rate_text": "",
    "restricted": false,
-   "term": "6 yoki 13 oy",
+   "term": "13 oygacha",
    "topup": "",
    "url": "https://asakabank.uz/uz/physical-persons/deposits/maksimal-foyda"
   },
