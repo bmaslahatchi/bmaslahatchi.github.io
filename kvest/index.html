@@ -135,7 +135,7 @@ body:not(.pre) .start{display:none}
 <div class="wrap">
 <nav><a href="/">← bmaslahatchi.uz</a><a href="https://t.me/bankchimaslahati">@bankchimaslahati</a></nav>
 
-<div class="hud px"><span>ЎЙИНЧИЛАР: <b id="hp">…</b></span><span>КАЛИТЛАР: <b id="hk">0/3</b></span><span>ДАРВОЗА: <b id="hd">ЁПИҚ</b></span><span class="blink">● ONLINE</span></div>
+<div class="hud px"><span>ЎЙИНЧИЛАР: <b id="hp">…</b></span><span>КАЛИТЛАР: <b id="hk">0/3</b></span><span>ДАРВОЗА: <b id="hd">ЁПИҚ</b></span><span>ОНЛАЙН: <b id="hon" class="blink">●</b></span></div>
 <header class="hero">
   <div class="eyebrow px">КВЕСТ · 1-МАВСУМ</div>
   <h1>Банкчивойнинг<span>уч калити</span></h1>
@@ -291,13 +291,20 @@ try{if(localStorage.getItem("bk-kvest1-start"))startGame(false)}catch(e){}
 const CNT="https://abacus.jasoncameron.dev",NS="bmaslahatchi-uz";
 const C={p:null,w:null};
 function showCnt(){const p=C.p,w=C.w;if(p==null)return;document.getElementById("hp").textContent=p;
- document.getElementById("cnt").innerHTML=`🎮 <b>${p}</b> киши ўйинни бошлади`+(w?` · 🔓 <b>${w}</b> киши эшикни очди`:"")}
+ document.getElementById("cnt").innerHTML=`🟢 Ҳозир онлайн: <b>${document.getElementById("hon").textContent.replace("● ","")}</b> · 🎮 <b>${p}</b> киши ўйинни бошлади`+(w?` · 🔓 <b>${w}</b> киши эшикни очди`:"")}
 async function cget(k){try{const r=await fetch(`${CNT}/get/${NS}/${k}`);if(r.status===404)return 0;if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
 async function chit(k){try{const r=await fetch(`${CNT}/hit/${NS}/${k}`);if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
 function once(flag,k,f){try{if(localStorage.getItem(flag))return}catch(e){}try{localStorage.setItem(flag,"1")}catch(e){}
  chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
 function ev(e){try{fetch("https://bankchi.pythonanywhere.com/api/hit",{method:"POST",body:JSON.stringify({t:"ev",e:"kvest:"+e}),mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}}
-(async()=>{C.p=await cget("kvest1-players");C.w=await cget("kvest1-winners");if(C.p==null){document.getElementById("hp").textContent="—"}showCnt()})();
+async function refresh(){const p=await cget("kvest1-players"),w=await cget("kvest1-winners");if(p!=null){C.p=Math.max(p,C.p||0)}if(w!=null)C.w=w;if(C.p==null)document.getElementById("hp").textContent="—";showCnt()}
+refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);
+/* онлайн: ҳар 2 дақиқалик оралиқда саҳифада бўлганлар */
+const slot=()=>Math.floor(Date.now()/120000);let sent=-1;
+async function beat(){if(document.hidden)return;const s=slot();if(s!==sent){sent=s;await chit("kvest1-on-"+s)}
+ const a=await cget("kvest1-on-"+s),b=await cget("kvest1-on-"+(s-1));const n=Math.max(a||0,b||0,1);
+ const el=document.getElementById("hon");el.textContent="● "+n;el.classList.remove("blink")}
+beat();setInterval(beat,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){beat();refresh()}});
 document.getElementById("startBtn").addEventListener("click",()=>{once("bk-c-p","kvest1-players","p");ev("start")});
 new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk-c-w","kvest1-winners","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
 </script>
