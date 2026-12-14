@@ -46,6 +46,6 @@ jobs:
           if git diff --cached --quiet; then echo "Ўзгариш йўқ"; exit 0; fi
           CHANGED=$(git diff --cached --name-only | grep -E '(index\.html|\.html)$' | sed -E 's#(^|/)index\.html$#\1#; s#^#https://bmaslahatchi.uz/#' | head -200)
           git commit -m "Ulashish sahifalari va sitemap yangilandi"
-          git push
+          git pull --rebase -X theirs origin main && git push
           python tools/indexnow.py $CHANGED || true
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
