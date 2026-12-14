@@ -55,6 +55,34 @@ var BM = (function(){
     return '<a class="nrow" href="/maqola/?id=' + a.id + '"><span class="nt"><time>' + when(a.created) + '</time><span class="npill">' + esc(rub(a.rubric)) + '</span></span>' +
       '<b>' + esc(title(a)) + '</b>' + (a.image ? '<img src="' + esc(a.image) + '" alt="' + esc(title(a)) + '" loading="lazy">' : '') + '</a>';
   }
-  function get(path){ return fetch(API + path).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
+  function raw(path){ return fetch(API + path).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
+  // Ставкалар сайтнинг ўзидаги /data/rates.json'дан олинади; бўлмаса сервердан.
+  function local(){ return fetch('/data/rates.json', { cache:'no-cache' }).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
+  var MON = { yanvar:1, fevral:2, mart:3, aprel:4, may:5, iyun:6, iyul:7, avgust:8, sentyabr:9, oktyabr:10, noyabr:11, dekabr:12 };
+  function dk(s){ var m = /(\d+)-([a-z']+)\s+(\d{4})/i.exec(s || ''); return m ? (+m[3]) * 10000 + (MON[m[2].toLowerCase()] || 0) * 100 + (+m[1]) : 0; }
+  function latest(a){ var b = ''; a.forEach(function(x){ if (dk(x.date) > dk(b)) b = x.date; }); return b; }
+  function oldest(a){ var b = ''; a.forEach(function(x){ if (!b || dk(x.date) < dk(b)) b = x.date; }); return b; }
+  function market(R, m){
+    m = m || {};
+    var dep = (R.deposits || []).filter(function(x){ return x.rate != null && !x.restricted && (x.cur || 'UZS') === 'UZS'; })
+      .map(function(x, i){ return [x, i]; }).sort(function(a, b){ return b[0].rate - a[0].rate || a[1] - b[1]; }).map(function(a){ return a[0]; });
+    m.deposits = { date: oldest(dep.slice(0, 5)), items: dep.slice(0, 5).map(function(x){ return { bank:x.bank, name:x.name, rate:x.rate, rate_text:x.rate_text || '', term:x.term || '' }; }) };
+    var cr = { date: latest(R.credits || []) };
+    ['jismoniy', 'yuridik'].forEach(function(k){
+      var g = {};
+      (R.credits || []).forEach(function(x){ if (x.kind === k && x.rate != null) (g[x.product] = g[x.product] || []).push(x); });
+      cr[k] = Object.keys(g).map(function(p){
+        var top = g[p].slice().sort(function(a, b){ return a.rate - b.rate; }).slice(0, 3).map(function(x){ return { bank:x.bank, cond:x.cond || '', date:x.date, mb:!!x.mb, name:x.name || '', rate:x.rate, rate_text:x.rate_text || '', source:x.source || '' }; });
+        return { bank: top[0].bank, product: p, rate: top[0].rate, top: top };
+      }).sort(function(a, b){ return a.rate - b.rate; });
+    });
+    m.credits = cr; return m;
+  }
+  function get(path){
+    if (path.indexOf('/api/rates') === 0) return local().catch(function(){ return raw(path); });
+    if (path.indexOf('/api/market') === 0) return Promise.all([raw(path).catch(function(){ return null; }), local().catch(function(){ return null; })])
+      .then(function(v){ if (!v[0] && !v[1]) throw 0; return v[1] ? market(v[1], v[0]) : v[0]; });
+    return raw(path);
+  }
   return { title:title, summary:summary, body:body, untranslated:untranslated, row:row, when:when, API:API, toLat:toLat, lang:lang, setLang:setLang, t:t, rub:rub, tx:tx, esc:esc, date:date, latHtml:latHtml, card:card, get:get };
 })();
