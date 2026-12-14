@@ -297,7 +297,7 @@ async function chit(k){try{const r=await fetch(`${CNT}/hit/${NS}/${k}`);if(!r.ok
 function once(flag,k,f){try{if(localStorage.getItem(flag))return}catch(e){}try{localStorage.setItem(flag,"1")}catch(e){}
  chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
 function ev(e){try{fetch("https://bankchi.pythonanywhere.com/api/hit",{method:"POST",body:JSON.stringify({t:"ev",e:"kvest:"+e}),mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}}
-async function refresh(){const p=await cget("kvest1-players"),w=await cget("kvest1-winners-v3");if(p!=null){C.p=Math.max(p,C.p||0)}if(w!=null)C.w=w;if(C.p==null)document.getElementById("hp").textContent="—";showCnt()}
+async function refresh(){const p=await cget("kvest1-players"),w=await cget("kvest1-winners-v4");if(p!=null){C.p=Math.max(p,C.p||0)}if(w!=null)C.w=w;if(C.p==null)document.getElementById("hp").textContent="—";showCnt()}
 refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);
 /* онлайн: ҳар 2 дақиқалик оралиқда саҳифада бўлганлар */
 const slot=()=>Math.floor(Date.now()/120000);let sent=-1;
@@ -306,7 +306,7 @@ async function beat(){if(document.hidden)return;const s=slot();if(s!==sent){sent
  const el=document.getElementById("hon");el.textContent="● "+n;el.classList.remove("blink")}
 beat();setInterval(beat,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){beat();refresh()}});
 document.getElementById("startBtn").addEventListener("click",()=>{once("bk-c-p","kvest1-players","p");ev("start")});
-new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk-c-w","kvest1-winners-v3","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
+new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk-c-w","kvest1-winners-v4","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
 </script>
 <script src="/assets/stat.js" defer></script>
 </body>
