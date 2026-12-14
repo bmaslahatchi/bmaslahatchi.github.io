@@ -6,6 +6,8 @@
 import datetime
 import html
 import json
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+import rates_src
 import re
 import sys
 import urllib.request
@@ -63,9 +65,7 @@ def table(rows, kind):
 
 def main():
     try:
-        req = urllib.request.Request(API, headers={'User-Agent': 'bmaslahatchi-build'})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.load(r)
+        data = rates_src.load()
     except Exception as err:
         print('API олинмади, рейтинг ўзгармайди:', err)
         return 0

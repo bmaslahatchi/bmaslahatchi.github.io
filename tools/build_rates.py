@@ -8,6 +8,8 @@ API ишламаса, файл ўзгармайди.
 import datetime
 import html
 import json
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+import rates_src
 import re
 import sys
 import urllib.request
@@ -94,8 +96,7 @@ def build(data):
 
 def main():
     try:
-        with urllib.request.urlopen(API, timeout=30) as r:
-            data = json.load(r)
+        data = rates_src.load()
     except Exception as err:  # API ишламаса — саҳифага тегмаймиз
         print('API олинмади, ўзгариш йўқ:', err)
         return 0

@@ -6,6 +6,8 @@ API ишламаса, таклифларсиз саҳифалар ёзилади
 import datetime
 import html
 import json
+import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
+import rates_src
 import re
 import sys
 import urllib.request
@@ -206,9 +208,7 @@ def main():
     banks = meta.get('banks') or []
     rates = None
     try:
-        req = urllib.request.Request(API, headers={'User-Agent': 'bmaslahatchi-build'})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            rates = json.load(r)
+        rates = rates_src.load()
     except Exception as err:
         print('Ставкалар олинмади:', err)
     if rates is None and any((ROOT / 'banklar' / b['id'] / 'index.html').exists() for b in banks):
