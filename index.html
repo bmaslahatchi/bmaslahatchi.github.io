@@ -337,10 +337,11 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     <div class="mgrid" id="mktGrid"></div>
   </section>
   <section id="fakt" hidden>
-    <a class="fakt-c" id="faktC" href="/faktlar/"><span class="fakt-k" id="faktK">💡 Билармидингиз?</span><b id="faktT"></b><span id="faktS"></span><em id="faktM">Барча фактлар →</em></a>
+    <a class="fakt-c" id="faktC" href="/faktlar/"><img id="faktI" alt="" hidden><div><span class="fakt-k" id="faktK">💡 Билармидингиз?</span><b id="faktT"></b><span id="faktS"></span><em id="faktM">Барча фактлар →</em></div></a>
   </section>
   <style>
-  .fakt-c{ display:block; text-decoration:none; background:linear-gradient(135deg,#0E2A5C,#1C3F7A); color:#fff; border-radius:20px; padding:22px 24px; }
+  .fakt-c{ display:flex; gap:20px; align-items:center; text-decoration:none; background:linear-gradient(135deg,#0E2A5C,#1C3F7A); color:#fff; border-radius:20px; padding:22px 24px; }
+  .fakt-c img{ width:200px; height:150px; object-fit:cover; border-radius:14px; flex:0 0 auto; } @media (max-width:600px){ .fakt-c{ flex-direction:column; align-items:stretch; } .fakt-c img{ width:100%; height:180px; } }
   .fakt-k{ display:inline-block; font:800 12.5px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#E6C47A; margin-bottom:8px; }
   .fakt-c b{ display:block; font-size:21px; line-height:1.3; margin-bottom:8px; } .fakt-c span#faktS{ display:block; color:#D5DEEE; line-height:1.55; }
   .fakt-c em{ display:inline-block; margin-top:12px; font-style:normal; font-weight:700; color:#E6C47A; }
@@ -351,7 +352,7 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     function draw(){ if (!it || !window.BM) return; var l = BM.lang(), w = L[l === 'lat' ? 'cyr' : l] || L.cyr, f = l === 'lat' ? BM.toLat : function(x){ return x; };
       document.getElementById('faktK').textContent = f(w[0]); document.getElementById('faktM').textContent = f(w[1]);
       document.getElementById('faktT').textContent = BM.title(it); document.getElementById('faktS').textContent = BM.summary(it);
-      document.getElementById('faktC').href = '/faktlar/#f' + it.id; document.getElementById('fakt').hidden = false; }
+      document.getElementById('faktC').href = '/faktlar/#f' + it.id; var im = document.getElementById('faktI'); if (it.image){ im.src = it.image; im.hidden = false; } document.getElementById('fakt').hidden = false; }
     function go(){ if (!window.BM) return setTimeout(go, 300);
       BM.get('/api/news?type=fakt&limit=1').then(function(j){ it = (j.items || [])[0]; draw(); }).catch(function(){});
       document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('[data-lang]')) setTimeout(draw, 0); }); }
