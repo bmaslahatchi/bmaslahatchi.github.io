@@ -114,9 +114,22 @@ footer{text-align:center;opacity:.55;font-size:12px;margin-top:30px}
 .confetti{position:fixed;top:-10px;width:8px;height:8px;z-index:60;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.start{cursor:pointer;background:none;border:2px solid var(--gd);padding:14px 22px;box-shadow:0 0 18px #ffd84a66,4px 4px 0 var(--mg)}
+.start:hover{background:#ffd84a18}
+body.pre .gates,body.pre .vault,body.pre .panel{display:none}
+body:not(.pre) .start{display:none}
+.splash{position:fixed;inset:0;z-index:80;background:#07021a;display:grid;place-items:center;text-align:center;animation:sIn .2s}
+.splash .t{font:clamp(16px,4vw,28px) 'Press Start 2P',monospace;color:var(--cy);text-shadow:0 0 14px var(--cy);line-height:1.8}
+.splash .n{font:clamp(70px,18vw,150px) 'Press Start 2P',monospace;color:var(--gd);text-shadow:0 0 30px var(--gd),6px 6px 0 var(--mg);animation:pop .9s}
+.splash.out{animation:sOut .5s forwards}
+@keyframes pop{0%{transform:scale(2.4);opacity:0}30%{transform:scale(1);opacity:1}100%{opacity:.9}}
+@keyframes sIn{from{opacity:0}}@keyframes sOut{to{opacity:0;transform:scale(1.3)}}
+.gates.enter .gate{animation:gIn .7s cubic-bezier(.2,.9,.3,1.2) both}
+.gates.enter .gate:nth-child(2){animation-delay:.15s}.gates.enter .gate:nth-child(3){animation-delay:.3s}
+@keyframes gIn{from{opacity:0;transform:translateY(60px) scale(.9)}}
 </style>
 </head>
-<body>
+<body class="pre">
 <div class="stars"></div><div class="sun"></div><div class="grid"></div><div class="scan"></div>
 <div class="wrap">
 <nav><a href="/">← bmaslahatchi.uz</a><a href="https://t.me/bankchimaslahati">@bankchimaslahati</a></nav>
@@ -127,7 +140,7 @@ footer{text-align:center;opacity:.55;font-size:12px;margin-top:30px}
   <h1>Банкчивойнинг<span>уч калити</span></h1>
   <p>Банкчивой учта калитни <b>Банкчи маслаҳати</b> канали ва сайтдаги постлар ичига яшириб қўйди. Ҳар бир топишмоқ битта постга ишора қилади. Калитни топсангиз, кейинги дарвоза очилади. Учала калит хазина эшигини очади.</p>
   <img class="hero-img" src="img/bankchivoy-kvest.webp" alt="Банкчивой" onerror="this.remove()">
-  <div class="start px blink">▶ ЎЙИННИ БОШЛАНГ</div>
+  <button class="start px blink" id="startBtn">▶ ЎЙИННИ БОШЛАНГ</button>
   <div class="board"><h3 class="px">🏆 ШОН-ШАРАФ ЖАДВАЛИ</h3><ol class="fame" id="fame"></ol></div>
   <div class="progress"><span></span><span></span><span></span><span></span></div>
 </header>
@@ -262,6 +275,16 @@ document.getElementById("share").onclick=async e=>{e.preventDefault();const d={t
 /* сақланган прогрессни тиклаш */
 (async()=>{for(let i=0;i<4;i++){const v=ST.a[i];if(!v)break;const p=await tryOpen(i,v);if(!p)break;
  if(i<3)solve(i,v,p,true);else openVault(p,true)}})();
+
+/* старт */
+function startGame(anim){document.body.classList.remove("pre");try{localStorage.setItem("bk-kvest1-start","1")}catch(e){}
+ if(!anim)return;const g=document.getElementById("gates");g.classList.add("enter");
+ setTimeout(()=>{g.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=document.querySelector("#g0 input");i&&i.focus({preventScroll:true})},700)},100)}
+document.getElementById("startBtn").onclick=()=>{
+ const s=document.createElement("div");s.className="splash";document.body.appendChild(s);
+ const steps=['<div class="t">ЎЙИНЧИ 1<br>ТАЙЁРМИСИЗ?</div>','<div class="n">3</div>','<div class="n">2</div>','<div class="n">1</div>','<div class="t" style="color:var(--gd);text-shadow:0 0 20px var(--gd)">🔑 БОШЛАДИК!</div>'];
+ let k=0;const next=()=>{if(k<steps.length){s.innerHTML=steps[k++];setTimeout(next,k===1?1100:700)}else{s.classList.add("out");startGame(true);setTimeout(()=>s.remove(),500)}};next()};
+try{if(localStorage.getItem("bk-kvest1-start"))startGame(false)}catch(e){}
 </script>
 </body>
 </html>
