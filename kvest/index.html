@@ -127,6 +127,7 @@ body:not(.pre) .start{display:none}
 .gates.enter .gate{animation:gIn .7s cubic-bezier(.2,.9,.3,1.2) both}
 .gates.enter .gate:nth-child(2){animation-delay:.15s}.gates.enter .gate:nth-child(3){animation-delay:.3s}
 @keyframes gIn{from{opacity:0;transform:translateY(60px) scale(.9)}}
+.cnt{text-align:center;font:600 13px Manrope;color:#fffb;margin:-4px 0 12px}.cnt b{color:var(--cy);font:12px 'Press Start 2P',monospace;text-shadow:0 0 8px var(--cy)}
 </style>
 </head>
 <body class="pre">
@@ -134,14 +135,14 @@ body:not(.pre) .start{display:none}
 <div class="wrap">
 <nav><a href="/">← bmaslahatchi.uz</a><a href="https://t.me/bankchimaslahati">@bankchimaslahati</a></nav>
 
-<div class="hud px"><span>ЎЙИНЧИ: <b>1</b></span><span>КАЛИТЛАР: <b id="hk">0/3</b></span><span>ДАРВОЗА: <b id="hd">ЁПИҚ</b></span><span class="blink">● ONLINE</span></div>
+<div class="hud px"><span>ЎЙИНЧИЛАР: <b id="hp">…</b></span><span>КАЛИТЛАР: <b id="hk">0/3</b></span><span>ДАРВОЗА: <b id="hd">ЁПИҚ</b></span><span class="blink">● ONLINE</span></div>
 <header class="hero">
   <div class="eyebrow px">КВЕСТ · 1-МАВСУМ</div>
   <h1>Банкчивойнинг<span>уч калити</span></h1>
   <p>Банкчивой учта калитни <b>Банкчи маслаҳати</b> канали ва сайтдаги постлар ичига яшириб қўйди. Ҳар бир топишмоқ битта постга ишора қилади. Калитни топсангиз, кейинги дарвоза очилади. Учала калит хазина эшигини очади.</p>
   <img class="hero-img" src="img/bankchivoy-kvest.webp" alt="Банкчивой" onerror="this.remove()">
   <button class="start px blink" id="startBtn">▶ ЎЙИННИ БОШЛАНГ</button>
-  <div class="board"><h3 class="px">🏆 ШОН-ШАРАФ ЖАДВАЛИ</h3><ol class="fame" id="fame"></ol></div>
+  <div class="board"><h3 class="px">🏆 ШОН-ШАРАФ ЖАДВАЛИ</h3><div class="cnt" id="cnt"></div><ol class="fame" id="fame"></ol></div>
   <div class="progress"><span></span><span></span><span></span><span></span></div>
 </header>
 
@@ -285,6 +286,21 @@ document.getElementById("startBtn").onclick=()=>{
  const steps=['<div class="t">ЎЙИНЧИ 1<br>ТАЙЁРМИСИЗ?</div>','<div class="n">3</div>','<div class="n">2</div>','<div class="n">1</div>','<div class="t" style="color:var(--gd);text-shadow:0 0 20px var(--gd)">🔑 БОШЛАДИК!</div>'];
  let k=0;const next=()=>{if(k<steps.length){s.innerHTML=steps[k++];setTimeout(next,k===1?1100:700)}else{s.classList.add("out");startGame(true);setTimeout(()=>s.remove(),500)}};next()};
 try{if(localStorage.getItem("bk-kvest1-start"))startGame(false)}catch(e){}
+
+/* ўйинчилар ҳисоби */
+const CNT="https://abacus.jasoncameron.dev",NS="bmaslahatchi-uz";
+const C={p:null,w:null};
+function showCnt(){const p=C.p,w=C.w;if(p==null)return;document.getElementById("hp").textContent=p;
+ document.getElementById("cnt").innerHTML=`🎮 <b>${p}</b> киши ўйинни бошлади`+(w?` · 🔓 <b>${w}</b> киши эшикни очди`:"")}
+async function cget(k){try{const r=await fetch(`${CNT}/get/${NS}/${k}`);if(r.status===404)return 0;if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
+async function chit(k){try{const r=await fetch(`${CNT}/hit/${NS}/${k}`);if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
+function once(flag,k,f){try{if(localStorage.getItem(flag))return}catch(e){}try{localStorage.setItem(flag,"1")}catch(e){}
+ chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
+function ev(e){try{fetch("https://bankchi.pythonanywhere.com/api/hit",{method:"POST",body:JSON.stringify({t:"ev",e:"kvest:"+e}),mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}}
+(async()=>{C.p=await cget("kvest1-players");C.w=await cget("kvest1-winners");if(C.p==null){document.getElementById("hp").textContent="—"}showCnt()})();
+document.getElementById("startBtn").addEventListener("click",()=>{once("bk-c-p","kvest1-players","p");ev("start")});
+new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk-c-w","kvest1-winners","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
 </script>
+<script src="/assets/stat.js" defer></script>
 </body>
 </html>
