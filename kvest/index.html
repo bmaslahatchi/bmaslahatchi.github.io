@@ -3,313 +3,279 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Банкчивойнинг уч калити — Квест | Банкчи маслаҳати</title>
-<meta name="description" content="Уч калитни топинг, якуний дарвозани очинг. Жавоблар Банкчи маслаҳати канали ва bmaslahatchi.uz мақолаларида яширинган.">
-<meta property="og:title" content="Банкчивойнинг уч калити">
-<meta property="og:description" content="Мис, Нефрит, Олмос. Учаласини топган биринчи 3 киши Шон-шараф тахтасига ёзилади.">
-<meta property="og:image" content="https://bmaslahatchi.uz/kvest/img/og-kvest.jpg">
-<link rel="icon" href="/favicon.ico">
+<title>Саррофнинг уч муҳри — Квест, 2-мавсум | Банкчи маслаҳати</title>
+<meta name="description" content="Ипак йўлидаги қадимги сарроф уч муҳрини яшириб кетди. Уларни топинг ва хазина сандиғини очинг.">
+<meta property="og:title" content="Саррофнинг уч муҳри">
+<meta property="og:description" content="Квест, 2-мавсум. Уч муҳрни топинг, хазина сандиғини очинг.">
+<meta property="og:image" content="https://bmaslahatchi.uz/kvest/img/og-kvest2.jpg">
 <link rel="canonical" href="https://bmaslahatchi.uz/kvest/">
+<link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Unbounded:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#07021a;--cy:#00f0ff;--mg:#ff2bd6;--gd:#ffd84a;--tx:#e9e6ff;
---mis:#ff8a3d;--nefrit:#2bff9a;--olmos:#8fe9ff}
+:root{--paper:#f0e0bd;--paper2:#e6d2a6;--ink:#2b1b0e;--ink2:#5a3d22;--sepia:#8a6238;--red:#9e2a1e;--wax:#a3271b;--gold:#b8862b;--teal:#2f5d5a;
+--c1:#a0522d;--c2:#8a8f98;--c3:#c89b2c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh;overflow-x:hidden}
-.px{font-family:'Press Start 2P',monospace}
-.stars{position:fixed;inset:0;pointer-events:none;z-index:0;
-background:radial-gradient(ellipse at 50% 0%,#2a0b5e 0%,transparent 60%),radial-gradient(1px 1px at 20% 30%,#fff9 50%,transparent 51%) 0 0/300px 300px,radial-gradient(1px 1px at 70% 15%,#0ff9 50%,transparent 51%) 0 0/260px 260px,radial-gradient(1.5px 1.5px at 45% 60%,#f0f8 50%,transparent 51%) 0 0/380px 380px}
-.sun{position:fixed;left:50%;bottom:30vh;width:min(70vw,520px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:0;pointer-events:none;opacity:.35;
-background:linear-gradient(180deg,#ffd84a 0%,#ff6a3d 45%,#ff2bd6 80%);-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px)}
-.grid{position:fixed;left:-50%;right:-50%;bottom:0;height:42vh;z-index:0;pointer-events:none;transform:perspective(320px) rotateX(62deg);transform-origin:bottom;
-background-image:linear-gradient(var(--mg) 2px,transparent 2px),linear-gradient(90deg,var(--mg) 2px,transparent 2px);background-size:60px 60px;opacity:.35;animation:run 1.6s linear infinite;
--webkit-mask:linear-gradient(transparent,#000 40%);mask:linear-gradient(transparent,#000 40%)}
-@keyframes run{to{background-position:0 60px}}
-.scan{position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000002e 2px 4px);mix-blend-mode:multiply}
-.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:16px 18px 80px}
-nav{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-nav a{color:var(--cy);text-decoration:none;font-weight:700}
-.hud{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:16px;padding:10px 14px;border:1px solid #00f0ff55;background:#00f0ff0d;font-size:9px;letter-spacing:.08em;color:var(--cy);box-shadow:0 0 18px #00f0ff22 inset}
-.hud b{color:var(--gd)}
-.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.hero{text-align:center;padding:30px 0 10px}
-.hero .eyebrow{font-size:10px;color:var(--mg);text-shadow:0 0 10px var(--mg)}
-.hero h1{font-family:Unbounded,'Press Start 2P',sans-serif;font-weight:900;font-size:clamp(30px,7vw,66px);line-height:1.05;margin:16px 0;letter-spacing:.02em;
-color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--cy),0 0 42px var(--cy),3px 3px 0 var(--mg)}
-.hero h1 span{display:block;color:var(--gd);text-shadow:0 0 6px #fff8,0 0 20px var(--gd),0 0 50px #ff6a3d,3px 3px 0 var(--mg)}
-.hero p{max-width:640px;margin:0 auto;opacity:.88;line-height:1.65;font-size:15px}
-.hero-img{width:min(320px,72vw);-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);margin:18px auto 0;display:block;filter:drop-shadow(0 0 25px #ff2bd666)}
-.start{display:inline-block;margin-top:20px;font-size:12px;color:var(--gd);text-shadow:0 0 10px var(--gd)}
-.board{margin:26px auto 0;max-width:620px;border:3px solid var(--gd);padding:16px 18px;background:#000c;box-shadow:0 0 0 3px #000,0 0 0 5px var(--mg),0 0 40px #ff2bd655}
-.board h3{text-align:center;font-size:12px;color:var(--gd);margin-bottom:12px;text-shadow:0 0 10px var(--gd)}
+body{font-family:Lora,Georgia,serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
+background:#2a1b10 radial-gradient(ellipse at 50% 30%,#4a3020 0%,#2a1b10 55%,#170e07 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .3' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .06 0 0 0 0 .03 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;max-width:1060px;margin:0 auto;padding:14px 18px;font:600 14px Lora}
+.top a{color:#e8cf9c;text-decoration:none}
+/* пергамент */
+.sheet{position:relative;max-width:1060px;margin:6px auto 60px;padding:54px clamp(18px,5vw,64px) 60px;z-index:1;
+background:
+ radial-gradient(ellipse at 15% 10%,#00000014 0,transparent 30%),
+ radial-gradient(ellipse at 85% 80%,#5a3a1424 0,transparent 35%),
+ radial-gradient(circle at 70% 20%,#8a62381a 0 40px,transparent 41px),
+ radial-gradient(ellipse at 50% 50%,var(--paper) 40%,var(--paper2) 100%);
+box-shadow:0 30px 80px #000c,inset 0 0 120px #6b45208c,inset 0 0 30px #3b230f66}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)'/%3E%3C/svg%3E")}
+.ornament{display:block;width:min(520px,90%);height:22px;margin:0 auto;color:var(--sepia)}
+.hero{text-align:center;position:relative}
+.season{font:700 22px Caveat;color:var(--red);transform:rotate(-2deg);display:inline-block}
+h1{font:700 clamp(40px,8vw,86px)/1 'Cormorant Garamond',serif;letter-spacing:.01em;margin:6px 0 4px;color:var(--ink);text-shadow:1px 1px 0 #fff6}
+h1 .cap{color:var(--red);font-size:1.25em;line-height:0;position:relative;top:.06em;text-shadow:2px 2px 0 #c89b2c66}
+.sub{font:italic 600 clamp(18px,2.6vw,24px) 'Cormorant Garamond';color:var(--ink2)}
+.lead{max-width:640px;margin:18px auto 0;font-size:16px;line-height:1.75;color:#3a2612}
+.lead::first-letter{font:700 3.2em/.8 'Cormorant Garamond';float:left;color:var(--red);margin:6px 8px 0 0}
+.hero-img{display:block;width:min(480px,92vw);margin:16px auto 0;filter:sepia(.15) drop-shadow(0 10px 14px #3b230f55)}
+.note{font:600 21px/1.3 Caveat;color:var(--teal)}
+.startwrap{margin:18px 0 6px}
+.start{cursor:pointer;border:0;background:none;position:relative;font:700 24px 'Cormorant Garamond';color:#f6e7c8;padding:16px 34px;
+background:radial-gradient(circle at 35% 30%,#c4402f,var(--wax) 55%,#6e1610);border-radius:46% 54% 50% 50%/55% 45% 55% 45%;
+box-shadow:inset -4px -6px 10px #00000055,inset 4px 4px 8px #ffffff30,0 6px 14px #3b0f0a66;transition:.15s}
+.start:hover{transform:rotate(-2deg) scale(1.04)}
+.start small{display:block;font:600 15px Caveat;opacity:.85}
+body:not(.pre) .startwrap{display:none}
+body.pre .route,body.pre .gates,body.pre .vault,body.pre .rules{display:none}
+/* дафтар */
+.ledger{max-width:560px;margin:26px auto 0;padding:18px 22px 14px;position:relative;
+background:repeating-linear-gradient(transparent 0 33px,#8a623840 33px 34px),#f5e8cb;border:1px solid #8a623866;box-shadow:3px 4px 0 #6b452033;transform:rotate(-.6deg)}
+.ledger::before{content:"";position:absolute;left:44px;top:0;bottom:0;border-left:2px solid #9e2a1e55}
+.ledger h3{font:700 22px 'Cormorant Garamond';text-align:center;margin-bottom:4px}
+.ledger .cnt{text-align:center;font:600 18px Caveat;color:var(--teal);margin-bottom:6px}
 .fame{list-style:none}
-.fame li{display:flex;justify-content:space-between;font-family:'Press Start 2P',monospace;font-size:10px;padding:8px 2px;border-bottom:1px dashed #ffffff22;color:var(--cy)}
-.fame li span{color:#fff7}
-.progress{display:flex;gap:6px;justify-content:center;margin:20px 0 0}
-.progress span{width:44px;height:10px;background:#ffffff14;border:1px solid #ffffff30;transition:.5s}
-.progress span.on{background:var(--cy);box-shadow:0 0 14px var(--cy)}
-.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-@media(max-width:820px){.gates{grid-template-columns:1fr}}
-.gate{--c:var(--cy);position:relative;padding:22px 18px 18px;background:linear-gradient(180deg,#140a35ee,#07021aee);border:2px solid color-mix(in srgb,var(--c) 45%,transparent);
-clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:.5s}
-.gate.mis{--c:var(--mis)}.gate.nefrit{--c:var(--nefrit)}.gate.olmos{--c:var(--olmos)}
-.gate.locked{filter:grayscale(.85) brightness(.55)}
-.gate.solved{border-color:var(--c);box-shadow:inset 0 0 40px color-mix(in srgb,var(--c) 30%,transparent)}
-.num{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--c);text-shadow:0 0 8px var(--c)}
-.gate h2{font-family:Unbounded,sans-serif;font-size:22px;margin:10px 0 8px;color:#fff;text-shadow:0 0 12px var(--c)}
-.keybox{position:relative;height:140px;display:grid;place-items:center;margin-bottom:6px}
-.keybox::before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(var(--c),transparent 65%);opacity:.25}
-.keybox svg{height:110px;width:auto}.keybox img{width:105%;height:auto;max-height:140px;object-fit:contain;position:relative;filter:drop-shadow(0 0 14px var(--c))}
-.keybox img{position:absolute}
-.gate:not(.solved) .keybox{animation:float 3.2s ease-in-out infinite}
-.gate.solved .keybox{animation:spin 1.2s cubic-bezier(.2,.8,.2,1)}
-@keyframes float{50%{transform:translateY(-7px)}}
-@keyframes spin{0%{transform:scale(.4) rotateY(180deg);opacity:.2}60%{transform:scale(1.2)}100%{transform:none}}
-.lock{position:absolute;left:0;right:0;top:56px;height:150px;display:grid;place-items:center;font-size:44px;z-index:2;pointer-events:none}
-.gate:not(.locked) .lock{display:none}
-.clue{font-size:15px;line-height:1.7;color:#f2eeff;min-height:128px;border-left:3px solid var(--c);padding:4px 0 4px 14px;margin:8px 0 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent),transparent)}
-.clue b{color:var(--gd)}
-.row{display:flex;gap:8px}
-input{flex:1;min-width:0;background:#000;border:2px solid #ffffff30;color:var(--cy);padding:12px;font:12px 'Press Start 2P',monospace;text-transform:uppercase;outline:none}
-input::placeholder{color:#ffffff40}
-input:focus{border-color:var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 50%,transparent)}
-button{cursor:pointer;border:0;padding:12px 14px;font:10px 'Press Start 2P',monospace;color:#07021a;background:var(--gd);box-shadow:4px 4px 0 var(--mg);transition:.1s}
-button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--mg)}
-button:disabled{opacity:.35;cursor:not-allowed}
-.msg{font-size:13px;min-height:20px;margin-top:10px}
-.msg.err{color:#ff5c8a;text-shadow:0 0 8px #ff2b6a}
-.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.got{display:none;margin-top:4px;padding:12px;border:1px dashed var(--c);font-size:13px;line-height:1.6}
+.fame li{display:flex;gap:14px;align-items:baseline;height:34px;padding-left:4px}
+.fame li i{font:700 18px 'Cormorant Garamond';color:var(--red);width:26px}
+.fame li b{flex:1;font:700 24px Caveat;color:#1d3c6e}
+.fame li span{font:500 17px Caveat;color:var(--sepia)}
+/* харита */
+.route{margin:40px 0 6px;position:relative}
+.route h2,.sec{font:700 clamp(26px,4vw,36px) 'Cormorant Garamond';text-align:center}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.route .town text{font:700 22px Caveat;fill:var(--ink)}
+.route .town .st{font:500 16px Caveat;fill:var(--sepia)}
+.camel{transition:transform 1.6s cubic-bezier(.4,1.4,.5,1)}
+/* дарвозалар */
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:20px}
+@media(max-width:860px){.gates{grid-template-columns:1fr}}
+.gate{--c:var(--c1);position:relative;padding:26px 20px 22px;background:#f7ebcf;border:1px solid #8a623870;
+box-shadow:2px 3px 0 #6b45202a,0 10px 24px #3b230f30;transform:rotate(var(--r,0deg));transition:.4s}
+.gate:nth-child(1){--r:-.8deg}.gate:nth-child(2){--r:.6deg;--c:var(--c2)}.gate:nth-child(3){--r:-.4deg;--c:var(--c3)}
+.gate::after{content:"";position:absolute;inset:6px;border:1.5px solid #8a623855;pointer-events:none;filter:url(#rough)}
+.gate.locked{filter:grayscale(.6) brightness(.86);opacity:.75}
+.num{font:600 19px Caveat;color:var(--red)}
+.gate h3{font:700 28px/1.1 'Cormorant Garamond';margin:2px 0 6px}
+.seal{position:relative;width:118px;height:118px;margin:8px auto 10px;display:grid;place-items:center}
+.seal .wax{position:absolute;inset:0;border-radius:47% 53% 49% 51%/52% 46% 54% 48%;
+background:radial-gradient(circle at 35% 30%,#fff3,transparent 40%),radial-gradient(circle,var(--c) 0,color-mix(in srgb,var(--c) 70%,#000) 75%);
+box-shadow:inset -5px -7px 12px #0006,inset 5px 5px 10px #fff3,0 5px 10px #3b230f55}
+.seal .wax::after{content:"";position:absolute;inset:16px;border-radius:50%;border:2px dashed #fff5}
+.seal svg{position:relative;width:54px;height:54px;opacity:.85}
+.seal img{position:absolute;inset:-6px;width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 6px 8px #3b230f66)}
+.seal img~.wax,.seal img~svg{display:none}
+.gate.locked .seal::before{content:"🔒";position:absolute;z-index:3;font-size:30px;right:-6px;top:-6px}
+.gate.solved .seal{animation:stamp .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-25deg);opacity:0}55%{transform:scale(.92);opacity:1}100%{transform:none}}
+.gate:not(.solved):not(.locked) .seal{animation:bob 3.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}
+.clue{font:italic 500 19px/1.55 'Cormorant Garamond';color:#2b1b0e;min-height:140px;margin:6px 0 14px;padding:0 2px}
+.clue b{font-style:normal;color:var(--red)}
+.row{display:flex;gap:8px;align-items:flex-end}
+input{flex:1;min-width:0;background:transparent;border:0;border-bottom:2px solid var(--ink2);padding:8px 2px;font:700 24px Caveat;color:#1d3c6e;outline:none}
+input::placeholder{color:#8a623899}
+input:focus{border-bottom-color:var(--red)}
+button.try{cursor:pointer;border:0;font:700 16px 'Cormorant Garamond';color:#f6e7c8;padding:10px 14px;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;
+background:radial-gradient(circle at 35% 30%,#c4402f,var(--wax) 60%,#6e1610);box-shadow:inset -3px -4px 7px #0005,0 3px 6px #3b0f0a55}
+button:disabled{opacity:.45;cursor:not-allowed}
+.msg{font:600 18px Caveat;min-height:24px;margin-top:8px}
+.msg.err{color:var(--red)}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.got{display:none;font:600 19px/1.35 Caveat;color:var(--teal);border-top:1.5px dashed #8a623888;padding-top:10px}
 .gate.solved .got{display:block}.gate.solved .row,.gate.solved .hintbtn{display:none}
-.got .ans{font:13px 'Press Start 2P',monospace;color:var(--c);text-shadow:0 0 10px var(--c);margin:6px 0}
-.hintbtn{background:none;color:var(--gd);box-shadow:none;padding:6px 0;font:600 12.5px Manrope;text-decoration:underline;display:none}
-.hint{font-size:13px;color:var(--gd);margin-top:4px;display:none}
-.vault{margin-top:34px;padding:30px 20px;text-align:center;position:relative;background:#000d;border:3px solid var(--gd);box-shadow:0 0 0 3px #000,0 0 0 6px var(--cy),0 0 60px #00f0ff33}
-.vault.locked{filter:grayscale(.7) brightness(.6)}
-.vault h2{font-family:Unbounded,sans-serif;font-size:clamp(24px,4.5vw,40px);color:var(--gd);text-shadow:0 0 18px var(--gd),3px 3px 0 var(--mg);margin-top:10px}
-.vault .door{position:relative;width:210px;height:210px;margin:20px auto;border-radius:50%;display:grid;place-items:center;
-background:conic-gradient(var(--mis),var(--nefrit),var(--olmos),var(--mg),var(--mis));box-shadow:0 0 0 6px #000,0 0 40px #ff2bd677;transition:1.4s cubic-bezier(.3,1.4,.4,1)}
-.vault .door img{position:absolute;inset:0;width:210px;height:210px;border-radius:50%;object-fit:cover;transform:scale(1.12)}.vault .door{overflow:hidden}
-.vault.open .door svg{opacity:0;transition:.6s}
-.door img~svg{display:none}
-.vault.open .door{transform:rotate(360deg) scale(1.08);box-shadow:0 0 0 6px #000,0 0 100px var(--gd)}
-.slots{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
-.slots div{width:46px;height:58px;border:2px solid var(--cy);background:#000;display:grid;place-items:center;font:20px 'Press Start 2P',monospace;color:var(--gd);text-shadow:0 0 10px var(--gd);box-shadow:0 0 10px #00f0ff44 inset}
-.slots small{display:block;font:600 9px Manrope;color:#fff8;margin-top:2px;text-shadow:none}
-.vault .clue{border:0;padding:0;background:none;text-align:center;min-height:0;max-width:560px;margin:10px auto 18px}
-.vault .row{max-width:440px;margin:0 auto}
-.win{display:none;margin-top:16px}
+.got .ans{font:700 26px 'Cormorant Garamond';letter-spacing:.1em;color:var(--ink);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:6px}
+.hintbtn{display:none;background:none;border:0;cursor:pointer;font:600 17px Caveat;color:var(--sepia);text-decoration:underline;margin-top:6px}
+.hint{display:none;font:600 18px Caveat;color:var(--teal)}
+/* сандиқ */
+.vault{margin:46px auto 0;max-width:720px;text-align:center;position:relative;padding:30px 20px 26px;background:#f7ebcf;border:1px solid #8a623870;box-shadow:0 14px 30px #3b230f40}
+.vault::after{content:"";position:absolute;inset:7px;border:2px double #8a623888;pointer-events:none}
+.vault.locked{filter:grayscale(.5) brightness(.88)}
+.chest{width:min(260px,70vw);margin:8px auto;display:block;transition:1.2s}
+.vault.open .chest{transform:scale(1.06);filter:drop-shadow(0 0 30px #e8b84a)}
+.slots{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.slots div{width:44px;height:56px;display:grid;place-items:center;font:700 30px 'Cormorant Garamond';color:var(--red);border-bottom:2px solid var(--ink2);position:relative}
+.slots small{position:absolute;bottom:-20px;font:600 13px Caveat;color:var(--sepia)}
+@media(max-width:480px){.slots{gap:5px}.slots div{width:38px}}
+.vault .clue{text-align:center;min-height:0;margin:24px auto 16px;max-width:520px}
+.vault .row{max-width:420px;margin:0 auto}
+.win{display:none;margin-top:12px}
 .vault.open .win{display:block}.vault.open .row,.vault.open .hintbtn{display:none}
-.win .big{font-size:14px;color:var(--gd);text-shadow:0 0 12px var(--gd);line-height:1.8}
-.code{display:inline-block;margin:14px 0;padding:14px 20px;border:2px dashed var(--cy);font:18px 'Press Start 2P',monospace;color:var(--cy);text-shadow:0 0 10px var(--cy);background:#000}
-.panel{margin-top:30px}
-.card{background:#000c;border:2px solid #ffffff22;padding:22px}
-.card h3{font-size:12px;color:var(--mg);text-shadow:0 0 10px var(--mg);margin-bottom:14px}
-.card ol{padding-left:20px;line-height:1.75;font-size:14.5px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px}
-.cta a{color:var(--cy);border:2px solid var(--cy);padding:12px 16px;text-decoration:none;font:9px 'Press Start 2P',monospace;box-shadow:0 0 12px #00f0ff44;background:#000a}
-footer{text-align:center;opacity:.55;font-size:12px;margin-top:30px}
-.confetti{position:fixed;top:-10px;width:8px;height:8px;z-index:60;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.start{cursor:pointer;background:none;border:2px solid var(--gd);padding:14px 22px;box-shadow:0 0 18px #ffd84a66,4px 4px 0 var(--mg)}
-.start:hover{background:#ffd84a18}
-body.pre .gates,body.pre .vault,body.pre .panel{display:none}
-body:not(.pre) .start{display:none}
-.splash{position:fixed;inset:0;z-index:80;background:#07021a;display:grid;place-items:center;text-align:center;animation:sIn .2s}
-.splash .t{font:clamp(16px,4vw,28px) 'Press Start 2P',monospace;color:var(--cy);text-shadow:0 0 14px var(--cy);line-height:1.8}
-.splash .n{font:clamp(70px,18vw,150px) 'Press Start 2P',monospace;color:var(--gd);text-shadow:0 0 30px var(--gd),6px 6px 0 var(--mg);animation:pop .9s}
-.splash.out{animation:sOut .5s forwards}
-@keyframes pop{0%{transform:scale(2.4);opacity:0}30%{transform:scale(1);opacity:1}100%{opacity:.9}}
-@keyframes sIn{from{opacity:0}}@keyframes sOut{to{opacity:0;transform:scale(1.3)}}
-.gates.enter .gate{animation:gIn .7s cubic-bezier(.2,.9,.3,1.2) both}
-.gates.enter .gate:nth-child(2){animation-delay:.15s}.gates.enter .gate:nth-child(3){animation-delay:.3s}
-@keyframes gIn{from{opacity:0;transform:translateY(60px) scale(.9)}}
-.cnt{text-align:center;font:600 13px Manrope;color:#fffb;margin:-4px 0 12px}.cnt b{color:var(--cy);font:12px 'Press Start 2P',monospace;text-shadow:0 0 8px var(--cy)}
-@media(max-width:480px){.slots{gap:5px;flex-wrap:nowrap}.slots div{width:40px;height:52px;font-size:16px}}
-.ended{margin-top:14px;padding:12px 14px;text-align:center;font-size:9px;line-height:1.9;color:#07021a;background:var(--gd);box-shadow:4px 4px 0 var(--mg)}.ended b{color:#7a0a5c}
+.code{display:inline-block;margin:12px 0;padding:10px 22px;font:700 26px Caveat;color:#1d3c6e;border:2px dashed var(--sepia);transform:rotate(-1.5deg);background:#fff6}
+.rules{margin-top:46px;columns:2 300px;column-gap:40px;font-size:15px;line-height:1.75}
+.rules h3{column-span:all;font:700 28px 'Cormorant Garamond';text-align:center;margin-bottom:12px}
+.rules p{break-inside:avoid;margin-bottom:10px}
+.rules p::first-letter{font:700 1.6em 'Cormorant Garamond';color:var(--red)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.cta a{font:700 20px Caveat;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--red);padding:2px 4px}
+footer{text-align:center;color:#e8cf9c99;font-size:13px;margin:-30px 0 30px;position:relative;z-index:2}
+.ink{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:20;animation:drop 1.6s ease-out forwards}
+@keyframes drop{0%{transform:scale(0)}30%{transform:scale(1.4)}100%{transform:scale(1) translateY(30px);opacity:0}}
+.gold{position:fixed;top:-12px;width:12px;height:12px;border-radius:50%;z-index:30;pointer-events:none;
+background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 60%,#8a5d10);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="pre">
-<div class="stars"></div><div class="sun"></div><div class="grid"></div><div class="scan"></div>
-<div class="wrap">
-<nav><a href="/">← bmaslahatchi.uz</a><a href="https://t.me/bankchimaslahati">@bankchimaslahati</a></nav>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
+<div class="top"><a href="/">← bmaslahatchi.uz</a><a href="https://t.me/bankchimaslahati">@bankchimaslahati</a></div>
 
-<div class="hud px"><span>ЎЙИНЧИЛАР: <b id="hp">…</b></span><span>КАЛИТЛАР: <b id="hk">0/3</b></span><span>ДАРВОЗА: <b id="hd">ЁПИҚ</b></span><span>ОНЛАЙН: <b id="hon" class="blink">●</b></span></div>
-<div class="ended px">🏁 1-МАВСУМ ЯКУНЛАНДИ · Ғолиблар аниқланди. Ўйнаб кўришингиз мумкин, лекин Шон-шараф жадвали ёпилган. 2-мавсум: <b>20 декабрь, якшанба</b></div>
+<main class="sheet">
+<svg class="ornament" viewBox="0 0 520 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 11h190M320 11h190"/><path d="M200 11c10-10 20-10 30 0s20 10 30 0 20-10 30 0 20 10 30 0" /><circle cx="260" cy="11" r="4" fill="currentColor"/></svg>
 <header class="hero">
-  <div class="eyebrow px">КВЕСТ · 1-МАВСУМ</div>
-  <h1>Банкчивойнинг<span>уч калити</span></h1>
-  <p>Банкчивой учта калитни <b>Банкчи маслаҳати</b> канали ва сайтдаги постлар ичига яшириб қўйди. Ҳар бир топишмоқ битта постга ишора қилади. Калитни топсангиз, кейинги дарвоза очилади. Учала калит хазина эшигини очади.</p>
-  <img class="hero-img" src="img/bankchivoy-kvest.webp" alt="Банкчивой" onerror="this.remove()">
-  <button class="start px blink" id="startBtn">▶ ЎЙИННИ БОШЛАНГ</button>
-  <div class="board"><h3 class="px">🏆 ШОН-ШАРАФ ЖАДВАЛИ</h3><div class="cnt" id="cnt"></div><ol class="fame" id="fame"></ol></div>
-  <div class="progress"><span></span><span></span><span></span><span></span></div>
+  <div class="season">~ Квест · 2-мавсум ~</div>
+  <h1><span class="cap">С</span>аррофнинг<br>уч муҳри</h1>
+  <div class="sub">Ипак йўлидан қолган сир</div>
+  <p class="lead">Қадимда Ипак йўли бўйлаб карвонлар юрганда, катта шаҳарларда сарроф — пул алмаштирувчи ва омонат сақловчилар ишлаган. Ривоятга кўра, улардан бири хазинасини уч муҳр билан қулфлаб, муҳрларни уч манзилга яшириб кетган. Бу сафар муҳрлар <b>Банкчи маслаҳати</b> канали, сайти ва ҳисоблагичи ичида. Қидирув билан топиб бўлмайди — фақат ўқиб, ўйлаб топасиз.</p>
+  <img class="hero-img" src="img/bankchivoy-sarrof.webp" alt="Банкчивой" onerror="this.remove()">
+  <div class="startwrap"><button class="start" id="startBtn">Сафарни бошлаш<small>карвон йўлга чиқади</small></button></div>
+  <div class="ledger"><h3>Хазина дафтари</h3><div class="cnt" id="cnt"></div><ol class="fame" id="fame"></ol></div>
 </header>
+
+<section class="route" id="route">
+  <h2>Карвон йўли</h2>
+  <svg viewBox="0 -40 1000 300" fill="none">
+    <path id="rpath" d="M60 190 C 170 120, 230 220, 330 150 S 520 70, 600 150 S 790 230, 930 110" stroke="#5a3d22" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" filter="url(#rough)"/>
+    <g class="town" transform="translate(60 190)"><path d="M-22 0v-22h44V0M-14-22a14 14 0 0 1 28 0" stroke="#2b1b0e" stroke-width="2.4" fill="#e6d2a6"/><text x="-30" y="34">Хива</text><text class="st" x="-36" y="54">1-манзил</text></g>
+    <g class="town" transform="translate(330 150)"><path d="M-24 0v-26h48V0M-16-26a16 16 0 0 1 32 0M-30 0v-36M30 0v-36" stroke="#2b1b0e" stroke-width="2.4" fill="#e6d2a6"/><text x="-40" y="34">Бухоро</text><text class="st" x="-36" y="54">2-манзил</text></g>
+    <g class="town" transform="translate(600 150)"><path d="M-26 0v-30h52V0M-18-30a18 18 0 0 1 36 0M-34 0v-42M34 0v-42" stroke="#2b1b0e" stroke-width="2.4" fill="#e6d2a6"/><text x="-52" y="34">Самарқанд</text><text class="st" x="-36" y="54">3-манзил</text></g>
+    <g class="town" transform="translate(930 110)"><path d="M-14-14l28 28M14-14l-28 28" stroke="#9e2a1e" stroke-width="5" stroke-linecap="round" filter="url(#rough)"/><text x="-34" y="44">Хазина</text></g>
+    <g transform="translate(880 220)" stroke="#5a3d22" stroke-width="1.4"><circle r="20"/><path d="M0-26v52M-26 0h52"/><text x="-5" y="-30" style="font:700 16px Caveat;fill:#5a3d22;stroke:none">Ш</text></g>
+    <g id="camel" class="camel"><circle r="13" fill="#9e2a1e" stroke="#5a160f" stroke-width="2"/><circle r="5" fill="#f0e0bd"/><path d="M0-13v-30" stroke="#2b1b0e" stroke-width="2"/><path d="M0-43l22 7-22 7z" fill="#9e2a1e"/><text x="-40" y="-52" style="font:700 19px Caveat;fill:#2f5d5a">карвон шу ерда</text></g>
+  </svg>
+</section>
 
 <section class="gates" id="gates"></section>
 
 <section class="vault locked" id="vault">
-  <div class="num" style="color:var(--gd)">ЯКУНИЙ ДАРВОЗА</div>
-  <h2>Хазина эшиги</h2>
-  <div class="door"><img src="img/darvoza.webp" alt="" onerror="this.remove()"><svg width="70" height="70" viewBox="0 0 24 24" fill="#07021a"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg></div>
+  <div class="num">Сўнгги манзил</div>
+  <h3 class="sec">Хазина сандиғи</h3>
+  <img class="chest" src="img/sandiq.webp" alt="" onerror="this.outerHTML='<div style=&quot;font-size:90px&quot;>🧰</div>'">
   <div class="slots" id="slots"></div>
-  <div class="clue" id="vclue">Учала калит топилмагунча бу эшик ёпиқ.</div>
-  <div class="row"><input id="vin" placeholder="Якуний сўз" disabled><button id="vbtn" disabled>Очиш</button></div>
+  <div class="clue" id="vclue">Учала муҳр топилмагунча сандиқ очилмайди.</div>
+  <div class="row"><input id="vin" placeholder="сўнгги сўз…" disabled><button class="try" id="vbtn" disabled>Очиш</button></div>
   <button class="hintbtn" id="vhb">Маслаҳат керакми?</button><div class="hint" id="vh"></div>
   <div class="msg" id="vmsg"></div>
   <div class="win">
-    <p class="big px">GAME CLEAR!<br>ХАЗИНА ЭШИГИ ОЧИЛДИ</p>
+    <p class="note" style="font-size:28px;color:var(--red)">Сандиқ очилди!</p>
+    <p style="font-style:italic">Сиз саррофнинг хазинасини топдингиз. Бу кодни квест эълони постининг изоҳларига ташланг:</p>
     <div class="code" id="code"></div>
-    <p style="font-size:14px;opacity:.85;max-width:520px;margin:0 auto;line-height:1.6">Шу саҳифани скриншот қилинг ва <b>кодни</b> каналдаги квест эълони постининг изоҳларига ташланг. 1-мавсум ғолиблари аниқланган, лекин кодингизни барибир ташлашингиз мумкин 🙂 <b>Жавобни ёзманг</b>, бошқаларга ҳам имконият қолдиринг 😉</p>
+    <p class="note">Жавобни ёзманг — бошқаларга ҳам имконият қолсин 😉</p>
   </div>
 </section>
 
-<section class="panel">
-  <div class="card">
-    <h3 class="px">📜 ҚОИДАЛАР</h3>
-    <ol>
-      <li>Ҳар бир топишмоқ каналдаги ёки сайтдаги битта постга ишора қилади.</li>
-      <li>Калит сўз ўша постнинг ичида. Жавобни кирилл ёки лотин ёзувида киритиш мумкин.</li>
-      <li>Ҳар калитдан маълум рақамли ҳарфлар олинади (кирилл ёзуви бўйича ҳисобланади). Улар якуний сўзни ҳосил қилади.</li>
-      <li>Учта нотўғри уринишдан кейин маслаҳат пайдо бўлади.</li>
-      <li>Жавобларни изоҳларда ёзманг. Фақат якуний кодни ташланг.</li>
-    </ol>
-  </div>
-  </section>
-
-<div class="cta">
-  <a href="https://t.me/bankchimaslahati">📣 Каналга обуна бўлиш</a>
-  <a href="/maqolalar/">📚 Мақолаларни ўқиш</a>
-  <a href="#" id="share">🔗 Дўстга юбориш</a>
-</div>
+<section class="rules">
+  <h3>Сафар қоидалари</h3>
+  <p>Ҳар бир топишмоқ бир манзилга — каналдаги пост, сайтдаги мақола ёки Банкчи ҳисоблагичига ишора қилади.</p>
+  <p>Муҳр сўзи матнда очиқ турмаслиги мумкин: расмнинг ичида, рақамлар ҳисобида ёки хатбошиларнинг бошида яширинган бўлиши мумкин.</p>
+  <p>Ҳар муҳрдан белгиланган ҳарфлар олинади (кирилл ёзуви бўйича). Улар сандиқнинг сўнгги сўзини беради.</p>
+  <p>Манзиллар кунма-кун очилади. Жавобларни изоҳда ёзманг — фақат якуний кодни ташланг.</p>
+  <p>Ташкилотчининг яқинлари Хазина дафтарига ёзилмайди.</p>
+</section>
+<div class="cta"><a href="https://t.me/bankchimaslahati">Каналга обуна бўлиш</a><a href="/maqolalar/">Мақолалар</a><a href="/hisoblagich/">Банкчи ҳисоблагичи</a><a href="/kvest/1/">1-мавсум ғолиблари</a></div>
+</main>
 <footer>© Банкчи маслаҳати · bmaslahatchi.uz</footer>
-</div>
 
 <script>
-/* Ғолибларни шу ерга ёзинг: ["Исм", "сана"] */
-const FAME=[["Саида","14.12 · 17:53"],["Nafisa","15.12 · 08:53"],["Sardorbek","15.12 · 09:08"]];
-
-const GATES=[[{"h": "eeda2dc901bbe109b22576fa4a83a989cea65ad3925fcae3d793b6066acb2ac7", "c": "rxxIT2b11fqlSJ9M9Myc309MwYCDktR1QpO+kgyD3YK7TQsbNYzc9qepE7xfQSovyfIxKGxgdYX1gbVgsXNHI1Qe+Z7FaT1JVybvIbqsJt9UTOSBmZPNdWSTrpDxIS5xBbYFAcRaPlpWGu8suq/Wv8tN2oKDkvF0V5OmYJNzT9IFufmZx0w/alYZ7yy6ocS0x7yE5Mj3nxwH+8848BcvSvoCS1MrB0ILB0m9TNo81rU7KYTryPGfFQf+zgTwE98wf+6T8JYGbQo/SIJM2d69LzsohOXI+58dBsvOBPAb09IEhPmUxW4/YlclH17BzLTfW0zjgKCTwHRVY88u8BQvQQSO+KHFYz9iRSMRoAhuON9xTOGBn5L1dW9jzg7xJy52Bbz5n8VoP25XKB9M28y231ZM7oGfkveFB/7OCPAfL0IEjfmRNQdXCw9IgUzXzLXfW0zpgKCS8nVvY84A8BoucASG+ZA1B14KMkm/TNnMtt9Wsmgyanxzx+mThGCQc0QibO+rAcVnP2NWGu8kuqfWvDsshO00Yp8eB/bOCvAbL0/07pjxpQdZCjdJv0zSzL3fV0zkgKuS/3VqY84N8BMucgW/+ZHFYz9qqaQQ/lQ+Ki/J9D0+bGB1hfWThGCVcngibu6RAdd8P0RXPO84ur7WkTsDlus4kNR1b5KfYaFzTyJv7pnwlQdXCjpIh7y7gtSUOySE7cjxYYeq"}, {"h": "7285f0e4c4a1a56ca930d8c3ee21f3e68be6baf7358468edca4e228f42d650ac", "c": "LFgreJKg15eb01ervG5MlLvGrR5siUO44wezRhHX0W84CWgswdnem5ky21sX4/pkPXhdtoN74khUFbi0rCdLztdamqkxPD8kab0nxvIO9pSgxogfdohauMUHo0TsdSKchvJmNjAPPDdogSfL8g0G9D/HthxsiWa59gertI4nQz+G/ZquMxk9B2iCJ8vyAxT/MzboeifsCNGmb8Ls7UMjp3lGKGTfUkBmOdJ1q5KeBv7Po+h1J+oI2KZqw9DtR9Pd/Krwx2JTb2cB00qrkXxtZM+i6Hsn4AjQp1/D0O1P3z+HwJqjMTs9D2m+17mJbmSUr8aPHk+IV7n098L67UAjrIfKm5YxNj0Pe7jZR0DM6JSFxo0fcIliuM73w9rscyKbhviaqDE9PQNps9erk25mlKLGgh9wiWBIpmrD3O1LI6+HyZqmwVJVZjHTSaufbmWUr8aFHk+JZbjO98PU7U4inYfCmqfBUlxnDNJ3q5FuZpSiOASshWfkCkgHibSNJ0jP76vINjEyPQ5ogSfD8gUG98+m6HPbeQjTpmLD3u1PI6J3qvvGUVJbZwnSd6uabm2Uo8aIHkSJaLjL98PZ7Ucin4b7mqYxNj0Hlz/YGRyc+mQ9flGgg3viSFQHibSIJnTP7aryNiMpPSlppyff8hwG2s+J+nXXi0O4zgaStbwnQ8/sqvrHYVJVZwTTT1vzIATfz67ocyfq9koL"}, {"h": "58b5e3011a95cd06ded1fb34ba2c42ae7ef4aa674d78355d2c334d61d8f0b046", "c": "5f89eeKqR2kXCuQ7AZZKieQIoLQ2ByWt1fR+1dpwTVfxrn4tsdNOZRXraMuqG/x5YrZQHNn1hF1i5nUnZ4DX9h79jKhBNq/a5WSUVk/28In/CIW1LAY8rfP0btcn0r6kT1VwN0AFrMnkWJRbT/UA6WAJu7Y2BwCswPRmJ0WA3wdPWoyvQxOt+eRblFtP+xLibPjl0H1ibsSQnA9/JuS/n7DhPmWvWNCYtQvGOy9mAOOQbeXffWRuzZCZDkMm4E/lNQ3mxhJZ/5mNCvk7LIRreZBs5dF9bm7FkawOQyboQwdOZ4yiQTGt8eVnZCk0lmKJ8AiCtBUGMazCBA9pJue/lE5tjZdBPK3x92Fq1/007onaCIC1KgcErfgEDkkn1L6jT1+MqUE3rf3lamQ7LpZgif0Ij7UqBwZdkJkOTybsv5dOboynsVjFmL0K+jsilmOJ8AiItBUHA634BA5HJum+pU5ljKaxWMyZgAvEOyyWYIn99gkG3+mCH370RCdGgNT3JgzeN0E4rfDkWJRTT/0A6pBo5dmB927GkJEOTSbov5q+De3HIVjLmYULxDsnlmuJ/AiFtB4HDq39BA5KJuC+p09cjKdBPK35G+ZriaFk/HlisFwK2fWEXWL0RCdDgej3JA3kN1MjrdflfpRPT+QAx5BH99+NBSWt+PVfJneA3/clDezGEVjFmYgK/MtO2ALCkGDl2X1kkF89"}], [{"h": "f32bd1ee2b4a48cffb812edcc3fd08407baa1be27ddd953f2f9548ad9ac557d5", "c": "7a+kEDzPaeF/b2fhxU/d2GCAQJbj6m20s6Tv5sT3HhC6recQKpUn42ef1+HPT8fZdIBiZHEa8uQMax1sNBH6+kY1FcWfXoNxfW9A4NdPw9hMfPBkcxrxFGf3HF40EvryRwUVxp5tg3mNBCWFhSdbKCTvATcfcW8VUQZMDFSM+P5GPRXFn1VzEeRua+HuT8PYRH7s1r30n2UMZx1uNBj680Y+Fc6ebXMR52524NdPz9hFcAEqHkiffA1XHWA0HPr5RjX/Xp5zg3Z9bUbh5U3s2EyAbWR36p91DGkcVDY3+v1GPhXObzzSEeNud+HhT88myDKiih9Wn3wMYR1iNBsKnSRddV6fXINxjQIli4QYp7DUgVFlTBj8FG0HfQ1mfJKdK119Xp5vg3+NANsNN+1JNJZuABUff595DGQdbMR8lZwVXX5enm+CX40EJYGEF6ew1IBqZHobzxRsB3f8NB3700Y2Fc2fXYN8fW534etPy9hKgG1kchr3FGEHfvw0EfrzRjEVxm896RHtb07h7U71KCThASofcZ90DGMdZMqQBS+or+lebYU6rymdzxF3XdzYVYBgZH0a8RRn+h1qNBz6/0YzFc+NVnMQ3W524e9PythMgG1kd+qdXwxvHWg0FPvNRjUVw59efeMg"}, {"h": "865da0679210bdecdc13d8855fc927a38590dbc0327ccc0f5251e991739bfcbc", "c": "Hjf+yn/JYO3zT/vgTmCJShCB2KNRDDVmNtL1K9U2b0xJNb3KaZMu7+u/S+BEYJNLBIH6UcP8qjaJHQehJdCLprWtTx/cWIp98U/c4Vxgl0o8fWhRwfypxuKBBpMl04uutJ1PHN1rinUBJLmEDggPulTumQKtlzfH1HBWwUVNiaK1pU8f3FN6HWhO9+BlYJdKNH904w8Sx7eJEQejJdmLr7WmTxTda3oda07q4Vxgm0o1cZkfrK7HroghB60l3Yulta2lhN11inrxTdrgbmK4SjyB9VHFDMeniR8GmSf2i6G1pk8ULDrbHW9O6+BqYJu0uDM6v62wx66JFwevJdp7wdfFL4TcWop9ASK5ig838yKkgMlQ/v6kxuhxZ8B3vePB2MUnhN1pinMBIEcMvMIdpuZvmCCtmceriRIHodW95MDmxSSE3WmLUwEkuYAPOPMipIHyUcj9l8bpcW0xJdyKj7WuTxfcW4pw8U7r4GBgn0o6gfVRwPyvxuRxZDEl0IuvtalPHCw74B1hT9LgZmGhulTgmR+tl8emiRUHqdtRdHNbN7OELoMzo6W9UxD8cohKJYH4Uc/8qcbijAenJd2Lo7WrTxXOUHocUU7q4GRgnko8gfVRxQzFjYkZB6Ul1YqRta1PGdxYdO+s"}, {"h": "a5ee33beb5c1f3ae28dbc81d6c4a0ebbc61ffb7a4400a58146b1afff8d60bfe3", "c": "bmzUqJFAPlQbKHo0FaObzaKz7mkmXotUWk533pNF+yw5bpeohxpwVgPYyjQfo4HMtrPMm7SuFATlgYVUY6MfxsX2ZX0y0dTEGShdNQejhc2OT16btq4X9I4dhGZjoB/OxMZlfjPi1MzpQzhQVcsdPebcr8jaxYn1uOzUNAM+HcLF/mV9MtokpIApdjQ+o4XNhk1CKXhAeYXljYVWY6ofz8X9ZXYz4iSkgylrNQejic2HQ6/V2/x5nOS9hVhjrh/FxfaP5jP81MMZKls0NaGqzY6zw5uyXnmV5YOEbGGFH8HF/WV2wrOFpIcpajQxo4kzCgEMddrieZzli4VaY6nvoaeeBeYy09TE6UU4XlT04aUWsv+aiawa9ITt5TUxznehqJ4N5jPg1MrpR8bY5wEPIVRdruray3mZ5Y6FVJPOcKCWng7mM+DV6ulDOFRU++GlFrPEm7+vKfSF7e/EY68e78X1ZXUy0tTJGSlqNDujjc2Is8Obt64R9Ijt5sRjox/PxfJlfsKyvqSJKFM0PaKzPebSr9XaxXmU5YmFXJ0i4BMrbJnmwAptGk3a0sSnsZrNl7POm7iuF/SOEIVSY64fw8XwZXcg2SSluSlrND+jjM2Os8Obsl57v+WFhVBjph7xxfZlezLRKlZE"}, {"h": "ed6edb74fd4f100abf50ae182adb7fa8ebbe06deb80ad389b0aa02ba0b922480", "c": "V3Kx89vUqz1DDdaOFp3GuYdJmj7YH6F5JUcCYYZUFLkAcPLzzY7lP1v9Zo4cndy4k0m4zErvPimaiPDrdrLwU/zoACZ4RUGtQQ3xjwSd2LmrtSrMSO892fEU8dl2sfBb/dgAJXl2QaWxZpTqVvVAScMm258khKPYx+WhixYv8lf84AAmeE6xzdgM2o49ndi5o7c2foYBU6iahPDpdrvwWvzjAC15drHN2wzHjwSd1LmiuduCJb1TsZu08Od2v/BQ/OjqvXloQapBD/eONp/3uatJt8xMH1O4morx03SU8FT84wAtiCcQzd8Mxo4yndRHL/t4IiSjU7GagvDldrgANJ6AYL14R0GtsWCU5FfKvNEzSIvNd+0w2fvkkIok35g0kYBovXl0QaOxYmpi5D9SVXGn2r0kilO0mofw64bfnzWvgGu9eXRAg7FmlO5XxbzRM0mwzEHuA9n65Jp7dr7xevzrAC54RkGgQQzGjjid0LmtSbfMSe872ffkk3t2svBa/OwAJYgmK83RDf+OPpzuScMo24IkhFO5moDw44gzD4YScvy9ip74cxX/fn6kj8e5skm6zEbvPdnxGfDtdr/wVvzuACxqTbHM4QzHjjyd0bmrSbfMTB9RkpqM8O92t/Fk/OgAIHhFvz8c"}], [{"h": "31756e70c10518c560452a925aea36993761893e04547708f28dbf61e6100fe4", "c": "8HN8ghTECausip8gqnWGTg0OmDAIDhYgsz6+Vrc6nVurCinAR9Nup654ZZVH0TWktfzqe0ZgZ4BPpkybCc5v0VvlzVxHN7CrTPHbSO4txyBFY+pQRmJmsk+jXp34mQuxPoGuPNc2jqte5ttA7i/HI0Vg6l1GZpbSLs4p91iZD7E/gaXCW4RBtV7I20DuL8cqRW7rYUZmltIuzx/2b5kHsTCBrjzXNo6rXuvbQO8YxyREWepYtg810iLOJAYI8G7/WcrNUrZk4z9e4ifMXdcpTiQOijArDgwiTpNNpwj5n7AIgJw83zaEq17r20juJTdOLw+5MCv+ZLFPrkya+JgwsAOBrTzexuM1XuHbTO8VxydFaupYuOLUcKEi/hgI6m7mW+HNV7dWE1s0irsghHWvTxcOjjAmDgsiT6BMnQjxb9xb4s1ct1sTWT2KuyG/dJNOLg6KMRYOC9InPk2kCPlu4VrTzVS3VxNbP4qzIIR1p04o/utxRmmYPrB8ogT0aZ0J4j9pzl3GEVsSirMhvoXHJEVu6ltGZmeAT6pMlgj0n1KrgJ8818oTWxOKviG7dJdOLQ+4MCIOBtIiPq0GCctv0adxzXK3XeM3XuTace8Rxy5FYxrStg800i8+TpUI+W7hWtUzzLdw4zte5ttIH5M3TCYOijEWDzIsvWM="}, {"h": "38c6c003346a649ceba7867810aab824a4a5f445b9f09eb58ad4aef502f86c36", "c": "9NyOuLj9a/MZezOQMgSb3cLg9zDrU3xQUvZt0263LHWvpdv66+oM/xuJySXfoCg3ehKFe6U9DfCubp8e0EPe/19KP2brDtLz+QB3+HZc2rOKjYVQpT8Mwq5rjRghFLqfOi5cBnsP7PPrF3fwdl7asIqOhV2lO/yizwb6coEUvp87Llf4970j7es5d/B2Xtq5ioCEYaU7/KLPB8xzthS2nzQuXAZ7D+zz6xp38Hdp2reLt4VYVVJfosMG94PRfd/RXWU/aBpdgWfrE4t8xaY03evg5TDIU2ZSr1ueItF0Lp4ML24Gcw/m8+sad/h2VCrd4OHWMMijDsGuZp8fIRWBngcuXwZy/4Ft6xB3/Hdk2rSKhIVYW7++AEDqLZ3RZ9/IX04/bRtvcQOBexeQHASy3Njg4TDFU2FSrmifGNF83vJfTT9mG2JxAYh7F5EnBY7d4eDlMfVTYaLG9p4h0XTfz158P24bbnEDinsfkBwEut3nEIRxpTTyTlG0cYEt5Cwn5pCb9PH/cwOnex+RJvTat4qAhVulOw3wrmKfE9F5LnyvL20Ge/NxA6Z7EpEjBYrd4uHXMMFTbKLD9n6D0Ebe/6PeP0gbZIFv6xV2wXdg2r2KjXXSVVJeos72nRDRdN/PXnrB9htJgWPrF3f4h+Iq3+ng5TH1UlhcXKs="}, {"h": "907af975e30cfb9f2935c930f70160a76c8bc775ea395d25b75568d250ede9cf", "c": "b7laz0rrhbvtMX4Iw7yRcpDwtaACTZ7rSSy6zqNtsX80wA+NGfzit+/DhL0uGCKYKALH60wj70u1tEgDHZlD9cQv6xEZGDy7DUo6YIfk0BzYncfATCHuebWxWgXszieVoUuIcYkZArsfXTpoh+bQH9iex81MJR4Z1Nwtb0zOI5WgS4OPBavNpR9zOmiH5tAW2JDG8UwlHhnU3Rtue84rla9LiHGJGQK7H1A6aIbR0BjZp8fIvEy9GdjcIJ4cp0LbxgDrH+hLby8fWcbkNB4+crnwp6AhTYTptIFJPxyus5SXSrpxgRkIux9QOmCH7CBysvGUoCG97Hq1vEgC7M8clJxLi3GA6W8lH1o6ZIbc0BvYlMfIsqFcu1sw+oAcvULCxCvrGul5n0t1MVoI7by4c4rwo6AsTYPptbJIBRymQ/jEKOsR6XSfSXwxWgnWvYRys/CnoRxNgxndLEk8HK5CxcUZ6xnpeJ9LfjFSCO28sHK1AMbhTCoQ9UpuppzgPrEtffVPgwPpnUtTMVIJ10zQGNiQx8tMJe9LtbhIDhyjs3Y0SrlxieWfS1IxXwnSvYBysPGVoChNjhnYLKmeHZxD9Ti76z/pcm8nH187WYbY0BLYnTdCvEy8GdUsSg0crkLFxR8VgelfbysfXTpgdlogcLvwp6EcTLrnR3E="}, {"h": "a5b38f694a5d2dfb20bb0c0ff50bc702b61ff6f49e13d064f43db136b4f69e8c", "c": "Ti144WQDbpF+AdQ9/fmLBA8vYIFvp5dgyAbg6dmBS+QVVC2jNxQJnXzzLogQXTjut90SyiHJ5sA0nhIkZ3W5buW7yT838NeRnnqQVbmhympHQhLhIcvn8jSbACKWIt0OgN+qX6fx6ZGMbZBduaPKaUdBEuwhzxeSVfZ3SDYi2Q6B36GhK0Mmj4xDkF25o8pgR08T0CHPF5JV90FJASLRDo7fql+n8emRjGCQXbiUym5GeBLp0aa0kln2erlmS7hA55TJMcajhAWMaWzRClskBCYvcoFMp41iNasTGGZCSQ+23phfr/HjkYxgkFW5qToELS5BgUxX5fE0lhIlliPmD73fqV+uAYQPjGqQUbiZym1HSxLp30tVMNoaoKdmUbhZ5b/JNMeRdGHmAfA90/miBRUvdoFBp4piNJgSImZKuWPlvMk/x5x0Y+8B8Dzo+J4ELC9ygHGnipJcBhMbZkK4XuSNyTfHkHRh7QH4PdP5qgQq3xPAIcAZfstE/Lua0ku2XGFtrS0BdmHAAfg86QnKbkdPEuohz+bANJISKWZPSe0V3ptfpw10YcEB9Tzs+JoELy5AgUWnh5JZBvO5Z3C5bhkvyRHHmoQNjG+RbLidymRHQuJj0aa1klQGECpmQrhe5Is3r8e3hAGMbZBVSB86BiQvcoBxprNsxls="}], [{"h": "4d76297c8459d659c1573804d387b914db6560cefdd2b495c19a41f2adf301b6", "c": "fTIpILTRPcUapAD5/5xvAL5c5GmZC6hh"}, {"h": "5814e4fc14fdb6a1e29014700a105d05579da95c7c35b71d2078fa334a091c08", "c": "ai1IugX/x7ZY2Q2uvJpKOolPAtPRgpfT"}, {"h": "7caeccd0d36018bd8a364541fec426b49a989a80474328a3fbfa8e8b199b42cf", "c": "5UlsG9ECaG0KuLQDI9Q0F33ueilu17dE"}]];
-const S1="bk-kvest-2026|",S2="bk-kalit-2026|";
+const FAME=[];
+const GATES=[[{"h": "13b68baf68de3076e0f4a86865da708e6bc26532a53dd7f7ece02037af6caeae", "c": "Y3snXNYMz92HarZ6qCIfM5z8msXFMq5AsSKkm51TOL00eWRcwFaB35+aDHqUIjEzs/yGN1nDDhAO4FYUbbPbU8jhlol1niVOdQr+FyAjDDO8/I7HOahciA/WVhltsiswpon/4h7+TS0fapN6uNJRXdGXE9uLYLLgQIE+cQbYu8DJ2paPdZbVLCZrqYrQSFFd0K3tVzmhXID+gTdwI9iwMKiJ8uIdFNUtH2qee4IjAzOx/bw3UcI/4G5xVyFslttXysqWjHSu2d10JP8q0XBRU9Ct7V85oVyA/oM1cQ3YuTCoiMccmUyHw3UX/hfQQaEzu/yFNm7CNOBkcVYbbbbaYcjploZ1ntUvPmqeer0jBjOxDO98Oaxciw7hVhVtsCsCmM1m4yT+QC0Ymvwx0EpRV9GU7Gc5oVyADuymcQfZiDCkiMXjLQ4kdXQ5AJZigL/fYxLtcTmiXIIO71YQbbXbWDiIxuIV/G4tFWqSerQiMc8h/bw2d8Iw4GqBNoFsmdtXNmVpUJsM2d2H0kfEdNC7wyP8pTdTwjbgZoAEcQ0o21/I55ezdKzVLR9qm3uAIjEzuxYd1dkguhAO6FYZbbPbU8jhZuM7/kItFmqee4AiOTKJ/IY3WcMMEA7jVhGd2LUwoIn94hX+Ry0dapeK0ENQbdGY7VE5p12y/oACcQPZizCkiMXiHv5FLCRqloQijw=="}, {"h": "2609a3ada781a6ab9bfe92cbe0498ceacf6cccec166a604cf3155cfff7e9824e", "c": "ctSN2OT7lrJ+O4tsDYxM2gvJUTQ/y6DNjowM3mmWsCYl1s7Y8qHYsGbLMWwxjGLaJMlNxqM6AJ0xTv5RmXZTyNlOPA1HaXwhjFvDAYWNX9oryUU2w1FSBTB4/lyZd6OrtyZVZiwJFELmO65sHXwCtEai2Cpxmbxtfy+WNPIdM1vYdTwLR2GMQ986lJx15gK0R5gmpsNYUg3BL5811x04q7kmWGYv44xC5jujbSeNUNomyHfGqzsxbVHf/2SYU1PM22U8CEZZgLKNdcI8dN4CukeYJq7DWFINwS2dNPkdMau5J22Yq7verIxGwwF17/LaLMlOx5Q7Om1b3/5emXNS+tlGPAJHaYxAxzujbBiNVdomOSSNw1VSBjFP/lCZdaOZiWLMZxYJGULhy8EndeQCvkahJ5bDWFINMUIONPMcAKu1J29nH/l9Go1oPYDHLuw29CcmgMNbUg8xQf5VmXBTwyknbGYnCzdC7DuvbBGMYia2yHfHjTs+bVUvnsSYXFPMJ8rD1Kn7gLJ+g3rS0X7oKrTJbsapOzhtWS6sNPntU8TZSD03RluMQuY7pm0ljGLaLCPWJCPZtJ0xRv5cmXZTyNlOzGcJCRtC7zujbSWMatseyU3GozoCnTFN/lRpHT2rsSZXZicJHkLkO6qcde0DhEatJqDDXlM/wS6qNPccA6u1J29mLAkcQ907q5KHIQ=="}, {"h": "72eea24e5b3ac2e1363ea4a7d437c81c4b23629120c68127c1622412a5691e4e", "c": "gIPdecp7LHUgoNkm0aj2q2vkUJFZbbOGOz1/my/6e+nXgZ553CFidzhQYybtqNirRORMY8WcE9aE/40U3xqYBysZbKxp6cbm0sCRS1mp5atL5ESTpfdBToXJjRnfG2hkRXEFxwKJroW4oPwmwVi4xSaP2Y8XP68myp7lcbRx+JQqImyqaeE2hIGhxtapwrjFJ7UnA6X+QUZ0nuxwkXHzZEtxCMcBYzaFuKDxJ/up6qtG5XZjzZ0iJuRujCHeP5gDKTJsqWjZOnXT7pB2qPq4yye1Jwul/kFGdJzucb9x+mRLcD05hTtka9LdkUupy0irTORPYvKdKSbubo0b3x+ZNSsRbKNp6TaHmaDxJsSp76tGFCUopfNBTYT+jRXfGWhWezWcxjiJo4W/UJNtqcC4zyaMJjOl/kFGhPN9cbVwy2RHcD/GMXnH3dPzb8obClZHlAonJaX9QUSE8I0Q3xyYDNtwPMcJi42FsqD9Js2o2FfW5XZi650tJuCe7YHeMJgD1Z2TdYd7OnUgGCiYDVpSW9Tkb2PPnSsm7J/fcb+BmAsrH22WaNs2hbig9Cf5qNirTA7XgUV/p9aE940Z3xqYBysZnMYniaGFsaDxJ/mo0Kp+5ExjxZwR1oT8jREvcfZkQ3EHxwmJpIW6oPjWqcm59SaAJwWl+EB0dJ/ZcbFwyGRHcD/HAommhIOg+dhbBQ=="}, {"h": "2609a3ada781a6ab9bfe92cbe0498ceacf6cccec166a604cf3155cfff7e9824e", "c": "ctSN2OT7lrJ+O4tsDYxM2gvJUTQ/y6DNjowM3mmWsCYl1s7Y8qHYsGbLMWwxjGLaJMlNxqM6AJ0xTv5RmXZTyNlOPA1HaXwhjFvDAYWNX9oryUU2w1FSBTB4/lyZd6OrtyZVZiwJFELmO65sHXwCtEai2Cpxmbxtfy+WNPIdM1vYdTwLR2GMQ986lJx15gK0R5gmpsNYUg3BL5811x04q7kmWGYv44xC5jujbSeNUNomyHfGqzsxbVHf/2SYU1PM22U8CEZZgLKNdcI8dN4CukeYJq7DWFINwS2dNPkdMau5J22Yq7verIxGwwF17/LaLMlOx5Q7Om1b3/5emXNS+tlGPAJHaYxAxzujbBiNVdomOSSNw1VSBjFP/lCZdaOZiWLMZxYJGULhy8EndeQCvkahJ5bDWFINMUIONPMcAKu1J29nH/l9Go1oPYDHLuw29CcmgMNbUg8xQf5VmXBTwyknbGYnCzdC7DuvbBGMYia2yHfHjTs+bVUvnsSYXFPMJ8rD1Kn7gLJ+g3rS0X7oKrTJbsapOzhtWS6sNPntU8TZSD03RluMQuY7pm0ljGLaLCPWJCPZtJ0xRv5cmXZTyNlOzGcJCRtC7zujbSWMatseyU3GozoCnTFN/lRpHT2rsSZXZicJHkLkO6qcde0DhEatJqDDXlM/wS6qNPccA6u1J29mLAkcQ907q5KHIQ=="}], [{"h": "d5038f279a0c376ca2fd62300e3d2c5c2fc142f658285c32c435a1c8e2997611", "c": "7psMEJgRoWHnl4xnWHAKo3Vw6MvPs2B0uDBOorBTMiPwwRlc0RO5kVR0OHWq8+ojhtgZa29sM4QZwKUvKKOonSlp3q5TE0rAFRVq1anA6i2G2Og7DAyjhBnArS8oo6BtRwq9xjuJS/8UKpuFyJCDQtWMcDkEDKeGOj4pne5NwO5FBL3GO45L8uV0OoTmkI1D7Ix4OD8Mq3ZTncVDTMPBzLmZvP86rUv2FR5r5anA6iuH4RhRb2HD5aLApC8iopidLmndr2vjI2EVFmvlqP/qK4bcGFlvaMPurCx3jaKhop0tadeuVeIUkXh1A4XFkImzhe8YWW5cM4YzwK0uHFPByEUJvPw7gkv/FC1r7anB6iuH6BhZb2EzhjrAri8mU8L+RQm8/jq3S/wVHZuE+pCPQtd8Kmkr4HEkvCx3wU3ywP1EObz+O41KxeV0NoXFkImzhccYWW9owtZSq8VPTMDA/UUETa9v4yuRcnUDhcOQikLVfBhWb2zD71KkxUG8o6GcC2nWrlvjL5F9i4d6Gn4Yv3d+oIDRqDFsojLXVEzRwP1EOb3GOrZL8hUVm4XFkIpD4Ix4OD8eqHZTkMR8TMnA8EUBvco7g0vyFR2bhPmQikLXjUg5AQ2XdlCjxUdMycDzRDa8/zuLS/wVHZuE+pCEQ+iMcDkCDKB2UqLFT7yilZ0laO+uWuMlkE11A4XDkIpC14x1OQcMroYxMMVOTMvBzUUBvcM6tEv55XcIhciRukLTjHA5AgyrdlOOx2RMy8DwRQpDXJY="}, {"h": "7a74af11d9db843fd0ce06d7b86a835e4ab623b8837beedc1f7f39403188a345", "c": "Jc2J9HA17Ri2UvEg9Cmva0ICcY8TXDOMsRoS8g6gRTw7l5y4OTf16AWxRTIGqk/rsaqAL7ODYHwQ6vl/llDfguI/W0q7Nwa5RNAXkgWZT+WxqnF/0OPwfBDq8X+WUNdyjFw4ItOtB4ZF7+bCZMkmiuL+6X3Y4/R+MxR1zVC+t/GOUjgi06oHi7SxR8NKySiL2/7hfOPj+I5at5kT8jC203LPORvSiQePRNsWogWZT+Owk4EVs46QHavq+H+cUe+C5T9YS4PHbxhE0xaiBKZP47GugR2zh5AWpQYr3RxS1YLmP1JKvcZY6CmwfsJpySx7sp2BHbKzYH466vF+oqC2145fORjTpgeGRegWqgWYT+OwmoEds45gfjPq8n+YoLXhjl85GtKTB4VE2ObDVskqiuAOsy33DyLctQYrkfMBt+KPbzka06kGvLSxS8JpySx7srWBHbOHkS5bgZkf8jO34o5SyEuHx2foI7B+wm/JL4riDoESs4OQF1uOmRECUNaDwD9TSrPHY+gsTvo9tie9d0AMOcQNR2KUqxiLBPIit+KPbzgi0pIHi0TQ5sJpyS+L1/7hfOPx+45aupgs8jq3745XOC7TpweLRNjmw1XJL4rg/9F93eLEjlmJmRfyOrfsj2A5G9OvB4VE2ObDVskhi9/+6X3e4/OOW4iZHwJR4oLuPmpKssdp6RywfsJvyS+K4P7sfdvj/X44Gpke8ji20o5XOCfSkAeAtLJ1wmTIH4rk/ul93uP4jlqkmzTyOLfvjlzGuH4="}, {"h": "338d1368bf6ddc0d183caa6c9ecd6f950cd59f6e5feb06321d4c373cdd89fa28", "c": "4qphsSkDdbrG2A8+brEXVE8dz/ncD3ymtBH5kzMcFOn88HT9YAFtSnU7uyycMvfUvLU+WXzQL1YV4RIeq+yOVyVYsw/iAZ4bNFrpjJ8B99q8tc8JH7C/VhXhGh6r7IanSzvQZ4qbnyQ1ZRjc/lGete/hVwsXsLtUNh+erG0C5iRJNdBnipyfKcQ7ud3QUZC01uFfCiywt6RfvHJyz4znBrWo0V6Lv58tNFHovJ8B99y9jD9jfN3fN67hEx6h7b5XIliwDtrx97o0Wei8nj733LyxP2t81N88oA3AvCHuhFchWLoP5PDASlk6gNzzUZREv4I/a33gL1Q/4RofnxznAkk40V2KkJ8kNWLotJ8A99y9hT9rfN0vVDbhGR6lHOQ0STjRX4ulnyc0UhjdzFGSte0RDVs4XG32sA3A8M695jdICNFfip+eHsQ7tdzzUZREv6o/a3zU3gReinJ+z4/mN0k1IA7e8f9KUzqA3PVRl7XvET9kfNDfPV6FcnA/7IdWB1i7D+rx+0pcxAQjLL8FSE0Th7LCFC2+rhNgZc+e5jdICNBni6SfKTRaGNzzUZe02uFfCiyitKRfsXNNz4bmOkkw0GuKkZ8pNFIY3c9Rl7Xt4G8LErGLpFyCcnbPhuY5SAfRXoqZnyc0UhjdzFGZtNLhVwsRsLykXoNyfj/ts1cpWYIP6/HxS2w6gNz1UZe17eFSCxSwslQ9EXJ/z4TnB0kw0GKLpp8ixDiL3P5Qp7Xp4VcLEbC3pF+vcFXPhOY6STsu/Sc="}, {"h": "905b38b7fe7fe3a6c5dfc24cd25e1e9dca4c855dd95917594c81568c6495dd18", "c": "4OFLKOembI5TDmNmgiYB16rleAp83gVRiKrdrMjy4er+u15krqR0fuDt13RwpeFXWU2JqtwBVqEpWjYhUAJ7VCcTmZYspIcvoYyF1HOW4VlZTXj6v2HGoSlaPiFQAnOkSXD6/kQ+hhCgs3SEEsaINgoZ4Pi3YcKjCqS6k5bsEydLfvr+RDmGHVHt1YU8xoY3Mxno+YxhzlNjB1ZNNGISBbfj+8dFGoYZoYeE5HOW4V9YdIiQ3AymwJJaNyFaA0tUIBOalxRU7o6hj4TkcqnhX1lJiJjcBabLnLbkg9oAcVQjE5CWKlXZfszs7IQfxoLHWnqImN0xVqMDWj4gZPISAUtz+8RENYYQoLSE7HOX4V9YfYiY3AxWowpaPSFe8hE3S3P7xkUAhhOhhHSFIMaENgjpuqiYjRQBjLbkzzVTEzRKQ/vGRDqHKlHt2YQfxoLHWlKImNwFp/NiMVZBNGETNEt+CpcQVOZ+xuzshBnGgTYK6YiX3AGmymI+Vk/EAnJVBRORliRU4n7JEmh7wCgTy6jrMEFixVRJkqhEWjRwEzRKQ/r+RQGGHaGMdIQfxoE3Pxno+YxzzVNjCldyNGgTOUt7+vJENIYdoYR0hSPGgTYIGNj4smDyU2A5Vkk0aBM6Skz7x0Q8hhOhhHSFIMaPNzcZ4PixYcVTYjhWQcQDRlQrEqiWJVTof/ns7IQZxoE2CBnl+LRhy6MBqlZANGoSBEt7+vtFA4YWUe7nhBLHsTYMGeD4sWHOU2MUVGo0ahM5S3AEZOk="}, {"h": "6c66fd6700d30245359acd4fa17c41be4578bfcb33cbee9a051c33b5897efe8f", "c": "S2v+kTRvsVPiMt3rTtSOx1hIJMWjatsV23WuwMthB51VMevdfW2po1HRafm8V25Hq+DVZQO1iOV6hUVNU5GdI4yZLC//bVryELA7Wb9kbkmr4CQ1YNUY5XqFTU1TkZXT4vpPR5f3W80Rj8oJ3jQHJvi0vDdo1RznWXvJ/5V/9VDg9E9Hl/BbwODRawjwNAknwbS0NlPVEBcw2CUhN/H0chxpTn6W01vEELs6ab9kbk+q2dRfA7h4hMGFRE1ZkK0ji5kvLsedM1MQszppvltuT6vk1FcDsXiPz2mX79mTlyOImSUv+ZwEo33QUgnTNA3XqNfUVwKFiOdQhU1MZ2H0duD5Tn2X/FvNEYg6Yb9lbk+q0NRXA7iI51mFTk1dYfdA4PlOf5bJW84QuMoI7DQLJvpE5mdHOcpF32mXozbA9UPhyU5/l/Na9+DRZwnTNA3XqP/UVwOxebcx7iUtN/L1Q+D0vy7DnTujd9BSCdU0Dib4RNRYA7V4jjHhJSPHkZQirpkkL/edP6N4Ltb2DNqc21pGbI69cYoNwXc3Njfj9UPhyU9HlshbwBCwygnTNA4nzbS0NlPHExcw1SQeN/v1TuDxT0uX/VvAELjKCO80Dib6tYQ3bdQsFzPmJSU3+/VN4cZOfpf1W84QuMoI7DQAJ8W0vDdu1RsXMeclLceQoCOAmB0v9p01okjQUgnVNA4m+rS5N2vVFedSdSUsN/n0c+DxT0KWylvL4NJZCd41Pib+tLw3btUQFzDLJwY3+fVO4Pqx3To="}], [{"h": "5ece1d2cf060d86914b9b7f5fe4e039291b8a80584f17e0b583338eae63ac343", "c": "0tlNHKYg0YwVJLJtJBe85LwK4fvgf/91/wkxc9veCeWJoB1e9TbHjALYDouY5ylpDvpeRRXXKXXpCTHTFX2bDikqrKJr0298hCSenWZczoryYayfoBeM1wORw7hkHvtveUYAUgSPOx/nRP88ZH/Oh/JqXPvBft6GUQnBsGQT+2R5T/zC9dBwfIckl2w2F67logrE+8t/7odj+a4tiM9Z4Xlq/fEFsTov50kObDcXo+Sa+qyaoB+N6gOTw7lkHQsNMiqyo1rTanyPJJmdZHXOhAIL//rxft+Ha/mg0wSN+lt5RfzKBbXLfIkklW0EFp/kmgrLBUzNL2nvSy3TKHyoDRoqrKJu0lt9tySabQQXoxTyZKyQoBeN6gOaw7NkEAsNGiuco1XTb3yMJJ5sNBej5Jr6ramgH4zXAqvDu2QcCw8YK5SibtJbfIrU/yxkcDAIDbhCCVyPfz+6R2chjo0JDzUrlKNUIjsQ5nf8DmVHzoDyaqyWUJ59hlH5oy+UfbUPEiquom3SVoznSP8+ZnTPtPJurJugEn1i8/iR0wSN+Wx5S/3yBIbFjOdi/g1ke86MAuxc+cN/7YZT+JctltA="}, {"h": "400bb85db57374555abb908c5f10f9c5684872f2b42fc651d50447fb0d2e0973", "c": "G0yezFGwd5vRjtlUUyPZsVsXKsftESTGqw+83NW2iitANc6OAqZhm8ZyZbLv00w86eeVeRi58sa9D7x8GxUYwOC/f3KcQ8lrQI71pBFoq98VfGejrXlXZFeXThdqdnihsNPTgvMfnQgj7pQFE0ur0hV3l8fMEAU1BQ9MH2p7eKqw2i8SAkDWa0OO/FVBI8uwRRcPx8YRNTQ3/yOChqfaL7D/LiHyIZw4I+NlVUAjxrF952emrXFWWVeVThZqdYjD+79hc61DzGtLjvKkE0Gr0eUWNMb8EAQ0P/8tfArleZWw0C8a8iVta02O/lRzIvqxfRcAOUGj9Nq7TaB8JhQrw9O/f3KZQv1qc47xVHMjxkEVeWesrXlWWVecThxqeIjD075Pc6JDyWtIjvVVQyPGsX3nZpWtcVdkVq1OFGp0iMHRvkdymUL9a05+lBUTRFVd6qWJNVHhpIzuQeqOgOWKwfy+R3Ojsp0HIt2XNxJzq9UVd2eqXfCmNQX/LoCaFTbB2799cppC8Jsj4pQHEUCq4RVzZ6etfKbRp/4cfArleqKw3i4i8xZjmyPIlTQTT6vZ5fGXxc4RNjUH/hqCmLg="}], [{"h": "9661358424edc20d3595c4d7e1d8961e2dea3175bd7b26b1e3518d7d8847ce79", "c": "zOy/nsn/6oeUSwSpHZpCO+w2SDpmae4p"}, {"h": "fcc5928cb8df3058419391f005d50f69b3ae7cd720b32ffd60e1647a213ffc51", "c": "rB9zBufEyQvNXi9QhpU7rIybB45elJRs"}]];
+const S1="bk-kvest2-2026|",S2="bk-muhr2-2026|";
 const META=[
- {cls:"mis",n:"1-дарвоза",t:"Мис калит",col:["#ffc08a","#ff8a3d","#7a2e0a"],
-  clue:"Нефтдан салтанат қурган одам фақат бир нарсадан қўрққан:<br>хўжайиннинг қулга, қулнинг эса хўжайинга айланишидан.<br>Тарихдан сабоқ олган одам унинг исмини топади.<br><b>Калит исмнинг ўзида.</b>",
-  hint:"«Тарихдан сабоқ» рукнини қидиринг.",img:"img/kalit-mis.webp"},
- {cls:"nefrit",n:"2-дарвоза",t:"Нефрит калит",col:["#b9ffd9","#2bff9a","#0a6b3c"],img:"img/kalit-nefrit.webp"},
- {cls:"olmos",n:"3-дарвоза",t:"Олмос калит",col:["#ffffff","#8fe9ff","#2a6fa8"],img:"img/kalit-olmos.webp"},
-];
+ {n:"1-манзил · Хива",t:"Мис муҳр",img:"img/muhr-mis.webp",clue:"Билагида вақт ялтирайди, лекин вақти ўзиники эмас.<br>Машина бировники, қўриқчилар саҳна учун.<br>Ҳамма унинг кийимига қаради — сен эса <b>столга</b> қара.<br><b>У ерда ёзилган ном — бу ҳикоянинг ҳақиқий баҳоси.</b>",hint:"Кечги «ОФФТОП» қиссаларидан бирининг расмига диққат билан қаранг."},
+ {n:"2-манзил · Бухоро",t:"Кумуш муҳр",img:"img/muhr-kumush.webp"},
+ {n:"3-манзил · Самарқанд",t:"Олтин муҳр",img:"img/muhr-oltin.webp"}];
 const norm=s=>s.normalize("NFC").toUpperCase().replace(/[\s'’ʼ‘`ʻ\-.,!?"«»]/g,"");
 async function sha(s){return new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))}
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
-async function tryOpen(g,input){
-  const n=norm(input);if(!n)return null;
-  const h=hex(await sha(S1+n));const e=GATES[g].find(x=>x.h===h);if(!e)return null;
-  const k=await sha(S2+n);const c=Uint8Array.from(atob(e.c),ch=>ch.charCodeAt(0));
-  return JSON.parse(new TextDecoder().decode(c.map((b,i)=>b^k[i%32])));
-}
-const store={get(){try{return JSON.parse(localStorage.getItem("bk-kvest1")||"{}")}catch(e){return{}}},
- set(v){try{localStorage.setItem("bk-kvest1",JSON.stringify(v))}catch(e){}}};
+async function tryOpen(g,v){const n=norm(v);if(!n)return null;const h=hex(await sha(S1+n));const e=GATES[g].find(x=>x.h===h);if(!e)return null;
+ const k=await sha(S2+n);const c=Uint8Array.from(atob(e.c),ch=>ch.charCodeAt(0));return JSON.parse(new TextDecoder().decode(c.map((b,i)=>b^k[i%32])))}
+const KEY="bk-kvest2";
+const OPEN=["2026-12-20T11:30:00+05:00","2026-12-21T11:30:00+05:00","2026-12-22T11:30:00+05:00"].map(d=>new Date(d).getTime());
+const isOpen=i=>Date.now()>=OPEN[i];
+function left(i){let s=Math.max(0,OPEN[i]-Date.now())/1000|0;const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;return (d?d+" кун ":"")+h+" соат "+m+" дақиқа"}const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
 let ST=store.get();ST.a=ST.a||[];
-
-function keySVG(c,id){return `<svg viewBox="0 0 200 90"><defs><linearGradient id="kg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs>
-<g fill="url(#kg${id})" stroke="${c[2]}" stroke-width="2"><circle cx="45" cy="45" r="32"/><rect x="72" y="38" width="112" height="14" rx="5"/><rect x="150" y="50" width="10" height="22" rx="2"/><rect x="168" y="50" width="10" height="16" rx="2"/></g>
-<circle cx="45" cy="45" r="15" fill="#07021a"/><circle cx="45" cy="45" r="7" fill="none" stroke="${c[0]}" stroke-width="2"/></svg>`}
-
+const sealSVG=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><path d="M12 6v12M8 9h6a2 2 0 0 1 0 4H9a2 2 0 0 0 0 4h7"/></svg>`;
 const box=document.getElementById("gates");
-META.forEach((m,i)=>{box.insertAdjacentHTML("beforeend",`
-<article class="gate ${m.cls} ${i?"locked":""}" id="g${i}">
- <div class="lock">🔒</div>
- <div class="num">${m.n.toUpperCase()}</div><h2>${m.t}</h2>
- <div class="keybox">${keySVG(m.col,i)}<img src="${m.img}" alt="${m.t}" onerror="this.remove()"></div>
- <div class="clue">${i===0?m.clue:"Олдинги калит топилгач, топишмоқ шу ерда пайдо бўлади."}</div>
- <div class="row"><input placeholder="Калит сўз" ${i?"disabled":""}><button ${i?"disabled":""}>Текшириш</button></div>
- <button class="hintbtn">Маслаҳат керакми?</button><div class="hint"></div>
- <div class="msg"></div>
- <div class="got"></div>
-</article>`)});
-const slots=document.getElementById("slots");
-const SL=[[0,0],[0,1],[0,2],[1,0],[2,0],[2,1]];
-SL.forEach(([g])=>slots.insertAdjacentHTML("beforeend",`<div>?<small>${["Мис","Нефрит","Олмос"][g]}</small></div>`));
-
-let hints=[META[0].hint];let fails=[0,0,0,0];
-function unlock(i,clue){const el=document.getElementById("g"+i);el.classList.remove("locked");
- el.querySelector(".clue").innerHTML=clue;el.querySelectorAll("input,button").forEach(x=>x.disabled=false)}
-function solve(i,ans,p,silent){
-  const el=document.getElementById("g"+i);el.classList.add("solved");el.classList.remove("locked");
-  el.querySelector(".got").innerHTML=`<div>Калит топилди:</div><div class="ans">${(p.ans||ans).toUpperCase()}</div><div style="margin-top:6px">🔑 Бу калитдан керакли ҳарфлар: <b>${p.pos.join(" · ")}</b>-ҳарф</div>`;
-  hints[i+1]=p.hint;
-  if(i<2)unlock(i+1,p.next);else{const v=document.getElementById("vault");v.classList.remove("locked");
-    document.getElementById("vclue").innerHTML=p.next;document.getElementById("vin").disabled=false;document.getElementById("vbtn").disabled=false}
-  document.querySelectorAll(".progress span")[i].classList.add("on");document.getElementById("hk").textContent=(i+1)+"/3";
-  if(!silent)confetti(30);
-}
-function bind(i,inp,btn,msgEl,hb,hEl,onOk){
-  const go=async()=>{const v=inp.value;const p=await tryOpen(i,v);
-    if(p){msgEl.textContent="";ST.a[i]=v;store.set(ST);onOk(v,p,false)}
-    else{fails[i]++;msgEl.className="msg err";msgEl.textContent=["Бу калит эшикни очмади.","Йўқ. Постларни яна бир бор ўқинг.","Банкчивой жилмайиб турибди... яна уриниб кўринг."][fails[i]%3];
-      inp.parentElement.classList.remove("shake");void inp.offsetWidth;inp.parentElement.classList.add("shake");
-      if(fails[i]>=3&&hints[i]){hb.style.display="inline-block"}}};
-  btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
-  hb.onclick=()=>{hEl.textContent="💡 "+hints[i];hEl.style.display="block";hb.style.display="none"};
-}
-META.forEach((m,i)=>{const el=document.getElementById("g"+i);
- bind(i,el.querySelector("input"),el.querySelector(".row button"),el.querySelector(".msg"),el.querySelector(".hintbtn"),el.querySelector(".hint"),(v,p,s)=>solve(i,v,p,s))});
-function openVault(p,silent){const el=document.getElementById("vault");el.classList.add("open");
- document.querySelectorAll(".progress span")[3].classList.add("on");document.getElementById("hd").textContent="ОЧИҚ";
+META.forEach((m,i)=>box.insertAdjacentHTML("beforeend",`<article class="gate ${i?"locked":""}" id="g${i}">
+ <div class="num">${m.n}</div><h3>${m.t}</h3>
+ <div class="seal"><img src="${m.img}" alt="" onerror="this.remove()"><div class="wax"></div>${sealSVG}</div>
+ <div class="clue">${i?"<i>Олдинги муҳр топилгач, бу манзилнинг топишмоғи очилади.</i>":m.clue}</div>
+ <div class="row"><input placeholder="муҳр сўзи…" ${i?"disabled":""}><button class="try" ${i?"disabled":""}>Синаш</button></div>
+ <button class="hintbtn">Маслаҳат керакми?</button><div class="hint"></div><div class="msg"></div><div class="got"></div></article>`));
+const slots=document.getElementById("slots");["Мис","Олтин","Олтин","Олтин","Олтин","Олтин"].forEach(s=>slots.insertAdjacentHTML("beforeend",`<div>·<small>${s}</small></div>`));
+/* туя */
+const path=document.getElementById("rpath"),camel=document.getElementById("camel");const L=path.getTotalLength();
+const stops=[0,.29,.6,1];function moveCamel(k){const p=path.getPointAtLength(L*stops[k]);camel.setAttribute("transform",`translate(${p.x} ${p.y})`)}moveCamel(0);
+let hints=[META[0].hint],fails=[0,0,0,0];
+const pending={};
+function unlock(i,clue){const el=document.getElementById("g"+i);
+ if(!isOpen(i)){pending[i]=clue;el.querySelector(".clue").innerHTML=`<i>Бу манзил ${new Date(OPEN[i]).toLocaleDateString("ru-RU")} куни соат 11:30 да очилади.</i><div class="note" style="margin-top:8px">⏳ <span data-cd="${i}">${left(i)}</span> қолди</div>`;return}
+ el.classList.remove("locked");el.querySelector(".clue").innerHTML=clue;el.querySelectorAll("input,button.try").forEach(x=>x.disabled=false)}
+setInterval(()=>{for(const i in pending){if(isOpen(i)){const c=pending[i];delete pending[i];unlock(+i,c)}else{const s=document.querySelector(`[data-cd="${i}"]`);if(s)s.textContent=left(i)}}},30000);
+function solve(i,v,p,silent){const el=document.getElementById("g"+i);el.classList.add("solved");el.classList.remove("locked");
+ el.querySelector(".got").innerHTML=`Муҳр топилди: <div class="ans">${(p.ans||v).toUpperCase()}</div>`+(p.pos.length?`Бу муҳрдан керакли ҳарфлар: <b>${p.pos.join(", ")}</b>-ҳарф`:`Бу муҳр ҳарф бермайди — у сандиқ йўлидаги кумуш қулфни очди.`);
+ hints[i+1]=p.hint;moveCamel(i+1);
+ if(i<2)unlock(i+1,p.next);else{const vt=document.getElementById("vault");vt.classList.remove("locked");document.getElementById("vclue").innerHTML=p.next;["vin","vbtn"].forEach(id=>document.getElementById(id).disabled=false)}
+ if(!silent)inkSplash(el)}
+function bind(i,inp,btn,msg,hb,hEl,ok){const go=async()=>{const p=await tryOpen(i,inp.value);
+  if(p){msg.textContent="";ST.a[i]=inp.value;store.set(ST);ok(inp.value,p,false)}
+  else{fails[i]++;msg.className="msg err";msg.textContent=["Бу муҳр тўғри келмади…","Йўқ. Манзилни яна бир бор ўқинг.","Сарроф жилмайиб турибди… яна уриниб кўринг."][fails[i]%3];
+   inp.parentElement.classList.remove("shake");void inp.offsetWidth;inp.parentElement.classList.add("shake");if(fails[i]>=3&&hints[i])hb.style.display="inline-block"}};
+ btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};hb.onclick=()=>{hEl.textContent="✎ "+hints[i];hEl.style.display="block";hb.style.display="none"}}
+if(!isOpen(0)){const g0=document.getElementById("g0");g0.classList.add("locked");g0.querySelectorAll("input,button.try").forEach(x=>x.disabled=true);pending[0]=META[0].clue;unlock(0,META[0].clue)}
+META.forEach((m,i)=>{const el=document.getElementById("g"+i);bind(i,el.querySelector("input"),el.querySelector("button.try"),el.querySelector(".msg"),el.querySelector(".hintbtn"),el.querySelector(".hint"),(v,p,s)=>solve(i,v,p,s))});
+function openVault(p,silent){document.getElementById("vault").classList.add("open");moveCamel(3);
  p.word.split("").forEach((ch,k)=>slots.children[k].firstChild.textContent=ch);
- if(!ST.code){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";const rnd=crypto.getRandomValues(new Uint8Array(6));rnd.forEach(x=>r+=a[x%a.length]);
-  const d=new Date();ST.code="BK-"+r;ST.t=d.toLocaleString("ru-RU");store.set(ST)}
- document.getElementById("code").innerHTML=ST.code+`<div style="font:600 11px Manrope;letter-spacing:0;opacity:.7;margin-top:4px">${ST.t}</div>`;
- if(!silent)confetti(140)}
+ if(!ST.code){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(6));ST.code="SM-"+[...r].map(x=>a[x%a.length]).join("");ST.t=new Date().toLocaleString("ru-RU");store.set(ST)}
+ document.getElementById("code").innerHTML=ST.code+`<div style="font-size:16px;color:#8a6238">${ST.t}</div>`;if(!silent)gold(120)}
 bind(3,document.getElementById("vin"),document.getElementById("vbtn"),document.getElementById("vmsg"),document.getElementById("vhb"),document.getElementById("vh"),(v,p,s)=>openVault(p,s));
+function inkSplash(el){const r=el.querySelector(".seal").getBoundingClientRect();for(let k=0;k<14;k++){const d=document.createElement("div");d.className="ink";
+ d.style.left=r.left+r.width/2+(Math.random()-.5)*160+"px";d.style.top=r.top+r.height/2+(Math.random()-.5)*120+"px";d.style.width=d.style.height=4+Math.random()*10+"px";d.style.animationDelay=Math.random()*.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
+function gold(n){for(let k=0;k<n;k++){const d=document.createElement("div");d.className="gold";d.style.left=Math.random()*100+"vw";d.style.animationDuration=2+Math.random()*2.5+"s";d.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}}
+const fame=document.getElementById("fame");for(let k=0;k<3;k++){const f=FAME[k];fame.insertAdjacentHTML("beforeend",`<li><i>${["I","II","III"][k]}</i><b>${f?f[0]:""}</b><span>${f?f[1]:"……"}</span></li>`)}
+/* бошлаш */
+function startGame(anim){document.body.classList.remove("pre");try{localStorage.setItem(KEY+"-start","1")}catch(e){}
+ if(anim)setTimeout(()=>document.getElementById("route").scrollIntoView({behavior:"smooth"}),200)}
+document.getElementById("startBtn").onclick=()=>{startGame(true);gold(25)};
+try{if(localStorage.getItem(KEY+"-start"))startGame(false)}catch(e){}
+(async()=>{for(let i=0;i<4;i++){const v=ST.a[i];if(!v)break;const p=await tryOpen(i,v);if(!p)break;if(i<3)solve(i,v,p,true);else openVault(p,true)}})();
 
-function confetti(n){const cs=["#ffd84a","#00f0ff","#ff2bd6","#2bff9a","#ff8a3d"];for(let k=0;k<n;k++){const d=document.createElement("div");d.className="confetti";
- d.style.left=Math.random()*100+"vw";d.style.background=cs[k%5];d.style.animationDuration=2+Math.random()*2.5+"s";d.style.animationDelay=Math.random()*.6+"s";
- document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}}
-
-const fame=document.getElementById("fame");
-for(let k=0;k<3;k++){const f=FAME[k];fame.insertAdjacentHTML("beforeend",`<li><span>${k+1}.</span><b>${f?f[0]:"- - - - - -"}</b><span>${f?f[1]:"--:--"}</span></li>`)}
-
-document.getElementById("share").onclick=async e=>{e.preventDefault();const d={title:"Банкчивойнинг уч калити",text:"Уч калитни топа оласанми? 🔑",url:location.href};
- try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);e.target.textContent="✅ Ҳавола нусхаланди"}}catch(_){}};
-
-/* сақланган прогрессни тиклаш */
-(async()=>{for(let i=0;i<4;i++){const v=ST.a[i];if(!v)break;const p=await tryOpen(i,v);if(!p)break;
- if(i<3)solve(i,v,p,true);else openVault(p,true)}})();
-
-/* старт */
-function startGame(anim){document.body.classList.remove("pre");try{localStorage.setItem("bk-kvest1-start","1")}catch(e){}
- if(!anim)return;const g=document.getElementById("gates");g.classList.add("enter");
- setTimeout(()=>{g.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const i=document.querySelector("#g0 input");i&&i.focus({preventScroll:true})},700)},100)}
-document.getElementById("startBtn").onclick=()=>{
- const s=document.createElement("div");s.className="splash";document.body.appendChild(s);
- const steps=['<div class="t">ЎЙИНЧИ 1<br>ТАЙЁРМИСИЗ?</div>','<div class="n">3</div>','<div class="n">2</div>','<div class="n">1</div>','<div class="t" style="color:var(--gd);text-shadow:0 0 20px var(--gd)">🔑 БОШЛАДИК!</div>'];
- let k=0;const next=()=>{if(k<steps.length){s.innerHTML=steps[k++];setTimeout(next,k===1?1100:700)}else{s.classList.add("out");startGame(true);setTimeout(()=>s.remove(),500)}};next()};
-try{if(localStorage.getItem("bk-kvest1-start"))startGame(false)}catch(e){}
-
-/* ўйинчилар ҳисоби */
-const CNT="https://abacus.jasoncameron.dev",NS="bmaslahatchi-uz";
-const C={p:null,w:null};
-function showCnt(){const p=C.p,w=C.w;if(p==null)return;document.getElementById("hp").textContent=p;
- document.getElementById("cnt").innerHTML=`🟢 Ҳозир онлайн: <b>${document.getElementById("hon").textContent.replace("● ","")}</b> · 🎮 <b>${p}</b> киши ўйинни бошлади`+(w?` · 🔓 <b>${w}</b> киши эшикни очди`:"")}
+/* ҳисоблагичлар */
+const CNT="https://abacus.jasoncameron.dev",NS="bmaslahatchi-uz";const C={p:null,w:null,o:null};
 async function cget(k){try{const r=await fetch(`${CNT}/get/${NS}/${k}`);if(r.status===404)return 0;if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
 async function chit(k){try{const r=await fetch(`${CNT}/hit/${NS}/${k}`);if(!r.ok)return null;return (await r.json()).value}catch(e){return null}}
-function once(flag,k,f){try{if(localStorage.getItem(flag))return}catch(e){}try{localStorage.setItem(flag,"1")}catch(e){}
- chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
-function ev(e){try{fetch("https://bankchi.pythonanywhere.com/api/hit",{method:"POST",body:JSON.stringify({t:"ev",e:"kvest:"+e}),mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}}
-async function refresh(){const p=await cget("kvest1-players"),w=await cget("kvest1-winners-v4");if(p!=null){C.p=Math.max(p,C.p||0)}if(w!=null)C.w=w;C.w=Math.max(C.w||0,FAME.length);if(C.p==null)document.getElementById("hp").textContent="—";showCnt()}
-refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);
-/* онлайн: ҳар 2 дақиқалик оралиқда саҳифада бўлганлар */
+function showCnt(){if(C.p==null)return;const w=Math.max(C.w||0,FAME.length);document.getElementById("cnt").innerHTML=`🟢 ҳозир йўлда: ${C.o||1} · 🐫 сафарга чиққанлар: ${C.p}`+(w?` · 🗝 сандиқни очганлар: ${w}`:"")}
+async function refresh(){const p=await cget("kvest2-players"),w=await cget("kvest2-winners");if(p!=null)C.p=Math.max(p,C.p||0);if(w!=null)C.w=w;showCnt()}
 const slot=()=>Math.floor(Date.now()/120000);let sent=-1;
-async function beat(){if(document.hidden)return;const s=slot();if(s!==sent){sent=s;await chit("kvest1-on-"+s)}
- const a=await cget("kvest1-on-"+s),b=await cget("kvest1-on-"+(s-1));const n=Math.max(a||0,b||0,1);
- const el=document.getElementById("hon");el.textContent="● "+n;el.classList.remove("blink")}
-beat();setInterval(beat,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){beat();refresh()}});
-document.getElementById("startBtn").addEventListener("click",()=>{once("bk-c-p","kvest1-players","p");ev("start")});
-new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk-c-w","kvest1-winners-v4","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
+async function beat(){if(document.hidden)return;const s=slot();if(s!==sent){sent=s;await chit("kvest2-on-"+s)}const a=await cget("kvest2-on-"+s),b=await cget("kvest2-on-"+(s-1));C.o=Math.max(a||0,b||0,1);showCnt()}
+function once(flag,k,f){try{if(localStorage.getItem(flag))return;localStorage.setItem(flag,"1")}catch(e){return}chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
+function ev(e){try{fetch("https://bankchi.pythonanywhere.com/api/hit",{method:"POST",body:JSON.stringify({t:"ev",e:"kvest2:"+e}),mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}}
+refresh();beat();setInterval(()=>{if(!document.hidden){refresh();beat()}},20000);
+document.getElementById("startBtn").addEventListener("click",()=>{once("bk2-c-p","kvest2-players","p");ev("start")});
+new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk2-c-w","kvest2-winners","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
 </script>
 <script src="/assets/stat.js" defer></script>
 </body>
