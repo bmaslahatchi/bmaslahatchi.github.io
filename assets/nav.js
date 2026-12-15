@@ -20,9 +20,9 @@
   var css = document.createElement('style');
   css.textContent =
     '.bm-sub{background:#fff;border-bottom:1px solid #ECE6D8}' +
-    '.bm-sub .in{max-width:1160px;margin:0 auto;padding:6px 16px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;justify-content:space-between}' +
+    '.bm-sub .in{max-width:1160px;margin:0 auto;padding:6px 16px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:space-between}' +
     '.bm-sub .in::-webkit-scrollbar{display:none}' +
-    '.bm-sub a{flex:0 0 auto;text-decoration:none;font:700 13.5px/1 Inter,system-ui,sans-serif;color:#2E4462;padding:10px 11px;border-radius:9px;white-space:nowrap}' +
+    '.bm-sub a{flex:0 0 auto;text-decoration:none;font:700 13px/1 Inter,system-ui,sans-serif;color:#2E4462;padding:10px 6px;border-radius:9px;white-space:nowrap}' +
     '.bm-sub a:hover{background:#F3ECDC;color:#0E2A5C}' +
     '.bm-sub a[aria-current="page"]{background:#0E2A5C;color:#fff}' +
     '@media (max-width:1100px){.bm-sub .in{justify-content:flex-start}}';

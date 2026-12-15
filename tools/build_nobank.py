@@ -261,7 +261,7 @@ def main():
 <p class="note">Манба: Ўзбекистон Республикаси Марказий банки — «Бошқа молиявий ташкилотлар шарҳи» (чоракда бир марта), микромолия ташкилотлари ва ломбардлар жамланма баланслари ва NPL маълумоти (ҳар ой). Ҳисоб-китоблар (ўзгариш фоизлари) — bmaslahatchi.uz. Охирги устун олтин рангда.</p>
 </main>
 <footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz · Банкчи маслаҳатчи</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
-<script src="/assets/nav.js?v=1" defer></script>
+<script src="/assets/nav.js?v=3" defer></script>
 <script src="/assets/newyear.js?v=6" defer></script>
 <script src="/assets/stat.js" defer></script>
 </body>

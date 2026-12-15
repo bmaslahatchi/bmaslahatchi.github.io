@@ -62,9 +62,9 @@ nav.menu a:hover{ color:var(--blue); background:var(--soft); }
 .tg{ display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:12px; background:var(--green); color:#fff; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; box-shadow:0 6px 16px rgba(138,100,32,.25); }
 @media (max-width:1040px){ nav.menu{ display:none; } }
 .sub{ border-top:1px solid var(--line); }
-.sub .wrap{ display:flex; gap:2px; justify-content:space-between; overflow-x:auto; scrollbar-width:none; padding-top:6px; padding-bottom:6px; }
+.sub .wrap{ display:flex; gap:0; justify-content:space-between; overflow-x:auto; scrollbar-width:none; padding-top:6px; padding-bottom:6px; }
 .sub .wrap::-webkit-scrollbar{ display:none; }
-.sub a{ flex:0 0 auto; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--ink-2); padding:7px 10px; border-radius:9px; white-space:nowrap; }
+.sub a{ flex:0 0 auto; text-decoration:none; font-size:13px; font-weight:700; color:var(--ink-2); padding:7px 6px; border-radius:9px; white-space:nowrap; }
 .sub a:hover{ background:var(--soft); color:var(--blue); }
 .sub a:first-child{ color:var(--blue); }
 @media (max-width:1100px){ .sub .wrap{ justify-content:flex-start; } }
@@ -647,6 +647,6 @@ setLang(saved && HTML_LANG[saved] ? saved : nav.indexOf('ru') === 0 ? 'ru' : nav
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=6" defer></script>
 <script src="/assets/promo.js?v=5" defer></script>
-<script src="/assets/nav.js?v=1" defer></script>
+<script src="/assets/nav.js?v=3" defer></script>
 </body>
 </html>
