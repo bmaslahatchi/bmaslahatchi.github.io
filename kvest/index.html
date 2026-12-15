@@ -136,10 +136,52 @@ footer{text-align:center;color:#e8cf9c99;font-size:13px;margin:-30px 0 30px;posi
 .gold{position:fixed;top:-12px;width:12px;height:12px;border-radius:50%;z-index:30;pointer-events:none;
 background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 60%,#8a5d10);animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* кинематографик очилиш */
+.cine{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 50% 55%,#2a1708 0,#0b0603 70%);display:grid;place-items:center;animation:cIn .4s}
+.cine.out{animation:cOut .7s forwards}
+@keyframes cIn{from{opacity:0}}@keyframes cOut{to{opacity:0}}
+.cine .stage{position:relative;width:min(560px,90vw)}
+.cine .chestimg{width:100%;display:block;filter:brightness(.55);transition:filter 1s}
+.cine.lit .chestimg{filter:brightness(1.15) drop-shadow(0 0 60px #f3c65a)}
+.cine .fly{position:absolute;width:17%;top:56.5%;opacity:0;filter:drop-shadow(0 6px 10px #000a)}
+.cine .fly.go{animation:flyIn .9s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes flyIn{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(2.4) rotate(-40deg)}100%{opacity:1;transform:none}}
+.cine .burst{position:absolute;left:50%;top:40%;width:20px;height:20px;border-radius:50%;transform:translate(-50%,-50%);background:#fff4c2;box-shadow:0 0 120px 60px #f3c65a;opacity:0}
+.cine.lit .burst{animation:burst 1.4s ease-out forwards}
+@keyframes burst{30%{opacity:1;transform:translate(-50%,-50%) scale(18)}100%{opacity:0;transform:translate(-50%,-50%) scale(30)}}
+.cine .cap{position:absolute;left:0;right:0;bottom:-70px;text-align:center;font:700 34px Caveat;color:#f3dc95;opacity:0;transition:.6s}
+.cine.lit .cap{opacity:1}
+/* шартнома */
+.contract{display:none;max-width:560px;margin:20px auto 0;text-align:left;padding:30px 30px 24px;position:relative;
+background:#fbf2dc;border:1px solid #8a623888;box-shadow:0 10px 26px #3b230f44;transform:rotate(-.4deg)}
+.vault.open:not(.won) .contract{display:block}
+.vault.open .win{display:none}.vault.won .win{display:block}
+.contract h4{font:700 30px 'Cormorant Garamond';text-align:center;letter-spacing:.06em}
+.contract .intro{font:italic 600 19px 'Cormorant Garamond';text-align:center;color:var(--ink2);margin:4px 0 14px}
+.contract ol{padding-left:22px;font-size:15.5px;line-height:1.7}
+.contract .fine{font-size:10.5px;line-height:1.45;color:#6b5236;margin-top:16px;border-top:1px dotted #8a623888;padding-top:8px}
+.contract .sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font:600 18px Caveat;color:var(--sepia)}
+.contract .sig span{border-bottom:1.5px solid var(--ink2);min-width:150px;display:inline-block;height:26px}
+.cbtns{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.cbtns button{cursor:pointer;font:700 17px 'Cormorant Garamond';padding:11px 18px;border:0}
+.cbtns .sign{color:#f6e7c8;border-radius:44% 56% 50% 50%/55% 45% 55% 45%;background:radial-gradient(circle at 35% 30%,#c4402f,var(--wax) 60%,#6e1610);box-shadow:inset -3px -4px 7px #0005,0 3px 6px #3b0f0a55}
+.cbtns .no{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}
+.cres{display:none;margin-top:18px;font:600 20px/1.35 Caveat;color:var(--teal);text-align:center}
+.cq{display:none;margin-top:18px}
+.cq p{font:700 20px 'Cormorant Garamond';text-align:center;margin-bottom:10px}
+.cq button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;cursor:pointer;background:#fff8;border:1px solid #8a623866;font:15px Lora;color:var(--ink)}
+.cq button:hover{background:#fff}
+.bad{color:var(--red)!important}
+/* катта экран хабари */
+.toast{position:fixed;left:50%;top:16px;z-index:95;transform:translate(-50%,-140%);transition:transform .6s cubic-bezier(.3,1.4,.5,1);
+background:#2b1b0e;color:#f3dc95;font:700 21px Caveat;padding:12px 22px;border:2px solid #b8862b;box-shadow:0 10px 30px #000a;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body class="pre">
+<div class="toast" id="toast"></div>
 <svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>
 <div class="top"><a href="/">← bmaslahatchi.uz</a><a href="https://t.me/bankchimaslahati">@bankchimaslahati</a></div>
 
@@ -179,9 +221,24 @@ background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 60%,#8a5d10);animat
   <div class="row"><input id="vin" placeholder="сўнгги сўз…" disabled><button class="try" id="vbtn" disabled>Очиш</button></div>
   <button class="hintbtn" id="vhb">Маслаҳат керакми?</button><div class="hint" id="vh"></div>
   <div class="msg" id="vmsg"></div>
+  <div class="contract" id="contract">
+    <h4>ОМОНАТ ШАРТНОМАСИ</h4>
+    <div class="intro">«Хазина сизники. Уни олиш учун шу шартномага имзо қўйинг.» — Сарроф</div>
+    <ol>
+      <li>Сарроф ушбу хазинани Омонатчига топширишга розилик беради.</li>
+      <li>Хазина Омонатчининг мулки деб тан олинади.</li>
+      <li>Томонлар низоларни ўзаро келишув асосида ҳал қилади.</li>
+      <li>Ушбу шартнома имзоланган кундан бошлаб кучга киради.</li>
+    </ol>
+    <div class="fine">* Хазина имзо кунидан бошлаб 12 ой давомида Сарроф ҳузурида омонат сифатида сақланади. Сақлаш хизмати учун ҳар ойда хазина қийматининг 10 (ўн) фоизи ундирилади. Хазинани муддатидан олдин олиш тақиқланади. Ундирилган маблағлар қайтарилмайди.</div>
+    <div class="sig"><div>Сарроф: <i style="font-size:26px;color:#1d3c6e">~ муҳр ~</i></div><div>Омонатчи: <span></span></div></div>
+    <div class="cbtns"><button class="sign" id="cSign">✍️ Имзо қўйиш</button><button class="no" id="cNo">Имзо қўймайман</button></div>
+    <div class="cq" id="cq"><p>Нега имзо қўймадингиз? Қайси шарт хазинани сиздан тортиб оларди?</p><div id="cqOpts"></div></div>
+    <div class="cres" id="cres"></div>
+  </div>
   <div class="win">
-    <p class="note" style="font-size:28px;color:var(--red)">Сандиқ очилди!</p>
-    <p style="font-style:italic">Сиз саррофнинг хазинасини топдингиз. Бу кодни квест эълони постининг изоҳларига ташланг:</p>
+    <p class="note" style="font-size:28px;color:var(--red)">Шартномани ўқиган — хазинани сақлаб қолади!</p>
+    <p style="font-style:italic">Ҳақиқий сарроф шартномани ўқимасдан имзо чекмайди. Сиз саррофнинг хазинасини топдингиз. Бу кодни квест эълони постининг изоҳларига ташланг:</p>
     <div class="code" id="code"></div>
     <p class="note">Жавобни ёзманг — бошқаларга ҳам имконият қолсин 😉</p>
   </div>
@@ -239,7 +296,7 @@ function solve(i,v,p,silent){const el=document.getElementById("g"+i);el.classLis
  el.querySelector(".got").innerHTML=`Муҳр топилди: <div class="ans">${(p.ans||v).toUpperCase()}</div>`+(p.pos.length?`Бу муҳрдан керакли ҳарфлар: <b>${p.pos.join(", ")}</b>-ҳарф`:`Бу муҳр ҳарф бермайди — у сандиқ йўлидаги кумуш қулфни очди.`);
  hints[i+1]=p.hint;moveCamel(i+1);
  if(i<2)unlock(i+1,p.next);else{const vt=document.getElementById("vault");vt.classList.remove("locked");document.getElementById("vclue").innerHTML=p.next;["vin","vbtn"].forEach(id=>document.getElementById(id).disabled=false)}
- if(!silent)inkSplash(el)}
+ if(!silent){inkSplash(el);once("bk2-c-g"+i,"kvest2-g"+i,"g"+i)}}
 function bind(i,inp,btn,msg,hb,hEl,ok){const go=async()=>{const p=await tryOpen(i,inp.value);
   if(p){msg.textContent="";ST.a[i]=inp.value;store.set(ST);ok(inp.value,p,false)}
   else{fails[i]++;msg.className="msg err";msg.textContent=["Бу муҳр тўғри келмади…","Йўқ. Манзилни яна бир бор ўқинг.","Сарроф жилмайиб турибди… яна уриниб кўринг."][fails[i]%3];
@@ -247,10 +304,39 @@ function bind(i,inp,btn,msg,hb,hEl,ok){const go=async()=>{const p=await tryOpen(
  btn.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};hb.onclick=()=>{hEl.textContent="✎ "+hints[i];hEl.style.display="block";hb.style.display="none"}}
 if(!isOpen(0)){const g0=document.getElementById("g0");g0.classList.add("locked");g0.querySelectorAll("input,button.try").forEach(x=>x.disabled=true);pending[0]=META[0].clue;unlock(0,META[0].clue)}
 META.forEach((m,i)=>{const el=document.getElementById("g"+i);bind(i,el.querySelector("input"),el.querySelector("button.try"),el.querySelector(".msg"),el.querySelector(".hintbtn"),el.querySelector(".hint"),(v,p,s)=>solve(i,v,p,s))});
-function openVault(p,silent){document.getElementById("vault").classList.add("open");moveCamel(3);
- p.word.split("").forEach((ch,k)=>slots.children[k].firstChild.textContent=ch);
+function openVault(p,silent){const v=document.getElementById("vault");moveCamel(3);
+ const fill=()=>{v.classList.add("open");p.word.split("").forEach((ch,k)=>slots.children[k].firstChild.textContent=ch);
+  if(ST.won)markWon(true);else{checkPenalty();if(!silent)setTimeout(()=>document.getElementById("contract").scrollIntoView({behavior:"smooth",block:"center"}),200)}};
+ if(silent){fill();return}
+ cinema(fill)}
+function cinema(done){const c=document.createElement("div");c.className="cine";
+ c.innerHTML=`<div class="stage"><img class="chestimg" src="img/sandiq.webp" alt=""><img class="fly" style="left:25%;--fx:-260px;--fy:-300px" src="img/muhr-mis.webp"><img class="fly" style="left:45.8%;--fx:0;--fy:-380px" src="img/muhr-kumush.webp"><img class="fly" style="left:68.5%;--fx:260px;--fy:-300px" src="img/muhr-oltin.webp"><div class="burst"></div><div class="cap">Сандиқ очилмоқда…</div></div>`;
+ document.body.appendChild(c);const f=c.querySelectorAll(".fly");
+ f.forEach((el,k)=>setTimeout(()=>el.classList.add("go"),500+k*650));
+ setTimeout(()=>{c.classList.add("lit");gold(90)},500+3*650+300);
+ setTimeout(()=>{c.classList.add("out");done();setTimeout(()=>c.remove(),700)},500+3*650+2300);
+ c.onclick=()=>{c.classList.add("out");done();setTimeout(()=>c.remove(),700);c.onclick=null}}
+const PEN=10*60*1000;
+function checkPenalty(){const r=document.getElementById("cres"),b=document.querySelectorAll("#cSign,#cNo");
+ const left=(ST.pen||0)-Date.now();
+ if(left>0){b.forEach(x=>x.disabled=true);r.style.display="block";r.classList.add("bad");
+  r.innerHTML=`Хазина саррофда қолди… Яна уриниш учун ${Math.ceil(left/60000)} дақиқа кутинг ⏳`;setTimeout(checkPenalty,15000)}
+ else{b.forEach(x=>x.disabled=false);if(r.classList.contains("bad")){r.style.display="none";r.classList.remove("bad")}}}
+document.getElementById("cSign").onclick=()=>{ST.pen=Date.now()+PEN;store.set(ST);ev("signed");
+ const r=document.getElementById("cres");r.style.display="block";r.classList.add("bad");
+ r.innerHTML=`✍️ Имзо қўйилди… Табриклаймиз! Хазина энди 12 ой саррофда сақланади, ҳар ой эса унинг 10% и хизмат ҳақига кетади. Йил охирида сиз саррофга қарздорсиз 😏<br><br>Майда ҳарфларни ўқиганмидингиз? 10 дақиқадан кейин яна уриниб кўринг.`;
+ document.querySelectorAll("#cSign,#cNo").forEach(x=>x.disabled=true);document.getElementById("cq").style.display="none";setTimeout(checkPenalty,PEN+1000)};
+const OPTS=[["Низолар ўзаро келишув асосида ҳал қилинади",0],["Хазина Омонатчининг мулки деб тан олинади",0],["Сақлаш учун ҳар ойда хазина қийматининг 10% и ундирилади",1],["Шартнома имзоланган кундан кучга киради",0]].sort(()=>Math.random()-.5);
+document.getElementById("cNo").onclick=()=>{const q=document.getElementById("cq");q.style.display="block";
+ document.getElementById("cqOpts").innerHTML=OPTS.map((o,k)=>`<button data-k="${k}">${o[0]}</button>`).join("");
+ q.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{if(OPTS[+btn.dataset.k][1]){markWon(false)}else{ST.pen=Date.now()+5*60*1000;store.set(ST);q.style.display="none";
+  const r=document.getElementById("cres");r.style.display="block";r.classList.add("bad");r.innerHTML="Рад этдингиз, лекин шартномани ўқимасдан 😏 Бу банд хавфли эмас эди. 5 дақиқадан кейин яна ўқиб кўринг.";
+  document.querySelectorAll("#cSign,#cNo").forEach(x=>x.disabled=true);setTimeout(checkPenalty,5*60*1000+1000)}})};
+function markWon(silent){const v=document.getElementById("vault");v.classList.add("won");
+ if(!ST.won){ST.won=1;store.set(ST)}
  if(!ST.code){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(6));ST.code="SM-"+[...r].map(x=>a[x%a.length]).join("");ST.t=new Date().toLocaleString("ru-RU");store.set(ST)}
- document.getElementById("code").innerHTML=ST.code+`<div style="font-size:16px;color:#8a6238">${ST.t}</div>`;if(!silent)gold(120)}
+ document.getElementById("code").innerHTML=ST.code+`<div style="font-size:16px;color:#8a6238">${ST.t}</div>`;
+ if(!silent){gold(140);setTimeout(()=>document.getElementById("code").scrollIntoView({behavior:"smooth",block:"center"}),300)}}
 bind(3,document.getElementById("vin"),document.getElementById("vbtn"),document.getElementById("vmsg"),document.getElementById("vhb"),document.getElementById("vh"),(v,p,s)=>openVault(p,s));
 function inkSplash(el){const r=el.querySelector(".seal").getBoundingClientRect();for(let k=0;k<14;k++){const d=document.createElement("div");d.className="ink";
  d.style.left=r.left+r.width/2+(Math.random()-.5)*160+"px";d.style.top=r.top+r.height/2+(Math.random()-.5)*120+"px";d.style.width=d.style.height=4+Math.random()*10+"px";d.style.animationDelay=Math.random()*.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
@@ -271,11 +357,18 @@ function showCnt(){if(C.p==null)return;const w=Math.max(C.w||0,FAME.length);docu
 async function refresh(){const p=await cget("kvest2-players"),w=await cget("kvest2-winners");if(p!=null)C.p=Math.max(p,C.p||0);if(w!=null)C.w=w;showCnt()}
 const slot=()=>Math.floor(Date.now()/120000);let sent=-1;
 async function beat(){if(document.hidden)return;const s=slot();if(s!==sent){sent=s;await chit("kvest2-on-"+s)}const a=await cget("kvest2-on-"+s),b=await cget("kvest2-on-"+(s-1));C.o=Math.max(a||0,b||0,1);showCnt()}
-function once(flag,k,f){try{if(localStorage.getItem(flag))return;localStorage.setItem(flag,"1")}catch(e){return}chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
+function once(flag,k,f){try{if(localStorage.getItem(flag))return;localStorage.setItem(flag,"1")}catch(e){return}if(typeof mine!=="undefined")mine[f==="w"?"w":f]=1;chit(k).then(v=>{if(v!=null){C[f]=v;showCnt()}})}
 function ev(e){try{fetch("https://bankchi.pythonanywhere.com/api/hit",{method:"POST",body:JSON.stringify({t:"ev",e:"kvest2:"+e}),mode:"no-cors",keepalive:true}).catch(()=>{})}catch(_){}}
 refresh();beat();setInterval(()=>{if(!document.hidden){refresh();beat()}},20000);
 document.getElementById("startBtn").addEventListener("click",()=>{once("bk2-c-p","kvest2-players","p");ev("start")});
-new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("open")){once("bk2-c-w","kvest2-winners","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
+new MutationObserver(()=>{if(document.getElementById("vault").classList.contains("won")){once("bk2-c-w","kvest2-winners","w");ev("win")}}).observe(document.getElementById("vault"),{attributes:true});
+/* катта экран: бошқалар муҳр топса ёки сандиқни очса */
+const NAMES=["Мис муҳрни","Кумуш муҳрни","Олтин муҳрни"];const seen={};let tq=[],tbusy=false;
+function toast(m){tq.push(m);if(tbusy)return;const nx=()=>{if(!tq.length){tbusy=false;return}tbusy=true;const el=document.getElementById("toast");el.textContent=tq.shift();el.classList.add("on");setTimeout(()=>{el.classList.remove("on");setTimeout(nx,700)},4200)};nx()}
+async function watch(){if(document.hidden)return;
+ for(let i=0;i<3;i++){const v=await cget("kvest2-g"+i);if(v==null)continue;C["g"+i]=v;if(seen[i]!=null&&v>seen[i]&&!(ST.a[i]&&mine["g"+i]))toast(`🔔 Кимдир ҳозиргина ${NAMES[i]} топди!`);seen[i]=v;mine["g"+i]=0}
+ const w=await cget("kvest2-winners");if(w!=null){if(seen.w!=null&&w>seen.w&&!mine.w){const left=Math.max(0,3-Math.max(w,FAME.length));toast(`🧰 Кимдир хазина сандиғини очди!`+(left?` Дафтарда ${left} та ўрин қолди`:""))}seen.w=w;mine.w=0}}
+const mine={};watch();setInterval(watch,20000);
 </script>
 <script src="/assets/stat.js" defer></script>
 </body>
