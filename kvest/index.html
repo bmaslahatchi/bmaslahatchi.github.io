@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://bmaslahatchi.uz/kvest/">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f0e0bd;--paper2:#e6d2a6;--ink:#2b1b0e;--ink2:#5a3d22;--sepia:#8a6238;--red:#9e2a1e;--wax:#a3271b;--gold:#b8862b;--teal:#2f5d5a;
 --c1:#a0522d;--c2:#8a8f98;--c3:#c89b2c}
@@ -153,9 +153,12 @@ background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 60%,#8a5d10);animat
 .cine .cap{position:absolute;left:0;right:0;bottom:-70px;text-align:center;font:700 34px Caveat;color:#f3dc95;opacity:0;transition:.6s}
 .cine.lit .cap{opacity:1}
 /* шартнома ва далолатнома (ҳужжат услуби) */
-.doc{max-width:600px;margin:22px auto 0;text-align:left;position:relative;padding:44px 40px 30px;border-radius:14px;
-background:radial-gradient(ellipse at 50% 40%,#f8eed6 50%,#ecdcb6 100%);border:5px solid #7a4a25;box-shadow:0 14px 34px #3b230f55}
-.doc::before{content:"";position:absolute;inset:9px;border:1.5px solid #c8964a;border-radius:8px;pointer-events:none}
+.doc{width:620px;max-width:none;box-sizing:border-box;margin:22px auto 0;text-align:left;position:relative;padding:14% 14.5% 21%;
+background:url(img/varaq.webp) center/100% 100% no-repeat;filter:drop-shadow(0 14px 22px #3b230f66)}
+.doc .rv{display:none!important}
+.doc .ar{display:block;text-align:center;font:700 clamp(30px,6vw,46px)/1.2 'Aref Ruqaa','Amiri',serif;color:#a3271b;direction:rtl;margin-bottom:10px}
+.doc .box{background:#fff4dc80}
+.doc .fine{background:#e9d3a780}
 .doc .rv{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e3b866,#a87532 60%,#6e4a1c);box-shadow:0 0 0 3px #f8eed6,0 0 0 4.5px #c8964a}
 .doc .rv:nth-of-type(1){left:14px;top:14px}.doc .rv:nth-of-type(2){right:14px;top:14px}.doc .rv:nth-of-type(3){left:14px;bottom:14px}.doc .rv:nth-of-type(4){right:14px;bottom:14px}
 .doc h4{font:700 clamp(24px,4.6vw,34px) 'Cormorant Garamond';text-align:center;letter-spacing:.22em;color:#4e2f16;padding-bottom:10px;border-bottom:2px solid #c8964a;margin:0 10px}
@@ -169,6 +172,7 @@ background:radial-gradient(ellipse at 50% 40%,#f8eed6 50%,#ecdcb6 100%);border:5
 .doc .motto{text-align:center;font:italic 600 14px 'Cormorant Garamond';letter-spacing:.08em;color:#8a6238;margin-top:22px}
 .doc .site{text-align:center;font-size:12px;color:#8a6238;margin-top:6px}
 .contract{display:none}
+.vault{overflow:hidden}
 .vault.open:not(.won) .contract{display:block}
 .vault.open .win{display:none}.vault.won .win{display:block}
 .cbtns{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:22px;flex-wrap:wrap}
@@ -178,13 +182,13 @@ background:radial-gradient(ellipse at 50% 40%,#f8eed6 50%,#ecdcb6 100%);border:5
 .cbtns .no{background:#f1e3c4;color:#4e2f16;border:2px solid #8a6238}
 /* далолатнома */
 .cert{margin-top:0}
-.cert .congr{text-align:center;font:700 38px Caveat;color:#9e2a1e;transform:rotate(-2deg);margin:-6px 0 6px}
+.cert .congr{text-align:center;font:700 38px Caveat;color:#9e2a1e;transform:rotate(-2deg);margin:4px 0 6px}
 .cert .who{display:flex;gap:8px;max-width:360px;margin:16px auto 0}
 .cert .who input{font-size:22px}
 .cert .stamp{width:150px;height:150px;transform:rotate(-12deg);opacity:.88;mix-blend-mode:multiply}
 .cert .signature{min-width:200px;height:70px}
 .cert .details{display:flex;justify-content:space-between;font:600 15px Lora;color:#5a3d22;margin-top:12px;flex-wrap:wrap;gap:6px}
-.cert .details b{font-family:Caveat;font-size:22px;color:#1d3c6e}
+.cert .details b{font:700 17px Lora;letter-spacing:.06em;color:#1d3c6e}
 .dl{display:block;margin:16px auto 0;cursor:pointer;font:700 17px 'Cormorant Garamond';padding:11px 22px;border-radius:30px;background:#2f5d5a;color:#f6e7c8;border:0}
 .cres{display:none;margin-top:18px;font:600 20px/1.35 Caveat;color:var(--teal);text-align:center}
 .cq{display:none;margin-top:18px}
@@ -242,6 +246,7 @@ background:#2b1b0e;color:#f3dc95;font:700 21px Caveat;padding:12px 22px;border:2
   <div class="msg" id="vmsg"></div>
   <div class="contract doc" id="contract">
     <span class="rv"></span><span class="rv"></span><span class="rv"></span><span class="rv"></span>
+    <span class="ar">امانت‌نامه</span>
     <h4>ОМОНАТ ШАРТНОМАСИ</h4>
     <div class="intro">«Хазина сизники. Уни олиш учун шу шартномага имзо қўйинг.»<br>— Сарроф</div>
     <div class="div"><i></i></div>
@@ -261,6 +266,7 @@ background:#2b1b0e;color:#f3dc95;font:700 21px Caveat;padding:12px 22px;border:2
   <div class="win">
     <div class="doc cert" id="cert">
       <span class="rv"></span><span class="rv"></span><span class="rv"></span><span class="rv"></span>
+      <span class="ar">تبریک‌نامه</span>
       <div class="congr">ТАБРИКЛАЙМИЗ!</div>
       <h4>ХАЗИНА ДАЛОЛАТНОМАСИ</h4>
       <div class="intro">«Шартномани ўқиган — хазинани сақлаб қолади.»<br>— Сарроф</div>
@@ -339,7 +345,7 @@ if(!isOpen(0)){const g0=document.getElementById("g0");g0.classList.add("locked")
 META.forEach((m,i)=>{const el=document.getElementById("g"+i);bind(i,el.querySelector("input"),el.querySelector("button.try"),el.querySelector(".msg"),el.querySelector(".hintbtn"),el.querySelector(".hint"),(v,p,s)=>solve(i,v,p,s))});
 function openVault(p,silent){const v=document.getElementById("vault");moveCamel(3);
  const fill=()=>{v.classList.add("open");p.word.split("").forEach((ch,k)=>slots.children[k].firstChild.textContent=ch);
-  if(ST.won)markWon(true);else{checkPenalty();if(!silent)setTimeout(()=>document.getElementById("contract").scrollIntoView({behavior:"smooth",block:"center"}),200)}};
+  setTimeout(fitDocs,0);if(ST.won)markWon(true);else{checkPenalty();if(!silent)setTimeout(()=>document.getElementById("contract").scrollIntoView({behavior:"smooth",block:"center"}),200)}};
  if(silent){fill();return}
  cinema(fill)}
 function cinema(done){const c=document.createElement("div");c.className="cine";
@@ -349,6 +355,9 @@ function cinema(done){const c=document.createElement("div");c.className="cine";
  setTimeout(()=>{c.classList.add("lit");gold(90)},500+3*650+300);
  setTimeout(()=>{c.classList.add("out");done();setTimeout(()=>c.remove(),700)},500+3*650+2300);
  c.onclick=()=>{c.classList.add("out");done();setTimeout(()=>c.remove(),700);c.onclick=null}}
+
+function fitDocs(){document.querySelectorAll(".doc").forEach(d=>{d.style.zoom=1;const w=d.parentElement.clientWidth;if(w)d.style.zoom=Math.min(1,(w-4)/620)})}
+addEventListener("resize",fitDocs);
 const PEN=10*60*1000;
 function checkPenalty(){const r=document.getElementById("cres"),b=document.querySelectorAll("#cSign,#cNo");
  const left=(ST.pen||0)-Date.now();
@@ -370,7 +379,7 @@ function markWon(silent){const v=document.getElementById("vault");v.classList.ad
  if(!ST.code){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(6));ST.code="SM-"+[...r].map(x=>a[x%a.length]).join("");ST.t=new Date().toLocaleString("ru-RU");store.set(ST)}
  document.getElementById("code").textContent=ST.code;document.getElementById("cdate").textContent=ST.t.split(",")[0];document.getElementById("cdate2").textContent=ST.t.split(",")[0];
  drawStamp(document.getElementById("stampS"),"САРРОФ","САРРОФНИНГ УЧ МУҲРИ","БУХОРО · 1026","#5b2a86");
- if(ST.name)applyName(ST.name);
+ if(ST.name)applyName(ST.name);setTimeout(fitDocs,0);
  if(!silent){gold(140);setTimeout(()=>document.getElementById("cert").scrollIntoView({behavior:"smooth",block:"start"}),300)}}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0}
@@ -391,8 +400,9 @@ function applyName(n){n=n.trim().slice(0,24);if(!n)return;ST.name=n;store.set(ST
  document.getElementById("uname").value=n;document.querySelectorAll(".uname-t").forEach(x=>x.textContent=n)}
 document.getElementById("unameBtn").onclick=()=>applyName(document.getElementById("uname").value);
 document.getElementById("uname").onkeydown=e=>{if(e.key==="Enter")applyName(e.target.value)};
-document.getElementById("dlBtn").onclick=()=>{const go=()=>html2canvas(document.getElementById("cert"),{scale:2,backgroundColor:null}).then(c=>{const a=document.createElement("a");a.download="xazina-dalolatnomasi.png";a.href=c.toDataURL("image/png");a.click()}).catch(()=>alert("Юклаб бўлмади. Далолатномани скриншот қилиб олинг 🙂"));
- if(window.html2canvas)return go();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=go;s.onerror=()=>alert("Юклаб бўлмади. Далолатномани скриншот қилиб олинг 🙂");document.head.appendChild(s)};
+document.getElementById("dlBtn").onclick=()=>{const el=document.getElementById("cert");const fail=()=>alert("Юклаб бўлмади. Далолатномани скриншот қилиб олинг 🙂");
+ const go=()=>{const z=el.style.zoom;el.style.zoom=1;html2canvas(el,{scale:2,backgroundColor:null}).then(c=>{el.style.zoom=z;const a=document.createElement("a");a.download="xazina-dalolatnomasi.png";a.href=c.toDataURL("image/png");a.click()}).catch(()=>{el.style.zoom=z;fail()})};
+ if(window.html2canvas)return go();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=go;s.onerror=fail;document.head.appendChild(s)};
 bind(3,document.getElementById("vin"),document.getElementById("vbtn"),document.getElementById("vmsg"),document.getElementById("vhb"),document.getElementById("vh"),(v,p,s)=>openVault(p,s));
 function inkSplash(el){const r=el.querySelector(".seal").getBoundingClientRect();for(let k=0;k<14;k++){const d=document.createElement("div");d.className="ink";
  d.style.left=r.left+r.width/2+(Math.random()-.5)*160+"px";d.style.top=r.top+r.height/2+(Math.random()-.5)*120+"px";d.style.width=d.style.height=4+Math.random()*10+"px";d.style.animationDelay=Math.random()*.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
