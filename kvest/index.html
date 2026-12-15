@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://bmaslahatchi.uz/kvest/">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Aref+Ruqaa:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f0e0bd;--paper2:#e6d2a6;--ink:#2b1b0e;--ink2:#5a3d22;--sepia:#8a6238;--red:#9e2a1e;--wax:#a3271b;--gold:#b8862b;--teal:#2f5d5a;
 --c1:#a0522d;--c2:#8a8f98;--c3:#c89b2c}
@@ -180,15 +180,27 @@ background:url(img/varaq.webp) center/100% 100% no-repeat;filter:drop-shadow(0 1
 .cbtns button{cursor:pointer;font:700 17px 'Cormorant Garamond';padding:12px 24px;border-radius:30px}
 .cbtns .sign{color:#f6e7c8;background:#9e2a1e;border:2px solid #6e1610}
 .cbtns .no{background:#f1e3c4;color:#4e2f16;border:2px solid #8a6238}
-/* далолатнома */
-.cert{margin-top:0}
-.cert .congr{text-align:center;font:700 38px Caveat;color:#9e2a1e;transform:rotate(-2deg);margin:4px 0 6px}
-.cert .who{display:flex;gap:8px;max-width:360px;margin:16px auto 0}
-.cert .who input{font-size:22px}
-.cert .stamp{width:150px;height:150px;transform:rotate(-12deg);opacity:.88;mix-blend-mode:multiply}
-.cert .signature{min-width:200px;height:70px}
-.cert .details{display:flex;justify-content:space-between;font:600 15px Lora;color:#5a3d22;margin-top:12px;flex-wrap:wrap;gap:6px}
-.cert .details b{font:700 17px Lora;letter-spacing:.06em;color:#1d3c6e}
+/* далолатнома — A4, янги лотин, қадимий шрифтлар */
+.cert{aspect-ratio:210/297;display:flex;flex-direction:column;padding:15% 15% 17%!important;font-family:'EB Garamond',Georgia,serif;color:#3a2614}
+.cert .ar{font-size:44px;margin-bottom:0}
+.cert .congr{text-align:center;font:italic 600 30px 'EB Garamond',serif;color:#a3271b;margin:2px 0 4px;letter-spacing:.04em}
+.cert h4{font:600 27px/1.25 'EB Garamond',serif;letter-spacing:.14em;color:#4e2f16;border-bottom:1.5px solid #b8862b;padding-bottom:8px;margin:0}
+.cert .intro{font:italic 500 18px/1.35 'EB Garamond',serif;color:#7a5530;margin:10px 0 6px}
+.cert .div{margin:4px 70px 12px}
+.cert .body{font:400 18.5px/1.62 'EB Garamond',serif;text-align:justify;hyphens:auto;margin:0 4px 8px;color:#2e1d0e}
+.cert .body b{font-weight:600;color:#1d3c6e}
+.cert .cap{float:left;font:700 54px/.85 'Cinzel Decorative',serif;color:#a3271b;margin:5px 8px 0 0}
+.cert .details{display:flex;justify-content:space-between;font:500 16px 'EB Garamond';color:#5a3d22;margin-top:4px}
+.cert .details b{font:600 17px 'EB Garamond';letter-spacing:.08em;color:#1d3c6e}
+.cert .sig{flex:1;display:flex;justify-content:space-around;align-items:center;margin-top:6px;font:italic 600 17px 'EB Garamond';color:#6b4524;text-align:center}
+.cert .sig>div{display:flex;flex-direction:column;align-items:center}
+.cert .stamp{width:122px;height:122px;transform:rotate(-12deg);opacity:.88;mix-blend-mode:multiply}
+.cert .signature{width:190px;height:58px;margin-top:-26px}
+.cert .foot{margin-top:auto}
+.cert .motto{font:600 13px 'EB Garamond',serif;letter-spacing:.12em;color:#6b4524;margin-top:6px}
+.cert .site{font:500 13.5px 'EB Garamond';color:#6b4524;margin-top:2px}
+.who{display:flex;gap:8px;max-width:360px;margin:16px auto 0}
+.who input{font-size:22px}
 .dl{display:block;margin:16px auto 0;cursor:pointer;font:700 17px 'Cormorant Garamond';padding:11px 22px;border-radius:30px;background:#2f5d5a;color:#f6e7c8;border:0}
 .cres{display:none;margin-top:18px;font:600 20px/1.35 Caveat;color:var(--teal);text-align:center}
 .cq{display:none;margin-top:18px}
@@ -264,18 +276,18 @@ background:#2b1b0e;color:#f3dc95;font:700 21px Caveat;padding:12px 22px;border:2
     <div class="motto">БИЛИМ, ИШОНЧ ВА ОМОНАТ — ЭНГ ҚИММАТЛИ ХАЗИНА</div><div class="site">bmaslahatchi.uz</div>
   </div>
   <div class="win">
-    <div class="doc cert" id="cert">
-      <span class="rv"></span><span class="rv"></span><span class="rv"></span><span class="rv"></span>
+    <div class="doc cert" id="cert" lang="uz-Latn">
       <span class="ar">تبریک‌نامه</span>
-      <div class="congr">ТАБРИКЛАЙМИЗ!</div>
-      <h4>ХАЗИНА ДАЛОЛАТНОМАСИ</h4>
-      <div class="intro">«Шартномани ўқиган — хазинани сақлаб қолади.»<br>— Сарроф</div>
+      <div class="congr">Tabriklaymiz!</div>
+      <h4>XAZINA DALOLATNOMASI</h4>
+      <div class="intro">«Şartnomani öqigan — xazinani saqlab qoladi.»<br>— Sarrof</div>
       <div class="div"><i></i></div>
-      <div class="box" style="font:16px/1.8 Lora;color:#3a2614">Ушбу далолатнома шуни тасдиқлайдики, <b class="uname-t">Омонатчи</b> <b id="cdate2"></b> куни <b>«Банкчи маслаҳати»</b> каналининг <b>«Саррофнинг уч муҳри»</b> квестида (2-мавсум) саррофнинг уч муҳрини топди, хазина сандиғини очди ва майда ҳарфларни ўқиб, тузоқ шартномага имзо чекмади.<br><br>Шу боис хазина унинг ўзида қолади. 🏆</div>
-      <div class="details"><span>Код: <b id="code"></b></span><span>Сана: <b id="cdate"></b></span></div>
-      <div class="sig" style="align-items:center"><div style="text-align:center">Сарроф<br><svg class="stamp" id="stampS" viewBox="0 0 200 200"></svg></div>
-        <div style="text-align:center">Омонатчи<br><svg class="stamp" id="stampU" viewBox="0 0 200 200"></svg><br><svg class="signature" id="sigU" viewBox="0 0 260 80"></svg></div></div>
-      <div class="motto">БИЛИМ, ИШОНЧ ВА ОМОНАТ — ЭНГ ҚИММАТЛИ ХАЗИНА</div><div class="site" style="font:700 14px Lora;color:#6b4524">Telegram: @bankchimaslahati · bmaslahatchi.uz</div>
+      <p class="body"><span class="cap">U</span>şbu dalolatnoma şuni tasdiqlaydiki, <b class="uname-t">Omonatçi</b> <b id="cdate2"></b> kuni «Bankçi maslahati» kanalining «Sarrofning uç muhri» kvestida (2-mavsum) sarrofning uç muhrini topdi, xazina sandiğini oçdi va mayda harflarni öqib, tuzoq şartnomaga imzo çekmadi.</p>
+      <p class="body">Şu bois xazina uning özida qoladi.</p>
+      <div class="details"><span>Kod: <b id="code"></b></span><span>Sana: <b id="cdate"></b></span></div>
+      <div class="sig"><div>Sarrof<br><svg class="stamp" id="stampS" viewBox="0 0 200 200"></svg></div>
+        <div>Omonatçi<br><svg class="stamp" id="stampU" viewBox="0 0 200 200"></svg><svg class="signature" id="sigU" viewBox="0 0 260 80"></svg></div></div>
+      <div class="foot"><div class="motto">BILIM, IŞONÇ VA OMONAT — ENG QIMMATLI XAZINA</div><div class="site">Telegram: @bankchimaslahati · bmaslahatchi.uz</div></div>
     </div>
     <div class="who" id="who"><input id="uname" maxlength="24" placeholder="исмингизни ёзинг…"><button class="try" id="unameBtn">Муҳр бос</button></div>
     <button class="dl" id="dlBtn">⬇️ Далолатномани расм қилиб юклаб олиш</button>
@@ -378,9 +390,15 @@ function markWon(silent){const v=document.getElementById("vault");v.classList.ad
  if(!ST.won){ST.won=1;store.set(ST)}
  if(!ST.code){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(6));ST.code="SM-"+[...r].map(x=>a[x%a.length]).join("");ST.t=new Date().toLocaleString("ru-RU");store.set(ST)}
  document.getElementById("code").textContent=ST.code;document.getElementById("cdate").textContent=ST.t.split(",")[0];document.getElementById("cdate2").textContent=ST.t.split(",")[0];
- drawStamp(document.getElementById("stampS"),"САРРОФ","САРРОФНИНГ УЧ МУҲРИ","БУХОРО · 1026","#5b2a86");
+ drawStamp(document.getElementById("stampS"),"SARROF","SARROFNING UÇ MUHRI","BUXORO · 1026","#5b2a86");
  if(ST.name)applyName(ST.name);setTimeout(fitDocs,0);
  if(!silent){gold(140);setTimeout(()=>document.getElementById("cert").scrollIntoView({behavior:"smooth",block:"start"}),300)}}
+function lat(s){const M={"а":"a","б":"b","в":"v","г":"g","ғ":"ğ","д":"d","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","қ":"q","л":"l","м":"m","н":"n","о":"o","ў":"ö","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ҳ":"h","ц":"ts","ч":"ç","ш":"ş","щ":"şç","ъ":"’","ы":"i","ь":"","э":"e","ю":"yu","я":"ya"};
+ let o="";const a=[...s];for(let i=0;i<a.length;i++){const c=a[i],lc=c.toLowerCase(),up=c!==lc;let r;
+  if(lc==="е"){const p=(a[i-1]||" ").toLowerCase();r=(/[\s\-аеёиоуўэюяъь]/.test(p)||i===0)?"ye":"e"}else r=M[lc];
+  if(r===undefined){o+=c;continue}
+  if(up){const nx=a[i+1];r=(nx&&nx!==nx.toLowerCase())?r.toUpperCase():r.charAt(0).toUpperCase()+r.slice(1)}o+=r}
+ return o}
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0}
 function drawStamp(svg,center,top,bottom,col){const id=svg.id;const words=center.toUpperCase().trim().split(/\s+/).slice(0,2);const n=Math.max(...words.map(w=>w.length));const fs=Math.min(34,Math.floor(150/(n*.68+.5)));
@@ -396,8 +414,8 @@ function drawSig(svg,name){const h=hashStr(name),r=k=>((h>>>(k*3))%100)/100;cons
  svg.innerHTML=`<text x="14" y="52" fill="#1d3c6e" style="font:700 46px Caveat,cursive" transform="rotate(-${4+r(1)*5} 14 52) skewX(-${8+r(2)*8})">${esc(txt)}</text>
  <path d="M10 ${62+r(3)*6} C ${w*.35} ${50+r(4)*14}, ${w*.6} ${78-r(5)*10}, ${w} ${44+r(6)*14} q 14 -10 6 8 t -30 10" fill="none" stroke="#1d3c6e" stroke-width="2.2" stroke-linecap="round"/>`}
 function applyName(n){n=n.trim().slice(0,24);if(!n)return;ST.name=n;store.set(ST);
- drawStamp(document.getElementById("stampU"),n,"ХАЗИНА ДАФТАРИ","2-МАВСУМ · 2026","#1d3c6e");drawSig(document.getElementById("sigU"),n);
- document.getElementById("uname").value=n;document.querySelectorAll(".uname-t").forEach(x=>x.textContent=n)}
+ const L=lat(n);drawStamp(document.getElementById("stampU"),L,"XAZINA DAFTARI","2-MAVSUM · 2026","#1d3c6e");drawSig(document.getElementById("sigU"),L);
+ document.getElementById("uname").value=n;document.querySelectorAll(".uname-t").forEach(x=>x.textContent=lat(n))}
 document.getElementById("unameBtn").onclick=()=>applyName(document.getElementById("uname").value);
 document.getElementById("uname").onkeydown=e=>{if(e.key==="Enter")applyName(e.target.value)};
 document.getElementById("dlBtn").onclick=()=>{const el=document.getElementById("cert");const fail=()=>alert("Юклаб бўлмади. Далолатномани скриншот қилиб олинг 🙂");
