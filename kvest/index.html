@@ -152,21 +152,40 @@ background:radial-gradient(circle at 35% 30%,#fff3b0,#d9a520 60%,#8a5d10);animat
 @keyframes burst{30%{opacity:1;transform:translate(-50%,-50%) scale(18)}100%{opacity:0;transform:translate(-50%,-50%) scale(30)}}
 .cine .cap{position:absolute;left:0;right:0;bottom:-70px;text-align:center;font:700 34px Caveat;color:#f3dc95;opacity:0;transition:.6s}
 .cine.lit .cap{opacity:1}
-/* шартнома */
-.contract{display:none;max-width:560px;margin:20px auto 0;text-align:left;padding:30px 30px 24px;position:relative;
-background:#fbf2dc;border:1px solid #8a623888;box-shadow:0 10px 26px #3b230f44;transform:rotate(-.4deg)}
+/* шартнома ва далолатнома (ҳужжат услуби) */
+.doc{max-width:600px;margin:22px auto 0;text-align:left;position:relative;padding:44px 40px 30px;border-radius:14px;
+background:radial-gradient(ellipse at 50% 40%,#f8eed6 50%,#ecdcb6 100%);border:5px solid #7a4a25;box-shadow:0 14px 34px #3b230f55}
+.doc::before{content:"";position:absolute;inset:9px;border:1.5px solid #c8964a;border-radius:8px;pointer-events:none}
+.doc .rv{position:absolute;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e3b866,#a87532 60%,#6e4a1c);box-shadow:0 0 0 3px #f8eed6,0 0 0 4.5px #c8964a}
+.doc .rv:nth-of-type(1){left:14px;top:14px}.doc .rv:nth-of-type(2){right:14px;top:14px}.doc .rv:nth-of-type(3){left:14px;bottom:14px}.doc .rv:nth-of-type(4){right:14px;bottom:14px}
+.doc h4{font:700 clamp(24px,4.6vw,34px) 'Cormorant Garamond';text-align:center;letter-spacing:.22em;color:#4e2f16;padding-bottom:10px;border-bottom:2px solid #c8964a;margin:0 10px}
+.doc .intro{font:italic 600 19px/1.4 'Cormorant Garamond';text-align:center;color:#7a5530;margin:12px 0 8px}
+.doc .div{display:flex;align-items:center;gap:10px;margin:6px 50px 16px}.doc .div::before,.doc .div::after{content:"";flex:1;border-top:1px solid #c8964a}.doc .div i{width:10px;height:10px;border-radius:50%;background:#b8862b}
+.doc .box{border:1.5px solid #d8b67a;border-radius:10px;padding:16px 18px;background:#f7eedb}
+.doc ol{padding-left:22px;font:16px/1.75 Lora;color:#3a2614}
+.doc .fine{margin-top:14px;border:1px solid #d8b67a;border-radius:10px;padding:10px 14px;background:#efdfbe;font-size:10.5px;line-height:1.55;color:#6b5236}
+.doc .sig{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:22px;font:700 18px 'Cormorant Garamond';color:#6b4524;flex-wrap:wrap}
+.doc .sig .line{border-bottom:1.5px solid #6b4524;min-width:170px;height:28px;display:inline-block;vertical-align:bottom}
+.doc .motto{text-align:center;font:italic 600 14px 'Cormorant Garamond';letter-spacing:.08em;color:#8a6238;margin-top:22px}
+.doc .site{text-align:center;font-size:12px;color:#8a6238;margin-top:6px}
+.contract{display:none}
 .vault.open:not(.won) .contract{display:block}
 .vault.open .win{display:none}.vault.won .win{display:block}
-.contract h4{font:700 30px 'Cormorant Garamond';text-align:center;letter-spacing:.06em}
-.contract .intro{font:italic 600 19px 'Cormorant Garamond';text-align:center;color:var(--ink2);margin:4px 0 14px}
-.contract ol{padding-left:22px;font-size:15.5px;line-height:1.7}
-.contract .fine{font-size:10.5px;line-height:1.45;color:#6b5236;margin-top:16px;border-top:1px dotted #8a623888;padding-top:8px}
-.contract .sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;font:600 18px Caveat;color:var(--sepia)}
-.contract .sig span{border-bottom:1.5px solid var(--ink2);min-width:150px;display:inline-block;height:26px}
-.cbtns{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-.cbtns button{cursor:pointer;font:700 17px 'Cormorant Garamond';padding:11px 18px;border:0}
-.cbtns .sign{color:#f6e7c8;border-radius:44% 56% 50% 50%/55% 45% 55% 45%;background:radial-gradient(circle at 35% 30%,#c4402f,var(--wax) 60%,#6e1610);box-shadow:inset -3px -4px 7px #0005,0 3px 6px #3b0f0a55}
-.cbtns .no{background:none;color:var(--ink);border-bottom:2px solid var(--ink)}
+.cbtns{display:flex;gap:14px;justify-content:center;align-items:center;margin-top:22px;flex-wrap:wrap}
+.cbtns .waxs{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4402f,#a3271b 60%,#6e1610);box-shadow:inset 0 0 0 5px #8e2216,inset 0 0 0 7px #e39a6a88,0 4px 8px #3b0f0a55}
+.cbtns button{cursor:pointer;font:700 17px 'Cormorant Garamond';padding:12px 24px;border-radius:30px}
+.cbtns .sign{color:#f6e7c8;background:#9e2a1e;border:2px solid #6e1610}
+.cbtns .no{background:#f1e3c4;color:#4e2f16;border:2px solid #8a6238}
+/* далолатнома */
+.cert{margin-top:0}
+.cert .congr{text-align:center;font:700 38px Caveat;color:#9e2a1e;transform:rotate(-2deg);margin:-6px 0 6px}
+.cert .who{display:flex;gap:8px;max-width:360px;margin:16px auto 0}
+.cert .who input{font-size:22px}
+.cert .stamp{width:150px;height:150px;transform:rotate(-12deg);opacity:.88;mix-blend-mode:multiply}
+.cert .signature{min-width:200px;height:70px}
+.cert .details{display:flex;justify-content:space-between;font:600 15px Lora;color:#5a3d22;margin-top:12px;flex-wrap:wrap;gap:6px}
+.cert .details b{font-family:Caveat;font-size:22px;color:#1d3c6e}
+.dl{display:block;margin:16px auto 0;cursor:pointer;font:700 17px 'Cormorant Garamond';padding:11px 22px;border-radius:30px;background:#2f5d5a;color:#f6e7c8;border:0}
 .cres{display:none;margin-top:18px;font:600 20px/1.35 Caveat;color:var(--teal);text-align:center}
 .cq{display:none;margin-top:18px}
 .cq p{font:700 20px 'Cormorant Garamond';text-align:center;margin-bottom:10px}
@@ -174,9 +193,9 @@ background:#fbf2dc;border:1px solid #8a623888;box-shadow:0 10px 26px #3b230f44;t
 .cq button:hover{background:#fff}
 .bad{color:var(--red)!important}
 /* катта экран хабари */
-.toast{position:fixed;left:50%;top:16px;z-index:95;transform:translate(-50%,-140%);transition:transform .6s cubic-bezier(.3,1.4,.5,1);
+.toast{position:fixed;left:50%;top:16px;z-index:95;transform:translate(-50%,-250%);visibility:hidden;transition:transform .6s cubic-bezier(.3,1.4,.5,1);
 background:#2b1b0e;color:#f3dc95;font:700 21px Caveat;padding:12px 22px;border:2px solid #b8862b;box-shadow:0 10px 30px #000a;max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -221,26 +240,40 @@ background:#2b1b0e;color:#f3dc95;font:700 21px Caveat;padding:12px 22px;border:2
   <div class="row"><input id="vin" placeholder="сўнгги сўз…" disabled><button class="try" id="vbtn" disabled>Очиш</button></div>
   <button class="hintbtn" id="vhb">Маслаҳат керакми?</button><div class="hint" id="vh"></div>
   <div class="msg" id="vmsg"></div>
-  <div class="contract" id="contract">
+  <div class="contract doc" id="contract">
+    <span class="rv"></span><span class="rv"></span><span class="rv"></span><span class="rv"></span>
     <h4>ОМОНАТ ШАРТНОМАСИ</h4>
-    <div class="intro">«Хазина сизники. Уни олиш учун шу шартномага имзо қўйинг.» — Сарроф</div>
-    <ol>
+    <div class="intro">«Хазина сизники. Уни олиш учун шу шартномага имзо қўйинг.»<br>— Сарроф</div>
+    <div class="div"><i></i></div>
+    <div class="box"><ol>
       <li>Сарроф ушбу хазинани Омонатчига топширишга розилик беради.</li>
       <li>Хазина Омонатчининг мулки деб тан олинади.</li>
       <li>Томонлар низоларни ўзаро келишув асосида ҳал қилади.</li>
       <li>Ушбу шартнома имзоланган кундан бошлаб кучга киради.</li>
-    </ol>
-    <div class="fine">* Хазина имзо кунидан бошлаб 12 ой давомида Сарроф ҳузурида омонат сифатида сақланади. Сақлаш хизмати учун ҳар ойда хазина қийматининг 10 (ўн) фоизи ундирилади. Хазинани муддатидан олдин олиш тақиқланади. Ундирилган маблағлар қайтарилмайди.</div>
-    <div class="sig"><div>Сарроф: <i style="font-size:26px;color:#1d3c6e">~ муҳр ~</i></div><div>Омонатчи: <span></span></div></div>
-    <div class="cbtns"><button class="sign" id="cSign">✍️ Имзо қўйиш</button><button class="no" id="cNo">Имзо қўймайман</button></div>
+    </ol></div>
+    <div class="fine">* Хазина имзо қўйилган санадан бошлаб 12 ой давомида Сарроф ҳузурида омонат сифатида сақланади. Сақлаш хизмати учун ҳар ойда хазина қийматининг 10 (ўн) фоизи ундирилади. Хазинани муддатидан олдин олиш тақиқланади. Ундирилган маблағлар қайтарилмайди.</div>
+    <div class="sig"><div>Сарроф: <i style="font:700 24px Caveat;color:#1d3c6e">~ муҳр ~</i></div><div>Омонатчи: <span class="line"></span></div></div>
+    <div class="cbtns"><div class="waxs"></div><button class="sign" id="cSign">✍️ Имзо қўйиш</button><button class="no" id="cNo">Имзо қўймайман</button></div>
     <div class="cq" id="cq"><p>Нега имзо қўймадингиз? Қайси шарт хазинани сиздан тортиб оларди?</p><div id="cqOpts"></div></div>
     <div class="cres" id="cres"></div>
+    <div class="motto">БИЛИМ, ИШОНЧ ВА ОМОНАТ — ЭНГ ҚИММАТЛИ ХАЗИНА</div><div class="site">bmaslahatchi.uz</div>
   </div>
   <div class="win">
-    <p class="note" style="font-size:28px;color:var(--red)">Шартномани ўқиган — хазинани сақлаб қолади!</p>
-    <p style="font-style:italic">Ҳақиқий сарроф шартномани ўқимасдан имзо чекмайди. Сиз саррофнинг хазинасини топдингиз. Бу кодни квест эълони постининг изоҳларига ташланг:</p>
-    <div class="code" id="code"></div>
-    <p class="note">Жавобни ёзманг — бошқаларга ҳам имконият қолсин 😉</p>
+    <div class="doc cert" id="cert">
+      <span class="rv"></span><span class="rv"></span><span class="rv"></span><span class="rv"></span>
+      <div class="congr">ТАБРИКЛАЙМИЗ!</div>
+      <h4>ХАЗИНА ДАЛОЛАТНОМАСИ</h4>
+      <div class="intro">«Шартномани ўқиган — хазинани сақлаб қолади.»<br>— Сарроф</div>
+      <div class="div"><i></i></div>
+      <div class="box" style="font:16px/1.8 Lora;color:#3a2614">Ушбу далолатнома шуни тасдиқлайдики, <b class="uname-t">Омонатчи</b> <b id="cdate2"></b> куни <b>«Банкчи маслаҳати»</b> каналининг <b>«Саррофнинг уч муҳри»</b> квестида (2-мавсум) саррофнинг уч муҳрини топди, хазина сандиғини очди ва майда ҳарфларни ўқиб, тузоқ шартномага имзо чекмади.<br><br>Шу боис хазина унинг ўзида қолади. 🏆</div>
+      <div class="details"><span>Код: <b id="code"></b></span><span>Сана: <b id="cdate"></b></span></div>
+      <div class="sig" style="align-items:center"><div style="text-align:center">Сарроф<br><svg class="stamp" id="stampS" viewBox="0 0 200 200"></svg></div>
+        <div style="text-align:center">Омонатчи<br><svg class="stamp" id="stampU" viewBox="0 0 200 200"></svg><br><svg class="signature" id="sigU" viewBox="0 0 260 80"></svg></div></div>
+      <div class="motto">БИЛИМ, ИШОНЧ ВА ОМОНАТ — ЭНГ ҚИММАТЛИ ХАЗИНА</div><div class="site" style="font:700 14px Lora;color:#6b4524">Telegram: @bankchimaslahati · bmaslahatchi.uz</div>
+    </div>
+    <div class="who" id="who"><input id="uname" maxlength="24" placeholder="исмингизни ёзинг…"><button class="try" id="unameBtn">Муҳр бос</button></div>
+    <button class="dl" id="dlBtn">⬇️ Далолатномани расм қилиб юклаб олиш</button>
+    <p class="note" style="text-align:center;margin-top:10px">Кодни ёки далолатнома расмини эълон постининг изоҳларига ташланг. Жавобни ёзманг 😉</p>
   </div>
 </section>
 
@@ -335,8 +368,31 @@ document.getElementById("cNo").onclick=()=>{const q=document.getElementById("cq"
 function markWon(silent){const v=document.getElementById("vault");v.classList.add("won");
  if(!ST.won){ST.won=1;store.set(ST)}
  if(!ST.code){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=crypto.getRandomValues(new Uint8Array(6));ST.code="SM-"+[...r].map(x=>a[x%a.length]).join("");ST.t=new Date().toLocaleString("ru-RU");store.set(ST)}
- document.getElementById("code").innerHTML=ST.code+`<div style="font-size:16px;color:#8a6238">${ST.t}</div>`;
- if(!silent){gold(140);setTimeout(()=>document.getElementById("code").scrollIntoView({behavior:"smooth",block:"center"}),300)}}
+ document.getElementById("code").textContent=ST.code;document.getElementById("cdate").textContent=ST.t.split(",")[0];document.getElementById("cdate2").textContent=ST.t.split(",")[0];
+ drawStamp(document.getElementById("stampS"),"САРРОФ","САРРОФНИНГ УЧ МУҲРИ","БУХОРО · 1026","#5b2a86");
+ if(ST.name)applyName(ST.name);
+ if(!silent){gold(140);setTimeout(()=>document.getElementById("cert").scrollIntoView({behavior:"smooth",block:"start"}),300)}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function hashStr(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0}
+function drawStamp(svg,center,top,bottom,col){const id=svg.id;const words=center.toUpperCase().trim().split(/\s+/).slice(0,2);const n=Math.max(...words.map(w=>w.length));const fs=Math.min(34,Math.floor(150/(n*.68+.5)));
+ svg.innerHTML=`<defs><path id="${id}t" d="M100,100 m-74,0 a74,74 0 1,1 148,0"/><path id="${id}b" d="M100,100 m-80,0 a80,80 0 0,0 160,0"/>
+ <filter id="${id}f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${hashStr(center)%50}"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+ <g fill="none" stroke="${col}" filter="url(#${id}f)"><circle cx="100" cy="100" r="94" stroke-width="5"/><circle cx="100" cy="100" r="86" stroke-width="1.5"/><circle cx="100" cy="100" r="56" stroke-width="2"/>
+ <text fill="${col}" stroke="none" style="font:700 15px Lora;letter-spacing:3px"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${esc(top)}</textPath></text>
+ <text fill="${col}" stroke="none" style="font:700 13px Lora;letter-spacing:3px"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${esc(bottom)}</textPath></text>
+ <text x="18" y="105" fill="${col}" stroke="none" style="font:700 14px Lora">★</text><text x="169" y="105" fill="${col}" stroke="none" style="font:700 14px Lora">★</text>
+ ${words.map((w,k)=>`<text x="100" y="${100+fs*.35+(k-(words.length-1)/2)*fs*1.02}" fill="${col}" stroke="none" text-anchor="middle" style="font:700 ${fs}px 'Cormorant Garamond',Georgia,serif;letter-spacing:.5px">${esc(w)}</text>`).join("")}</g>`}
+function drawSig(svg,name){const h=hashStr(name),r=k=>((h>>>(k*3))%100)/100;const first=name.trim().split(/\s+/)[0];
+ const txt=first.length>10?first.slice(0,10):first;const w=Math.min(230,40+txt.length*21);
+ svg.innerHTML=`<text x="14" y="52" fill="#1d3c6e" style="font:700 46px Caveat,cursive" transform="rotate(-${4+r(1)*5} 14 52) skewX(-${8+r(2)*8})">${esc(txt)}</text>
+ <path d="M10 ${62+r(3)*6} C ${w*.35} ${50+r(4)*14}, ${w*.6} ${78-r(5)*10}, ${w} ${44+r(6)*14} q 14 -10 6 8 t -30 10" fill="none" stroke="#1d3c6e" stroke-width="2.2" stroke-linecap="round"/>`}
+function applyName(n){n=n.trim().slice(0,24);if(!n)return;ST.name=n;store.set(ST);
+ drawStamp(document.getElementById("stampU"),n,"ХАЗИНА ДАФТАРИ","2-МАВСУМ · 2026","#1d3c6e");drawSig(document.getElementById("sigU"),n);
+ document.getElementById("uname").value=n;document.querySelectorAll(".uname-t").forEach(x=>x.textContent=n)}
+document.getElementById("unameBtn").onclick=()=>applyName(document.getElementById("uname").value);
+document.getElementById("uname").onkeydown=e=>{if(e.key==="Enter")applyName(e.target.value)};
+document.getElementById("dlBtn").onclick=()=>{const go=()=>html2canvas(document.getElementById("cert"),{scale:2,backgroundColor:null}).then(c=>{const a=document.createElement("a");a.download="xazina-dalolatnomasi.png";a.href=c.toDataURL("image/png");a.click()}).catch(()=>alert("Юклаб бўлмади. Далолатномани скриншот қилиб олинг 🙂"));
+ if(window.html2canvas)return go();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";s.onload=go;s.onerror=()=>alert("Юклаб бўлмади. Далолатномани скриншот қилиб олинг 🙂");document.head.appendChild(s)};
 bind(3,document.getElementById("vin"),document.getElementById("vbtn"),document.getElementById("vmsg"),document.getElementById("vhb"),document.getElementById("vh"),(v,p,s)=>openVault(p,s));
 function inkSplash(el){const r=el.querySelector(".seal").getBoundingClientRect();for(let k=0;k<14;k++){const d=document.createElement("div");d.className="ink";
  d.style.left=r.left+r.width/2+(Math.random()-.5)*160+"px";d.style.top=r.top+r.height/2+(Math.random()-.5)*120+"px";d.style.width=d.style.height=4+Math.random()*10+"px";d.style.animationDelay=Math.random()*.2+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}}
