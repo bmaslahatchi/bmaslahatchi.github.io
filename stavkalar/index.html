@@ -109,7 +109,7 @@ function depCard(x, i, cur, green){
 }
 function crCard(x, i){
   return '<div class="rcard' + (i < 3 ? ' top' : '') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.bank) + '</b>' + (x.name ? '<span>«' + e(x.name) + '»</span>' : '') + '</span><span class="r b' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
-    (x.cond ? '<p class="x">' + e(x.cond) + '</p>' : '') + cmpBtn(x) + '</div>';
+    ((x.cond || x.url) ? '<p class="x">' + e(x.cond || '') + (x.url ? ' <a href="' + e(x.url) + '" target="_blank" rel="noopener">' + e(r('site')) + '</a>' : '') + '</p>' : '') + cmpBtn(x) + '</div>';
 }
 function lastDate(a){ var d = a.map(function(x){ return x.date; }).filter(Boolean).sort(); return d.length ? d[d.length - 1] : ''; }
 function render(){
