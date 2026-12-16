@@ -29,8 +29,10 @@
   function get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function put(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
 
-  // Арчадаги жойлар (расмга нисбатан %, x — марказ, y — ип боши). Телефонда биринчи 7 таси.
-  var SLOTS = [[50,20],[39,31],[61,31],[50,43],[31,46],[69,46],[40,58],[60,58],[26,63],[74,63]];
+  // Арчадаги жойлар (расмга нисбатан %, x — марказ, y — ип боши). Телефонда MOB.
+  var DESK = [[50,20],[39,31],[61,31],[50,43],[31,46],[69,46],[40,58],[60,58],[26,63],[74,63]];
+  var MOB = [[50,19],[34,34],[66,34],[50,49],[45,65],[73,63]];
+  var SLOTS = DESK;
 
   var css = document.createElement('style');
   css.textContent =
@@ -67,7 +69,7 @@
     '#archa .az-tag{position:absolute;transform:translateX(-50%);width:16.5%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:azSwing 5s ease-in-out infinite;transition:opacity .6s;z-index:1;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit}' +
     '#archa .az-tag::before{content:"";width:1.5px;height:12px;background:linear-gradient(#E8C46A,#B88A2E)}' +
     '#archa .az-tag svg{width:34%;height:auto;margin:-10px 0 -9px;position:relative;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}' +
-    '#archa .az-tag p{margin:0;width:100%;padding:12% 8% 10%;background:radial-gradient(ellipse at 50% 35%,#FFF6DF,#F1DCAE 75%,#E3C58A);border:1.5px solid #B8892F;border-radius:46% 46% 42% 42%/30% 30% 46% 46%;box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 18px rgba(255,210,120,.25);color:#3A2410;font:600 clamp(9.5px,1.12vw,12.5px)/1.25 Georgia,serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;word-break:break-word}' +
+    '#archa .az-tag p{margin:0;width:100%;padding:12% 8% 10%;background:radial-gradient(ellipse at 50% 35%,#FFF6DF,#F1DCAE 75%,#E3C58A);border:1.5px solid #B8892F;border-radius:46% 46% 42% 42%/30% 30% 46% 46%;box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 18px rgba(255,210,120,.25);color:#3A2410;font:600 clamp(9.5px,1.12vw,12.5px)/1.25 Georgia,serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow-wrap:break-word;hyphens:auto}' +
     '#archa .az-tag small{display:block;font:italic 600 .82em/1.2 Georgia,serif;color:#8A5A18;margin-top:2px}' +
     '#archa .az-tag.mine p{border-color:#8E1F22;box-shadow:0 0 0 2px rgba(142,31,34,.25),0 6px 14px rgba(0,0,0,.45),0 0 22px rgba(255,210,120,.45)}' +
     '#archa .az-tag.hide{opacity:0}' +
@@ -84,9 +86,8 @@
       '#archa .az-head{padding:20px 18px 0;max-width:none}' +
       '#archa .az-head p{font-size:14.5px}' +
       '#archa .az-stage{margin:0 auto;width:min(100%,560px)}' +
-      '#archa .az-tag{width:21%}#archa .az-tag p{font-size:clamp(8.5px,2.5vw,12px);-webkit-line-clamp:3}' +
-      '#archa .az-tag:nth-child(n+8){display:none}' +
-      '#archa .az-bv{position:absolute;left:-2%;bottom:-2%;width:34%;margin:0}' +
+      '#archa .az-tag{width:25%}#archa .az-tag p{font-size:clamp(8px,2.4vw,11.5px);-webkit-line-clamp:3;padding:12% 6% 9%}' +
+      '#archa .az-bv{position:absolute;left:-3%;bottom:-2%;width:30%;margin:0}' +
       '#archa .az-side{width:auto;margin:0;padding:6px 16px 18px}' +
       '#archa .az-count{order:-1}' +
     '}' +
@@ -122,7 +123,8 @@
   var bvBox = sec.querySelector('.az-bv'), stage = sec.querySelector('.az-stage'), inn = sec.querySelector('.az-in');
   var mq = window.matchMedia('(max-width:860px)');
   function placeBv(){ if (mq.matches){ if (bvBox.parentNode !== stage) stage.appendChild(bvBox); } else if (bvBox.parentNode !== inn) inn.insertBefore(bvBox, stage); }
-  placeBv(); if (mq.addEventListener) mq.addEventListener('change', placeBv); else if (mq.addListener) mq.addListener(placeBv);
+  function onMq(){ placeBv(); if (typeof draw === 'function' && tags) draw(); }
+  placeBv(); if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 
   var spark = sec.querySelector('.az-spark');
   for (var i = 0; i < 7; i++){ var p = document.createElement('i'); p.style.setProperty('--dx', (40 + Math.random() * 120) + 'px'); p.style.setProperty('--dy', (-30 - Math.random() * 90) + 'px'); p.style.animationDelay = (i * .37) + 's'; spark.appendChild(p); }
@@ -148,7 +150,7 @@
 
   // Арчага тилак осиш
   var shown = [], pool = [], rot = 0;
-  function slotN(){ return mq.matches ? 7 : SLOTS.length; }
+  function slotN(){ SLOTS = mq.matches ? MOB : DESK; return SLOTS.length; }
   function tagEl(i, w){
     var b = document.createElement('button'); b.type = 'button'; b.className = 'az-tag' + (w.mine ? ' mine' : '');
     b.style.left = SLOTS[i][0] + '%'; b.style.top = SLOTS[i][1] + '%';
