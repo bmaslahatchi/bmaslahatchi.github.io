@@ -88,7 +88,7 @@
       '#archa .az-stage{margin:0 auto;width:min(100%,560px)}' +
       '#archa .az-tag{width:25%}#archa .az-tag p{font-size:clamp(8px,2.4vw,11.5px);-webkit-line-clamp:3;padding:12% 6% 9%}' +
       '#archa .az-bv{position:absolute;left:-3%;bottom:-2%;width:30%;margin:0}' +
-      '#archa .az-side{width:auto;margin:0;padding:6px 16px 18px}' +
+      '#archa .az-side{width:auto;max-width:none;margin:0;padding:6px 16px 18px}' +
       '#archa .az-count{order:-1}' +
     '}' +
     '@media (prefers-reduced-motion:reduce){#archa .az-tag,#archa .az-spark,#archa .az-spark i{animation:none}#archa .az-spark i{display:none}}' +
