@@ -34,7 +34,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#archa{position:relative;max-width:1160px;margin:16px auto 0;border-radius:28px;overflow:hidden;background:#140d08;color:#FBF3E0;isolation:isolate}' +
+    '#archa{position:relative;max-width:1160px;margin:22px auto 0;border-radius:28px;overflow:hidden;background:#140d08;color:#FBF3E0;isolation:isolate}' +
     '@media (max-width:1192px){#archa{margin:12px 16px 0}}' +
     '#archa .az-blur{position:absolute;inset:-40px;width:calc(100% + 80px);max-width:none;height:calc(100% + 80px);object-fit:cover;filter:blur(22px) brightness(.55) saturate(1.15);z-index:-1}' +
     '#archa .az-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px) minmax(0,1fr);align-items:end;min-height:560px}' +
@@ -43,7 +43,7 @@
     '#archa .az-head p{margin:0;font-size:15.5px;line-height:1.45;color:#F7EBD0;text-shadow:0 1px 8px rgba(0,0,0,.7)}' +
     '#archa .az-stage{grid-column:2;grid-row:1;position:relative;width:100%;aspect-ratio:1312/1199;margin-top:70px}' +
     '#archa .az-tree{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 62% 70% at 50% 48%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 62% 70% at 50% 48%,#000 62%,transparent 100%)}' +
-    '#archa .az-bv{grid-column:1;grid-row:1;position:relative;align-self:end;justify-self:end;width:min(330px,100%);margin-right:-70px;z-index:2;pointer-events:none}' +
+    '#archa .az-bv{grid-column:1;grid-row:1;position:relative;align-self:end;justify-self:end;width:min(380px,135%);margin-right:-120px;z-index:2;pointer-events:none}' +
     '#archa .az-bv img{width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55))}' +
     '#archa .az-spark{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle,#fff 0,#FFE7A0 18%,rgba(255,200,90,.55) 38%,transparent 70%);animation:azGlow 2.4s ease-in-out infinite}' +
     '#archa .az-spark i{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 8px #FFD36B;opacity:0;animation:azFly 2.6s linear infinite}' +
@@ -77,7 +77,7 @@
     '#archa .az-full button{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:#EEDDB5;color:#5A1712;font-size:18px;cursor:pointer}' +
     '#archa .az-fly{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 14px 6px rgba(255,210,110,.8);z-index:6;transition:left 1s cubic-bezier(.3,.7,.4,1),top 1s cubic-bezier(.3,.7,.4,1),opacity .3s}' +
     'body:has(#archa) .bm-tree{display:none}' +
-    '@media (max-width:1100px) and (min-width:861px){#archa .az-in{grid-template-columns:minmax(0,.8fr) minmax(0,520px) minmax(0,1fr)}#archa .az-bv{width:250px;margin-right:-60px}}' +
+    '@media (max-width:1100px) and (min-width:861px){#archa .az-in{grid-template-columns:minmax(0,.8fr) minmax(0,520px) minmax(0,1fr)}#archa .az-bv{width:300px;margin-right:-110px}}' +
     '@media (max-width:860px){' +
       '#archa{border-radius:22px}' +
       '#archa .az-in{display:block;min-height:0}' +
@@ -115,7 +115,8 @@
         '<div class="az-count"><svg width="36" height="36" viewBox="0 0 24 24" fill="#E6C47A" aria-hidden="true"><path d="M12 2l2.6 4.4H9.4zM12 5l4 6h-2.4l3.4 5H14l3.5 5h-11L10 16H7l3.4-5H8z"/></svg><span><span class="az-cl"></span><b class="az-c">…</b></span></div>' +
       '</div>' +
     '</div>';
-  hero.parentNode.insertBefore(sec, hero.nextSibling);
+  var after = hero.nextElementSibling && hero.nextElementSibling.classList.contains('trust') ? hero.nextElementSibling : hero;
+  after.parentNode.insertBefore(sec, after.nextSibling);
 
   // Банкчивойни арча саҳнасига (телефонда) ёки чап устунга (компьютерда) жойлаш
   var bvBox = sec.querySelector('.az-bv'), stage = sec.querySelector('.az-stage'), inn = sec.querySelector('.az-in');
