@@ -79,7 +79,7 @@
     '#archa .az-full button{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:#EEDDB5;color:#5A1712;font-size:18px;cursor:pointer}' +
     '#archa .az-fly{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 14px 6px rgba(255,210,110,.8);z-index:6;transition:left 1s cubic-bezier(.3,.7,.4,1),top 1s cubic-bezier(.3,.7,.4,1),opacity .3s}' +
     'body:has(#archa) .bm-tree{display:none}' +
-    '@container (max-width:1060px){#archa .az-in{grid-template-columns:minmax(0,1fr) minmax(0,490px) 260px}#archa .az-bv{width:290px;margin-right:-135px}#archa .az-side{margin:80px 14px 24px 0}}' +
+    '@container (max-width:1060px){#archa .az-in{grid-template-columns:minmax(0,1fr) minmax(0,520px) 250px}#archa .az-bv{width:260px;margin-right:-90px}#archa .az-side{margin:80px 14px 24px 0}}' +
     '@media (max-width:860px){' +
       '#archa{border-radius:22px}' +
       '#archa .az-in{display:block;min-height:0}' +
