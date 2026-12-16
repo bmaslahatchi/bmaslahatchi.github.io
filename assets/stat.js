@@ -27,7 +27,7 @@
     else if (el.tagName === 'A') {
       var h = el.href || '';
       if (h.indexOf('BankchiTanlovBot') > -1) n = 'out:bot';
-      else if (h.indexOf('t.me/bankchimaslahati') > -1) n = 'out:channel';
+      else if (h.indexOf('t.me/bankchimaslahati') > -1 || d.tg) n = 'out:channel';
       else if (el.host && el.host !== location.host && el.closest('.rcard')) n = 'out:bank';
       else if (el.host === location.host && el.pathname !== location.pathname) n = 'go:' + (el.pathname.indexOf('/maqola/') === 0 ? '/maqola/' : el.pathname);
     }

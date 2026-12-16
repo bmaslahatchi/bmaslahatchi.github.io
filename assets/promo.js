@@ -1,5 +1,6 @@
 (function(){
-  try{ if(sessionStorage.getItem('bm_promo_off')) return; }catch(e){}
+  /* Ёпилса 7 кун қайта чиқмайди. */
+  try{ var off=+localStorage.getItem('bm_promo_off'); if(off && Date.now()-off < 7*864e5) return; }catch(e){}
   if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var css=document.createElement('style');
   css.textContent=
@@ -14,12 +15,19 @@
     '@media (max-width:600px){.bm-pv{width:84px;bottom:214px;right:10px;border-radius:12px}.bm-pv video{border-radius:10px}}';
   document.head.appendChild(css);
   var box=document.createElement('div'); box.className='bm-pv';
-  box.innerHTML='<video src="/media/promo.mp4" poster="/media/promo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="bmaslahatchi.uz"></video><button class="x" type="button" aria-label="close">×</button>';
+  box.innerHTML='<video src="/media/promo.mp4" poster="/media/promo.jpg" muted loop playsinline preload="none" aria-label="bmaslahatchi.uz"></video><button class="x" type="button" aria-label="close">×</button>';
   var host = document.querySelector('.hero-in > div:first-child');
-  if (host && !document.documentElement.classList.contains('sketch') && window.matchMedia && matchMedia('(min-width:1001px)').matches){ box.className = 'bm-pv in'; host.style.position = 'relative'; host.appendChild(box); }
-  else document.body.appendChild(box);
-  var v=box.querySelector('video'); var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){});
-  box.querySelector('.x').onclick=function(e){ e.stopPropagation(); box.remove(); try{sessionStorage.setItem('bm_promo_off','1')}catch(_){} };
+  var v=box.querySelector('video');
+  function play(){ var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); }
+  if (host && !document.documentElement.classList.contains('sketch') && window.matchMedia && matchMedia('(min-width:1001px)').matches){ box.className = 'bm-pv in'; host.style.position = 'relative'; host.appendChild(box); play(); }
+  else {
+    /* Сузиб юрувчи ойна дарров эмас: саҳифа ярмигача ўқилганда ёки 40 сониядан кейин чиқади. */
+    var shown=false, tm=setTimeout(show, 40000);
+    function onScroll(){ var d=document.documentElement, h=d.scrollHeight-innerHeight; if(h>0 && (scrollY||d.scrollTop)/h>=0.5) show(); }
+    function show(){ if(shown) return; shown=true; clearTimeout(tm); removeEventListener('scroll', onScroll); document.body.appendChild(box); play(); }
+    addEventListener('scroll', onScroll, {passive:true});
+  }
+  box.querySelector('.x').onclick=function(e){ e.stopPropagation(); box.remove(); try{localStorage.setItem('bm_promo_off',String(Date.now()))}catch(_){} };
   box.onclick=function(){
     var f=document.createElement('div'); f.className='bm-pv-full';
     f.innerHTML='<video src="/media/promo.mp4" autoplay muted loop playsinline controls></video>';
