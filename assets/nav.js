@@ -2,7 +2,7 @@
  * Бош саҳифада менюнинг ўзи HTML'да бор (Google учун) — бу скрипт у ерда ҳеч нарса қилмайди.
  */
 /* Telegram обуна блоклари (assets/tg.js) — ҳамма саҳифаларга шу ердан уланади. */
-(function(){ if (window.__bmTgL) return; window.__bmTgL = 1; var s = document.createElement('script'); s.src = '/assets/tg.js?v=1'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
+(function(){ if (window.__bmTgL) return; window.__bmTgL = 1; var s = document.createElement('script'); s.src = '/assets/tg.js?v=2'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
 (function(){
   if (document.querySelector('nav.sub') || window.__bmNav) return; window.__bmNav = 1;
   function curLang(){ var l = null; try { l = localStorage.getItem('bm_lang'); } catch(e){}

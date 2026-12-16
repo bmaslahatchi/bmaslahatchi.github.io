@@ -8,15 +8,16 @@
 (function(){
   if (window.__bmTg) return; window.__bmTg = 1;
   var CH = 'https://t.me/bankchimaslahati';
+  var MENU = 'https://t.me/+GcWhvqQWctlhNDMy';   // «Меню» таклиф ҳаволаси
   var LINK = {
-    menu:     CH,   // сайт менюси, сарлавҳадаги «Каналга обуна бўлинг» тугмаси, бош саҳифа
-    article:  CH,   // мақола ичидаги Банкчивой блоки ва мақола охиридаги тугма
-    currency: CH,   // валюта саҳифаси (/valyuta/)
-    rates:    CH,   // ставкалар ва рейтинг (/stavkalar/, /reyting/)
-    quest:    CH,   // квест (/kvest/)
-    sticky:   CH,   // телефонда пастдаги ингичка тугма
-    page:     CH    // бошқа саҳифалар охиридаги блок
+    menu:     MENU,                              // сайт менюси, сарлавҳадаги тугма, бош саҳифа
+    article:  'https://t.me/+bRe_yhNccitkN2Iy',  // «Мақола»: мақола ичидаги блок, мақола охиридаги тугма
+    currency: 'https://t.me/+DP9TNxXiDD0wMTg6',  // «Валюта»: /valyuta/
+    quest:    'https://t.me/+A2PjtYG5JZRkYjZi',  // «Квест»: /kvest/
+    rates:    MENU,                              // ставкалар ва рейтинг (алоҳида ҳавола очилса, шу ерга қўйинг)
+    page:     MENU                               // бошқа саҳифалар
   };
+  // Телефондаги пастки тугма саҳифага мос ҳаволани олади (валютада — валюта, мақолада — мақола ва ҳ.к.).
   var DAY = 864e5, OFF_DAYS = 7;
 
   var P = location.pathname;
@@ -175,7 +176,7 @@
     if (noBlocks || document.querySelector('.bnav') || off('bm_tgbar_off')){ if (old) old.remove(); document.documentElement.classList.remove('bm-tgb-on'); return; }
     var k = kind === 'currency' ? 'barC' : kind === 'rates' ? 'barR' : 'barP';
     var el = old || document.createElement('div'); el.className = 'bm-tgb';
-    el.innerHTML = '<a href="' + esc(LINK.sticky || CH) + '" target="_blank" rel="noopener" data-tg="sticky"><i>📲</i> ' + esc(t(k)) + '</a><button type="button" aria-label="' + esc(t('close')) + '">×</button>';
+    el.innerHTML = '<a href="' + esc(LINK[kind] || CH) + '" target="_blank" rel="noopener" data-tg="' + kind + '"><i>📲</i> ' + esc(t(k)) + '</a><button type="button" aria-label="' + esc(t('close')) + '">×</button>';
     el.querySelector('button').onclick = function(){ el.remove(); document.documentElement.classList.remove('bm-tgb-on'); try { localStorage.setItem('bm_tgbar_off', String(Date.now())); } catch(e){} };
     if (!old) document.body.appendChild(el);
     document.documentElement.classList.add('bm-tgb-on');
