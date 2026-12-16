@@ -36,7 +36,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#archa{position:relative;container-type:inline-size;max-width:1160px;margin:22px auto 0;border-radius:28px;overflow:hidden;background:#140d08;color:#FBF3E0;isolation:isolate}' +
+    '#archa{position:relative;max-width:1160px;margin:22px auto 0;border-radius:28px;overflow:hidden;background:#140d08;color:#FBF3E0;isolation:isolate}' +
     '@media (max-width:1192px){#archa{margin:12px 16px 0}}' +
     '#archa .az-blur{position:absolute;inset:-40px;width:calc(100% + 80px);max-width:none;height:calc(100% + 80px);object-fit:cover;filter:blur(24px) brightness(.7) saturate(1.15);z-index:-1}' +
     '#archa .az-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,580px) minmax(260px,1fr);align-items:end;min-height:560px}' +
@@ -79,7 +79,7 @@
     '#archa .az-full button{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:#EEDDB5;color:#5A1712;font-size:18px;cursor:pointer}' +
     '#archa .az-fly{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FFE7A0;box-shadow:0 0 14px 6px rgba(255,210,110,.8);z-index:6;transition:left 1s cubic-bezier(.3,.7,.4,1),top 1s cubic-bezier(.3,.7,.4,1),opacity .3s}' +
     'body:has(#archa) .bm-tree{display:none}' +
-    '@container (max-width:1060px){#archa .az-in{grid-template-columns:minmax(0,1fr) minmax(0,520px) 250px}#archa .az-bv{width:260px;margin-right:-90px}#archa .az-side{margin:80px 14px 24px 0}}' +
+    '@media (min-width:861px){#archa.az-mid .az-in{grid-template-columns:minmax(0,1fr) minmax(0,520px) 250px}#archa.az-mid .az-bv{width:260px;margin-right:-90px}#archa.az-mid .az-side{margin:80px 14px 24px 0}}' +
     '@media (max-width:860px){' +
       '#archa{border-radius:22px}' +
       '#archa .az-in{display:block;min-height:0}' +
@@ -124,6 +124,8 @@
   var mq = window.matchMedia('(max-width:860px)');
   function placeBv(){ if (mq.matches){ if (bvBox.parentNode !== stage) stage.appendChild(bvBox); } else if (bvBox.parentNode !== inn) inn.insertBefore(bvBox, stage); }
   function onMq(){ placeBv(); if (typeof draw === 'function' && tags) draw(); }
+  function fitW(){ sec.classList.toggle('az-mid', sec.clientWidth <= 1060); }
+  fitW(); window.addEventListener('resize', fitW);
   placeBv(); if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 
   var spark = sec.querySelector('.az-spark');
