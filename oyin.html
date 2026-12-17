@@ -30,7 +30,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d1830;color:var(--in
 #mini{position:fixed;right:10px;top:10px;width:150px;height:150px;border-radius:50%;border:3px solid var(--turq);background:#2a3a28;z-index:5}
 #prompt{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--panel);padding:8px 16px;border-radius:20px;border:1px solid var(--gold);z-index:6;font-weight:600;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #bMute{position:fixed;right:14px;top:172px;z-index:31;width:42px;height:42px;border-radius:50%;border:2px solid var(--turq);background:var(--panel);color:#fff;font-size:20px;cursor:pointer}
-@media(max-width:600px){#bMute{top:128px;width:38px;height:38px}}
+#bPause{position:fixed;right:14px;top:222px;z-index:31;width:42px;height:42px;border-radius:50%;border:2px solid var(--turq);background:var(--panel);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+@media(max-width:600px){#bMute{top:128px;width:38px;height:38px}#bPause{top:172px;width:38px;height:38px}}
+@media(max-height:450px) and (orientation:landscape){#tbtns{grid-template-columns:repeat(4,56px);bottom:10px}#tbtns button{width:56px;height:56px}#mini{width:96px;height:96px}#hud{font-size:12px}#modal .box{max-height:calc(100vh - 12px);padding:10px 12px}}
 #toasts{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(92vw,520px)}
 .toast{background:rgba(10,24,46,.93);padding:8px 14px;border-radius:10px;border-left:4px solid var(--gold);font-size:14px;animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}
@@ -105,6 +107,7 @@ input[type=range]{padding:0}
 <div id="prompt" class="hide"></div>
 <div id="toasts"></div>
 <button id="bMute" title="Овоз (M)">🔊</button>
+<button id="bPause" class="hide" title="Пауза (Esc)">II</button>
 <div id="keys" class="hide">WASD/стрелка — юриш · Shift — югуриш · E — амал · F — машина · P — телефон · H — сигнал · M — овоз · <span class="ml">Экранни босинг: сичқонча билан қараш, Esc — бўшатиш</span></div>
 <div id="touch" class="hide"><div id="joy"><div id="knob"></div></div>
   <div id="tbtns"><button id="bPhone">Тел</button><button id="bE" class="hide">Амал</button><button id="bRun">Югур</button><button id="bCar">Машина</button></div>
@@ -5250,22 +5253,31 @@ G.DATA = {
 
   // Жойлар: x,z эшик олди; b = бино [cx,cz,w,d,h]
   pois: [
-    { id: 'bank', name: 'Регистон Банк', x: 60, z: 162, b: [60,178,30,22,14], col: '#e9e2d0', icon: 'Б' },
+    { id: 'bank', short: 'Банк', name: 'Регистон Банк', x: 60, z: 162, b: [60,178,30,22,14], col: '#e9e2d0', icon: 'Б' },
     { id: 'atm2', name: 'Банкомат (Регистон Банк)', x: 44, z: 162, icon: '₿', small: true },
     { id: 'atm1', name: 'Банкомат (Ziraat Bank)', x: -28, z: 64, b: [-28,67,3,2,3], col: '#2a7a5f', icon: '₿', small: true },
-    { id: 'hotel', name: 'Регистон меҳмонхонаси', x: 0, z: 162, b: [0,181,34,26,20], col: '#efe6d4', icon: 'М' },
-    { id: 'cafe', name: 'Лаби Ғор кафеси', x: -80, z: 162, b: [-80,175,22,18,7], col: '#d9b98c', icon: 'К' },
-    { id: 'market', name: 'Супермаркет', x: -150, z: 162, b: [-150,178,34,24,8], col: '#e05a3a', icon: 'С' },
-    { id: 'courier', name: 'Курьер хизмати', x: 160, z: 162, b: [160,174,20,16,7], col: '#f2c14e', icon: 'Ку' },
-    { id: 'apart', name: 'Кўп қаватли уй', x: 130, z: 229, b: [130,215,40,20,24], col: '#d6cbb8', icon: 'У' },
-    { id: 'guide', name: 'Чипта кассаси ва гидлар бюроси', x: -50, z: 72, b: [-50,76,8,5,3.5], col: '#cdb38a', icon: 'Г' },
-    { id: 'coffee', name: 'Қаҳва ва музқаймоқ', x: 90, z: 96, b: [90,105,12,10,5], col: '#f0d9b5', icon: 'Қ' },
-    { id: 'souvenir', name: 'Сувенир дўкони', x: -110, z: 96, b: [-110,105,16,10,5], col: '#c98a5b', icon: 'Д' },
-    { id: 'lang', name: 'Тил маркази', x: -150, z: -168, b: [-150,-185,26,20,10], col: '#cfd8e3', icon: 'Т' },
-    { id: 'hovli', name: 'Ҳовли уй', x: -190, z: -212, b: [-190,-225,20,20,5], col: '#e2cfa8', icon: 'У' },
-    { id: 'taxi', name: 'Такси парки', x: 248, z: -120, b: [270,-120,26,30,7], col: '#f2c14e', icon: 'Т' },
-    { id: 'gas', name: 'АЁҚШ (ёқилғи шохобчаси)', x: 248, z: 70, icon: 'Ё', gas: true },
-    { id: 'bazaar', name: 'Сиёб бозори', x: 170, z: -212, b: [170,-232,50,30,7], col: '#b7d3a8', icon: 'Бз' }
+    { id: 'hotel', short: 'Меҳмонхона', name: 'Регистон меҳмонхонаси', x: 0, z: 162, b: [0,181,34,26,20], col: '#efe6d4', icon: 'М' },
+    { id: 'cafe', short: 'Лаби Ғор', name: 'Лаби Ғор кафеси', x: -80, z: 162, b: [-80,175,22,18,7], col: '#d9b98c', icon: 'К' },
+    { id: 'market', short: 'Супермаркет', name: 'Супермаркет', x: -150, z: 162, b: [-150,178,34,24,8], col: '#e05a3a', icon: 'С' },
+    { id: 'courier', short: 'Курьер', name: 'Курьер хизмати', x: 160, z: 162, b: [160,174,20,16,7], col: '#f2c14e', icon: 'Ку' },
+    { id: 'apart', short: 'Кўп қаватли уй', name: 'Кўп қаватли уй', x: 130, z: 229, b: [130,215,40,20,24], col: '#d6cbb8', icon: 'У' },
+    { id: 'guide', short: 'Касса, гидлар', name: 'Чипта кассаси ва гидлар бюроси', x: -50, z: 72, b: [-50,76,8,5,3.5], col: '#cdb38a', icon: 'Г' },
+    { id: 'coffee', short: 'Қаҳвахона', name: 'Қаҳва ва музқаймоқ', x: 90, z: 96, b: [90,105,12,10,5], col: '#f0d9b5', icon: 'Қ' },
+    { id: 'souvenir', short: 'Сувенир', name: 'Сувенир дўкони', x: -110, z: 96, b: [-110,105,16,10,5], col: '#c98a5b', icon: 'Д' },
+    { id: 'lang', short: 'Тил маркази', name: 'Тил маркази', x: -150, z: -168, b: [-150,-185,26,20,10], col: '#cfd8e3', icon: 'Т' },
+    { id: 'hovli', short: 'Ҳовли уй', name: 'Ҳовли уй', x: -190, z: -212, b: [-190,-225,20,20,5], col: '#e2cfa8', icon: 'У' },
+    { id: 'taxi', short: 'Такси парки', name: 'Такси парки', x: 248, z: -120, b: [270,-120,26,30,7], col: '#f2c14e', icon: 'Т' },
+    { id: 'gas', short: 'АЁҚШ', name: 'АЁҚШ (ёқилғи шохобчаси)', x: 248, z: 70, icon: 'Ё', gas: true },
+    { id: 'bazaar', short: 'Сиёб бозори', name: 'Сиёб бозори', x: 170, z: -212, b: [170,-232,50,30,7], col: '#b7d3a8', icon: 'Бз' },
+    { id: 'nonvoy', short: 'Нонвойхона', name: 'Нонвойхона', x: -60, z: 162, b: [-60,171,14,12,6], col: '#e8cfa0', icon: 'Н' },
+    { id: 'choyxona', short: 'Чойхона', name: '«Регистон» чойхонаси', x: 30, z: 162, b: [30,171,14,12,6], col: '#d8c098', icon: 'Ч' },
+    { id: 'barber', short: 'Сартарош', name: 'Сартарошхона', x: 110, z: 162, b: [110,170,12,10,5], col: '#e6e9ec', icon: 'Са' },
+    { id: 'oshmarkaz', short: 'Ош маркази', name: '«Самарқанд оши» ресторани', x: -120, z: 141, b: [-120,130,20,14,7], col: '#e6cfa6', icon: 'Р' },
+    { id: 'bibi', short: 'Бибихоним кафе', name: '«Бибихоним» кафеси', x: 120, z: 141, b: [120,131,14,12,6], col: '#f0e0c0', icon: 'К' },
+    { id: 'kafe2', short: 'Шаҳрисабз кафе', name: '«Шаҳрисабз» кафеси', x: 60, z: -151, b: [60,-141,14,12,6], col: '#e0c8a0', icon: 'К' },
+    { id: 'mahalla', short: 'Маҳалла', name: 'Маҳалла маркази', x: -20, z: 242, b: [-20,231,16,12,7], col: '#e8e2d0', icon: 'Мҳ' },
+    { id: 'somsa', name: 'Сомса дўкончаси', x: -60, z: 139.5, b: [-60,136,3,2,3], col: '#c9955f', icon: 'с', small: true },
+    { id: 'sharbat', name: 'Шарбат ва мороженое', x: 0, z: 139.5, b: [0,136,3,2,3], col: '#2a8a9a', icon: 'ш', small: true }
   ],
 
   jobs: [
@@ -5276,11 +5288,22 @@ G.DATA = {
     { id: 'waiter', name: 'Кафеда официант', poi: 'cafe', pay: 3000000, from: 10, to: 22, age: [16,45], iv: 'waiter', task: 'waiter' },
     { id: 'seller', name: 'Дўконда сотувчи', poi: 'souvenir', pay: 3200000, from: 9, to: 19, age: [16,60], task: 'change' },
     { id: 'taxi', name: 'Такси ҳайдовчи', poi: 'taxi', pay: 0, from: 0, to: 24, age: [21,70], uz: true, car: true, task: 'taxi', free: true },
-    { id: 'courier', name: 'Курьер', poi: 'courier', pay: 0, from: 8, to: 22, age: [16,55], task: 'courier', free: true }
+    { id: 'courier', name: 'Курьер', poi: 'courier', pay: 0, from: 8, to: 22, age: [16,55], task: 'courier', free: true },
+    { id: 'mbank', name: 'Маҳалла банкири', poi: 'mahalla', pay: 6000000, from: 9, to: 18, age: [23,62], uz: true, iv: 'mbank', task: 'mbank', toCard: true }
   ],
 
   // Суҳбат саволлари. h = ўзбекча таржима (сертификат бўлса кўринади)
   interviews: {
+    mbank: [
+      { q: '30 000 000 сўм кредит, йиллик 24%, 12 ой, аннуитет. Ойлик тўлов тахминан қанча?', h: '',
+        a: ['2 500 000 сўм', 'Тахминан 2 837 000 сўм', '3 600 000 сўм', '600 000 сўм'], ok: 1 },
+      { q: 'Аннуитет ва дифференциал тўловнинг фарқи нимада?', h: '',
+        a: ['Фарқи йўқ', 'Аннуитетда тўлов ҳар ой бир хил; дифференциалда асосий қарз тенг бўлиниб, тўлов камайиб боради', 'Дифференциалда фоиз йўқ', 'Аннуитетда охирги ой ҳаммаси тўланади'], ok: 1 },
+      { q: 'Маҳалладаги аёл тикув цехи очмоқчи, лекин бизнес-режаси йўқ. Нима қиласиз?', h: '',
+        a: ['Кредит бермаймиз дейман', 'Харажат, даромад ва бозорни бирга ҳисоблаб, оддий бизнес-режа тузишга ёрдам бераман', 'Бошқа банкка юбораман', 'Пулни қарзга бериб тураман'], ok: 1 },
+      { q: 'Мижознинг ойлик даромади 6 млн, бошқа кредит тўлови 1 млн. Янги кредит тўлови қанча бўлса хавфсиз?', h: '',
+        a: ['5 млн', 'Тахминан 1,5–2 млн (даромаднинг 50% гача умумий юк)', 'Ҳаммаси', 'Даромадни сўрамайман'], ok: 1 }
+    ],
     teller: [
       { q: 'Здравствуйте! Расскажите, почему вы хотите работать кассиром в нашем банке?', h: 'Нега банкимизда кассир бўлиб ишламоқчисиз?',
         a: ['Мне нравится работать с людьми и с деньгами, я внимательный.', 'Я не знаю, просто так.', 'Потому что здесь можно не работать.', 'Мне всё равно.'], ok: 0 },
@@ -5785,6 +5808,41 @@ W.makePerson = function (o = {}) {
   g.userData = { mixer, act, cur: 'idle', model: root, h };
   return g;
 };
+// Ўтирган ҳолат: анимациядан кейин сон ва болдир суякларини буриб, гавдани стулга туширамиз
+const SV = [new T.Vector3(), new T.Vector3(), new T.Vector3(), new T.Vector3()], SQ = [new T.Quaternion(), new T.Quaternion()];
+function sitBones(u) {
+  if (u.bn) return u.bn;
+  const b = {}; u.model.traverse(n => { if (!n.isBone) return; const m = n.name.match(/(Left|Right)(UpLeg|Leg|Foot)$/); if (m) b[m[1] + m[2]] = n; });
+  return (u.bn = b);
+}
+function aimBone(bone, child, want) {
+  bone.getWorldPosition(SV[0]); child.getWorldPosition(SV[1]);
+  SV[2].subVectors(SV[1], SV[0]).normalize();
+  SQ[0].setFromUnitVectors(SV[2], want);
+  bone.getWorldQuaternion(SQ[1]); SQ[1].premultiply(SQ[0]);
+  bone.parent.getWorldQuaternion(SQ[0]); SQ[0].invert();
+  bone.quaternion.copy(SQ[0].multiply(SQ[1]));
+  bone.updateMatrixWorld(true);
+}
+function sitPose(p, u) {
+  const b = sitBones(u); if (!b.LeftUpLeg || !b.LeftLeg || !b.LeftFoot) return;
+  u.model.position.set(0, 0, 0); p.updateMatrixWorld(true);
+  const ry = p.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry), lx = Math.cos(ry), lz = -Math.sin(ry);
+  let drop;
+  if (u.sitMode === 'floor') { // сўрида чордана қуриб ўтириш
+    for (const [sd, k] of [['Left', 1], ['Right', -1]]) {
+      aimBone(b[sd + 'UpLeg'], b[sd + 'Leg'], SV[3].set(fx + 0.6 * k * lx, -0.12, fz + 0.6 * k * lz).normalize());
+      aimBone(b[sd + 'Leg'], b[sd + 'Foot'], SV[3].set(-0.95 * k * lx + 0.25 * fx, -0.05, -0.95 * k * lz + 0.25 * fz).normalize());
+    }
+    b.LeftUpLeg.getWorldPosition(SV[0]); drop = SV[0].y - p.position.y - 0.13 * u.h / 1.75;
+  } else {
+    const fwd = SV[3].set(fx, -0.06, fz).normalize(), down = new T.Vector3(fx * 0.12, -1, fz * 0.12).normalize();
+    for (const sd of ['Left', 'Right']) { aimBone(b[sd + 'UpLeg'], b[sd + 'Leg'], fwd); aimBone(b[sd + 'Leg'], b[sd + 'Foot'], down); }
+    b.LeftFoot.getWorldPosition(SV[0]); drop = SV[0].y - p.position.y - 0.09 * u.h / 1.75;
+  }
+  u.model.position.set(0, -drop, -(u.sitBack == null ? (u.sitMode === 'floor' ? 0 : 0.22) : u.sitBack)); u.sat = true;
+}
+W.sitPerson = function (p, on, back, mode) { const u = p.userData; if (!u || !u.mixer) return; u.sit = on !== false; if (back != null) u.sitBack = back; if (mode) u.sitMode = mode; W.animPerson(p, 0, 0.001); };
 W.animPerson = function (p, speed, dt) {
   const u = p.userData;
   if (u.mixer) {
@@ -5797,6 +5855,7 @@ W.animPerson = function (p, speed, dt) {
     if (want === 'walk') u.act.walk.timeScale = Math.max(0.5, speed / 1.5 * k);
     if (want === 'run') u.act.run.timeScale = Math.max(0.6, speed / 4.4 * k);
     u.mixer.update(dt);
+    if (u.sit) sitPose(p, u); else if (u.sat) { u.model.position.set(0, 0, 0); u.sat = false; }
     return;
   }
   u.phase += dt * speed * 2.2;
@@ -6052,7 +6111,14 @@ const POI_STYLE = {
   lang: { col: '#cfd8e3', floorH: 3.4 },
   hovli: { col: '#f2ede2', roof: 'hip', roofCol: '#3f7a52' },
   taxi: { col: '#efe7d4', trim: '#f2c14e' },
-  bazaar: { col: '#ffffff', brick: '#c08a58', trim: '#2e8b57', floorH: 3.5 }
+  bazaar: { col: '#ffffff', brick: '#c08a58', trim: '#2e8b57', floorH: 3.5 },
+  nonvoy: { col: '#ffffff', brick: '#c9955f', roof: 'hip', roofCol: '#7a3b2b' },
+  choyxona: { col: '#ffffff', brick: '#b8845a', roof: 'hip', roofCol: '#2e6b4a' },
+  barber: { col: '#eef1f2', trim: '#20252b' },
+  oshmarkaz: { col: '#efe0c4', columns: true, trim: '#7a3b2b' },
+  bibi: { col: '#ffffff', brick: '#c09060', roof: 'hip', roofCol: '#1f5f8a' },
+  kafe2: { col: '#e6d3b0', trim: '#7a3b2b' },
+  mahalla: { col: '#eee8da', trim: '#2e6b4a', floorH: 3.5 }
 };
 function poiBuilding(p) {
   if (!p.b) return;
@@ -6528,6 +6594,41 @@ function streetscape(isMobile) {
     });
     trunk.castShadow = crown.castShadow = true; W.scene.add(trunk); W.scene.add(crown);
   }
+  // кўча жиҳозлари: скамейкалар, ахлат қутилари, автобус бекатлари
+  const benches = [], stops = [];
+  W.roads.forEach((r, ri) => {
+    const hor = r[1] === r[3], L = hor ? Math.abs(r[2] - r[0]) : Math.abs(r[3] - r[1]), hw = r[4] / 2;
+    const x0 = Math.min(r[0], r[2]), z0 = Math.min(r[1], r[3]);
+    for (let t = 19, k = 0; t < L - 10; t += 38, k++) {
+      const sd = (k + ri) % 2 ? -1 : 1, off = hw + 2.1;
+      const x = hor ? x0 + t : r[0] + sd * off, z = hor ? r[1] + sd * off : z0 + t;
+      if (W.onRoad(x, z, 1.2) || !free(x, z, 1.4) || inSquareZone(x, z)) continue;
+      const ry = hor ? (sd > 0 ? Math.PI : 0) : (sd > 0 ? -Math.PI / 2 : Math.PI / 2);
+      if (hor && k % 3 === 1 && stops.length < (isMobile ? 4 : 8)) stops.push({ x, z, ry }); else benches.push({ x, z, ry });
+    }
+  });
+  const wood = lam({ color: '#7a5232' }), iron = lam({ color: '#2f3438' });
+  const seatI = new T.InstancedMesh(new T.BoxGeometry(1.8, 0.08, 0.5), wood, benches.length), backI = new T.InstancedMesh(new T.BoxGeometry(1.8, 0.45, 0.06), wood, benches.length);
+  const legI = new T.InstancedMesh(new T.BoxGeometry(0.08, 0.45, 0.5), iron, benches.length * 2), binI = new T.InstancedMesh(new T.CylinderGeometry(0.22, 0.2, 0.8, 10), lam({ color: '#2e6b4a' }), benches.length);
+  benches.forEach((b, i) => {
+    e.set(0, b.ry, 0); q.setFromEuler(e); const fx = Math.sin(b.ry), fz = Math.cos(b.ry), rx = Math.cos(b.ry), rz = -Math.sin(b.ry);
+    mtx.compose(v.set(b.x, 0.45, b.z), q, sc.set(1, 1, 1)); seatI.setMatrixAt(i, mtx);
+    mtx.compose(v.set(b.x - fx * 0.24, 0.72, b.z - fz * 0.24), q, sc.set(1, 1, 1)); backI.setMatrixAt(i, mtx);
+    [-0.8, 0.8].forEach((o, j) => { mtx.compose(v.set(b.x + rx * o, 0.22, b.z + rz * o), q, sc.set(1, 1, 1)); legI.setMatrixAt(i * 2 + j, mtx); });
+    mtx.compose(v.set(b.x + rx * 1.4, 0.4, b.z + rz * 1.4), q, sc.set(1, 1, 1)); binI.setMatrixAt(i, mtx);
+    addCol(b.x - 0.9, b.x + 0.9, b.z - 0.9, b.z + 0.9, 'tree');
+  });
+  [seatI, backI, legI, binI].forEach(m => { m.castShadow = !isMobile; W.scene.add(m); });
+  const glassM = lam({ color: '#9fc7d8', transparent: true, opacity: 0.35 }), stopSign = lam({ map: signTex('АВТОБУС БЕКАТИ'), emissive: '#222' });
+  stops.forEach(b => {
+    const g = new T.Group(); g.position.set(b.x, 0, b.z); g.rotation.y = b.ry;
+    [[-1.6, 1.25, -0.6, 0.08, 2.5, 0.08], [1.6, 1.25, -0.6, 0.08, 2.5, 0.08], [-1.6, 1.25, 0.6, 0.08, 2.5, 0.08], [1.6, 1.25, 0.6, 0.08, 2.5, 0.08], [0, 2.55, 0, 3.6, 0.1, 1.5]].forEach(a => { const m = new T.Mesh(new T.BoxGeometry(a[3], a[4], a[5]), iron); m.position.set(a[0], a[1], a[2]); g.add(m); });
+    const back = new T.Mesh(new T.BoxGeometry(3.2, 2.0, 0.04), glassM); back.position.set(0, 1.3, -0.62); g.add(back);
+    const seat = new T.Mesh(new T.BoxGeometry(2.6, 0.08, 0.4), wood); seat.position.set(0, 0.5, -0.35); g.add(seat);
+    const sg = new T.Mesh(new T.PlaneGeometry(1.6, 0.45), stopSign); sg.position.set(0, 2.25, 0.62); g.add(sg);
+    W.scene.add(g); addCol(b.x - 1.8, b.x + 1.8, b.z - 0.8, b.z + 0.8, 'tree');
+  });
+  W.benches = benches; W.busStops = stops;
   // ҳақиқий ёруғлик: ўйинчига яқин бир нечта чироқ (компьютерда)
   W.plights = [];
   for (let i = 0; i < (isMobile ? 0 : 3); i++) { const pl = new T.PointLight('#ffd49a', 0, 24, 1.6); W.scene.add(pl); W.plights.push(pl); }
@@ -6726,6 +6827,7 @@ function setupInput() {
     keys[e.code] = true;
     if (!playing) return;
     if (G.modal.isOpen()) { if (e.code === 'Escape') G.modal.close(); return; }
+    if (e.code === 'Escape') { G.pause && G.pause(); return; }
     if (e.code === 'KeyE') G.interact();
     if (e.code === 'KeyF') G.toggleCar();
     if (e.code === 'KeyP') G.phone();
@@ -6767,10 +6869,15 @@ function setupInput() {
       camPitch = Math.max(-0.25, Math.min(1.2, camPitch + (e.movementY || 0) * 0.002));
       lastDrag = clock.elapsedTime;
     });
-    document.addEventListener('pointerlockchange', () => { $('keys').classList.toggle('locked', document.pointerLockElement === el); });
+    let lockedAt = 0;
+    document.addEventListener('pointerlockchange', () => {
+      const on = document.pointerLockElement === el; $('keys').classList.toggle('locked', on);
+      if (on) lockedAt = performance.now(); else if (playing && !G.modal.isOpen() && performance.now() - lockedAt > 300 && G.pause) G.pause(); // Esc сичқончани бўшатганда — пауза менюси
+    });
   }
   el.addEventListener('wheel', e => { camDist = Math.max(4, Math.min(22, camDist + e.deltaY * 0.01)); }, { passive: true });
   $('bE').onclick = () => G.interact();
+  if ($('bPause')) $('bPause').onclick = () => G.pause && G.pause();
   $('bCar').onclick = () => G.toggleCar();
   $('bPhone').onclick = () => G.phone();
   $('bRun').onclick = () => { if (G.S && G.S.inCar) G.horn(); else { run = !run; $('bRun').style.background = run ? 'rgba(41,163,184,.9)' : ''; } };
@@ -6804,6 +6911,7 @@ function stepWalk(dt, inp) {
   }
   if (S.car) { const dx = S.pos.x - S.car.x, dz = S.pos.z - S.car.z, d = Math.hypot(dx, dz); if (d < 1.9 && d > 0) { S.pos.x = S.car.x + dx / d * 1.9; S.pos.z = S.car.z + dz / d * 1.9; } }
   player.position.set(S.pos.x, 0, S.pos.z); player.rotation.y = S.ry;
+  player.userData.sit = !!G.playerSit;
   W.animPerson(player, moving, dt);
   G.pSpeed = moving;
 }
@@ -6917,7 +7025,11 @@ function drawMini() {
   g.translate(cx, cx); g.scale(sc, sc); g.translate(-(S.pos.x - MX0), -(S.pos.z - MZ0));
   g.drawImage(mapImg, 0, 0);
   g.font = 'bold 18px Manrope,Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const home = G.homeSpot ? G.homeSpot(S) : null;
   for (const p of D.pois) { if (p.small) continue; g.fillStyle = '#123766'; g.beginPath(); g.arc(p.x - MX0, p.z - MZ0, 11, 0, 7); g.fill(); g.fillStyle = '#ffd34d'; g.fillText(p.icon, p.x - MX0, p.z - MZ0 + 1); }
+  g.font = 'bold 13px Manrope,Arial'; g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.85)';
+  for (const p of D.pois) { if (p.small || (home && p.id === home.poi)) continue; const t = p.short || p.name; g.fillStyle = '#123766'; g.strokeText(t, p.x - MX0, p.z - MZ0 + 20); g.fillText(t, p.x - MX0, p.z - MZ0 + 20); }
+  if (home) { const hx = home.x - MX0, hz = home.z - MZ0; g.fillStyle = '#1f9a4a'; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(hx, hz - 17); g.lineTo(hx + 15, hz - 3); g.lineTo(hx + 11, hz - 3); g.lineTo(hx + 11, hz + 12); g.lineTo(hx - 11, hz + 12); g.lineTo(hx - 11, hz - 3); g.lineTo(hx - 15, hz - 3); g.closePath(); g.fill(); g.stroke(); g.font = 'bold 15px Manrope,Arial'; g.strokeText('Уйим', hx, hz + 25); g.fillStyle = '#1f6a3a'; g.fillText('Уйим', hx, hz + 25); }
   if (S.car && !S.inCar) { g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 2; g.beginPath(); g.arc(S.car.x - MX0, S.car.z - MZ0, 7, 0, 7); g.fill(); g.stroke(); }
   if (S.mission && S.mission.tx != null) { g.fillStyle = '#ff5c3a'; g.beginPath(); g.arc(S.mission.tx - MX0, S.mission.tz - MZ0, 12, 0, 7); g.fill(); }
   g.restore();
@@ -6976,7 +7088,18 @@ function frame() {
     const cp = Math.cos(camPitch), sp2 = Math.sin(camPitch);
     const cd = G.room ? Math.min(camDist, G.room.camMax || 4.5) : camDist;
     camera.position.set(tgt.x + Math.sin(camYaw) * cd * cp, tgt.y + h + cd * sp2, tgt.z + Math.cos(camYaw) * cd * cp);
-    if (G.room) { const r = G.room.b; camera.position.x = Math.max(r.minX + 0.3, Math.min(r.maxX - 0.3, camera.position.x)); camera.position.z = Math.max(r.minZ + 0.3, Math.min(r.maxZ - 0.3, camera.position.z)); camera.position.y = Math.min((G.room.ceilAt ? G.room.ceilAt(S.pos.x, S.pos.z) : r.ceil) - 0.25, camera.position.y); }
+    if (G.room) { // камерани девор ва шифтдан ўтказмаслик: марказдан нур бўйлаб қисқартирамиз
+      const r = G.room.b, m = 0.45, px = tgt.x, py = tgt.y + h, pz = tgt.z;
+      const ceil = (G.room.ceilAt ? G.room.ceilAt(S.pos.x, S.pos.z) : r.ceil) - m;
+      const ox = camera.position.x - px, oy = camera.position.y - py, oz = camera.position.z - pz;
+      let f = 1;
+      if (ox > 0) f = Math.min(f, (r.maxX - m - px) / ox); else if (ox < 0) f = Math.min(f, (r.minX + m - px) / ox);
+      if (oz > 0) f = Math.min(f, (r.maxZ - m - pz) / oz); else if (oz < 0) f = Math.min(f, (r.minZ + m - pz) / oz);
+      if (oy > 0) f = Math.min(f, Math.max(0, ceil - py) / oy);
+      f = Math.max(0.12, Math.min(1, f));
+      camera.position.set(px + ox * f, Math.min(ceil, py + oy * f), pz + oz * f);
+    }
+    const nr = G.room && G.room.b.ceil < 50 ? 0.1 : 0.3; if (camera.near !== nr) { camera.near = nr; camera.updateProjectionMatrix(); }
     camera.position.y = Math.max(0.35, camera.position.y);
     camera.lookAt(tgt.x, tgt.y + h, tgt.z);
     lighting(); hud(); drawMini();
@@ -6997,7 +7120,8 @@ function checkNeeds() {
     faintCd = 1;
     const why = S.hunger <= 0 ? 'Очликдан' : 'Чарчоқдан';
     G.fade(why + ' ҳушингиздан кетдингиз…', () => {
-      const sp = G.homeSpot(S); G.teleport(sp.x, sp.z); G.advance(240);
+      if (G.IN && G.IN.wakeHome) G.IN.wakeHome(); else { const sp = G.homeSpot(S); G.teleport(sp.x, sp.z); }
+      G.advance(240);
       S.hunger = Math.max(S.hunger, 35); S.energy = Math.max(S.energy, 35); faintCd = 0;
       G.toast('Йўловчилар ёрдам бериб, уйингизга олиб келишди. Овқатланинг ва дам олинг.', 6000);
     });
@@ -7009,14 +7133,14 @@ function checkNeeds() {
 // ---------- Бошлаш ----------
 G.startPlay = function () {
   playing = true;
-  $('start').classList.add('hide'); ['hud', 'mini'].forEach(i => $(i).classList.remove('hide'));
+  $('start').classList.add('hide'); ['hud', 'mini', 'bPause'].forEach(i => $(i).classList.remove('hide'));
   if (isMobile) $('touch').classList.remove('hide'); else $('keys').classList.remove('hide');
   G.IN && G.IN.fixState(G.S);
   buildPlayer();
   camYaw = G.S.ry + Math.PI;
   G.save();
 };
-G.stopPlay = function () { playing = false; ['hud', 'mini', 'touch', 'keys', 'prompt'].forEach(i => $(i).classList.add('hide')); };
+G.stopPlay = function () { playing = false; ['hud', 'mini', 'touch', 'keys', 'prompt', 'bPause'].forEach(i => $(i).classList.add('hide')); };
 G.isPlaying = () => playing;
 G.setCam = (yaw, dist) => { if (yaw != null) camYaw = yaw; if (dist != null) camDist = dist; };
 G.camYaw = () => camYaw;
@@ -7080,7 +7204,6 @@ function init() {
   for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.6 + last * 3; }
   traffic = loopNoise('lowpass', 180, 0.7, 0);
   crowd = loopNoise('bandpass', 650, 1.4, 0);
-  wind = loopNoise('highpass', 2500, 0.5, 0.012);
   eng = ac.createOscillator(); eng.type = 'sawtooth'; eng.frequency.value = 40;
   const ef = ac.createBiquadFilter(); ef.type = 'lowpass'; ef.frequency.value = 420;
   engG = ac.createGain(); engG.gain.value = 0; eng.connect(ef); ef.connect(engG); engG.connect(master); eng.start();
@@ -7104,21 +7227,22 @@ function tone(type, f0, f1, dur, vol, when) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
 }
-function burst(freq, dur, vol) {
+function burst(freq, dur, vol, type, when) {
   if (!on || A.muted) return;
-  const t = ac.currentTime, s = ac.createBufferSource(); s.buffer = noise;
-  const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2;
+  const t = ac.currentTime + (when || 0), s = ac.createBufferSource(); s.buffer = noise;
+  const f = ac.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2;
   const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + dur + 0.02);
 }
 function chirp(vol) { const f = 2600 + Math.random() * 1800, k = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < k; i++) tone('sine', f, f * (0.7 + Math.random() * 0.6), 0.07 + Math.random() * 0.05, vol, i * 0.11); }
+function murmur(dur, vol, when) { for (let i = 0; i < 3; i++) burst(380 + Math.random() * 380, dur / 3 + 0.08, vol, 'bandpass', (when || 0) + i * dur / 3); }
 function horn(vol) { const f = 340 + Math.random() * 120, d = 0.25 + Math.random() * 0.4; tone('square', f, f, d, vol); tone('square', f * 1.26, f * 1.26, d, vol * 0.7); }
 G.sfx = function (k) {
   if (!on) return;
-  if (k === 'oops') { tone('triangle', 260, 200, 0.18, 0.12); tone('triangle', 230, 300, 0.16, 0.1, 0.2); }
-  else if (k === 'huh') { tone('sawtooth', 180, 140, 0.22, 0.07); tone('sawtooth', 150, 220, 0.2, 0.06, 0.25); }
-  else if (k === 'horn') horn(0.12);
-  else if (k === 'call') { const f = 190 + Math.random() * 120; tone('sawtooth', f, f * 1.35, 0.22, 0.035); tone('sawtooth', f * 1.3, f * 0.9, 0.35, 0.03, 0.22); }
+  // одам овози синтез қилинмайди (сунъий эшитилади): юмшоқ тўқнашув ва ғўнғир-ғўнғир
+  if (k === 'oops' || k === 'huh') { burst(160, 0.12, 0.05, 'lowpass'); murmur(0.5, 0.025, 0.1); }
+  else if (k === 'horn') horn(0.08);
+  else if (k === 'call') murmur(0.7, 0.02);
 };
 
 // ҳар кадрда: масофага қараб баландлик
@@ -7138,10 +7262,9 @@ G.audioTick = function (dt, S) {
   engG.gain.setTargetAtTime(S.inCar ? 0.05 + sp * 0.004 : 0, t, 0.15);
   eng.frequency.setTargetAtTime(38 + sp * 5.5, t, 0.1);
   const h = G.hour ? G.hour() : 12, day = h > 6 && h < 19.5;
-  birdT -= dt; if (birdT <= 0) { birdT = 1.5 + Math.random() * 5; if (day) chirp(0.02 + Math.random() * 0.03); }
-  hornT -= dt; if (hornT <= 0) { hornT = 6 + Math.random() * 18; if (near < 60) horn(0.03 + Math.max(0, 1 - near / 60) * 0.06); }
+  hornT -= dt; if (hornT <= 0) { hornT = 14 + Math.random() * 30; if (near < 60 && !G.room) horn(0.015 + Math.max(0, 1 - near / 60) * 0.03); }
   const ws = S.inCar ? 0 : (G.pSpeed || 0);
-  if (ws > 0.3) { stepT -= dt * ws; if (stepT <= 0) { stepT = 0.75; burst(900 + Math.random() * 300, 0.07, 0.07); } }
+  if (ws > 0.3) { stepT -= dt * ws; if (stepT <= 0) { stepT = 0.75; burst(140 + Math.random() * 60, 0.06, 0.018, 'lowpass'); } } // оёқ товуши: юмшоқ, паст
 };
 })();
 
@@ -7294,7 +7417,7 @@ const STAFF = {
     { id: 'nigora', n: 'Нигора опа', role: 'дўкон эгаси', tr: 'kind', boss: true, p: { gender: 'f', shirt: '#6b3f7a', pants: '#2a2a2a', h: 1.6, scarf: true } }
   ]
 };
-const JOBROOM = { count: 'bank', loan: 'bank', waiter: 'cafe', change: 'souvenir', reception: 'hotel' };
+const JOBROOM = { count: 'bank', loan: 'bank', waiter: 'cafe', change: 'souvenir', reception: 'hotel', mbank: 'mahalla' };
 const myPlace = s => s.job ? (JOBROOM[G.jobById(s.job.id).task] || null) : null;
 const rel = id => { const r = S().rel[id]; return r == null ? 35 : r; };
 function addRel(st, d) {
@@ -7387,14 +7510,14 @@ const BUILD = {
     bx(R, 7, 0.7, 5.8, 0.6, 1.4, 0.5, mat('#d8d8d8'), true); bx(R, 7, 1.2, 5.54, 0.4, 0.3, 0.02, mat('#123766', { emissive: '#0d2b55' }));
     plant(R, -12, -8); plant(R, 12.3, 7); plant(R, -12.3, 7);
     flushCols(R);
-    R.desk = { teller: { x: -3.5, z: -5.0 }, loan: { x: 1.5, z: -5.0 } };
+    R.desk = { teller: { x: -3.5, z: -5.08, sit: true }, loan: { x: 1.5, z: -5.08, sit: true } };
     R.custSpot = x => ({ x: R.ox + x, z: R.oz - 1.4 });
     spot(R, 1.5, -1.4, 'Ойна: банк хизматлари', () => G.ui.bank());
     spot(R, -3.5, -5.0, 'Иш столингиз', () => deskSpot(), { show: () => ['teller', 'loan'].includes((S().job || {}).id) && !IN.shift });
     const st = STAFF.bank;
-    R.staffPos = { dilnoza: [-8.5, -5.0, 0], rustam: [6, -5.0, 0], gulnora: [-11.5, -7.5, 0.6], shuhrat: [11, -8.8, 0] };
+    R.staffPos = { dilnoza: [-8.5, -5.3, 0, 1], rustam: [6, -5.3, 0, 1], gulnora: [-11.5, -7.5, 0.6], shuhrat: [11, -9.2, 0, 1] };
     st.forEach(x => addStaff(R, x));
-    [[-9.4, 4.4], [-7, 4.4], [-5.2, 4.4]].forEach(p => npc(R, randPerson(), p[0], p[1], Math.PI));
+    [-10, -7.6, -5.2].forEach(x => W.sitPerson(npc(R, randPerson(), x, 5, Math.PI).m));
     R.welcome = D.bankName + ': кассалар ва ходимлар зали';
   },
   cafe(R) {
@@ -7410,7 +7533,7 @@ const BUILD = {
     R.desk = { waiter: { x: 2.5, z: -3.5 } };
     R.staffPos = { mohira: [-6.5, -1.6, Math.PI / 2], baxtiyor: [-1, -5.5, 0], jamshid: [7.5, -5, -0.6] };
     STAFF.cafe.forEach(x => addStaff(R, x));
-    for (let i = 0; i < 3; i++) { const t = R.tables[i * 2 + 1]; npc(R, randPerson(), t.x + 0.95, t.z + 0.5, -Math.PI / 2, { guest: true }); }
+    for (let i = 0; i < 3; i++) { const t = R.tables[i * 2 + 1]; W.sitPerson(npc(R, randPerson(), t.x + 0.95, t.z, -Math.PI / 2, { guest: true }).m); if (i === 1) W.sitPerson(npc(R, randPerson(), t.x - 0.95, t.z, Math.PI / 2, { guest: true }).m); }
     R.welcome = 'Лаби Ғор кафеси';
   },
   market(R) {
@@ -7497,6 +7620,7 @@ function buildMadrasa(R, k) {
 function addStaff(R, st) {
   const p = R.staffPos[st.id]; if (!p) return;
   const n = npc(R, st.p, p[0], p[1], p[2], { staff: st });
+  if (p[3]) W.sitPerson(n.m, true);
   spot(R, p[0] + Math.sin(p[2]) * 1.3, p[1] + Math.cos(p[2]) * 1.3, st.n + ' (' + st.role + ') билан гаплашиш', () => talk(st), { r: 1.2 });
   return n;
 }
@@ -7518,6 +7642,7 @@ function get(id) {
   else if (id === 'bazaar') { R = newRoom(id, 40, 30, 8, { open: true, floor: cv(256, 256, tiles('#b9b2a5', '#a39c90', 8), 10, 8), camMax: 5.5 }); BUILD.bazaar(R); }
   else if (id === 'hotel') { R = newRoom(id, 28, 22, 4.6, { floor: cv(256, 256, tiles('#efe9df', '#d8cfbf', 4), 8, 6), wall: '#efe6d4', wains: '#6b4426', camMax: 4.8 }); BUILD.hotel(R); }
   else if (id === 'hroom') { R = newRoom(id, 7, 6, 2.9, { floor: cv(256, 256, tiles('#8a6a4a', '#7a5a3a', 4), 2, 2), wall: '#efe6d4', camMax: 3.4 }); BUILD.hroom(R); }
+  else if (PLACES[id]) { const c = PLACES[id]; R = newRoom(id, c.w, c.d, c.h, c.o()); c.build(R); }
   else if (id === 'souvenir') { R = newRoom(id, 12, 10, 3.4, { floor: cv(256, 256, brickFloor, 3, 3), wall: '#ead8b8', wains: '#5b3a20', camMax: 3.8 }); BUILD.souvenir(R); }
   else return null;
   return (rooms[id] = R);
@@ -7572,7 +7697,7 @@ const STALLS = {
 };
 function stallMenu(k) {
   const st = STALLS[k], s = S();
-  G.ui.menu('Сиёб бозори: ' + st.n, 'Сотувчи: «' + pick(st.c) + '» Нарх ёзилмаган, савдолашасиз. Фақат нақд.', st.it.map(it => ({ t: it.n, sub: (s.lockedItems || {})[it.n] === s.day ? 'Сотувчи бугун сиз билан гаплашмайди' : 'Нархини сўранг', bt: 'Савдо', dis: (s.lockedItems || {})[it.n] === s.day, fn: () => G.ui.haggle(it, 'Сиёб бозори'), keep: true })));
+  G.ui.menu('Сиёб бозори: ' + st.n, 'Сотувчи: «' + pick(st.c) + '» Нарх ёзилмаган, савдолашасиз. Фақат нақд.', st.it.map(it => ({ t: it.n, sub: (s.lockedItems || {})[it.n] === s.day ? 'Сотувчи бугун сиз билан гаплашмайди' : 'Нархини сўранг', bt: 'Савдо', dis: (s.lockedItems || {})[it.n] === s.day, fn: () => G.ui.haggle(it, 'Сиёб бозори', { more: st.it }), keep: true })));
 }
 function goods(R, k, x, z) { // растадаги маҳсулот (стол юзаси y≈0.95)
   const y = 0.95;
@@ -7658,7 +7783,7 @@ BUILD.hotel = function (R) {
   R.staffPos = { sabina: [-8.6, -4.2, 0], davron: [-4.4, 6.5, Math.PI / 2], nargiza: [-12, -1, Math.PI / 2] };
   STAFF.hotel.forEach(x => addStaff(R, x));
   R.recep = R.npcs[0];
-  for (let i = 0; i < 3; i++) { const t = R.tables[i * 2]; npc(R, randPerson(), t.x + 1, t.z + 0.6, -Math.PI / 2, { guest: true }); }
+  for (let i = 0; i < 3; i++) { const t = R.tables[i * 2]; W.sitPerson(npc(R, randPerson({ shirt: pick(['#e8a838', '#5aa0d8', '#e8e8e0']) }), t.x + 1, t.z, -Math.PI / 2, { guest: true, lang: i === 1 ? 'ru' : 'en' }).m); }
   npc(R, randPerson({ gender: 'm', shirt: '#f4f4f0', pants: '#111' }), 8.2, -5.5, 0, { name: 'Официант' });
   for (let i = 0; i < 2; i++) npc(R, randPerson(), -2 + i * 3, 5 + i, 0, { wander: true });
   R.onEnter = () => R.recep && bubble(R.recep, 'Хуш келибсиз! Нима хизмат?', 4);
@@ -7773,7 +7898,7 @@ const CRAFT = {
   mini: { n: 'Мусаввир', it: [{ n: 'Миниатюра расм', base: 300000, h: 0 }, { n: 'Қоғоз (Самарқанд қоғози)', base: 60000, h: 0 }], c: ['Миниатюра, Регистон расми!', 'Самарқанд қоғози, тутдан!'] },
   copper: { n: 'Мискар', it: [{ n: 'Мис кўза', base: 400000, h: 0 }, { n: 'Мис патнис', base: 280000, h: 0 }], c: ['Мис кўза, нақшли!', 'Мискарлик, бобомдан қолган ҳунар!'] }
 };
-function craftMenu(k) { const c = CRAFT[k]; G.ui.menu('Ҳужра: ' + c.n, 'Уста: «' + pick(c.c) + '»', c.it.map(it => ({ t: it.n, sub: 'Нархини сўранг', bt: 'Савдо', fn: () => G.ui.haggle(it, 'Мадраса ҳужраси'), keep: true }))); }
+function craftMenu(k) { const c = CRAFT[k]; G.ui.menu('Ҳужра: ' + c.n, 'Уста: «' + pick(c.c) + '»', c.it.map(it => ({ t: it.n, sub: 'Нархини сўранг', bt: 'Савдо', fn: () => G.ui.haggle(it, 'Мадраса ҳужраси', { more: c.it }), keep: true }))); }
 function madShops(R) {
   const w = R.w, wood = mat('#6b4426'), rugs = [rug('#7a1f2a', '#c9a227', '#1f3d6b'), rug('#1f3d6b', '#e8d8b0', '#a8323a'), rug('#8a3a1a', '#f0d080', '#2e5a3a')];
   const kinds = ['suzani', 'doppi', 'ceram', 'carpet', 'atlas', 'mini', 'copper', 'ceram', 'suzani', 'doppi', 'carpet', 'atlas'];
@@ -7794,8 +7919,170 @@ function madShops(R) {
     caller(R, v, CRAFT[kind].c);
     spot(R, sd * (w / 2 - 2.85), z, CRAFT[kind].n + ': савдо', () => craftMenu(kind), { r: 1.3 });
   }
-  [[-13.4, -10.3, Math.PI / 2], [13.4, 5.1, -Math.PI / 2], [-13.4, 15.4, Math.PI / 2]].forEach(p => npc(R, randPerson({ shirt: pick(['#e8a838', '#5aa0d8', '#e8e8e0']) }), p[0], p[1] + 0.4, p[2]));
+  [[-13.4, -10.3, Math.PI / 2], [13.4, 5.1, -Math.PI / 2], [-13.4, 15.4, Math.PI / 2]].forEach((p, i) => npc(R, randPerson({ shirt: pick(['#e8a838', '#5aa0d8', '#e8e8e0']) }), p[0], p[1] + 0.4, p[2], { lang: i === 1 ? 'ru' : 'en' }));
 }
+
+// ---------- 6-босқич: нонвойхона, чойхона, сартарошхона, ресторан ва кафелар, маҳалла маркази ----------
+function seatPerson(R, x, z, ry, o, extra) { chair(R, x, z, ry, (o && o.chairCol) || '#5b3d22'); const n = npc(R, randPerson(o), x, z, ry, extra); W.sitPerson(n.m); return n; }
+function staffNpc(R, o, x, z, ry, lines, name) { const n = npc(R, randPerson(o), x, z, ry, { name }); if (lines) caller(R, n, lines); return n; }
+function upsell(title, seller, list, base) { // сотувчи «ундан ҳам олинг» дейди
+  const it = pick(list.filter(x => x !== base));
+  if (!it || Math.random() < 0.35) return;
+  setTimeout(() => { if (G.modal.isOpen()) return; G.ui.menu(title, seller + ': «' + pick(['Ундан ҳам олинг', 'Яна битта олинг', 'Буни ҳам татиб кўринг']) + ', ' + G.addr() + '! ' + it.n + ' ҳам бор, ' + pick(['ҳозир иссиқ', 'бугун янги', 'жуда мазали']) + '.»', [{ t: it.n, sub: fmt(it.p), bt: 'Олиш', fn: () => buyFood(title, it) }]); }, 350);
+}
+function buyFood(title, it, seller, list) {
+  const s = S();
+  G.pay(it.p, title + ': ' + it.n, () => {
+    if (it.take) { s.inv[it.n] = (s.inv[it.n] || 0) + 1; G.toast(it.n + ' сумкангизга солинди'); }
+    else { s.hunger = Math.min(100, s.hunger + (it.h || 0)); if (it.e) s.energy = Math.min(100, s.energy + it.e); G.advance(15); G.toast(it.n + ' — ёқимли иштаҳа!'); if (s.hunger > 70) G.goal('eat'); }
+    if (seller && list) upsell(title, seller, list, it);
+  });
+}
+function foodMenu(title, intro, list, seller) { G.ui.menu(title, intro, list.map(it => ({ t: it.n, sub: fmt(it.p) + (it.take ? ' · олиб кетиш' : ''), bt: 'Олиш', fn: () => buyFood(title, it, seller, list) }))); }
+const MENU6 = {
+  nonvoy: [{ n: 'Самарқанд нони', p: 10000, h: 25, take: true }, { n: 'Патир нон', p: 18000, h: 30, take: true }, { n: 'Ширмой нон', p: 8000, h: 20, take: true }, { n: 'Гўштли сомса', p: 9000, h: 18 }, { n: 'Ошқовоқли сомса', p: 7000, h: 14 }],
+  choyxona: [{ n: 'Самарқанд оши', p: 40000, h: 55 }, { n: 'Лағмон', p: 32000, h: 45 }, { n: 'Шашлик (1 сих)', p: 20000, h: 18 }, { n: 'Аччиқ-чучук салат', p: 12000, h: 8 }, { n: 'Кўк чой (чойнак)', p: 6000, h: 2, e: 6 }, { n: 'Нон', p: 10000, h: 20 }],
+  osh: [{ n: 'Самарқанд оши (1 порция)', p: 45000, h: 60 }, { n: 'Тўй оши (махсус)', p: 55000, h: 65 }, { n: 'Манти (5 та)', p: 35000, h: 45 }, { n: 'Шашлик (1 сих)', p: 22000, h: 18 }, { n: 'Шакароб салати', p: 14000, h: 8 }, { n: 'Кўк чой', p: 6000, h: 2, e: 6 }],
+  bibi: [{ n: 'Норин', p: 38000, h: 45 }, { n: 'Шўрва', p: 34000, h: 40 }, { n: 'Чучвара', p: 30000, h: 40 }, { n: 'Капучино', p: 25000, h: 4, e: 10 }, { n: 'Наполеон торти', p: 22000, h: 12 }, { n: 'Компот', p: 10000, h: 3 }],
+  kafe2: [{ n: 'Лағмон', p: 30000, h: 45 }, { n: 'Қозон кабоб', p: 48000, h: 55 }, { n: 'Дўлма', p: 32000, h: 40 }, { n: 'Шашлик (1 сих)', p: 20000, h: 18 }, { n: 'Чой', p: 5000, h: 2, e: 5 }]
+};
+function eatery(R, o) { // столлар, ўтирган меҳмонлар, пештахта, официант
+  plane(R, 0, R.h - 0.7, -R.d / 2 + 0.02, Math.min(R.w - 2, 8), 1.1, new T.MeshLambertMaterial({ map: sign(o.sign, o.sc || '#5b2a14', '#f6d28b', 1024, 128) }));
+  bx(R, -R.w / 2 + 3.2, 0.55, -R.d / 2 + 1.4, 4.6, 1.1, 0.8, mat(o.counter || '#6b4426'), true); bx(R, -R.w / 2 + 3.2, 1.12, -R.d / 2 + 1.4, 4.7, 0.06, 0.9, mat('#c9a77a'));
+  if (o.kazan) [-R.w / 2 + 2, -R.w / 2 + 4].forEach(x => { cyl(R, x, 0.55, -R.d / 2 + 0.6, 0.75, 0.6, 1.1, mat('#7a6a5a'), 18); cyl(R, x, 1.12, -R.d / 2 + 0.6, 0.66, 0.66, 0.06, mat('#1a1a1a'), 18); heap(R, x, 1.14, -R.d / 2 + 0.6, 1.0, 1.0, ['#e8a838', '#d08a28', '#f0c060', '#c06a2a'], 0.08, 60, 0.6); });
+  else { cyl(R, -R.w / 2 + 2, 1.45, -R.d / 2 + 1.4, 0.25, 0.3, 0.6, mat('#c0a060')); for (let i = 0; i < 3; i++) cyl(R, -R.w / 2 + 3.4 + i * 0.5, 1.2, -R.d / 2 + 1.4, 0.18, 0.16, 0.12, mat(['#e8dcc0', '#c86a3a', '#7a4a2a'][i]), 14); }
+  R.tables = [];
+  const tx = o.tables || [[-3, 0.5], [1.5, 0.5], [-3, 3.8], [1.5, 3.8], [5.5, 0.5], [5.5, 3.8]];
+  tx.forEach((p, i) => {
+    if (Math.abs(p[0]) > R.w / 2 - 1.5 || p[1] > R.d / 2 - 2) return;
+    table(R, p[0], p[1], 1.2, 1.2, o.tab || '#6b4426', true);
+    const busy = i % 3 !== 2;
+    if (busy) { seatPerson(R, p[0] - 0.95, p[1], Math.PI / 2, { shirt: o.tourists && i === 1 ? '#5aa0d8' : undefined }, { guest: true, lang: o.tourists && i === 1 ? 'en' : o.tourists && i === 4 ? 'ru' : null }); if (i % 2) seatPerson(R, p[0] + 0.95, p[1], -Math.PI / 2); else chair(R, p[0] + 0.95, p[1], -Math.PI / 2); dish(R, p[0] - 0.2, 0.79, p[1] + 0.1, 0.22, new T.MeshLambertMaterial({ map: plateTex('#1c5aa6') })); cyl(R, p[0] + 0.25, 0.83, p[1] - 0.15, 0.08, 0.09, 0.14, mat('#f2f2f2')); }
+    else { chair(R, p[0] - 0.95, p[1], Math.PI / 2); chair(R, p[0] + 0.95, p[1], -Math.PI / 2); }
+    R.tables.push({ x: p[0], z: p[1], i: i + 1 });
+  });
+  plant(R, R.w / 2 - 1, -R.d / 2 + 1); plant(R, -R.w / 2 + 0.9, R.d / 2 - 1.6);
+  flushCols(R);
+  staffNpc(R, { gender: 'm', shirt: '#f4f4f0', pants: '#111' }, -R.w / 2 + 3.2, -R.d / 2 + 0.6, 0, o.calls, 'Ошпаз');
+  const wt = npc(R, randPerson({ shirt: '#2a2a2a', pants: '#111' }), 3, -1.5, 0, { wander: true, box: [-R.w / 2 + 2, R.w / 2 - 2, -2, R.d / 2 - 2.5] });
+  spot(R, -R.w / 2 + 3.2, -R.d / 2 + 2.6, o.spot || 'Буюртма бериш', () => foodMenu(o.title, o.intro, MENU6[o.menu], o.seller || 'Официант'));
+  R.welcome = o.title; R.amb = 0.06; R.onEnter = () => bubble(wt, pick(['Хуш келибсиз! Марҳамат, ўтиринг.', 'Келинг, жой бор!']), 3.5);
+}
+const PLACES = {
+  nonvoy: { w: 14, d: 10, h: 3.6, o: () => ({ floor: cv(256, 256, brickFloor, 4, 3), wall: '#ead8b8', wains: '#8a5a32', camMax: 3.8 }), build(R) {
+    plane(R, 0, 2.9, -R.d / 2 + 0.02, 6, 0.9, new T.MeshLambertMaterial({ map: sign('НОНВОЙХОНА · ИССИҚ НОН', '#6b3a14', '#f6d28b', 1024, 128) }));
+    [-4.5, -1.5].forEach(x => { cyl(R, x, 0.75, -R.d / 2 + 1.1, 0.7, 0.95, 1.5, mat('#c9a27a'), 16); cyl(R, x, 1.51, -R.d / 2 + 1.1, 0.45, 0.45, 0.03, mat('#1a120c'), 16); const gl = cyl(R, x, 1.0, -R.d / 2 + 0.25, 0.25, 0.25, 0.02, mat('#ff7a2a', { emissive: '#ff5a10' }), 12); gl.rotation.x = Math.PI / 2; bx(R, x, 0.75, -R.d / 2 + 1.1, 1.9, 1.5, 1.9, mat('#000', { transparent: true, opacity: 0 }), true); });
+    const nm = new T.MeshLambertMaterial({ map: nonTex() });
+    // нон расталари
+    [[2.5, -R.d / 2 + 0.6], [5, -R.d / 2 + 0.6]].forEach(([x, z]) => { bx(R, x, 1.1, z, 2.2, 2.2, 0.6, mat('#6b4426'), true); for (let k = 0; k < 4; k++) for (let i = 0; i < 4; i++) { const o = cyl(R, x - 0.8 + i * 0.53, 0.45 + k * 0.5, z + 0.05, 0.22, 0.23, 0.05, nm, 16); o.rotation.x = Math.PI / 2 - 0.3; } });
+    // пештахта: тахланган нон ва сомсалар
+    bx(R, 1.5, 0.5, -0.8, 6, 1, 0.9, mat('#7a4a2a'), true); bx(R, 1.5, 1.02, -0.8, 6.1, 0.05, 1.0, mat('#e8d8b8'));
+    for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++) cyl(R, -0.8 + i * 0.5, 1.07 + k * 0.06, -0.8, 0.21, 0.22, 0.05, nm, 16);
+    for (let i = 0; i < 10; i++) ball(R, 2.4 + (i % 5) * 0.32, 1.1, -0.95 + Math.floor(i / 5) * 0.3, 0.14, 0.08, 0.12, '#c8843a');
+    flushBalls(R); flushCols(R);
+    staffNpc(R, { gender: 'm', shirt: '#f4f4f0', cap: true }, -3, -R.d / 2 + 1.6, Math.PI, ['Иссиқ нон, ҳозир узилди!', 'Самарқанд нони, патир бор!', 'Сомса иссиқ, олинг!'], 'Нонвой');
+    const sl = staffNpc(R, { gender: 'f', shirt: '#7a2f3a', scarf: true }, 1.5, -1.7, 0, null, 'Сотувчи');
+    [[0.5, 1.2], [1.6, 2.4]].forEach(p => npc(R, randPerson(), p[0], p[1], Math.PI));
+    spot(R, 1.5, 0.3, 'Нон олиш', () => foodMenu('Нонвойхона', 'Сотувчи: «Нон иссиқ, марҳамат! Нархи ёзилган, савдолашилмайди.»', MENU6.nonvoy, 'Сотувчи'));
+    R.welcome = 'Нонвойхона: тандир ва иссиқ нон'; R.amb = 0.04;
+    R.onEnter = () => bubble(sl, 'Келинг, нон иссиқ!', 3);
+  } },
+  choyxona: { w: 22, d: 18, h: 6, o: () => ({ open: true, floor: cv(256, 256, brickFloor, 8, 6), camMax: 5 }), build(R) {
+    const wm = new T.MeshLambertMaterial({ map: W.brickTex ? W.brickTex('#c29468') : null, color: W.brickTex ? '#ffffff' : '#c29468' });
+    [[0, -R.d / 2, R.w, 0.4], [-R.w / 2, 0, 0.4, R.d], [R.w / 2, 0, 0.4, R.d]].forEach(a => bx(R, a[0], 1.6, a[1], a[2], 3.2, a[3], wm, true));
+    [[-R.w / 4 - 1, R.w / 2 - 2], [R.w / 4 + 1, R.w / 2 - 2]].forEach(a => bx(R, a[0], 1.6, R.d / 2, a[1], 3.2, 0.4, wm, true));
+    plane(R, 0, 3.6, -R.d / 2 + 0.25, 8, 1.2, new T.MeshLambertMaterial({ map: sign('ЧОЙХОНА · ОШ · ШАШЛИК', '#2a5a3a', '#f6d28b', 1024, 128) }));
+    // айвон соябони
+    for (let x = -9; x <= 9; x += 4.5) cyl(R, x, 1.6, -3, 0.12, 0.14, 3.2, mat('#7a5232'), 10);
+    bx(R, 0, 3.25, -5.6, R.w - 1, 0.15, 5.6, mat('#7a5232'));
+    // сўрилар
+    const rugs = [rug('#7a1f2a', '#c9a227', '#1f3d6b'), rug('#1f3d6b', '#e8d8b0', '#a8323a'), rug('#8a3a1a', '#f0d080', '#2e5a3a')];
+    const sor = [[-7, -5.5], [0, -5.5], [7, -5.5], [-7, 3], [6, 3]];
+    sor.forEach(([x, z], i) => {
+      bx(R, x, 0.3, z, 3.2, 0.6, 3.2, mat('#6b4426'), true); plane(R, x, 0.61, z, 3.1, 3.1, new T.MeshLambertMaterial({ map: cv(256, 256, rugs[i % 3]) }), 0, -Math.PI / 2);
+      [[x - 1.4, z, 0.35, 2.9], [x + 1.4, z, 0.35, 2.9], [x, z - 1.4, 2.5, 0.35]].forEach(a => bx(R, a[0], 0.68, a[1], a[2], 0.12, a[3], mat(pick(['#a8323a', '#2b4f8a', '#c9a227']))));
+      bx(R, x, 0.78, z, 1.2, 0.3, 0.9, mat('#5b3a20'));
+      cyl(R, x - 0.25, 1.0, z, 0.12, 0.13, 0.16, mat('#f2f2f2')); dish(R, x + 0.25, 0.95, z + 0.1, 0.26, new T.MeshLambertMaterial({ map: plateTex('#1c5aa6') }));
+      if (i < 4) { // чордана қуриб ўтирганлар
+        const seats = i === 1 ? [[x - 1.05, z, Math.PI / 2], [x + 1.05, z, -Math.PI / 2], [x, z - 1.05, 0]] : [[x - 1.05, z, Math.PI / 2], [x + 1.05, z, -Math.PI / 2]];
+        seats.forEach(([sx, sz, ry], k) => { const n = npc(R, randPerson({ gender: 'm', cap: Math.random() < 0.5, hair: i === 1 ? '#bdbdbd' : undefined }), sx, sz, ry, { lang: i === 3 && k === 0 ? 'en' : null }); n.m.position.y = 0.62; W.sitPerson(n.m, true, 0, 'floor'); });
+      }
+    });
+    // қозон ва самовар
+    [[-8.5, 7], [-6, 7]].forEach(([x, z]) => { cyl(R, x, 0.5, z, 0.9, 0.75, 1.0, mat('#7a6a5a'), 18); cyl(R, x, 1.02, z, 0.8, 0.8, 0.05, mat('#1a1a1a'), 18); heap(R, x, 1.04, z, 1.2, 1.2, ['#e8a838', '#d08a28', '#f0c060', '#c06a2a'], 0.09, 70, 0.6); });
+    cyl(R, 9, 0.8, 7.5, 0.35, 0.42, 1.0, mat('#c0a060'), 16); cyl(R, 9, 1.4, 7.5, 0.12, 0.2, 0.25, mat('#c0a060'), 12);
+    bx(R, 9, 0.45, 6, 2, 0.9, 0.8, mat('#6b4426'), true);
+    // шашлик манқали
+    bx(R, 3, 0.7, 7.6, 2.4, 0.3, 0.5, mat('#333')); for (let i = 0; i < 6; i++) bx(R, 2.1 + i * 0.36, 0.9, 7.6, 0.04, 0.05, 0.9, mat('#9a9a9a'));
+    for (let i = 0; i < 18; i++) ball(R, 2.1 + (i % 6) * 0.36, 0.95, 7.3 + Math.floor(i / 6) * 0.3, 0.07, 0.07, 0.07, '#7a3a1a');
+    tree(R, -9.5, 0, 1.1); tree(R, 9.5, -1, 1.0);
+    flushBalls(R); flushCols(R);
+    const oshpaz = staffNpc(R, { gender: 'm', shirt: '#f4f4f0', cap: true }, -7.3, 5.8, Math.PI, ['Ош тайёр, келинглар!', 'Ошга марҳамат!', 'Янги дамланган чой бор!'], 'Ошпаз');
+    staffNpc(R, { gender: 'm', shirt: '#3d6b47' }, 3, 6.7, Math.PI, ['Шашлик пишди!', 'Жигар, қийма, гўшт — қайсидан?'], 'Кабобпаз');
+    const choyxonachi = npc(R, randPerson({ gender: 'm', shirt: '#e8e2d0' }), 0, 0, 0, { wander: true, box: [-9, 9, -2, 6] });
+    spot(R, -7.3, 4.4, 'Чойхоначи: ош ва чой буюртма', () => foodMenu('Чойхона', 'Чойхоначи: «Сўрига ўтиринг, ош ҳозир келади. Чойни биз дамлаймиз.»', MENU6.choyxona, 'Чойхоначи'));
+    spot(R, 0, -3.4, 'Оқсоқоллар билан гурунг', () => G.ext && G.ext.elders());
+    spot(R, 6, 1.2, 'Сўрида дам олиш (1 соат)', () => { const t = S(); G.fade('Чой ичиб дам оляпсиз…', () => { G.advance(60); t.energy = Math.min(100, t.energy + 12); G.toast('Дам олдингиз. Куч +12'); }); });
+    R.welcome = 'Чойхона: сўрилар, ош, шашлик ва чой'; R.amb = 0.09; R.camMax = 5;
+    R.onEnter = () => bubble(oshpaz, 'Ош тайёр, марҳамат!', 3.5);
+  } },
+  barber: { w: 11, d: 8, h: 3.2, o: () => ({ floor: cv(256, 256, tiles('#e8e8e4', '#2a2a2a', 4), 4, 3), wall: '#eef1f2', camMax: 3.4 }), build(R) {
+    plane(R, 0, 2.7, -R.d / 2 + 0.02, 5, 0.7, new T.MeshLambertMaterial({ map: sign('САРТАРОШХОНА', '#20252b', '#ffffff', 1024, 128) }));
+    const mir = new T.MeshLambertMaterial({ color: '#cfe3ea', emissive: '#3a4a52' });
+    [-3, 0, 3].forEach((x, i) => {
+      plane(R, x, 1.6, -R.d / 2 + 0.03, 1.2, 1.4, mir); bx(R, x, 0.85, -R.d / 2 + 0.3, 1.4, 0.06, 0.4, mat('#f2f2f2'));
+      cyl(R, x, 0.25, -R.d / 2 + 1.5, 0.3, 0.35, 0.5, mat('#333'), 12); bx(R, x, 0.58, -R.d / 2 + 1.5, 0.6, 0.15, 0.6, mat('#7a1f2a')); bx(R, x, 0.95, -R.d / 2 + 1.3, 0.6, 0.7, 0.12, mat('#7a1f2a'));
+      if (i < 2) { const c = npc(R, randPerson({ gender: 'm' }), x, -R.d / 2 + 1.72, Math.PI); W.sitPerson(c.m, true, 0.2); bx(R, x, 1.0, -R.d / 2 + 1.72, 0.7, 0.9, 0.55, mat('#f4f4f4', { transparent: true, opacity: 0.85 })); staffNpc(R, { gender: 'm', shirt: '#1a1a1a' }, x + 0.6, -R.d / 2 + 2.3, Math.PI - 0.6, i ? ['Келинг, навбатсиз оламиз!'] : ['Соч ҳам, соқол ҳам — 20 дақиқа!'], 'Сартарош'); }
+    });
+    bx(R, R.w / 2 - 0.5, 0.25, 1.5, 0.6, 0.5, 3, mat('#4a3a2a'), true);
+    [0.6, 2.1].forEach(z => W.sitPerson(npc(R, randPerson({ gender: 'm' }), R.w / 2 - 0.55, z, -Math.PI / 2).m, true, 0.05));
+    bx(R, -R.w / 2 + 0.3, 1.3, 1, 0.4, 1.6, 2, mat('#6b4426'), true); for (let i = 0; i < 8; i++) cyl(R, -R.w / 2 + 0.35, 0.7 + Math.floor(i / 4) * 0.5, 0.4 + (i % 4) * 0.4, 0.06, 0.06, 0.22, mat(['#2a6f9a', '#c8323a', '#f2c230', '#2e9a5a'][i % 4]), 8);
+    flushCols(R);
+    spot(R, 1.5, 0.5, 'Сартарош: соч ва соқол', () => G.ui.menu('Сартарошхона', 'Сартарош: «Ўтиринг, ' + G.addr() + '! Қандай оламиз?»', [
+      { t: 'Соч олдириш', sub: fmt(60000) + ' · 30 дақиқа', fn: () => groom(60000, 30) },
+      { t: 'Соқол олдириш', sub: fmt(30000) + ' · 15 дақиқа', fn: () => groom(30000, 15), dis: S().ch.gender === 'f' },
+      { t: 'Соч ва соқол', sub: fmt(80000) + ' · 40 дақиқа', fn: () => groom(80000, 40), dis: S().ch.gender === 'f' },
+      { t: 'Соч турмаклаш', sub: fmt(90000) + ' · 45 дақиқа', fn: () => groom(90000, 45), dis: S().ch.gender !== 'f' }
+    ]));
+    R.welcome = 'Сартарошхона'; R.amb = 0.03;
+  } },
+  oshmarkaz: { w: 20, d: 14, h: 4, o: () => ({ floor: cv(256, 256, tiles('#b88a5a', '#9a6a3a', 4), 6, 4), wall: '#efe0c4', wains: '#6b4426', camMax: 4.2 }), build(R) {
+    eatery(R, { sign: 'САМАРҚАНД ОШИ · ОШ МАРКАЗИ', title: '«Самарқанд оши» ресторани', intro: 'Официант: «Ошимиз ҳозир дамланди. Салат ва чой ҳам олинг.»', menu: 'osh', kazan: true, calls: ['Ош тайёр!', 'Тўй оши бор!', 'Иссиқ ош, марҳамат!'], tables: [[-5, 0], [-0.5, 0], [4, 0], [-5, 3.6], [-0.5, 3.6], [4, 3.6], [7.8, 1.8]] });
+  } },
+  bibi: { w: 14, d: 10, h: 3.4, o: () => ({ floor: cv(256, 256, tiles('#d8c8a8', '#b8a888', 4), 4, 3), wall: '#f0e3cc', wains: '#1f5f8a', camMax: 3.8 }), build(R) {
+    eatery(R, { sign: 'БИБИХОНИМ КАФЕСИ', sc: '#1f5f8a', title: '«Бибихоним» кафеси', intro: 'Официант: «Хуш келибсиз! Бугун норин ва шўрва бор.»', menu: 'bibi', tourists: true, tab: '#f4f2ec', calls: ['Норин тайёр!', 'Капучино қиламизми?'], tables: [[-2.5, 0], [1.5, 0], [-2.5, 3], [1.5, 3], [4.8, 1.5]] });
+  } },
+  kafe2: { w: 14, d: 10, h: 3.4, o: () => ({ floor: cv(256, 256, tiles('#9b6a42', '#86592f', 4), 4, 3), wall: '#e6d3b0', wains: '#7a3b2b', camMax: 3.8 }), build(R) {
+    eatery(R, { sign: 'ШАҲРИСАБЗ КАФЕСИ · ҚОЗОН КАБОБ', sc: '#7a3b2b', title: '«Шаҳрисабз» кафеси', intro: 'Официант: «Қозон кабобимиз машҳур! Лағмон ҳам бор.»', menu: 'kafe2', calls: ['Қозон кабоб пишди!', 'Лағмон тортилди!'], tables: [[-2.5, 0], [1.5, 0], [-2.5, 3], [1.5, 3], [4.8, 1.5]] });
+  } },
+  mahalla: { w: 16, d: 12, h: 3.6, o: () => ({ floor: cv(256, 256, tiles('#e8e2d6', '#cfc6b6', 4), 5, 4), wall: '#eee8da', wains: '#3d7a52', camMax: 4 }), build(R) {
+    plane(R, 0, 2.95, -R.d / 2 + 0.02, 7, 0.8, new T.MeshLambertMaterial({ map: sign('МАҲАЛЛА МАРКАЗИ · МАҲАЛЛА БАНКИРИ', '#1f5a3a', '#f6e7b0', 1024, 120) }));
+    const fl = plane(R, -6.5, 2.2, -R.d / 2 + 0.03, 1.5, 0.9, new T.MeshLambertMaterial({ map: cv(96, 64, (g, w, h) => { g.fillStyle = '#1eb5e8'; g.fillRect(0, 0, w, h / 3); g.fillStyle = '#fff'; g.fillRect(0, h / 3, w, h / 3); g.fillStyle = '#1eb53a'; g.fillRect(0, 2 * h / 3, w, h / 3); g.fillStyle = '#ce1126'; g.fillRect(0, h / 3 - 1, w, 2); g.fillRect(0, 2 * h / 3 - 1, w, 2); g.fillStyle = '#fff'; g.beginPath(); g.arc(14, 11, 7, 0, 7); g.fill(); g.fillStyle = '#1eb5e8'; g.beginPath(); g.arc(17, 11, 7, 0, 7); g.fill(); }) }));
+    // столлар: раис, ёрдамчи, маҳалла банкири (сизнинг иш жойингиз)
+    [[-4.5, -3.2], [0.5, -3.2], [5, -3.2]].forEach(([x, z]) => { table(R, x, z, 1.8, 0.8, '#8a6a48'); monitor(R, x, z - 0.15, 0); chair(R, x, z - 0.9, 0, '#2a2a2a'); chair(R, x - 0.5, z + 1.1, Math.PI, '#2c5d8a'); });
+    plane(R, 5, 1.9, -R.d / 2 + 0.03, 2.6, 1.0, new T.MeshLambertMaterial({ map: sign('Кредит · Бизнес-режа · Маслаҳат', '#123766', '#ffffff', 1024, 160) }));
+    bx(R, R.w / 2 - 0.3, 1.2, 0, 0.1, 1.4, 2.4, mat('#f4f1e8')); // эълонлар тахтаси
+    for (let i = 0; i < 5; i++) plane(R, R.w / 2 - 0.36, 0.9 + (i % 2) * 0.5, -0.8 + i * 0.4, 0.3, 0.4, mat(['#ffffff', '#f2e8a0', '#d8ecf8'][i % 3]), -Math.PI / 2);
+    for (let x = -6.5; x <= -3; x += 1.1) chair(R, x, 4.2, Math.PI, '#2c5d8a');
+    plant(R, -R.w / 2 + 0.8, -R.d / 2 + 0.9); plant(R, R.w / 2 - 0.8, R.d / 2 - 1.6);
+    flushCols(R);
+    const rais = npc(R, randPerson({ gender: 'm', shirt: '#2a2a33', hair: '#bdbdbd' }), -4.5, -4.1, 0, { name: 'Маҳалла раиси' }); W.sitPerson(rais.m);
+    W.sitPerson(npc(R, randPerson({ gender: 'f', shirt: '#3d6b47', scarf: true }), 0.5, -4.1, 0).m);
+    [-6.5, -5.4, -4.3].forEach((x, i) => W.sitPerson(npc(R, randPerson({ hair: i === 1 ? '#bdbdbd' : undefined }), x, 4.2, Math.PI).m));
+    R.desk = { mbank: { x: 5, z: -4.02, sit: true } };
+    R.custSpot = () => ({ x: R.ox + 4.5, z: R.oz - 1.6 });
+    spot(R, 5, -4.02, 'Маҳалла банкири: иш столингиз', () => deskSpot(), { show: () => (S().job || {}).id === 'mbank' && !IN.shift });
+    spot(R, 5, -1.3, 'Кредит ҳисоблагичи (ҳамма учун)', () => G.ext && G.ext.calc());
+    spot(R, -4.5, -1.6, 'Маҳалла раиси билан гаплашиш', () => G.ext && G.ext.rais());
+    R.welcome = 'Маҳалла маркази'; R.amb = 0.03;
+    R.onEnter = () => bubble(rais, 'Ассалому алайкум, келинг!', 3);
+  } }
+};
+function groom(price, mins) {
+  const s = S();
+  G.pay(price, 'Сартарошхона', () => G.fade('Сартарош ишлаяпти…', () => { G.advance(mins); s.groomDay = s.day; G.toast('Озода кўринишдасиз. Уч кун давомида ишга суҳбатда фойдаси тегади.', 5500); }));
+}
+IN.PLACES = PLACES;
 
 // ---------- Кириш ва чиқиш ----------
 const poiById = id => D.pois.find(p => p.id === id);
@@ -7811,6 +8098,7 @@ IN.enter = function (id, after) {
     const R = get(id); if (!R) return;
     if (G.room) G.room.g.visible = false;
     G.room = R; W.roomBounds = R.b; R.g.visible = true; s.room = { id, out };
+    G.playerSit = false;
     G.placePlayer(R.ox + R.start.x, R.oz + R.start.z, R.start.ry); G.setCam(null, Math.min(4, R.camMax));
     if (R.win) R.win.material.color.set(G.hour() > 7 && G.hour() < 18 ? '#9fd0ee' : '#0f1b33');
     if (MAD[id]) G.goal('visit');
@@ -7819,14 +8107,21 @@ IN.enter = function (id, after) {
     after && after(R);
   });
 };
+IN.wakeHome = function () { // ҳушдан кетганда: қаерда бўлса ҳам уйингизда уйғонасиз
+  const s = S(); IN.shift = null; G.lockMove = false; G.playerSit = false;
+  if (G.room) G.room.g.visible = false;
+  const out = outOf(poiById(G.homeSpot(s).poi)), R = get('home');
+  G.room = R; W.roomBounds = R.b; R.g.visible = true; s.room = { id: 'home', out };
+  G.placePlayer(R.ox + R.start.x, R.oz + R.start.z, R.start.ry); G.setCam(null, Math.min(4, R.camMax));
+};
 IN.exit = function () {
   const s = S(), R = G.room; if (!R) return;
   if (IN.shift) { G.toast('Смена тугамагунча иш жойидан чиқиб бўлмайди'); return; }
-  G.fade('', () => { R.g.visible = false; G.room = null; W.roomBounds = null; G.lockMove = false; const o = s.room ? s.room.out : { x: 0, z: 34, ry: Math.PI }; delete s.room; G.placePlayer(o.x, o.z, o.ry); G.setCam(null, 7); });
+  G.fade('', () => { R.g.visible = false; G.room = null; W.roomBounds = null; G.lockMove = false; G.playerSit = false; const o = s.room ? s.room.out : { x: 0, z: 34, ry: Math.PI }; delete s.room; G.placePlayer(o.x, o.z, o.ry); G.setCam(null, 7); });
 };
 IN.enterPoi = function (p) {
   const s = S(), id = p.id;
-  if (['bank', 'cafe', 'market', 'souvenir', 'hotel', 'bazaar'].includes(id)) { IN.enter(id); return true; }
+  if (['bank', 'cafe', 'market', 'souvenir', 'hotel', 'bazaar'].includes(id) || PLACES[id]) { IN.enter(id); return true; }
   if (id === 'apart' && (s.home.type === 'kvartira' || s.home.type === 'ijara')) { IN.enter('home'); return true; }
   if (id === 'hovli') { IN.enter(s.home.type === 'hovli' ? 'home' : 'hovli'); return true; }
   return false;
@@ -7843,6 +8138,7 @@ function madDoor(k) {
 IN.near = function (pos) {
   const R = G.room; let best = null, bd = 1e9;
   for (const sp of R.spots) { if (sp.show && !sp.show()) continue; const d = Math.hypot(pos.x - sp.x, pos.z - sp.z); if (d < sp.r && d < bd) { bd = d; best = sp; } }
+  if (!best && G.ext && !IN.shift) for (const n of R.npcs) if (n.lang && Math.hypot(pos.x - n.m.position.x, pos.z - n.m.position.z) < 1.8) return { kind: 'spot', label: (n.lang === 'en' ? 'Сайёҳ билан гаплашиш (English)' : 'Меҳмон билан гаплашиш (по-русски)'), fn: () => G.ext.langTalk(n.lang, R.id, ok => { if (ok) bubble(n, n.lang === 'en' ? 'Thank you!' : 'Спасибо!', 3); }) };
   return best ? { kind: 'spot', label: best.label, fn: best.fn } : null;
 };
 
@@ -7876,7 +8172,7 @@ function startShift(R, j, done) {
   const s = S(), desk = R.desk[j.id];
   if (!desk) { G.ui.runTasks(j, done); return; }
   const lock = j.task !== 'waiter';
-  G.placePlayer(R.ox + desk.x, R.oz + desk.z, lock ? 0 : Math.PI); G.lockMove = lock; if (lock) G.setCam(Math.PI, 3.2);
+  G.placePlayer(R.ox + desk.x, R.oz + desk.z, lock ? 0 : Math.PI); G.lockMove = lock; if (lock) G.setCam(Math.PI, 3.2); G.playerSit = lock && !!desk.sit;
   const n = 4, per = Math.max(10, Math.round((j.to * 60 - s.min) / n));
   IN.shift = { R, j, done, n, i: 0, right: 0, per, cust: null, wait: 0.6, lock };
   IN.shift.help = friendsAt(JOBROOM[j.task]).length > 0;
@@ -7908,6 +8204,7 @@ function task(sh, c) {
   const hint = (cert || sh.help);
   if (j.task === 'count') {
     const kind = pick(['count', 'count', 'exchange', 'card']);
+    if (G.ext && Math.random() < 0.22) { G.ext.langTalk('ru', 'bank', ok => fin(ok), ttl); return; }
     if (kind === 'count') { const t = pick(D.tasks.count); G.ui.countWidget(ttl, t.q, hint ? t.h || '' : '', t.amt, ok => fin(ok)); if (sh.help && t.h && !cert) G.toast(friendsAt('bank')[0].n + ' пичирлаб таржима қилди'); }
     else if (kind === 'exchange') { const u = pick([50, 100, 150, 200, 300]); G.ui.countWidget(ttl, `Мижоз ${u} доллар топширди: «Сўмга алмаштириб беринг». Банк сотиб олиш курси: 1$ = ${D.usd.buy.toLocaleString('ru-RU')} сўм.`, '', u * D.usd.buy, ok => fin(ok)); }
     else G.ui.quiz(ttl, [pick(CARDQ)], {}, r => fin(r === 1));
@@ -7916,8 +8213,11 @@ function task(sh, c) {
   } else if (j.task === 'change') {
     const price = (Math.floor(Math.random() * 90) + 8) * 1000, paid = price > 50000 ? 100000 : price > 20000 ? 50000 : 20000;
     G.ui.countWidget(ttl, `Харидор ${fmt(price)}лик ${pick(['дўппи', 'сопол лаган', 'сюзане ёстиқ жилди', 'атлас рўмол', 'миниатюра расм'])} олди ва ${fmt(paid)} берди. Қайтимни санаб беринг.`, '', paid - price, ok => fin(ok));
+  } else if (j.task === 'mbank') {
+    G.ext.mbankTask(ttl, ok => fin(ok));
   } else if (j.task === 'reception') {
-    if (Math.random() < 0.55) G.ui.quiz(ttl, [pick(D.tasks.reception)], { cert }, r => fin(r === 1));
+    if (G.ext && Math.random() < 0.35) G.ext.langTalk(Math.random() < 0.75 ? 'en' : 'ru', 'hotel', ok => fin(ok), ttl);
+    else if (Math.random() < 0.55) G.ui.quiz(ttl, [pick(D.tasks.reception)], { cert }, r => fin(r === 1));
     else { const n = pick([1, 2, 3]), pr = 450000, paid = Math.ceil(n * pr / 500000) * 500000 + (n * pr % 500000 === 0 ? 500000 : 0); G.ui.countWidget(ttl, `Меҳмон ${n} кечага рўйхатдан ўтди (кечаси ${fmt(pr)}) ва ${fmt(paid)} нақд берди. Қайтимни санаб беринг.`, '', paid - n * pr, ok => fin(ok)); }
   } else if (j.task === 'waiter') {
     const o = shuffle(D.cafe).slice(0, 2 + Math.floor(Math.random() * 2)).map(it => ({ it, n: 1 + Math.floor(Math.random() * 2) }));
@@ -7933,7 +8233,7 @@ function finishCustomer(sh, c, ok) {
   const R = sh.R; c.path = [{ x: c.m.position.x, z: R.oz + R.d / 2 - 3 }, { x: R.ox, z: R.oz + R.d / 2 - 0.8 }]; c.arrive = () => { R.g.remove(c.m); R.npcs.splice(R.npcs.indexOf(c), 1); };
   sh.cust = null; sh.wait = 1.6;
   if (sh.i >= sh.n) {
-    IN.shift = null; G.lockMove = false;
+    IN.shift = null; G.lockMove = false; G.playerSit = false;
     setTimeout(() => sh.done(sh.right, sh.n), 300);
   }
 }
@@ -8099,7 +8399,7 @@ function menu(title, intro, items, cls) { // items: [{t, sub, fn, dis}]
   return b;
 }
 G.say = say;
-G.ui = { menu: (...a) => menu(...a), countWidget: (...a) => countWidget(...a), quiz: (...a) => quiz(...a), bank: () => bank(), cafe: () => food('Лаби Ғор кафеси', D.cafe, 'waiter'), market: () => market(), souvenir: () => souvenir(), home: () => home(), sleep: () => sleep(), bag: () => bag(), shift: j => shift(j), runTasks: (j, d) => runTasks(j, d), haggle: (it, pl) => haggle(it, pl), hotel: () => hotel() };
+G.ui = { menu: (...a) => menu(...a), countWidget: (...a) => countWidget(...a), quiz: (...a) => quiz(...a), bank: () => bank(), cafe: () => food('Лаби Ғор кафеси', D.cafe, 'waiter'), market: () => market(), souvenir: () => souvenir(), home: () => home(), sleep: () => sleep(), bag: () => bag(), shift: j => shift(j), runTasks: (j, d) => runTasks(j, d), haggle: (it, pl, o) => haggle(it, pl, o), hotel: () => hotel() };
 
 // ---------- Мурожаат ----------
 function addr() { const c = S().ch, a = c.age; return c.gender === 'f' ? (a < 25 ? 'синглим' : a <= 55 ? 'опа' : 'она') : (a < 25 ? 'ука' : a <= 55 ? 'ака' : 'ота'); }
@@ -8371,7 +8671,16 @@ function apply(j) {
   const cert = j.lang && s.cert[j.lang];
   say('Суҳбат', `Раҳбар: «Хуш келибсиз. Бир нечта савол бераман.»${j.lang ? `<br><br><span class="muted">Бу ишда ${j.lang === 'ru' ? 'рус' : 'инглиз'} тили керак.${cert ? ' Сертификатингиз бор: таржима ва 2 та жавоб камайтирилади.' : ' Тил курсидан ўтсангиз, осонроқ бўлади.'}</span>` : ''}`, () => {
     quiz('Суҳбат: ' + j.name, D.interviews[j.iv], { cert }, (r, n) => {
-      if (r >= n - (n > 2 ? 1 : 0)) hire(j);
+      if (r >= n - (n > 2 ? 1 : 0)) {
+        // ҳаммани ҳам олишмайди: тажриба, тил, кўриниш ва уринишлар сони таъсир қилади
+        s.tries = s.tries || {}; const tr = s.tries[j.id] || 0;
+        let ch = 0.45 + (r === n ? 0.2 : 0) + (cert ? 0.15 : 0) + (s.groomDay != null && s.day - s.groomDay <= 3 ? 0.1 : 0) + Math.min(0.15, (s.workDays || 0) * 0.01) + (tr >= 2 ? 0.25 : 0);
+        if (s.ch && s.ch.age < 20 && !['waiter', 'seller', 'courier'].includes(j.id)) ch -= 0.1;
+        if (Math.random() < Math.min(0.92, ch)) { delete s.tries[j.id]; hire(j); return; }
+        s.tries[j.id] = tr + 1; s.fail[j.id] = s.day + 2;
+        say('Суҳбат натижаси', `Жавобларингиз яхши эди (${r}/${n}). Раҳбар: «${pick(['Раҳмат. Бу лавозимга тажрибалироқ номзодни танладик.', 'Сизни ёзиб қўйдик, жой бўшаса қўнғироқ қиламиз.', 'Бугун 5 та номзод келди, бошқасини олдик. Кейинроқ яна келинг.'])}»<br><br><span class="muted">Маслаҳат: 2 кундан кейин яна уриниб кўринг. Сартарошга кириш, тил сертификати ва иш тажрибаси имкониятни оширади.</span>`);
+        return;
+      }
       else { s.fail[j.id] = s.day + 1; say('Суҳбат натижаси', `${n} та саволдан ${r} тасига тўғри жавоб бердингиз. «Афсуски, ҳозирча сизни ололмаймиз. Эртага яна келинг.»${j.lang ? '<br><br>Маслаҳат: Тил марказида курсни ўтанг.' : ''}`); }
     });
   });
@@ -8397,7 +8706,7 @@ function shift(j) {
     if (right / n < 0.5) { s.job.warn = (s.job.warn || 0) + 1; warn = s.job.warn >= 3 ? '<br><br><b>Бошлиқ: «Кўп хато қилдингиз. Учинчи огоҳлантириш — шартнома бекор қилинади.»</b>' : `<br><br><b>Бошлиқдан огоҳлантириш (${s.job.warn}/3).</b>`; }
     G.goal && G.goal('work');
     const endMin = j.to * 60; if (s.min < endMin) G.advance(endMin - s.min);
-    s.energy = Math.max(5, s.energy - 25); s.workedDay = s.day; s.missed = 0;
+    s.energy = Math.max(5, s.energy - 25); s.workedDay = s.day; s.missed = 0; s.workDays = (s.workDays || 0) + 1;
     let tip = 0; if (j.task === 'waiter' || j.task === 'guide') tip = Math.round((10 + Math.random() * 40) * right * 3 / n) * 1000;
     if (j.toCard) { s.card.bal += pay; G.cardTx(pay, 'Маош (кунлик)'); } else s.cash += pay;
     s.cash += tip;
@@ -8459,13 +8768,18 @@ function langCenter() {
 // ---------- Бозор ва савдолашиш ----------
 function bazaar() {
   const s = S();
-  menu('Сиёб бозори', 'Бу ерда нарх ёзилмайди, савдолашасиз. Фақат нақд пул.', D.bazaar.map(it => ({ t: it.n, sub: s.lockedItems[it.n] === s.day ? 'Сотувчи бугун сиз билан гаплашмайди' : 'Нархини сўранг', bt: 'Савдо', dis: s.lockedItems[it.n] === s.day, fn: () => haggle(it, 'Сиёб бозори'), keep: true })));
+  menu('Сиёб бозори', 'Бу ерда нарх ёзилмайди, савдолашасиз. Фақат нақд пул.', D.bazaar.map(it => ({ t: it.n, sub: s.lockedItems[it.n] === s.day ? 'Сотувчи бугун сиз билан гаплашмайди' : 'Нархини сўранг', bt: 'Савдо', dis: s.lockedItems[it.n] === s.day, fn: () => haggle(it, 'Сиёб бозори', { more: D.bazaar }), keep: true })));
 }
-function haggle(it, place) {
+function haggle(it, place, o) {
+  o = o || {}; let countered = false;
   const s = S(), r100 = v => Math.round(v / 500) * 500;
   let ask = r100(it.base * (1.25 + Math.random() * 0.15)); const min = r100(it.base * (0.88 + Math.random() * 0.1));
   const ask0 = ask; let patience = 3, offer = r100(ask * 0.6), line = `«${pick(['Келинг', 'Марҳамат', 'Олинг'])}, ${addr()}! ${it.n} — ${ask.toLocaleString('ru-RU')} сўм. Энг яхшиси шу!»`;
-  const buy = price => G.pay(price, place + ': ' + it.n, () => { if (it.h) s.inv[it.n] = (s.inv[it.n] || 0) + 1; G.toast(`${it.n} ${fmt(price)} га олинди (сотувчи аввал ${fmt(ask0)} сўраган эди)`); }, { cashOnly: true });
+  const buy = (price, q = 1) => G.pay(price * q, place + ': ' + it.n + (q > 1 ? ' ×' + q : ''), () => {
+    if (it.h) s.inv[it.n] = (s.inv[it.n] || 0) + q; G.toast(`${it.n}${q > 1 ? ' ×' + q : ''} ${fmt(price * q)} га олинди (сотувчи аввал ${fmt(ask0)} сўраган эди)`);
+    const more = (o.more || []).filter(x => x.n !== it.n && s.lockedItems[x.n] !== s.day);
+    if (more.length && Math.random() < 0.45) { const m2 = pick(more); setTimeout(() => { if (M.isOpen && M.isOpen()) return; M.open({ title: place, html: `<p class="q">«${pick(['Ундан ҳам олинг', 'Яна нима керак', 'Буни ҳам олинг'])}, ${addr()}! ${m2.n} ҳам бор, ${pick(['янги келди', 'сизга арзон бераман', 'бугун жуда сифатли'])}.»</p>`, btns: [{ t: 'Нархини сўраш', cls: 'ok', fn: () => haggle(m2, place, o) }, { t: 'Керак эмас, раҳмат', cls: 'sec' }] }); }, 400); }
+  }, { cashOnly: !o.card });
   const draw = () => {
     const b = M.open({ title: 'Савдо: ' + it.n, html: `<p class="q">${line}</p><p class="muted">Сотувчи сўраган нарх: <b>${fmt(ask)}</b> · Нақдингиз: ${fmt(s.cash)}</p><label>Сизнинг таклифингиз: <b id="ov">${fmt(offer)}</b></label><div class="seg">${(it.base >= 400000 ? [-100000, -20000, 20000, 100000] : [-5000, -1000, 1000, 5000]).map(v => `<button data-d="${it.base >= 400000 ? v / 20 : v}">${v > 0 ? "+" : "−"}${Math.abs(v).toLocaleString("ru-RU")}</button>`).join("")}</div>`,
       btns: [{ t: 'Таклиф бериш', cls: 'ok', keep: true, fn: propose }, { t: `${ask.toLocaleString('ru-RU')} га олиш`, keep: true, fn: () => buy(ask) }, { t: 'Кетиш', cls: 'sec', keep: true, fn: leave }] });
@@ -8473,7 +8787,15 @@ function haggle(it, place) {
   };
   const propose = () => {
     if (offer >= ask) { buy(ask); return; }
-    if (offer >= min) { line = `«${pick(['Майли, барака топинг!', 'Келишдик! Фақат сиз учун.', 'Ҳм… Майли, олинг.'])}»`; M.open({ title: 'Келишилди', html: `<p class="q">${line}</p>`, btns: [{ t: `${fmt(offer)} тўлаш`, cls: 'ok', fn: () => buy(offer) }] }); return; }
+    if (offer >= min) {
+      const mid = r100((ask + offer) / 2);
+      if (!countered && mid > offer + 500 && Math.random() < 0.6) { // сотувчи дарров рози бўлмайди
+        countered = true; ask = mid; line = `«${pick(['Йўқ-йўқ, ўртасига келишайлик', 'Сизга ҳам, менга ҳам бўлсин', 'Ундай бўлмайди, ' + addr()])}: ${mid.toLocaleString('ru-RU')}. Бундан пастга тушолмайман.»`; draw(); return;
+      }
+      const two = r100(offer * 0.95);
+      line = `«${pick(['Майли, барака топинг!', 'Келишдик! Фақат сиз учун.', 'Ҳм… Майли, олинг.'])} ${pick(['Иккита олсангиз, яна арзонроқ қиламан.', 'Нечта керак? Кўпроқ олсангиз, чегирма бор.'])}»`;
+      M.open({ title: 'Келишилди', html: `<p class="q">${line}</p>`, btns: [{ t: `1 та — ${fmt(offer)}`, cls: 'ok', fn: () => buy(offer) }, { t: `2 та — ${fmt(two * 2)}`, fn: () => buy(two, 2) }] }); return;
+    }
     patience--;
     if (offer < min * 0.75) { patience--; line = `«${pick(['Э, ' + addr() + ', кулдирманг!', 'Бу нархга ўзим ҳам олмайман!', 'Ҳазиллашяпсизми?'])}»`; }
     else { ask = Math.max(min, r100(ask - (ask - offer) * 0.35)); line = `«${pick(['Йўқ, бу нархга бермайман.', 'Харажатим кўп, ' + addr() + '.', 'Бир оз қўшинг.'])} Охирги нарх — ${ask.toLocaleString('ru-RU')}.»`; }
@@ -8572,7 +8894,7 @@ G.missionTick = function () {
 G.phone = function () {
   if (!G.isPlaying() || M.isOpen()) return;
   const s = S();
-  const apps = [['Х', 'Хабарлар', smsApp], ['Қ', 'Қўнғироқ', calls], ['Б', 'Банк', bankApp], ['И', 'Ишлар', jobsApp], ['Ҳ', 'Харита', mapApp], ['С', 'Сумка', bag], ['М', 'Мақсадлар', () => G.IN.goalsApp()], ['Т', 'Такси', taxiCall], ['⚙', 'Созлама', settings]];
+  const apps = [['%', 'Ҳисоблагич', () => G.ext && G.ext.calc()], ['Л', 'Луғат', () => G.ext && G.ext.phrasebook()], ['Х', 'Хабарлар', smsApp], ['Қ', 'Қўнғироқ', calls], ['Б', 'Банк', bankApp], ['И', 'Ишлар', jobsApp], ['Ҳ', 'Харита', mapApp], ['С', 'Сумка', bag], ['М', 'Мақсадлар', () => G.IN.goalsApp()], ['Т', 'Такси', taxiCall], ['⚙', 'Созлама', settings]];
   const b = M.open({ title: G.clockStr() + (s.sim ? '' : ' · SIM йўқ'), cls: 'phone', html: `<p class="muted">${esc(s.ch.name)}, ${s.ch.age} ёш · ${esc(s.ch.cit)}</p><div class="apps" id="ap"></div>`, btns: [{ t: 'Ёпиш', cls: 'sec' }] });
   apps.forEach(([ic, nm, fn]) => { const e = document.createElement('button'); e.innerHTML = `<b>${ic}</b>${nm}`; e.onclick = fn; b.querySelector('#ap').appendChild(e); });
 };
@@ -8606,6 +8928,9 @@ function mapApp() {
   const s = S();
   g.font = 'bold 22px Manrope,Arial'; g.textAlign = 'center';
   D.pois.filter(p => !p.small).forEach(p => { g.fillStyle = '#123766'; g.beginPath(); g.arc(p.x - MX0, p.z - MZ0, 14, 0, 7); g.fill(); g.fillStyle = '#ffd34d'; g.fillText(p.icon, p.x - MX0, p.z - MZ0 + 8); });
+  const hm = G.homeSpot(s); g.font = 'bold 17px Manrope,Arial'; g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.9)';
+  D.pois.filter(p => !p.small && p.id !== hm.poi).forEach(p => { const t = p.short || p.name; g.fillStyle = '#123766'; g.strokeText(t, p.x - MX0, p.z - MZ0 + 32); g.fillText(t, p.x - MX0, p.z - MZ0 + 32); });
+  { const hx = hm.x - MX0, hz = hm.z - MZ0; g.fillStyle = '#1f9a4a'; g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(hx, hz - 22); g.lineTo(hx + 20, hz - 4); g.lineTo(hx + 14, hz - 4); g.lineTo(hx + 14, hz + 15); g.lineTo(hx - 14, hz + 15); g.lineTo(hx - 14, hz - 4); g.lineTo(hx - 20, hz - 4); g.closePath(); g.fill(); g.stroke(); g.font = 'bold 22px Manrope,Arial'; g.lineWidth = 4; g.strokeText('Уйим', hx, hz + 38); g.fillStyle = '#1f6a3a'; g.fillText('Уйим', hx, hz + 38); }
   if (s.car) { g.fillStyle = '#fff'; g.beginPath(); g.arc(s.car.x - MX0, s.car.z - MZ0, 9, 0, 7); g.fill(); }
   g.fillStyle = '#e8492d'; g.beginPath(); g.arc(s.pos.x - MX0, s.pos.z - MZ0, 11, 0, 7); g.fill();
   g.fillStyle = '#123766'; g.fillText('Регистон', 0 - MX0, -60 - MZ0);
@@ -8718,6 +9043,253 @@ G.showStart = function (saved, autoplay) {
 (function () {
   const go = () => { try { G.boot(window.claude?.hot?.data ?? {}); } catch (e) { const l = document.getElementById('load'); if (l) l.textContent = 'Хатолик: ' + e.message; console.error(e); } };
   if (window.claude?.hot?.ready) window.claude.hot.ready(G.boot); else if (document.readyState === 'loading') addEventListener('DOMContentLoaded', go); else go();
+})();
+
+</script>
+<script>
+// 6-босқич қўшимчалари: пауза менюси, рус ва инглиз тилидаги суҳбатлар, луғат, маҳалла банкири ва кредит ҳисоблагичи,
+// ёш ва жинсга қараб воқеалар, кўча дўкончалари, «Уйим» белгиси.
+(function () {
+const D = G.DATA, $ = G.$, fmt = G.fmt, esc = G.esc, M = G.modal;
+const S = () => G.S;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const X = G.ext = {};
+
+// ---------- Пауза (Esc ёки «II» тугмаси) ----------
+G.pause = function () {
+  if (!G.S || !G.isPlaying || !G.isPlaying()) return;
+  if (document.exitPointerLock && document.pointerLockElement) try { document.exitPointerLock(); } catch (e) {}
+  const s = S(), last = s.savedAt ? new Date(s.savedAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '—';
+  M.open({ title: 'Пауза', html: `<p>${esc(s.ch.name)} · ${G.dateStr ? G.dateStr(s.day) : s.day + '-кун'} ${G.clockStr()}</p><p class="muted">Ўйин ўзи ҳар 15 сонияда сақланади. Охирги қўлда сақлаш: ${last}.</p>
+    <p class="muted">${G.isMobile ? 'Телефонда: чап томонда бармоқ — юриш, ўнг томонда суриш — атрофга қараш, «Амал» — эшик ва одамлар, «II» — шу меню.' : 'Компьютерда: WASD — юриш, сичқонча — қараш, E — амал, Shift — югуриш, P — телефон, Esc — шу меню.'}</p>`,
+    btns: [{ t: 'Давом этиш', cls: 'ok' },
+      { t: 'Сақлаш', keep: true, fn: () => { s.savedAt = Date.now(); G.save(); G.toast('Ўйин сақланди'); G.pause(); } },
+      { t: 'Луғатим', keep: true, fn: () => X.phrasebook() },
+      { t: G.audio && G.audio.muted ? 'Овозни ёқиш' : 'Овозни ўчириш', keep: true, fn: () => { G.audio && G.audio.toggle(); G.pause(); } },
+      { t: 'Бош меню', cls: 'sec', fn: () => { s.savedAt = Date.now(); G.save(); G.stopPlay(); G.showStart(G.S); } }] });
+};
+
+// ---------- Рус ва инглиз тилидаги суҳбатлар ----------
+// q — хорижликнинг гапи, h — ўзбекча маъноси; a — жавоблар [матн, маъноси], ok — тўғриси
+const TALK = {
+  en: [
+    { c: 'street', q: 'Excuse me, how can I get to the Registan?', h: 'Кечирасиз, Регистонга қандай борсам бўлади?', a: [['Go straight and turn left. It is a five-minute walk.', 'Тўғрига юриб, чапга бурилинг. Пиёда 5 дақиқа.'], ['I am fine, thank you.', 'Яхшиман, раҳмат.'], ['It costs ten dollars.', 'У ўн доллар туради.']], ok: 0 },
+    { c: 'street', q: 'Could you take a photo of us, please?', h: 'Бизни суратга олиб бера оласизми?', a: [['No, I am hungry.', 'Йўқ, қорним оч.'], ['Sure! Say cheese!', 'Албатта! Жилмайинг!'], ['Yesterday at seven.', 'Кеча соат еттида.']], ok: 1 },
+    { c: 'street', q: 'Where can I try real Samarkand plov?', h: 'Ҳақиқий Самарқанд ошини қаерда татиб кўрсам бўлади?', a: [['At the choyxona near the hotel. Plov is served until 2 p.m.', 'Меҳмонхона ёнидаги чойхонада. Ош тушки 2 гача берилади.'], ['I do not like tourists.', 'Сайёҳларни ёқтирмайман.'], ['The bank is closed.', 'Банк ёпиқ.']], ok: 0 },
+    { c: 'street', q: 'How much is a taxi to the train station?', h: 'Вокзалгача такси қанча туради?', a: [['About thirty thousand sum. Use the Yandex Go app.', 'Тахминан 30 минг сўм. Yandex Go иловасидан фойдаланинг.'], ['The train is blue.', 'Поезд кўк рангда.'], ['My name is Aziz.', 'Исмим Азиз.']], ok: 0 },
+    { c: 'cafe', q: 'Is this dish spicy? I cannot eat hot food.', h: 'Бу таом аччиқми? Мен аччиқ ея олмайман.', a: [['Yes, very hot. Eat it.', 'Ҳа, жуда аччиқ. Еяверинг.'], ['It is not spicy, but I can bring the pepper separately.', 'Аччиқ эмас, қалампирни алоҳида олиб келишим мумкин.'], ['The toilet is there.', 'Ҳожатхона анави ерда.']], ok: 1 },
+    { c: 'cafe', q: 'Can I pay by card?', h: 'Карта билан тўласам бўладими?', a: [['Of course, Visa and Mastercard are accepted.', 'Албатта, Visa ва Mastercard қабул қилинади.'], ['I have a car.', 'Менинг машинам бор.'], ['Good night.', 'Хайрли тун.']], ok: 0 },
+    { c: 'hotel', q: 'Hello! I have a reservation under the name Smith.', h: 'Салом! Смит номига бронь қилганман.', a: [['Welcome, Mr Smith. May I see your passport, please?', 'Хуш келибсиз, жаноб Смит. Паспортингизни кўрсата оласизми?'], ['We have no rooms. Bye.', 'Хона йўқ. Хайр.'], ['Smith is a good name.', 'Смит яхши исм.']], ok: 0 },
+    { c: 'hotel', q: 'What time is breakfast?', h: 'Нонушта соат нечада?', a: [['Breakfast is from seven to ten in the restaurant.', 'Нонушта ресторанда еттидан ўнгача.'], ['I had breakfast.', 'Мен нонушта қилдим.'], ['Room four hundred.', 'Тўрт юзинчи хона.']], ok: 0 },
+    { c: 'bank', q: 'I would like to exchange one hundred dollars.', h: 'Юз доллар алмаштирмоқчиман.', a: [['Please show your passport. Today\'s rate is on the screen.', 'Паспортингизни кўрсатинг. Бугунги курс экранда.'], ['Dollars are green.', 'Доллар яшил рангда.'], ['Go home.', 'Уйга боринг.']], ok: 0 },
+    { c: 'madrasa', q: 'When was this madrasah built?', h: 'Бу мадраса қачон қурилган?', a: [['Ulugbek Madrasah was built in 1417–1420.', 'Улуғбек мадрасаси 1417–1420 йилларда қурилган.'], ['Last week.', 'Ўтган ҳафта.'], ['I do not know, ask the police.', 'Билмайман, милициядан сўранг.']], ok: 0 }
+  ],
+  ru: [
+    { c: 'street', q: 'Извините, где здесь ближайший банкомат?', h: 'Кечирасиз, энг яқин банкомат қаерда?', a: [['Прямо, возле банка, метров сто.', 'Тўғрида, банк ёнида, юз метрча.'], ['Я не голоден.', 'Қорним оч эмас.'], ['Сегодня пятница.', 'Бугун жума.']], ok: 0 },
+    { c: 'street', q: 'Подскажите, сколько стоит билет в Регистан?', h: 'Регистонга чипта қанча туришини айтиб беринг.', a: [['Для иностранцев около ста тысяч сумов, касса вон там.', 'Хорижликлар учун тахминан 100 минг сўм, касса анави ерда.'], ['Я люблю плов.', 'Мен ошни яхши кўраман.'], ['Позвоните завтра.', 'Эртага қўнғироқ қилинг.']], ok: 0 },
+    { c: 'cafe', q: 'Можно меню, пожалуйста?', h: 'Менюни берсангиз.', a: [['Конечно, вот меню. Рекомендую плов и лагман.', 'Албатта, мана меню. Ош ва лағмонни тавсия қиламан.'], ['Нет, мы закрыты навсегда.', 'Йўқ, умуман ёпилдик.'], ['Это мой паспорт.', 'Бу менинг паспортим.']], ok: 0 },
+    { c: 'cafe', q: 'Посчитайте, пожалуйста.', h: 'Ҳисоблаб беринг (ҳисобни олиб келинг).', a: [['Сейчас принесу счёт. Обслуживание пятнадцать процентов.', 'Ҳозир ҳисобни олиб келаман. Хизмат ҳақи 15 фоиз.'], ['Один, два, три…', 'Бир, икки, уч…'], ['Я тоже не знаю.', 'Мен ҳам билмайман.']], ok: 0 },
+    { c: 'bank', q: 'Я хочу открыть карту. Какие документы нужны?', h: 'Карта очмоқчиман. Қандай ҳужжатлар керак?', a: [['Только паспорт. Карта будет готова через пятнадцать минут.', 'Фақат паспорт. Карта 15 дақиқада тайёр бўлади.'], ['Документы не нужны, деньги тоже.', 'Ҳужжат ҳам, пул ҳам керак эмас.'], ['Приходите в субботу ночью.', 'Шанба куни кечаси келинг.']], ok: 0 },
+    { c: 'bank', q: 'Какая процентная ставка по вкладу?', h: 'Омонат бўйича фоиз ставкаси қанча?', a: [['Двадцать процентов годовых на двенадцать месяцев.', '12 ойга йиллик 20 фоиз.'], ['Ставка — это лошадь.', 'Ставка — бу от.'], ['Вклад закрыт до весны.', 'Омонат баҳоргача ёпиқ.']], ok: 0 },
+    { c: 'bank', q: 'Мою карту заблокировали. Что делать?', h: 'Картамни блоклаб қўйишди. Нима қилай?', a: [['Не волнуйтесь, покажите паспорт, я разблокирую и вы смените PIN.', 'Хавотир олманг, паспортни кўрсатинг, блокдан чиқараман, сиз PIN кодни алмаштирасиз.'], ['Выбросьте её.', 'Уни ташлаб юборинг.'], ['Купите новую машину.', 'Янги машина сотиб олинг.']], ok: 0 },
+    { c: 'hotel', q: 'В номере не работает кондиционер.', h: 'Хонада кондиционер ишламаяпти.', a: [['Извините, сейчас пришлю мастера. Если нужно, поменяем номер.', 'Узр, ҳозир уста юбораман. Керак бўлса, хонани алмаштирамиз.'], ['Откройте окно и всё.', 'Деразани очинг, бўлди.'], ['Это не мой номер.', 'Бу менинг рақамим эмас.']], ok: 0 },
+    { c: 'madrasa', q: 'Это настоящая ручная работа?', h: 'Бу ҳақиқий қўл ишими?', a: [['Да, мастер делает её сам, вот его мастерская.', 'Ҳа, уста ўзи ясайди, мана унинг устахонаси.'], ['Нет, это из космоса.', 'Йўқ, бу коинотдан.'], ['Работа в банке.', 'Ишим банкда.']], ok: 0 },
+    { c: 'street', q: 'Вы не подскажете, где поесть недорого?', h: 'Арзон овқатланадиган жойни айтиб юбормайсизми?', a: [['В чайхане через дорогу: плов, чай, всё недорого.', 'Йўлнинг нариги томонидаги чойхонада: ош, чой, ҳаммаси арзон.'], ['Я не ем.', 'Мен овқат емайман.'], ['Нет, я турист.', 'Йўқ, мен сайёҳман.']], ok: 0 }
+  ]
+};
+const CTX = { bank: 'bank', hotel: 'hotel', cafe: 'cafe', madrasa: 'madrasa', ulugbek: 'madrasa', sherdor: 'madrasa', tillakori: 'madrasa' };
+function learn(l, ph, mean) {
+  const s = S(); s.phrases = s.phrases || { en: [], ru: [] }; s.phrases[l] = s.phrases[l] || [];
+  if (!s.phrases[l].some(p => p[0] === ph)) s.phrases[l].push([ph, mean]);
+}
+X.langTalk = function (l, ctx, done, ttl) {
+  const s = S(); const c = CTX[ctx] || (/cafe|choy|osh|bibi|kafe/.test(ctx || '') ? 'cafe' : 'street');
+  const pool = TALK[l].filter(t => t.c === c); const t = pick(pool.length ? pool : TALK[l]);
+  const flag = l === 'en' ? 'English' : 'Русский';
+  const opts = shuffle(t.a.map((a, i) => ({ a, i })));
+  const b = M.open({ title: (ttl || (l === 'en' ? 'Хорижий сайёҳ' : 'Рус тилида гаплашувчи меҳмон')) + ' · ' + flag,
+    html: `<p class="q">«${esc(t.q)}»</p><p class="hint">Маъноси: ${esc(t.h)}</p><p class="muted">Жавобни ${l === 'en' ? 'инглиз' : 'рус'} тилида танланг:</p><div class="list" id="lt"></div>`, btns: [{ t: 'Тушунмадим, кетиш', cls: 'sec', fn: () => done && done(false) }] });
+  const list = b.querySelector('#lt');
+  opts.forEach(o => {
+    const r = document.createElement('div'); r.className = 'item'; r.style.cursor = 'pointer';
+    r.innerHTML = `<div>${esc(o.a[0])}</div>`;
+    r.onclick = () => {
+      const ok = o.i === t.ok, right = t.a[t.ok];
+      s.langXp = s.langXp || { en: 0, ru: 0 }; s.cert = s.cert || {};
+      if (ok) { s.langXp[l] = (s.langXp[l] || 0) + 1; learn(l, t.q, t.h); learn(l, right[0], right[1]); }
+      let cert = '';
+      if (ok && s.langXp[l] >= 15 && !s.cert[l]) { s.cert[l] = true; cert = `<p><b>Табриклаймиз! ${l === 'en' ? 'Инглиз' : 'Рус'} тилида 15 та суҳбатдан ўтдингиз: тил сертификати берилди.</b></p>`; }
+      M.open({ title: ok ? 'Тўғри!' : 'Унчалик эмас', html: `<p>${ok ? 'Сизни тушунишди.' : 'Сизнинг жавобингиз: «' + esc(o.a[0]) + '» — ' + esc(o.a[1]) + '.'}</p><p>Тўғри жавоб: <b>${esc(right[0])}</b><br><span class="muted">${esc(right[1])}</span></p><p class="muted">Луғатингизда ${(s.phrases && s.phrases[l] || []).length} та ибора · ${l === 'en' ? 'инглиз' : 'рус'} тажрибаси ${s.langXp[l] || 0}/15</p>${cert}`,
+        btns: [{ t: 'Давом', cls: 'ok', fn: () => done && done(ok) }] });
+    };
+    list.appendChild(r);
+  });
+};
+X.phrasebook = function () {
+  const s = S(), ph = s.phrases || {};
+  const sec = (l, nm) => { const a = ph[l] || []; return `<h3>${nm} (${a.length})</h3>` + (a.length ? '<div class="list">' + a.slice(-40).reverse().map(p => `<div class="item"><div>${esc(p[0])}<small>${esc(p[1])}</small></div></div>`).join('') + '</div>' : '<p class="muted">Ҳали ибора йўқ. Сайёҳлар, меҳмонхона ва банк мижозлари билан гаплашинг.</p>'); };
+  M.open({ title: 'Луғатим', cls: 'phone', html: sec('en', 'Инглизча') + sec('ru', 'Русча'), btns: [{ t: 'Ёпиш', cls: 'sec' }] });
+};
+
+// ---------- Кредит ҳисоблагичи («Банкчи ҳисоблагичи» мантиғида) ----------
+X.schedule = function (P, rate, n, type) {
+  const i = rate / 100 / 12, rows = []; let bal = P, tot = 0, intTot = 0;
+  const ann = i ? P * i / (1 - Math.pow(1 + i, -n)) : P / n;
+  for (let k = 1; k <= n; k++) {
+    const int = bal * i, prin = type === 'diff' ? P / n : ann - int, pay = prin + int;
+    bal = Math.max(0, bal - prin); tot += pay; intTot += int; rows.push({ k, pay, prin, int, bal });
+  }
+  return { rows, monthly: type === 'diff' ? rows[0].pay : ann, last: rows[n - 1].pay, total: tot, over: intTot };
+};
+const r1000 = v => Math.round(v / 1000) * 1000;
+X.calc = function (pre) {
+  pre = pre || {};
+  const b = M.open({ title: 'Банкчи ҳисоблагичи', cls: 'phone', html: `
+    <label>Кредит суммаси (сўм)</label><input id="cP" type="number" inputmode="numeric" value="${pre.P || 50000000}">
+    <label>Йиллик фоиз ставкаси (%)</label><input id="cR" type="number" inputmode="decimal" value="${pre.rate || 24}">
+    <label>Муддат (ой)</label><input id="cN" type="number" inputmode="numeric" value="${pre.n || 24}">
+    <div class="seg" id="cT"><button data-v="ann" class="${pre.type === 'diff' ? '' : 'on'}">Аннуитет</button><button data-v="diff" class="${pre.type === 'diff' ? 'on' : ''}">Дифференциал</button></div>
+    <div id="cOut" style="margin-top:10px"></div>`, btns: [{ t: 'Ёпиш', cls: 'sec' }] });
+  let type = pre.type === 'diff' ? 'diff' : 'ann';
+  const run = () => {
+    const P = +b.querySelector('#cP').value, R = +b.querySelector('#cR').value, N = Math.round(+b.querySelector('#cN').value);
+    if (!(P > 0 && R >= 0 && N > 0 && N <= 360)) { b.querySelector('#cOut').innerHTML = '<p class="muted">Суммани, ставкани ва муддатни (1–360 ой) тўғри киритинг.</p>'; return; }
+    const r = X.schedule(P, R, N, type), show = r.rows.length > 13 ? r.rows.slice(0, 12).concat([r.rows[r.rows.length - 1]]) : r.rows;
+    b.querySelector('#cOut').innerHTML = `<p class="q">${type === 'ann' ? 'Ойлик тўлов: ' + fmt(r1000(r.monthly)) : 'Биринчи ой: ' + fmt(r1000(r.monthly)) + '<br>Охирги ой: ' + fmt(r1000(r.last))}</p>
+      <p>Жами тўланади: <b>${fmt(r1000(r.total))}</b><br>Ортиқча тўлов (фоизлар): <b>${fmt(r1000(r.over))}</b></p>
+      <div style="overflow-x:auto"><table style="width:100%;font-size:12px;border-collapse:collapse"><tr><th>Ой</th><th>Тўлов</th><th>Асосий қарз</th><th>Фоиз</th><th>Қолдиқ</th></tr>${show.map(x => `<tr><td>${x.k}</td><td>${r1000(x.pay).toLocaleString('ru-RU')}</td><td>${r1000(x.prin).toLocaleString('ru-RU')}</td><td>${r1000(x.int).toLocaleString('ru-RU')}</td><td>${r1000(x.bal).toLocaleString('ru-RU')}</td></tr>`).join('')}</table></div>
+      <p class="muted">Аннуитет: М = С × i / (1 − (1 + i)<sup>−n</sup>), i — ойлик ставка. Дифференциал: асосий қарз тенг бўлинади, фоиз қолдиққа ҳисобланади.</p>`;
+  };
+  b.querySelectorAll('input').forEach(e => e.oninput = run);
+  b.querySelectorAll('#cT button').forEach(e => e.onclick = () => { type = e.dataset.v; b.querySelectorAll('#cT button').forEach(x => x.classList.toggle('on', x === e)); run(); });
+  run();
+};
+
+// ---------- Маҳалла банкири: мижоз билан иш ----------
+const BIZ = [
+  { who: 'Дилфуза опа', biz: 'уйда тикув цехи', P: 30000000, rate: 22, n: 24, rev: 9000000, cost: 4500000 },
+  { who: 'Жамшид ака', biz: 'тандир нонвойхона', P: 50000000, rate: 24, n: 36, rev: 14000000, cost: 8000000 },
+  { who: 'Ойбек', biz: 'телефон таъмирлаш дўкони', P: 20000000, rate: 26, n: 18, rev: 7000000, cost: 3500000 },
+  { who: 'Гулчеҳра опа', biz: 'иссиқхонада помидор', P: 40000000, rate: 20, n: 36, rev: 8000000, cost: 4200000 },
+  { who: 'Фаррух', biz: 'автомобиль ювиш шохобчаси', P: 60000000, rate: 24, n: 36, rev: 12000000, cost: 7500000 },
+  { who: 'Мавлуда хола', biz: 'қандолатчилик (торт буюртмалари)', P: 15000000, rate: 22, n: 12, rev: 5000000, cost: 2300000 }
+];
+const near = (v, spread) => shuffle([v, v * (1 + spread), v * (1 - spread * 0.7), v * (1 + spread * 2)].map(r1000));
+X.mbankTask = function (ttl, done) {
+  const c = pick(BIZ), kind = pick(['ann', 'diff', 'over', 'plan', 'dti', 'docs']);
+  const a = X.schedule(c.P, c.rate, c.n, 'ann'), d = X.schedule(c.P, c.rate, c.n, 'diff');
+  const intro = `<p class="q">${esc(c.who)}: «Ассалому алайкум! ${esc(c.biz)} очмоқчиман (ёки кенгайтирмоқчиман). ${fmt(c.P)} кредит керак, ${c.n} ойга.»</p><p class="muted">Ставка: йиллик ${c.rate}%. ${kind === 'plan' || kind === 'dti' ? `Режадаги ойлик тушум ${fmt(c.rev)}, харажатлар ${fmt(c.cost)}.` : ''}</p>`;
+  let q, opts, ok, why;
+  if (kind === 'ann') { q = 'Аннуитет усулида ойлик тўлов қанча бўлади?'; opts = near(a.monthly, 0.18); ok = r1000(a.monthly); why = `Аннуитет: ҳар ой ${fmt(r1000(a.monthly))}.`; }
+  else if (kind === 'diff') { q = 'Дифференциал усулда биринчи ойдаги тўлов қанча?'; opts = near(d.monthly, 0.2); ok = r1000(d.monthly); why = `Биринчи ой: ${fmt(r1000(c.P / c.n))} асосий қарз + ${fmt(r1000(c.P * c.rate / 1200))} фоиз = ${fmt(r1000(d.monthly))}. Охирги ой атиги ${fmt(r1000(d.last))}.`; }
+  else if (kind === 'over') { q = 'Аннуитетда мижоз банкка жами қанча ортиқча (фоиз) тўлайди?'; opts = near(a.over, 0.3); ok = r1000(a.over); why = `Жами ${fmt(r1000(a.total))} тўланади, шундан ${fmt(r1000(a.over))} — фоиз. Дифференциалда фоиз камроқ: ${fmt(r1000(d.over))}.`; }
+  if (opts) return ask(q, opts.map(v => [fmt(v), v === ok]), why, { P: c.P, rate: c.rate, n: c.n, type: kind === 'diff' ? 'diff' : 'ann' });
+  const profit = c.rev - c.cost, okPay = a.monthly <= profit * 0.6;
+  if (kind === 'plan') {
+    q = 'Оддий бизнес-режа: ойлик соф фойда кредит тўловини қоплайдими?';
+    const opts2 = shuffle([[`Фойда ${fmt(profit)}, тўлов ${fmt(r1000(a.monthly))}: ${okPay ? 'қоплайди, захира ҳам қолади. Аризани тайёрлаймиз.' : 'етмайди. Суммани камайтириш ёки муддатни узайтиришни таклиф қиламан.'}`, true],
+      [`Тушум ${fmt(c.rev)} — бу фойда, ҳаммаси етади.`, false], ['Бизнес-режа шарт эмас, кредитни бераверамиз.', false]]);
+    return ask(q, opts2, `Соф фойда = тушум − харажат = ${fmt(profit)}. Банк одатда тўлов фойданинг 50–60% идан ошмаслигини хоҳлайди.`, { P: c.P, rate: c.rate, n: c.n });
+  }
+  if (kind === 'dti') {
+    const inc = r1000(c.rev * 0.55), other = r1000(inc * 0.25), cap = r1000(inc * 0.5 - other);
+    q = `Мижознинг ойлик даромади ${fmt(inc)}, бошқа кредит тўлови ${fmt(other)}. Янги кредит бўйича энг кўпи қанча ойлик тўлов хавфсиз (қарз юки 50%)?`;
+    return ask(q, near(cap, 0.35).map(v => [fmt(v), v === cap]), `${fmt(inc)} × 50% − ${fmt(other)} = ${fmt(cap)}. Бундан ортиқ бўлса, мижоз тўловга қийналади.`);
+  }
+  q = 'Кредит аризаси учун мижоздан нималарни сўрайсиз?';
+  return ask(q, shuffle([['Паспорт, даромад ёки бизнес-режа, гаров ёки кафиллик ҳужжатлари', true], ['Фақат телефон рақами', false], ['Ҳеч нарса, ишонамиз', false], ['Диплом ва никоҳ гувоҳномаси', false]]), 'Банк шахсни, тўлов қобилиятини ва таъминотни текширади.');
+
+  function ask(qq, list, expl, pre) {
+    const b = M.open({ title: ttl || 'Маҳалла банкири', html: intro + `<p><b>${esc(qq)}</b></p><div class="list" id="mbq"></div>`, btns: (pre ? [{ t: 'Ҳисоблагич', keep: true, fn: () => calcThen(pre, () => ask(qq, list, expl, pre)) }] : []).concat([{ t: 'Кейинроқ', cls: 'sec', fn: () => done(false) }]) });
+    const l = b.querySelector('#mbq');
+    list.forEach(([t, good]) => { const r = document.createElement('div'); r.className = 'item'; r.style.cursor = 'pointer'; r.innerHTML = `<div>${esc(t)}</div>`; r.onclick = () => {
+      M.open({ title: good ? 'Тўғри!' : 'Хато', html: `<p>${good ? esc(c.who) + ': «Раҳмат, энди тушундим!»' : 'Мижоз ҳайрон бўлди.'}</p><p class="muted">${esc(expl)}</p>`, btns: [{ t: 'Кейинги мижоз', cls: 'ok', fn: () => done(good) }] }); };
+      l.appendChild(r); });
+  }
+  function calcThen(pre, back) { X.calc(pre); const btns = document.querySelector('#mBtns'); const e = document.createElement('button'); e.textContent = 'Мижозга қайтиш'; e.className = 'ok'; e.onclick = back; btns.prepend(e); }
+};
+
+// ---------- Чойхона оқсоқоллари ва маҳалла раиси ----------
+X.elders = function () {
+  const s = S(), young = s.ch.age < 30;
+  G.say('Оқсоқоллар', pick([
+    '«Қарз олишдан олдин қайтаришни ўйла, болам. Ҳисоб-китобсиз иш — бошсиз от.»',
+    '«Самарқанд нонини биласанми? Тандирдан узилганида ейиш керак. Сабр қил, ҳамма нарса вақтида.»',
+    '«Пулни тежаш — топгандан қийин. Ҳар ой ойлигингдан бир қисмини четга қўй.»',
+    young ? '«Ёшсан, ўқи, тил ўрган. Рус тили ҳам, инглиз тили ҳам нон топтиради.»' : '«Оилангга вақт ажрат. Иш тугамайди, болалар эса тез улғаяди.»',
+    '«Маҳалла банкирига учрашдингми? Иш очмоқчи бўлганларга кредитни ҳисоблаб беради.»'
+  ]) + '<br><br><span class="muted">Сизга чой қуйиб беришди.</span>');
+  s.energy = Math.min(100, s.energy + 3); G.advance(20);
+};
+X.rais = function () {
+  const s = S(), j = G.jobById('mbank');
+  G.say('Маҳалла раиси', `«Маҳаллада ишсиз ёшлар ва уйда иш очмоқчи бўлган аёллар бор. Маҳалла банкири уларга кредитни ҳисоблаб, бизнес-режа тузишга ёрдам беради.»${s.job && s.job.id === 'mbank' ? '<br><br>«Ишингиз яхши кетяпти, баракалла!»' : `<br><br><span class="muted">«${j.name}» лавозими бўш: маош ${fmt(j.pay)}, суҳбат ўзбек тилида. Телефондаги «Ишлар» иловасидан ёки шу ердан ариза беринг.</span>`}`);
+};
+
+// ---------- Ёш ва жинсга қараб воқеалар ----------
+const nd = G.newDay;
+G.newDay = function () {
+  nd();
+  const s = S(); if (!s || !s.ch) return;
+  const age = s.ch.age, f = s.ch.gender === 'f';
+  // пенсия: эркаклар 60, аёллар 55 ёшдан
+  if ((f ? age >= 55 : age >= 60) && s.day % 30 === 0) {
+    const p = 1400000; if (s.card) { s.card.bal += p; G.cardTx && G.cardTx(p, 'Пенсия'); } else s.cash += p;
+    G.sms('Пенсия жамғармаси', `Пенсиянгиз ${fmt(p)} ${s.card ? 'картангизга' : 'нақд'} тушди.`);
+  }
+  if (Math.random() > 0.22) return;
+  const ev = [];
+  if (age < 18) ev.push(['Онангиз', 'Мактабдан кейин уйга вақтида кел. Чўнтак пули учун 50 000 сўм қолдирдим.', () => { s.cash += 50000; }], ['Синфдошингиз', 'Эртага репетиторга борасанми? Инглиз тили имтиҳони яқин.']);
+  else if (age < 30) ev.push(['Дўстингиз', f ? 'Шанба куни дугоналар билан кафега чиқамиз, келасанми?' : 'Шанба куни ошналар билан футбол, кейин ош. Келасанми?'], ['Онангиз', f ? 'Қизим, совчилар келмоқчи. Ўзинг нима дейсан?' : 'Ўғлим, уйланиш вақти келди. Бир яхши қиз бор…'], ['HR', 'Тажриба тўплаб, инглиз тилини ўргансангиз, банкда юқорироқ лавозимга тавсия қиламиз.']);
+  else if (age < 55) ev.push(['Мактаб', 'Фарзандингиз синфи учун таъмирга 200 000 сўм йиғиляпти.', () => { s.bills = (s.bills || 0); }], [f ? 'Дугоналар' : 'Ошналар', (f ? 'Бу ой гап сизникида!' : 'Бу ой гап сизда, ош сизнинг бўйнингизда!') + ' Ҳар ким 300 000 сўмдан қўшади.'], ['Маҳалла', 'Шанбалик: эрталаб 9 да маҳалла кўчасини тозалаймиз.']);
+  else ev.push(['Набирангиз', 'Бобожон/бувижон, якшанба куни сизникига борамиз!'], ['Поликлиника', 'Йиллик тиббий кўрикдан ўтиш вақти келди. Пулсиз.'], ['Оқсоқоллар', 'Жума куни чойхонада гурунг бор, келинг.']);
+  const e = pick(ev); G.sms(e[0], e[1]); if (e[2]) e[2]();
+};
+
+// ---------- Кўча дўкончалари ----------
+const op = G.openPoi;
+G.openPoi = function (id) {
+  const buy = (title, list) => G.ui.menu(title, 'Сотувчи: «' + pick(['Марҳамат!', 'Иссиқ, янги!', 'Нима берай?']) + '»', list.map(it => ({ t: it[0], sub: fmt(it[1]), bt: 'Олиш', fn: () => G.pay(it[1], title + ': ' + it[0], () => { const s = S(); s.hunger = Math.min(100, s.hunger + it[2]); if (it[3]) s.energy = Math.min(100, s.energy + it[3]); G.toast(it[0] + ' — ёқимли иштаҳа!'); }) })));
+  if (id === 'somsa') return buy('Сомса дўкончаси', [['Тандир сомса', 9000, 18], ['Ошқовоқли сомса', 7000, 14], ['Чой', 4000, 2, 4]]);
+  if (id === 'sharbat') return buy('Шарбат ва мороженое', [['Мороженое', 8000, 4, 3], ['Анор шарбати', 12000, 3, 5], ['Сув (0,5 л)', 3000, 1, 2]]);
+  return op(id);
+};
+
+// ---------- Кўчадаги хорижий сайёҳлар ----------
+const fn0 = G.findNear;
+G.findNear = function () {
+  const r = fn0(); if (r) return r;
+  const s = S(); if (G.room || s.inCar || !G.W.peds) return null;
+  let best = null, bd = 2.2;
+  G.W.peds.forEach((q, i) => { if (i % 5) return; const d = Math.hypot(q.m.position.x - s.pos.x, q.m.position.z - s.pos.z); if (d < bd) { bd = d; best = q; } });
+  if (!best) return null;
+  const i = G.W.peds.indexOf(best), l = i % 10 ? 'en' : 'ru';
+  return { kind: 'spot', label: l === 'en' ? 'Сайёҳ билан гаплашиш (English)' : 'Меҳмон билан гаплашиш (по-русски)', fn: () => X.langTalk(l, 'street', ok => G.toast(ok ? (l === 'en' ? 'Сайёҳ: «Thank you so much!»' : 'Меҳмон: «Спасибо большое!»') : 'Сайёҳ елка қисиб кетди', 4000)) };
+};
+
+// ---------- «Уйим» белгиси (кўчада, уй устида) ----------
+let homeMark = null, hmT = 0;
+function homeSprite() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = '#1f9a4a'; g.beginPath(); if (g.roundRect) g.roundRect(8, 8, 240, 80, 24); else g.rect(8, 8, 240, 80); g.fill();
+  g.beginPath(); g.moveTo(112, 88); g.lineTo(144, 88); g.lineTo(128, 120); g.closePath(); g.fill();
+  g.fillStyle = '#fff'; g.font = 'bold 52px Manrope,Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Уйим', 128, 50);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true }));
+  sp.scale.set(8, 4, 1); sp.renderOrder = 10; return sp;
+}
+const tick0 = G.IN && G.IN.tick;
+if (G.IN) G.IN.tick = function (dt) {
+  if (tick0) tick0.call(G.IN, dt);
+  const s = S(); if (!s) return;
+  hmT -= dt; if (hmT > 0) return; hmT = 1;
+  try {
+    if (!homeMark) { homeMark = homeSprite(); G.W.scene.add(homeMark); }
+    const h = G.homeSpot(s), p = D.pois.find(x => x.id === h.poi), b = p && p.b;
+    homeMark.position.set(b ? b[0] : h.x, (b ? b[4] : 8) + 5, b ? b[1] : h.z);
+    homeMark.visible = !G.room;
+  } catch (e) {}
+};
 })();
 
 </script>
