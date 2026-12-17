@@ -5276,6 +5276,11 @@ G.DATA = {
     { id: 'bibi', short: 'Бибихоним кафе', name: '«Бибихоним» кафеси', x: 120, z: 141, b: [120,131,14,12,6], col: '#f0e0c0', icon: 'К' },
     { id: 'kafe2', short: 'Шаҳрисабз кафе', name: '«Шаҳрисабз» кафеси', x: 60, z: -151, b: [60,-141,14,12,6], col: '#e0c8a0', icon: 'К' },
     { id: 'mahalla', short: 'Маҳалла', name: 'Маҳалла маркази', x: -20, z: 242, b: [-20,231,16,12,7], col: '#e8e2d0', icon: 'Мҳ' },
+    { id: 'vokzal', short: 'Вокзал', name: 'Темир йўл вокзали ва чипта кассаси', x: 275, z: 162, b: [275,172,24,14,8], col: '#e9e1cf', icon: 'В' },
+    { id: 'kitob', short: 'Китоблар', name: '«Илм» китоб дўкони', x: 50, z: 141, b: [50,131,12,10,5], col: '#e6d9c2', icon: 'К' },
+    { id: 'restoran', short: 'Ресторан', name: '«Самарқанд» миллий ресторани', x: 195, z: 162, b: [195,173,22,16,8], col: '#d6b48a', icon: 'Р' },
+    { id: 'loft', short: 'Green Loft', name: 'Green Loft кафе-ресторани', x: 150, z: -151, b: [150,-142,18,14,6], col: '#8a8178', icon: 'GL' },
+    { id: 'disko', short: 'Дискотека', name: 'Дискотека «Юлдуз» (20:00–03:00)', x: 205, z: 242, b: [205,232,22,18,7], col: '#2a1a3a', icon: 'Д' },
     { id: 'somsa', name: 'Сомса дўкончаси', x: -60, z: 139.5, b: [-60,136,3,2,3], col: '#c9955f', icon: 'с', small: true },
     { id: 'sharbat', name: 'Шарбат ва мороженое', x: 0, z: 139.5, b: [0,136,3,2,3], col: '#2a8a9a', icon: 'ш', small: true }
   ],
@@ -5286,6 +5291,8 @@ G.DATA = {
     { id: 'reception', name: 'Меҳмонхона ресепшни', poi: 'hotel', pay: 5000000, from: 8, to: 20, age: [18,50], lang: 'en', iv: 'reception', task: 'reception' },
     { id: 'guide', name: 'Регистонда гид', poi: 'guide', pay: 7000000, from: 9, to: 17, age: [18,65], lang: 'en', iv: 'guide', task: 'guide' },
     { id: 'waiter', name: 'Кафеда официант', poi: 'cafe', pay: 3000000, from: 10, to: 22, age: [16,45], iv: 'waiter', task: 'waiter' },
+    { id: 'restwaiter', name: 'Ресторан официанти', poi: 'restoran', room: 'restoran', pay: 4500000, from: 11, to: 23, age: [18,45], iv: 'waiter', task: 'waiter' },
+    { id: 'loftwaiter', name: 'Green Loft официанти', poi: 'loft', room: 'loft', pay: 4200000, from: 10, to: 22, age: [18,40], lang: 'en', iv: 'waiter', task: 'waiter' },
     { id: 'seller', name: 'Дўконда сотувчи', poi: 'souvenir', pay: 3200000, from: 9, to: 19, age: [16,60], task: 'change' },
     { id: 'taxi', name: 'Такси ҳайдовчи', poi: 'taxi', pay: 0, from: 0, to: 24, age: [21,70], uz: true, car: true, task: 'taxi', free: true },
     { id: 'courier', name: 'Курьер', poi: 'courier', pay: 0, from: 8, to: 22, age: [16,55], task: 'courier', free: true },
@@ -5381,6 +5388,62 @@ G.DATA = {
     ]
   }
 };
+
+// ---------- Шаҳарлар ва йўналишлар (янги шаҳарни шу ерга қўшинг) ----------
+// Шаҳар қўшиш: G.DATA.cities га ёзув, G.DATA.routes га йўналиш ва interiors.js даги CITY га саҳна.
+G.DATA.cities = {
+  samarkand: { name: 'Самарқанд', room: null },
+  bukhara: { name: 'Бухоро', room: 'city_bukhara', hostel: 180000, hotel: 450000, rent: 2500000 },
+  tashkent: { name: 'Тошкент', room: 'city_tashkent', hostel: 220000, hotel: 650000, rent: 4500000 }
+};
+// m: транспорт тури; p: нарх (сўм, тахминий); min: йўлда дақиқа; dep: жўнаш соатлари
+G.DATA.modes = {
+  afro: { n: '«Афросиёб» тезюрар поезди', s: 'Поезд' },
+  sharq: { n: '«Шарқ» поезди', s: 'Поезд' },
+  bus: { n: 'Автобус', s: 'Автобус' },
+  plane: { n: 'Самолёт (Uzbekistan Airways)', s: 'Самолёт', transfer: 40000, tmin: 50 }
+};
+G.DATA.routes = [
+  { a: 'samarkand', b: 'tashkent', m: 'afro', p: 270000, min: 130, dep: [7, 9, 13, 17, 19] },
+  { a: 'samarkand', b: 'tashkent', m: 'sharq', p: 150000, min: 220, dep: [6, 15] },
+  { a: 'samarkand', b: 'tashkent', m: 'bus', p: 100000, min: 270, dep: [8, 11, 14, 17] },
+  { a: 'samarkand', b: 'tashkent', m: 'plane', p: 650000, min: 60, dep: [10, 20] },
+  { a: 'samarkand', b: 'bukhara', m: 'afro', p: 210000, min: 100, dep: [10, 14, 20] },
+  { a: 'samarkand', b: 'bukhara', m: 'sharq', p: 110000, min: 170, dep: [7, 16] },
+  { a: 'samarkand', b: 'bukhara', m: 'bus', p: 90000, min: 240, dep: [8, 12, 16] },
+  { a: 'bukhara', b: 'tashkent', m: 'afro', p: 380000, min: 240, dep: [8, 15] },
+  { a: 'bukhara', b: 'tashkent', m: 'bus', p: 150000, min: 420, dep: [7, 20] },
+  { a: 'bukhara', b: 'tashkent', m: 'plane', p: 700000, min: 75, dep: [9, 18] }
+];
+
+// ---------- Китоблар: ўқиш кўникма беради ----------
+// sk: кўникма (fin — молия, biz — бизнес, road — йўл қоидалари, en/ru — тил)
+G.DATA.books = [
+  { id: 'pul', n: 'Шахсий молия: пулни бошқариш', p: 65000, sk: 'fin', pages: [
+    'Даромаднинг камида 10% ини ойлик тушиши биланоқ четга олиб қўйинг. Аввал ўзингизга тўланг, кейин харажат қилинг.',
+    '50/30/20 қоидаси: даромаднинг 50% и зарур харажатларга (уй, овқат, йўл), 30% и истакларга, 20% и жамғарма ва қарз тўлашга.',
+    'Захира фонди: 3–6 ойлик харажатингизча пул тўпланг. Иш йўқолса ёки касал бўлсангиз, қарз олмасдан яшайсиз.'] },
+  { id: 'kredit', n: 'Кредит асослари', p: 70000, sk: 'fin', pages: [
+    'Аннуитет тўловда ҳар ой бир хил сумма тўланади. Дифференциал тўловда асосий қарз тенг бўлинади, фоиз қолдиққа ҳисобланади, шунинг учун биринчи ойлар оғирроқ.',
+    'Қарз юки (DTI): барча ойлик кредит тўловлари даромаднинг 50% идан ошмаслиги керак. Банклар буни албатта текширади.',
+    'Йиллик 24% — бу ойига тахминан 2%. Муддатидан олдин тўласангиз, қолган фоиз ёзилмайди: шартномадаги шартларни ўқинг.'] },
+  { id: 'biznes', n: 'Кичик бизнес режаси', p: 85000, sk: 'biz', pages: [
+    'Бизнес-режанинг асоси: нима сотасиз, кимга, қанча нархда ва харажатингиз қанча. Битта варақда ёза олмасангиз, ғоя ҳали тайёр эмас.',
+    'Ўзини оқлаш нуқтаси: доимий харажатлар ÷ (нарх − бир дона таннарх). Шунча дона сотгандан кейингина фойда бошланади.',
+    'Пул оқими фойдадан муҳим: мол сотилган, лекин пули келмаган бўлса, ижара ва маошни тўлай олмайсиз. Ойма-ой кирим-чиқим жадвалини юритинг.'] },
+  { id: 'english', n: 'English for Work (бошланғич)', p: 90000, sk: 'en', pages: [
+    'Hello! How can I help you? — Салом! Сизга қандай ёрдам бера оламан? · Could you repeat, please? — Қайтариб юборинг, илтимос.',
+    'How much is it? — Бу қанча туради? · It costs fifty thousand sum. — Эллик минг сўм туради. · Here is your change. — Мана қайтимингиз.',
+    'Where is the station? — Вокзал қаерда? · Go straight and turn left. — Тўғри боринг, кейин чапга буриласиз.'] },
+  { id: 'russkiy', n: 'Рус тили: ишда керакли иборалар', p: 60000, sk: 'ru', pages: [
+    'Здравствуйте, чем могу помочь? — Ассалому алайкум, қандай ёрдам берай? · Подождите минутку. — Бир дақиқа кутиб туринг.',
+    'Сколько стоит? — Қанча туради? · Оплата картой или наличными? — Карта биланми ёки нақдми?',
+    'Распишитесь здесь, пожалуйста. — Шу ерга имзо қўйинг, илтимос. · Всего доброго! — Яхши боринг!'] },
+  { id: 'yol', n: 'Йўл ҳаракати қоидалари', p: 45000, sk: 'road', pages: [
+    'Шаҳарда тезлик чегараси — соатига 70 км гача (белгида бошқача бўлмаса). Пиёда ўтиш жойида пиёдага йўл беринг.',
+    'Светофорнинг сариқ чироғи — тўхтаб туришга тайёрланинг, ўтишга эмас. Қизил чироқдан ўтиш катта жарима.',
+    'Хавфсизлик камари ва телефонсиз ҳайдаш — ҳаёт сақлайди. Маст ҳолда ҳайдаш учун ҳайдовчилик гувоҳномаси олиб қўйилади.'] }
+];
 
 </script>
 <script>
@@ -5843,6 +5906,23 @@ function sitPose(p, u) {
   u.model.position.set(0, -drop, -(u.sitBack == null ? (u.sitMode === 'floor' ? 0 : 0.22) : u.sitBack)); u.sat = true;
 }
 W.sitPerson = function (p, on, back, mode) { const u = p.userData; if (!u || !u.mixer) return; u.sit = on !== false; if (back != null) u.sitBack = back; if (mode) u.sitMode = mode; W.animPerson(p, 0, 0.001); };
+// Рақс: миксер ҳаракатидан кейин қўл ва таналарни дунё йўналиши бўйича буради (sitPose каби)
+W.dance = function (p, t, k) {
+  const u = p.userData; if (!u || !u.model || !u.mixer) return;
+  if (!u.db) { const b = {}; u.model.traverse(n => { if (!n.isBone) return; const m = n.name.match(/(Spine|LeftArm|RightArm|LeftForeArm|RightForeArm|LeftHand|RightHand)$/); if (m && !b[m[1]]) b[m[1]] = n; }); u.db = b; }
+  const b = u.db; if (!b.LeftArm || !b.LeftForeArm || !b.LeftHand || !b.RightArm || !b.RightForeArm || !b.RightHand) return;
+  p.updateMatrixWorld(true);
+  const ry = p.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry), lx = Math.cos(ry), lz = -Math.sin(ry);
+  const sp = (k || 1) * 5, a = Math.sin(t * sp), c = Math.cos(t * sp * 0.5), style = (u.dStyle = u.dStyle || 1 + Math.floor(Math.random() * 3));
+  const V = (x, y, z) => new T.Vector3(x, y, z).normalize();
+  for (const [sd, m] of [['Left', 1], ['Right', -1]]) {
+    const ph = style === 2 ? a * m : a;
+    const up = style === 3 ? 0.9 + 0.3 * ph : 0.25 + 0.75 * Math.max(0, ph * m + 0.2);
+    aimBone(b[sd + 'Arm'], b[sd + 'ForeArm'], V(m * lx * 0.7 + fx * 0.35 * c, up, m * lz * 0.7 + fz * 0.35 * c));
+    aimBone(b[sd + 'ForeArm'], b[sd + 'Hand'], V(m * lx * 0.2 + fx * 0.5, 0.9, m * lz * 0.2 + fz * 0.5));
+  }
+  u.model.position.y = Math.abs(Math.sin(t * sp)) * 0.06;
+};
 W.animPerson = function (p, speed, dt) {
   const u = p.userData;
   if (u.mixer) {
@@ -6118,7 +6198,12 @@ const POI_STYLE = {
   oshmarkaz: { col: '#efe0c4', columns: true, trim: '#7a3b2b' },
   bibi: { col: '#ffffff', brick: '#c09060', roof: 'hip', roofCol: '#1f5f8a' },
   kafe2: { col: '#e6d3b0', trim: '#7a3b2b' },
-  mahalla: { col: '#eee8da', trim: '#2e6b4a', floorH: 3.5 }
+  mahalla: { col: '#eee8da', trim: '#2e6b4a', floorH: 3.5 },
+  vokzal: { col: '#e9e1cf', columns: true, trim: '#f4f0e8', floorH: 4 },
+  kitob: { col: '#e6d9c2', trim: '#2a5d8a' },
+  restoran: { col: '#ffffff', brick: '#c49a6c', roof: 'hip', roofCol: '#5b1a1a' },
+  loft: { col: '#6a645e', trim: '#d8834a' },
+  disko: { col: '#2a1a3a', trim: '#ff5ad8', floorH: 3.5 }
 };
 function poiBuilding(p) {
   if (!p.b) return;
@@ -6321,6 +6406,7 @@ function pathPos(path, s) {
   const t = s - sg.s0;
   return { x: sg.a[0] + sg.dx * t + sg.ox, z: sg.a[1] + sg.dz * t + sg.oz, ry: Math.atan2(sg.dx, sg.dz) };
 }
+W.loops = loops; W.loopPath = (a, b, c) => loopPath(a, b, c); W.pathPos = (a, b) => pathPos(a, b);
 function spawnTraffic() {
   const models = [['cobalt', '#f1f1f1'], ['cobalt', '#c9ccd0'], ['gentra', '#111418'], ['gentra', '#f1f1f1'], ['damas', '#f4f4f4'], ['tracker', '#3b4048'], ['nexia', '#9a1f1f'], ['cobalt', '#f1f1f1'], ['gentra', '#c9ccd0'], ['tracker', '#f1f1f1']];
   let k = 0;
@@ -6738,7 +6824,7 @@ G.newDay = function () {
     const prev = S.day - 1, j = G.jobById(S.job.id);
     const off = j.poi === 'bank' && G.dow(prev) >= 5;
     if (!off && S.workedDay !== prev && prev >= S.job.since) {
-      S.missed++;
+      S.missed++; S.rep = Math.max(0, (S.rep || 0) - 5);
       if (S.missed >= 3) { G.sms(j.name, 'Сиз 3 кун ишга келмадингиз. Афсуски, шартнома бекор қилинди.'); S.job = null; S.missed = 0; }
       else G.sms(j.name, 'Кеча ишга келмадингиз. Яна такрорланса, ишдан бўшатамиз.');
     }
@@ -6780,6 +6866,7 @@ function buildPlayer() {
   if (player) W.scene.remove(player);
   const c = G.S.ch, old = c.age >= 55;
   player = W.makePerson({ gender: c.gender, hair: old ? '#bdbdbd' : '#1d1611', shirt: c.gender === 'f' ? '#a3324f' : '#2c6aa0', pants: '#232a36', scale: c.age < 18 ? 0.94 : c.age >= 65 ? 0.96 : 1, cap: c.gender === 'm' && c.age >= 60, h: c.gender === 'f' ? 1.64 : 1.76, scarf: c.gender === 'f' && c.age >= 50 });
+  G.player = player;
   W.scene.add(player);
   if (pcar) { W.scene.remove(pcar); pcar = null; }
   if (G.S.car) {
@@ -6892,7 +6979,8 @@ function readKeys() {
 // ---------- Ҳаракат ----------
 function stepWalk(dt, inp) {
   const S = G.S, age = S.ch.age;
-  let sp = run ? (age >= 65 ? 2.8 : age >= 50 ? 3.6 : 4.4) : 1.6;
+  let sp = run ? (age >= 65 ? 2.8 : age >= 50 ? 3.6 : 4.4) : 2.0;
+  if (G.ride) sp = G.ride.sp;
   if (S.energy < 15 || S.hunger < 10) sp *= 0.6;
   const s = Math.sin(camYaw), c = Math.cos(camYaw);
   const mx = -s * inp.y + c * inp.x, mz = -c * inp.y - s * inp.x, m = Math.hypot(mx, mz);
@@ -6902,7 +6990,7 @@ function stepWalk(dt, inp) {
     S.pos.x += mx / m * sp * k * dt; S.pos.z += mz / m * sp * k * dt;
     const tr = Math.atan2(mx, mz); let d = tr - S.ry; d = Math.atan2(Math.sin(d), Math.cos(d)); S.ry += d * Math.min(1, dt * 10);
     moving = sp * k;
-    if (run) S.energy = Math.max(0, S.energy - dt * 0.05);
+    if (run && !G.ride) S.energy = Math.max(0, S.energy - dt * 0.05);
   }
   W.collide(S.pos, 0.4);
   if (!G.room) for (const t of W.traffic) { // машиналар туртиб юборади
@@ -6912,7 +7000,9 @@ function stepWalk(dt, inp) {
   if (S.car) { const dx = S.pos.x - S.car.x, dz = S.pos.z - S.car.z, d = Math.hypot(dx, dz); if (d < 1.9 && d > 0) { S.pos.x = S.car.x + dx / d * 1.9; S.pos.z = S.car.z + dz / d * 1.9; } }
   player.position.set(S.pos.x, 0, S.pos.z); player.rotation.y = S.ry;
   player.userData.sit = !!G.playerSit;
-  W.animPerson(player, moving, dt);
+  if (G.ride && G.rideTick) G.rideTick(dt, moving);
+  W.animPerson(player, G.ride ? 0 : moving, dt);
+  if (G.danceT > 0) { G.danceT -= dt; G.danceTime = (G.danceTime || 0) + dt; W.dance(player, G.danceTime, 1.1); if (G.danceT <= 0) { G.lockMove = false; if (player.userData.model) player.userData.model.position.set(0, 0, 0); G.danceDone && G.danceDone(); } }
   G.pSpeed = moving;
 }
 let bumpCd = 0;
@@ -7418,7 +7508,8 @@ const STAFF = {
   ]
 };
 const JOBROOM = { count: 'bank', loan: 'bank', waiter: 'cafe', change: 'souvenir', reception: 'hotel', mbank: 'mahalla' };
-const myPlace = s => s.job ? (JOBROOM[G.jobById(s.job.id).task] || null) : null;
+const jroom = j => j.room || JOBROOM[j.task];
+const myPlace = s => s.job ? (jroom(G.jobById(s.job.id)) || null) : null;
 const rel = id => { const r = S().rel[id]; return r == null ? 35 : r; };
 function addRel(st, d) {
   const s = S(), before = rel(st.id), r = Math.max(0, Math.min(100, before + d)); s.rel[st.id] = r;
@@ -7478,47 +7569,89 @@ function lunch(st) {
 function promo(st) {
   const s = S(), j = G.jobById(s.job.id), good = s.job.good || 0, warn = s.job.warn || 0;
   const items = [{ t: 'Ишим қандай?', sub: `Яхши сменалар: ${good} · огоҳлантиришлар: ${warn}/3`, fn: () => G.say(st.n, warn ? `«Хатолар бор. Яна ${3 - warn} та огоҳлантириш — ишдан бўшайсиз.»` : good >= 5 ? '«Яхши ишлаяпсиз, давом этинг.»' : '«Ҳали янгисиз. Кўрамиз.»') }];
-  if (!s.job.rank) items.push({ t: 'Лавозимни оширишни сўраш', sub: '15 та яхши смена ва яхши муносабат керак', fn: () => {
-    if (good >= 15 && rel(st.id) >= 40) { s.job.rank = 1; G.goal('promo'); G.say('Табриклаймиз!', `«Сизни катта ${esc(j.name.toLowerCase())} қилиб тайинлаймиз. Маошингиз 30% ошади.»`); }
-    else G.say(st.n, `«Ҳали эрта. ${good < 15 ? `Яна ${15 - good} та яхши смена ишланг.` : 'Аввал жамоа билан муносабатингизни яхшиланг.'}»`);
+  const nx = G.career && G.career.next(s, rel(st.id));
+  if (nx) items.push({ t: 'Лавозимни оширишни сўраш', sub: nx.need, fn: () => {
+    if (nx.ok) { s.job.rank = (s.job.rank || 0) + 1; G.goal('promo'); s.rep = Math.min(100, (s.rep || 0) + 5); G.say('Табриклаймиз!', `«Сизни ${esc(nx.title.toLowerCase())} лавозимига тайинлаймиз. Маошингиз асосий маошдан ${nx.pct}% юқори бўлади.»`); G.sms(j.name, 'Буйруқ: ' + nx.title + ' лавозимига тайинландингиз.'); }
+    else G.say(st.n, '«Ҳали эрта. ' + nx.miss + '»');
   } });
   G.ui.menu(st.n + ' · ' + st.role, '«' + pick(GREET.strict) + '»', items);
 }
 IN.coverLate = function (j) { // дўст кечикканингизни бир марта ёпади (ҳафтасига)
-  const s = S(), fr = friendsAt(JOBROOM[j.task]);
+  const s = S(), fr = friendsAt(jroom(j));
   if (!fr.length || (s.coverDay && s.day - s.coverDay < 7)) return false;
   s.coverDay = s.day; G.toast(`${fr[0].n} бошлиққа «йўлда тиқилинч экан» деб айтиб қўйди. Жарима йўқ.`, 6000); return true;
 };
 
 // ---------- Хоналар ----------
 const BUILD = {
-  bank(R) {
-    const s = sign(D.bankName.toUpperCase(), '#123766', '#f0c75e');
-    plane(R, 0, 3.2, -R.d / 2 + 0.02, 7, 1.3, new T.MeshLambertMaterial({ map: s }));
-    // пештахта ва ойналар
-    const wood = mat('#6e4b2c'), glass = new T.MeshLambertMaterial({ color: '#bfe0ea', transparent: true, opacity: 0.25, depthWrite: false });
-    bx(R, -2, 0.55, -2.5, 20, 1.1, 0.8, wood, true); bx(R, -2, 1.12, -2.5, 20.2, 0.06, 0.9, mat('#d9cfc0'));
-    bx(R, -2, 1.75, -2.55, 20, 1.2, 0.03, glass);
-    for (let x = -11.5; x <= 7.5; x += 4.75) bx(R, x, 1.75, -2.5, 0.08, 1.2, 0.1, mat('#c8b89a'));
-    // ходимлар столлари
-    R.windows = [-8.5, -3.5, 1.5, 6];
-    R.windows.forEach(x => { table(R, x, -4.4, 1.8, 0.8, '#8a6a48'); monitor(R, x, -4.55, 0); chair(R, x, -5.3, 0, '#2a2a2a'); });
-    // бошлиқ хонаси (ойнали бурчак)
-    bx(R, 8.5, 1.5, -6.5, 0.1, 3, 5, glass); table(R, 11, -8.2, 2, 0.9, '#4a3220'); monitor(R, 11, -8.4, 0); chair(R, 11, -9.2, 0, '#1a1a1a');
-    // мижозлар зонаси
-    for (let x = -10; x <= -4; x += 1.2) chair(R, x, 5, Math.PI, '#2c5d8a');
-    bx(R, 7, 0.7, 5.8, 0.6, 1.4, 0.5, mat('#d8d8d8'), true); bx(R, 7, 1.2, 5.54, 0.4, 0.3, 0.02, mat('#123766', { emissive: '#0d2b55' }));
-    plant(R, -12, -8); plant(R, 12.3, 7); plant(R, -12.3, 7);
+  bank(R) { // очиқ зал: оқ столлар, қизил тўсиқлар, ходим ва мижоз ўтириб гаплашади
+    R.g.children[0].material = new T.MeshPhongMaterial({ map: cv(256, 256, tiles('#f6f6f4', '#e9e9e6', 4), 7, 5), shininess: 90, specular: '#777777' });
+    const red = mat('#c8102e'), white = mat('#f7f7f5'), dark = mat('#1b1b1d');
+    // орқа девор: қизил урғу ва ёритилган логотип панели
+    bx(R, 0, R.h / 2, -R.d / 2 + 0.05, 9.5, R.h, 0.06, red);
+    bx(R, 0, 2.45, -R.d / 2 + 0.12, 6.4, 1.6, 0.1, mat('#ffffff', { emissive: '#d8d8d8' }));
+    plane(R, 0, 2.45, -R.d / 2 + 0.18, 6.2, 1.5, new T.MeshLambertMaterial({ map: cv(1024, 248, (g, w, h) => {
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#c8102e'; g.beginPath(); g.moveTo(60, 190); g.quadraticCurveTo(150, 60, 290, 40); g.lineTo(250, 90); g.quadraticCurveTo(170, 120, 120, 200); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(150, 205); g.quadraticCurveTo(230, 110, 330, 95); g.lineTo(300, 135); g.quadraticCurveTo(240, 150, 205, 210); g.closePath(); g.fill();
+      g.fillStyle = '#2b2b2b'; g.font = 'bold 86px Manrope,Arial'; g.textBaseline = 'middle'; g.fillText(D.bankName.toUpperCase(), 370, 100);
+      g.fillStyle = '#c8102e'; g.font = '44px Manrope,Arial'; g.fillText('Кредит · Омонат · Карталар', 374, 182);
+    }), emissive: '#444444' }));
+    // шифт: қора панжара ва нуқтали чироқлар
+    for (let x = -R.w / 2 + 2; x < R.w / 2; x += 2.6) bx(R, x, R.h - 0.12, 0, 0.12, 0.2, R.d, dark);
+    for (let z = -R.d / 2 + 2; z < R.d / 2; z += 2.6) bx(R, 0, R.h - 0.12, z, R.w, 0.2, 0.12, dark);
+    const spotM = mat('#fffaf0', { emissive: '#fff6dc' });
+    for (let x = -R.w / 2 + 3.3; x < R.w / 2 - 1; x += 2.6) for (let z = -R.d / 2 + 3.3; z < R.d / 2 - 1; z += 5.2) cyl(R, x, R.h - 0.24, z, 0.13, 0.13, 0.06, spotM, 12);
+    // шифтдан осилган йўналиш белгилари
+    [['КАССА · ОПЕРАТОРЛАР ↓', -5, -2.2], ['КРЕДИТ БЎЛИМИ ↓', 3, -2.2], ['КУТИШ ЗАЛИ →', -6, 4.5]].forEach(([t, x, z]) => {
+      bx(R, x - 1.1, R.h - 0.45, z, 0.02, 0.6, 0.02, dark); bx(R, x + 1.1, R.h - 0.45, z, 0.02, 0.6, 0.02, dark);
+      const sg = sign(t, '#ffffff', '#c8102e', 512, 96);
+      plane(R, x, R.h - 0.9, z + 0.03, 2.6, 0.48, new T.MeshLambertMaterial({ map: sg })); plane(R, x, R.h - 0.9, z - 0.03, 2.6, 0.48, new T.MeshLambertMaterial({ map: sg }), Math.PI);
+      bx(R, x - 1.33, R.h - 0.9, z, 0.08, 0.48, 0.08, red); bx(R, x + 1.33, R.h - 0.9, z, 0.08, 0.48, 0.08, red);
+    });
+    // оператор столлари: паст оқ стол, чапда қизил тўсиқ, монитор, рақамли белги
+    R.windows = [-9, -5, -1, 3, 7];
+    R.windows.forEach((x, i) => {
+      bx(R, x, 0.37, -4.5, 1.7, 0.74, 0.85, white, true); bx(R, x, 0.76, -4.5, 1.78, 0.04, 0.92, mat('#ffffff'));
+      bx(R, x - 0.92, 0.62, -4.5, 0.08, 1.24, 1.15, red, true); bx(R, x - 0.92, 1.25, -4.5, 0.1, 0.04, 1.17, mat('#a80d26'));
+      bx(R, x - 0.2, 1.02, -4.72, 0.55, 0.34, 0.04, mat('#15181c', { emissive: '#1c3550' })); bx(R, x - 0.2, 0.83, -4.72, 0.06, 0.12, 0.06, mat('#222'));
+      bx(R, x + 0.35, 0.8, -4.35, 0.42, 0.03, 0.16, mat('#2a2a2a')); // клавиатура
+      bx(R, x + 0.6, 0.9, -4.1, 0.34, 0.24, 0.04, red); plane(R, x + 0.6, 0.9, -4.077, 0.3, 0.2, new T.MeshLambertMaterial({ map: sign((i + 1) + ' ОПЕРАТОР', '#c8102e', '#ffffff', 256, 128) }));
+      bx(R, x + 0.3, 0.79, -4.2, 0.4, 0.02, 0.28, mat('#ffffff')); // қоғозлар
+      chair(R, x, -5.35, 0, '#151515'); // ходим креслоси
+      chair(R, x - 0.25, -3.45, Math.PI, '#1d1d1f'); chair(R, x + 0.45, -3.45, Math.PI, '#1d1d1f'); // мижоз стуллари
+    });
+    // орқада бош ҳисобчи столи ва бошлиқ хонаси (ойнали)
+    table(R, -11.2, -8.3, 1.6, 0.8, '#f2f2f0'); monitor(R, -11.2, -8.5, 0); chair(R, -11.2, -9.1, 0, '#151515');
+    const glass = new T.MeshLambertMaterial({ color: '#bfe0ea', transparent: true, opacity: 0.25, depthWrite: false });
+    bx(R, 9.6, 1.5, -8.1, 0.06, 3, 3.8, glass); bx(R, 11.3, 1.5, -6.2, 3.4, 3, 0.06, glass); bx(R, 9.6, 3.05, -8.1, 0.08, 0.1, 3.8, dark);
+    table(R, 11.4, -8.4, 1.8, 0.85, '#3a3a3c'); monitor(R, 11.4, -8.6, 0); chair(R, 11.4, -9.2, 0, '#111111');
+    // кутиш зали: қора диванлар
+    const sofa = (x, z, ry, n) => { const g = new T.Group(), w = n * 0.7; [[0, 0.22, 0, w, 0.44, 0.75], [0, 0.65, -0.32, w, 0.5, 0.14], [-w / 2, 0.38, 0, 0.12, 0.6, 0.75], [w / 2, 0.38, 0, 0.12, 0.6, 0.75]].forEach(a => { const o = new T.Mesh(UNIT, mat('#202022')); o.scale.set(a[3], a[4], a[5]); o.position.set(a[0], a[1], a[2]); g.add(o); }); g.position.set(R.ox + x, 0, R.oz + z); g.rotation.y = ry; R.g.add(g); };
+    sofa(-10, 7.6, Math.PI, 4); sofa(-12.4, 4.6, Math.PI / 2, 3);
+    bx(R, -10, 0.25, 6.4, 1.2, 0.04, 0.6, mat('#f4f4f2')); bx(R, -10, 0.12, 6.4, 0.06, 0.24, 0.06, dark);
+    R.cols.push({ minX: R.ox - 11.5, maxX: R.ox - 8.5, minZ: R.oz + 7.1, maxZ: R.oz + 8.1, tag: 'room' }, { minX: R.ox - 12.9, maxX: R.ox - 12, minZ: R.oz + 3.5, maxZ: R.oz + 5.7, tag: 'room' });
+    // навбат аппарати, экран, плакатлар
+    bx(R, 7, 0.7, 7.2, 0.6, 1.4, 0.5, mat('#e8e8e6'), true); bx(R, 7, 1.2, 6.94, 0.4, 0.3, 0.02, mat('#c8102e', { emissive: '#5a0010' }));
+    plane(R, 7, 1.62, 6.94, 0.6, 0.16, new T.MeshLambertMaterial({ map: sign('НАВБАТ', '#c8102e', '#ffffff', 256, 64) }), Math.PI);
+    bx(R, -R.w / 2 + 0.05, 2.4, -1, 0.06, 0.9, 1.6, mat('#111', { emissive: '#163048' }));
+    [['ОМОНАТ: ЙИЛИГА 22% ГАЧА', -R.w / 2 + 0.06, 2, 3.5, Math.PI / 2], ['КАРТА 1 КУНДА', R.w / 2 - 0.06, 2, 1, -Math.PI / 2], ['МИКРОҚАРЗ БИЗНЕС УЧУН', R.w / 2 - 0.06, 2, 4.5, -Math.PI / 2]].forEach(([t, x, y, z, ry]) => {
+      plane(R, x, y, z, 1.6, 1.0, new T.MeshLambertMaterial({ map: cv(256, 160, (g, w, h) => { g.fillStyle = '#c8102e'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.fillRect(8, 8, w - 16, h - 16); g.fillStyle = '#c8102e'; g.font = 'bold 26px Manrope,Arial'; g.textAlign = 'center'; const ws = t.split(' '); const a = ws.slice(0, Math.ceil(ws.length / 2)).join(' '), b = ws.slice(Math.ceil(ws.length / 2)).join(' '); g.fillText(a, w / 2, 70); g.fillText(b, w / 2, 108); }) }), ry);
+    });
+    plant(R, -12.2, -9.1); plant(R, 12.3, 8.9); plant(R, -12.3, 8.9); plant(R, 8.6, -4.8);
     flushCols(R);
-    R.desk = { teller: { x: -3.5, z: -5.08, sit: true }, loan: { x: 1.5, z: -5.08, sit: true } };
-    R.custSpot = x => ({ x: R.ox + x, z: R.oz - 1.4 });
-    spot(R, 1.5, -1.4, 'Ойна: банк хизматлари', () => G.ui.bank());
-    spot(R, -3.5, -5.0, 'Иш столингиз', () => deskSpot(), { show: () => ['teller', 'loan'].includes((S().job || {}).id) && !IN.shift });
+    R.desk = { teller: { x: -5, z: -5.35, sit: true }, loan: { x: -1, z: -5.35, sit: true } };
+    R.custSpot = x => ({ x: R.ox + x - 0.25, z: R.oz - 3.45 }); R.custSit = true;
+    spot(R, 7.1, -2.9, 'Операторга мурожаат: банк хизматлари', () => G.ui.bank());
+    spot(R, -5, -5.9, 'Иш столингиз', () => deskSpot(), { show: () => (S().job || {}).id === 'teller' && !IN.shift });
+    spot(R, -1, -5.9, 'Иш столингиз', () => deskSpot(), { show: () => (S().job || {}).id === 'loan' && !IN.shift });
     const st = STAFF.bank;
-    R.staffPos = { dilnoza: [-8.5, -5.3, 0, 1], rustam: [6, -5.3, 0, 1], gulnora: [-11.5, -7.5, 0.6], shuhrat: [11, -9.2, 0, 1] };
+    R.staffPos = { dilnoza: [-9, -5.35, 0, 1], rustam: [3, -5.35, 0, 1], gulnora: [-11.2, -9.1, 0, 1], shuhrat: [11.4, -9.2, 0, 1] };
     st.forEach(x => addStaff(R, x));
-    [-10, -7.6, -5.2].forEach(x => W.sitPerson(npc(R, randPerson(), x, 5, Math.PI).m));
-    R.welcome = D.bankName + ': кассалар ва ходимлар зали';
+    W.sitPerson(npc(R, randPerson({ gender: 'f', shirt: '#f4f4f2', pants: '#1f2f4a' }), 7, -5.35, 0, { name: 'Оператор' }).m);
+    [[-9.25, -3.45], [3.45, -3.45]].forEach(([x, z]) => W.sitPerson(npc(R, randPerson(), x, z, Math.PI).m));
+    [-11.05, -10.35, -9.65].forEach((x, i) => W.sitPerson(npc(R, randPerson({ hair: i === 2 ? '#bdbdbd' : undefined }), x, 7.55, Math.PI).m, true, 0.12));
+    R.welcome = D.bankName + ': мижозлар зали';
   },
   cafe(R) {
     plane(R, 0, 2.7, -R.d / 2 + 0.02, 6, 1.1, new T.MeshLambertMaterial({ map: sign('ЛАБИ ҒОР · ОШ · ШАШЛИК · ЧОЙ', '#5b2a14', '#f6d28b', 1024, 128) }));
@@ -7635,7 +7768,7 @@ function get(id) {
   }
   let R;
   if (MAD[id]) { R = newRoom(id, 36, 36, 12, { open: true, camMax: 7 }); buildMadrasa(R, id); }
-  else if (id === 'bank') { R = newRoom(id, 26, 20, 4.4, { floor: cv(256, 256, tiles('#e8e2d6', '#cfc6b6', 4), 6, 5), wall: '#ece5d6', wains: '#7a5a3a', camMax: 4.6 }); BUILD.bank(R); }
+  else if (id === 'bank') { R = newRoom(id, 26, 20, 4.2, { floor: cv(256, 256, tiles('#f6f6f4', '#e9e9e6', 4), 7, 5), wall: '#f6f6f3', ceil: '#f4f4f2', door: '#2a2a2c', camMax: 4.6 }); BUILD.bank(R); }
   else if (id === 'cafe') { R = newRoom(id, 18, 14, 3.6, { floor: cv(256, 256, tiles('#9b6a42', '#86592f', 4), 4, 3), wall: '#e6d3b0', wains: '#6b4426', camMax: 4.2 }); BUILD.cafe(R); }
   else if (id === 'market') { R = newRoom(id, 22, 16, 4, { floor: cv(256, 256, tiles('#eeeeea', '#d8d8d2', 4), 6, 4), wall: '#f2f2ee', camMax: 4.4 }); BUILD.market(R); }
   else if (id === 'hovli') { R = newRoom(id, 30, 26, 6, { open: true, floor: cv(256, 256, soil, 8, 7), camMax: 5.2 }); BUILD.hovli(R, false); }
@@ -8070,7 +8203,7 @@ const PLACES = {
     W.sitPerson(npc(R, randPerson({ gender: 'f', shirt: '#3d6b47', scarf: true }), 0.5, -4.1, 0).m);
     [-6.5, -5.4, -4.3].forEach((x, i) => W.sitPerson(npc(R, randPerson({ hair: i === 1 ? '#bdbdbd' : undefined }), x, 4.2, Math.PI).m));
     R.desk = { mbank: { x: 5, z: -4.02, sit: true } };
-    R.custSpot = () => ({ x: R.ox + 4.5, z: R.oz - 1.6 });
+    R.custSpot = () => ({ x: R.ox + 4.5, z: R.oz - 2.1 }); R.custSit = true;
     spot(R, 5, -4.02, 'Маҳалла банкири: иш столингиз', () => deskSpot(), { show: () => (S().job || {}).id === 'mbank' && !IN.shift });
     spot(R, 5, -1.3, 'Кредит ҳисоблагичи (ҳамма учун)', () => G.ext && G.ext.calc());
     spot(R, -4.5, -1.6, 'Маҳалла раиси билан гаплашиш', () => G.ext && G.ext.rais());
@@ -8083,6 +8216,205 @@ function groom(price, mins) {
   G.pay(price, 'Сартарошхона', () => G.fade('Сартарош ишлаяпти…', () => { G.advance(mins); s.groomDay = s.day; G.toast('Озода кўринишдасиз. Уч кун давомида ишга суҳбатда фойдаси тегади.', 5500); }));
 }
 IN.PLACES = PLACES;
+
+// ---------- Ресторанлар, дискотека, бошқа шаҳарлар (7-тур) ----------
+function archWall(base, brick, arch) { // ғишт деворда равоқлар
+  return (g, w, h) => {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 16) for (let x = (y / 16) % 2 ? -20 : 0; x < w; x += 40) { g.fillStyle = Math.random() < 0.5 ? brick : base; g.fillRect(x + 1, y + 1, 38, 14); }
+    g.fillStyle = arch; for (let x = 32; x < w; x += 128) { g.beginPath(); g.moveTo(x, h); g.lineTo(x, h * 0.42); g.quadraticCurveTo(x + 32, h * 0.12, x + 64, h * 0.42); g.lineTo(x + 64, h); g.fill(); }
+  };
+}
+function suzani(R, x, y, z, w, h, ry) {
+  plane(R, x, y, z, w, h, new T.MeshLambertMaterial({ map: cv(256, 192, (g, W2, H2) => {
+    g.fillStyle = '#f1e6cc'; g.fillRect(0, 0, W2, H2); g.strokeStyle = '#8a1c2b'; g.lineWidth = 10; g.strokeRect(6, 6, W2 - 12, H2 - 12);
+    for (let i = 0; i < 6; i++) { const cx = 40 + (i % 3) * 88, cy = 60 + Math.floor(i / 3) * 76; g.fillStyle = ['#b3202f', '#1f4f7a', '#c27a1a'][i % 3]; g.beginPath(); g.arc(cx, cy, 26, 0, 7); g.fill(); g.fillStyle = '#f1e6cc'; g.beginPath(); g.arc(cx, cy, 12, 0, 7); g.fill(); g.fillStyle = '#2e6b3a'; for (let k = 0; k < 6; k++) { const a = k * 1.05; g.beginPath(); g.ellipse(cx + Math.cos(a) * 34, cy + Math.sin(a) * 34, 7, 4, a, 0, 7); g.fill(); } }
+  }) }), ry || 0);
+}
+function chandelier(R, x, z) {
+  const gold = mat('#c9a040', { emissive: '#3a2a08' }), bulb = mat('#fff6d8', { emissive: '#ffe9a8' });
+  cyl(R, x, R.h - 0.35, z, 0.02, 0.02, 0.7, gold, 6); cyl(R, x, R.h - 0.75, z, 0.45, 0.3, 0.12, gold, 16);
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, o = new T.Mesh(new T.SphereGeometry(0.07, 8, 6), bulb); o.position.set(R.ox + x + Math.cos(a) * 0.48, R.h - 0.62, R.oz + z + Math.sin(a) * 0.48); R.g.add(o); }
+}
+function clothTable(R, x, z, chairCol) { // оқ дастурхонли стол ва юмшоқ стуллар
+  table(R, x, z, 1.3, 1.0, '#5b3d22'); bx(R, x, 0.765, z, 1.42, 0.03, 1.12, mat('#fbfbf8')); bx(R, x, 0.62, z + 0.56, 1.42, 0.3, 0.02, mat('#f4f4f0')); bx(R, x, 0.62, z - 0.56, 1.42, 0.3, 0.02, mat('#f4f4f0'));
+  cyl(R, x - 0.25, 0.82, z, 0.1, 0.1, 0.02, mat('#ffffff'), 14); cyl(R, x + 0.25, 0.85, z + 0.1, 0.03, 0.03, 0.14, mat('#cfe6ee', { transparent: true, opacity: 0.6 }), 8);
+}
+function waiterNpc(R, x, z, box) { // официант: оқ кўйлак, қора шим, қўлида патнис
+  const n = npc(R, randPerson({ gender: 'm', shirt: '#f4f4f0', pants: '#111111', hair: '#1d1611' }), x, z, 0, { wander: true, box, name: 'Официант' });
+  const tray = new T.Mesh(new T.CylinderGeometry(0.2, 0.2, 0.015, 16), mat('#c8c8c8', { emissive: '#222' })); tray.position.set(0.28, 1.08, 0.3); n.m.add(tray);
+  const bow = new T.Mesh(UNIT, mat('#111')); bow.scale.set(0.12, 0.05, 0.03); bow.position.set(0, 1.48 * (n.m.userData.h || 1.75) / 1.75, 0.11); n.m.add(bow);
+  return n;
+}
+const MENU7 = {
+  restoran: [{ n: 'Самарқанд оши (тўй ош)', p: 65000, h: 60 }, { n: 'Қозон кабоб', p: 85000, h: 60 }, { n: 'Шашлик ассорти', p: 120000, h: 65 }, { n: 'Манти (4 та)', p: 45000, h: 45 }, { n: 'Нишолда ва ҳолва', p: 25000, h: 10 }, { n: 'Кўк чой (чойнак)', p: 12000, h: 2, e: 6 }, { n: 'Уй лимонади', p: 30000, h: 3, e: 4 }],
+  loft: [{ n: 'Цезарь салати', p: 68000, h: 25 }, { n: 'Бургер ва картошка фри', p: 89000, h: 55 }, { n: 'Паста карбонара', p: 95000, h: 50 }, { n: 'Рибай стейк', p: 260000, h: 65 }, { n: 'Капучино', p: 32000, h: 4, e: 10 }, { n: 'Чизкейк', p: 45000, h: 15 }, { n: 'Смузи', p: 38000, h: 6, e: 5 }],
+  disko: [{ n: 'Безалкогол коктейль «Мохито»', p: 45000, h: 3, e: 8 }, { n: 'Энергетик', p: 25000, h: 1, e: 15 }, { n: 'Сув', p: 10000, h: 1, e: 3 }, { n: 'Чипс ва ёнғоқ', p: 30000, h: 10 }]
+};
+function rtables(R, list, build) { R.tables = []; list.forEach((p, i) => { build(p[0], p[1], i); R.tables.push({ x: p[0], z: p[1], i: i + 1 }); }); }
+Object.assign(PLACES, {
+  restoran: { w: 22, d: 16, h: 4.6, o: () => ({ floor: cv(256, 256, tiles('#c9b08a', '#b89c74', 4), 6, 4), wallMat: new T.MeshLambertMaterial({ map: cv(1024, 256, archWall('#d6b48a', '#c49a6c', '#b88a5a'), 3, 1) }), ceil: '#3a2418', camMax: 4.4 }), build(R) {
+    plane(R, 0, R.h - 0.9, -R.d / 2 + 0.03, 9, 1.0, new T.MeshLambertMaterial({ map: sign('«САМАРҚАНД» МИЛЛИЙ ТАОМЛАР РЕСТОРАНИ', '#5b1a1a', '#f3d38a', 1024, 110) }));
+    for (let x = -R.w / 2 + 1; x < R.w / 2; x += 2.2) bx(R, x, R.h - 0.1, 0, 0.18, 0.2, R.d, mat('#4a2c1a')); // ўймакор шифт тўсинлари
+    [[-4, -2.5], [4, -2.5], [-4, 2.5], [4, 2.5]].forEach(([x, z]) => { cyl(R, x, R.h / 2, z, 0.2, 0.2, R.h, mat('#7a4a26'), 10); cyl(R, x, 0.25, z, 0.32, 0.36, 0.5, mat('#5b3418'), 10); cyl(R, x, R.h - 0.35, z, 0.38, 0.22, 0.7, mat('#5b3418'), 10); R.cols.push({ minX: R.ox + x - 0.3, maxX: R.ox + x + 0.3, minZ: R.oz + z - 0.3, maxZ: R.oz + z + 0.3, tag: 'room' }); });
+    suzani(R, -R.w / 2 + 0.03, 2.2, -3, 2.4, 1.8, Math.PI / 2); suzani(R, R.w / 2 - 0.03, 2.2, 2, 2.4, 1.8, -Math.PI / 2); suzani(R, 6.5, 2.4, -R.d / 2 + 0.03, 2.4, 1.8);
+    [[-6, -4], [0, -4], [6, -1], [-6, 1], [0, 1], [-6, 5], [0, 5.2], [6, 4.5]].forEach(([x, z]) => chandelier(R, x, z));
+    rtables(R, [[-7.5, -3.5], [-1.5, -3.8], [1.8, -0.2], [-7.5, 0.8], [-1.5, 0.8], [7.5, 0.6], [-7.5, 4.6], [1.8, 4.4], [7.5, 4.4]], (x, z, i) => {
+      clothTable(R, x, z); const cc = '#7a1f2a';
+      if (i % 3 !== 2) { seatPerson(R, x - 0.9, z, Math.PI / 2, { chairCol: cc }, { guest: true, lang: i === 3 ? 'en' : i === 6 ? 'ru' : null }); seatPerson(R, x + 0.9, z, -Math.PI / 2, { chairCol: cc }); }
+      else { chair(R, x - 0.9, z, Math.PI / 2, cc); chair(R, x + 0.9, z, -Math.PI / 2, cc); }
+    });
+    bx(R, 8, 0.55, -R.d / 2 + 1.3, 4.6, 1.1, 0.8, mat('#5b3418'), true); bx(R, 8, 1.12, -R.d / 2 + 1.3, 4.7, 0.06, 0.9, mat('#c9a77a'));
+    plant(R, -R.w / 2 + 0.9, R.d / 2 - 1.4); plant(R, R.w / 2 - 0.9, R.d / 2 - 1.4);
+    flushCols(R);
+    staffNpc(R, { gender: 'f', shirt: '#7a1f2a', pants: '#1a1a1a', scarf: true }, 8, -R.d / 2 + 0.5, 0, ['Хуш келибсиз!', 'Ош тайёр, марҳамат!'], 'Администратор');
+    const w1 = waiterNpc(R, 3, 1, [-8, 8, -3, 5]); waiterNpc(R, -3, 3, [-8, 8, -3, 5]);
+    spot(R, 8, -R.d / 2 + 2.6, 'Буюртма бериш (официант)', () => foodMenu('«Самарқанд» ресторани', 'Официант: «Марҳамат, менюни кўринг. Ош бугун тўй ошидек!»', MENU7.restoran, 'Официант'));
+    R.desk = { restwaiter: { x: 0, z: 6.6 } };
+    R.welcome = '«Самарқанд» миллий ресторани'; R.amb = 0.05; R.onEnter = () => bubble(w1, pick(['Хуш келибсиз! Марҳамат, ўтиринг.', 'Жой бор, марҳамат!']), 3.5);
+  } },
+  loft: { w: 18, d: 14, h: 4, o: () => ({ floor: cv(256, 256, tiles('#f0ece4', '#e4ded3', 4), 5, 4), wall: '#8a8178', ceil: '#2a2a2c', door: '#1e1e1e', camMax: 4 }), build(R) {
+    plane(R, 0, R.h - 0.8, -R.d / 2 + 0.03, 6, 0.9, new T.MeshLambertMaterial({ map: sign('GREEN LOFT · КАФЕ-РЕСТОРАН', '#2a2a2c', '#f2b48a', 1024, 120), emissive: '#331a0a' }));
+    for (let x = -R.w / 2 + 1.5; x < R.w / 2; x += 3) bx(R, x, R.h - 0.15, 0, 0.25, 0.25, R.d, mat('#1a1a1c')); // қувурлар
+    // деворлар бўйлаб юмшоқ диванлар
+    bx(R, -R.w / 2 + 0.45, 0.25, 0, 0.8, 0.5, R.d - 4, mat('#6b6560'), true); bx(R, -R.w / 2 + 0.12, 0.75, 0, 0.2, 0.7, R.d - 4, mat('#5a544f'));
+    // осилган ўсимликлар ва ротанг чироқлар
+    const leaf = mat('#3f7a3a'), ratt = mat('#c8955a', { emissive: '#3a2008' });
+    for (let i = 0; i < 9; i++) { const x = -6 + (i % 3) * 6, z = -4 + Math.floor(i / 3) * 4; const o = new T.Mesh(new T.SphereGeometry(0.55, 10, 8), leaf); o.position.set(R.ox + x + 1.5, R.h - 0.7, R.oz + z); o.scale.y = 1.4; R.g.add(o); cyl(R, x + 1.5, R.h - 0.2, z, 0.01, 0.01, 0.4, mat('#222'), 4);
+      const l = new T.Mesh(new T.ConeGeometry(0.35, 0.45, 14, 1, true), ratt); l.material.side = T.DoubleSide; l.position.set(R.ox + x, R.h - 1.2, R.oz + z + 1); R.g.add(l); cyl(R, x, R.h - 0.6, z + 1, 0.01, 0.01, 1.0, mat('#222'), 4); }
+    // юмалоқ ойналар ва неон
+    [-4, 0, 4].forEach(x => { cyl(R, x, 2.1, R.d / 2 - 0.05, 0.55, 0.55, 0.03, mat('#cfdde2', { emissive: '#223038' }), 24).rotation.x = Math.PI / 2; });
+    rtables(R, [[-6.8, -3.5], [-6.8, 0], [-6.8, 3.5], [-1.5, -3], [2.5, -3], [-1.5, 1], [2.5, 1], [6.5, -1]], (x, z, i) => {
+      table(R, x, z, 1.2, 0.8, '#b07a4a'); const cc = '#d8834a';
+      const busy = i % 3 !== 2;
+      if (x < -6) { busy ? seatPerson(R, x + 0.9, z, -Math.PI / 2, { chairCol: cc }, { guest: true, lang: i === 1 ? 'en' : null }) : chair(R, x + 0.9, z, -Math.PI / 2, cc); }
+      else if (busy) { seatPerson(R, x - 0.85, z, Math.PI / 2, { chairCol: cc }, { guest: true, lang: i === 4 ? 'ru' : null }); i % 2 ? seatPerson(R, x + 0.85, z, -Math.PI / 2, { chairCol: cc }) : chair(R, x + 0.85, z, -Math.PI / 2, cc); }
+      else { chair(R, x - 0.85, z, Math.PI / 2, cc); chair(R, x + 0.85, z, -Math.PI / 2, cc); }
+    });
+    bx(R, 6, 0.55, -R.d / 2 + 1.2, 4, 1.1, 0.7, mat('#e8e2d6'), true); bx(R, 6, 1.12, -R.d / 2 + 1.2, 4.1, 0.05, 0.8, mat('#b07a4a'));
+    bx(R, 7.2, 1.35, -R.d / 2 + 1.1, 0.5, 0.5, 0.4, mat('#2a2a2a')); // кофе машинаси
+    plant(R, R.w / 2 - 0.8, R.d / 2 - 1.4);
+    flushCols(R);
+    staffNpc(R, { gender: 'f', shirt: '#2a2a2a', pants: '#2a2a2a' }, 6, -R.d / 2 + 0.5, 0, ['Капучино тайёр!', 'Хуш келибсиз!'], 'Бариста');
+    const w1 = waiterNpc(R, 2, 3, [-4, 6, -3, 4.5]);
+    spot(R, 6, -R.d / 2 + 2.4, 'Буюртма бериш', () => foodMenu('Green Loft', 'Официант: «Бугун бизда рибай стейк ва янги чизкейк бор.»', MENU7.loft, 'Официант'));
+    R.desk = { loftwaiter: { x: 0, z: 4.8 } };
+    R.welcome = 'Green Loft: замонавий кафе-ресторан'; R.amb = 0.05; R.onEnter = () => bubble(w1, 'Хуш келибсиз! Ойна ёнида жой бор.', 3.5);
+  } },
+  disko: { w: 22, d: 18, h: 5, o: () => ({ floor: cv(64, 64, (g, w, h) => { g.fillStyle = '#121216'; g.fillRect(0, 0, w, h); }, 1, 1), wall: '#16141c', ceil: '#0b0b0e', door: '#3a1a4a', camMax: 5 }), build(R) {
+    plane(R, 0, R.h - 1, -R.d / 2 + 0.03, 8, 1.2, new T.MeshLambertMaterial({ map: sign('DISCO «ЮЛДУЗ»', '#1a0a2a', '#ff5ad8', 1024, 128), emissive: '#5a1a5a' }));
+    // рангли рақс майдончаси: ҳар плита ўз рангида ёниб-ўчади
+    const cols = ['#ff3b6b', '#ffd23b', '#3bd1ff', '#7a3bff', '#3bff8a', '#ff8a3b'], fl = [];
+    for (let i = -4; i < 4; i++) for (let j = -3; j < 3; j++) { const m = new T.MeshBasicMaterial({ color: pick(cols) }); const o = plane(R, i * 1.2 + 0.6, 0.02, j * 1.2 + 0.2, 1.15, 1.15, m, 0, -Math.PI / 2); fl.push(m); }
+    // ойнали шарлар ва прожекторлар
+    const balls = [];
+    [[-3, -1], [3, 1]].forEach(([x, z]) => { cyl(R, x, R.h - 0.4, z, 0.01, 0.01, 0.8, mat('#888'), 4); const b = new T.Mesh(new T.IcosahedronGeometry(0.45, 1), new T.MeshPhongMaterial({ color: '#dddddd', emissive: '#555555', flatShading: true, shininess: 120 })); b.position.set(R.ox + x, R.h - 1.1, R.oz + z); R.g.add(b); balls.push(b); });
+    const beams = [];
+    for (let i = 0; i < 6; i++) { const m = new T.MeshBasicMaterial({ color: cols[i], transparent: true, opacity: 0.16, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }); const c = new T.Mesh(new T.ConeGeometry(1.4, R.h - 0.3, 16, 1, true), m); c.position.set(R.ox - 6 + i * 2.4, R.h / 2, R.oz - 2 + (i % 2) * 2); R.g.add(c); beams.push(c); }
+    // DJ пульти, бар ва ўтириш жойлари
+    bx(R, 0, 0.6, -R.d / 2 + 1.4, 3.6, 1.2, 1.0, mat('#222', { emissive: '#1a0a2a' }), true); bx(R, 0, 1.25, -R.d / 2 + 1.4, 3.0, 0.1, 0.7, mat('#111', { emissive: '#3a1a6a' }));
+    bx(R, R.w / 2 - 1.2, 0.55, 2, 0.8, 1.1, 6, mat('#2a1a3a', { emissive: '#1a0a2a' }), true); bx(R, R.w / 2 - 1.2, 1.12, 2, 0.9, 0.05, 6.1, mat('#c0c0c8'));
+    for (let z = -0.5; z <= 4.5; z += 1.2) cyl(R, R.w / 2 - 2.1, 0.38, z, 0.2, 0.2, 0.76, mat('#ff3b9b'), 10);
+    bx(R, -R.w / 2 + 0.5, 0.25, 4, 0.9, 0.5, 6, mat('#3a1a4a'), true);
+    flushCols(R);
+    const dj = staffNpc(R, { gender: 'm', shirt: '#111', cap: true }, 0, -R.d / 2 + 0.6, 0, null, 'DJ'); dj.dance = 1.2; dj.ry0 = 0;
+    staffNpc(R, { gender: 'm', shirt: '#2a2a2a', pants: '#111' }, R.w / 2 - 0.5, 2, -Math.PI / 2, null, 'Бармен');
+    R.dancers = [];
+    const nd = G.isMobile ? 8 : 16;
+    for (let k = 0; k < nd; k++) { const ry = Math.random() * 6.28; const n = npc(R, randPerson(), -4.2 + Math.random() * 8.4, -2.8 + Math.random() * 5.8, ry); n.dance = 0.8 + Math.random() * 0.6; n.ry0 = ry; R.dancers.push(n); }
+    [2.5, 4, 5.5].forEach(z => W.sitPerson(npc(R, randPerson(), -R.w / 2 + 0.5, z, Math.PI / 2).m));
+    spot(R, 0, 3.2, 'Рақсга тушиш', () => G.dance && G.dance());
+    spot(R, R.w / 2 - 2.3, 2, 'Бар: ичимликлар', () => foodMenu('Бар', 'Бармен: «Нима қуяй? Бизда фақат безалкогол коктейллар.»', MENU7.disko, 'Бармен'));
+    let t = 0, step = 0;
+    R.tick = dt => { t += dt; step += dt; balls.forEach(b => b.rotation.y += dt * 0.8); beams.forEach((c, i) => { c.rotation.z = Math.sin(t * 0.9 + i) * 0.5; c.rotation.x = Math.cos(t * 0.7 + i * 2) * 0.35; });
+      if (step > 0.45) { step = 0; fl.forEach(m => m.color.set(Math.random() < 0.25 ? '#202028' : pick(cols))); } };
+    R.welcome = 'Дискотека «Юлдуз»'; R.amb = 0.02;
+  } }
+});
+
+// ---------- Бошқа шаҳарлар: Бухоро ва Тошкент (очиқ майдон, четлари бинолар) ----------
+function winTex(base, win, floors, cols, glass) {
+  return cv(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); const fh = h / floors, cw = w / cols;
+    for (let i = 0; i < floors; i++) for (let j = 0; j < cols; j++) { g.fillStyle = glass ? (Math.random() < 0.3 ? '#cfe3ee' : win) : win; g.fillRect(j * cw + cw * 0.2, i * fh + fh * 0.25, cw * 0.6, fh * 0.5); } });
+}
+function block(R, x, z, w, d, h, mtl) { const o = bx(R, x, h / 2, z, w, h, d, mtl); return o; }
+function perimeter(R, styles, hmin, hmax) { // майдон четлари: бўшлиқ кўринмасин
+  const W2 = R.w / 2, D2 = R.d / 2;
+  for (let x = -W2 - 4; x <= W2 + 4; x += 8) { block(R, x, -D2 - 4, 8.2, 8, hmin + Math.random() * (hmax - hmin), pick(styles)); block(R, x, D2 + 4, 8.2, 8, hmin + Math.random() * (hmax - hmin), pick(styles)); }
+  for (let z = -D2 + 4; z <= D2 - 4; z += 8) { block(R, -W2 - 4, z, 8, 8.2, hmin + Math.random() * (hmax - hmin), pick(styles)); block(R, W2 + 4, z, 8, 8.2, hmin + Math.random() * (hmax - hmin), pick(styles)); }
+}
+function tree(R, x, z, s) { s = s || 1; cyl(R, x, 1.2 * s, z, 0.14 * s, 0.2 * s, 2.4 * s, mat('#6b4a2e'), 7); const o = new T.Mesh(new T.SphereGeometry(1.5 * s, 9, 7), mat(pick(['#3f7a3a', '#4a8a40', '#356a30']))); o.position.set(R.ox + x, 3.2 * s, R.oz + z); o.scale.y = 0.9; R.g.add(o); R.cols.push({ minX: R.ox + x - 0.3, maxX: R.ox + x + 0.3, minZ: R.oz + z - 0.3, maxZ: R.oz + z + 0.3, tag: 'room' }); }
+function dome(R, x, y, z, r, col) { const o = new T.Mesh(new T.SphereGeometry(r, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(col)); o.position.set(R.ox + x, y, R.oz + z); o.scale.y = 1.25; R.g.add(o); return o; }
+function cityCrowd(R, n, tourists) {
+  for (let i = 0; i < n; i++) { const lang = tourists && i % 4 === 0 ? (i % 8 === 0 ? 'en' : 'ru') : null; npc(R, randPerson(lang === 'en' ? { shirt: '#5aa0d8', cap: true } : {}), (Math.random() - 0.5) * (R.w - 10), (Math.random() - 0.5) * (R.d - 12), 0, { wander: true, sp: 1.0, lang }); }
+}
+function citySign(R, x, z, text, ry) { cyl(R, x, 1.1, z, 0.05, 0.05, 2.2, mat('#333'), 6); plane(R, x, 2.3, z, 2.4, 0.5, new T.MeshLambertMaterial({ map: sign(text, '#1f4f7a', '#ffffff', 512, 96) }), ry || 0); plane(R, x, 2.3, z, 2.4, 0.5, new T.MeshLambertMaterial({ map: sign(text, '#1f4f7a', '#ffffff', 512, 96) }), (ry || 0) + Math.PI); }
+const CITY = {}; // шаҳар саҳналари; G.travel шуларни ишлатади
+function cityCommon(R, c, places) {
+  const ex = R.spots.shift(); R.g.remove(ex.m); // «Кўчага чиқиш» йўқ: вокзал орқали қайтилади
+  const T7 = G.travel || {};
+  spot(R, places.st[0], places.st[1], 'Вокзал: қайтиш ёки бошқа шаҳарга чипта', () => G.travel.station());
+  citySign(R, places.st[0] + 3, places.st[1], c.name.toUpperCase() + ' ВОКЗАЛИ');
+  spot(R, places.atm[0], places.atm[1], 'Банкомат (бошқа банк)', () => G.ui.atm(true));
+  bx(R, places.atm[0], 0.8, places.atm[1] - 0.6, 0.8, 1.6, 0.5, mat('#2a5d8a'), true);
+  spot(R, places.inn[0], places.inn[1], 'Меҳмонхона, хостел ёки ижара', () => G.travel.lodging());
+  citySign(R, places.inn[0] + 2.5, places.inn[1], 'ХОСТЕЛ · МЕҲМОНХОНА');
+  spot(R, places.food[0], places.food[1], places.foodLabel, () => foodMenu(places.foodTitle, places.foodIntro, places.menu, 'Официант'));
+  places.jobs.forEach(([x, z, k]) => spot(R, x, z, 'Кунлик иш: ' + G.travel.jobName(k), () => G.travel.dayJob(k)));
+  places.sights.forEach(([x, z, k]) => spot(R, x, z, 'Тарихий жой: ' + G.travel.sightName(k), () => G.travel.sight(k), { r: 3 }));
+  flushCols(R);
+}
+Object.assign(PLACES, {
+  city_bukhara: { w: 76, d: 60, h: 10, o: () => ({ open: true, floor: cv(256, 256, tiles('#cdb48e', '#bfa47c', 8), 14, 11), camMax: 6.5 }), build(R) {
+    const brick = new T.MeshLambertMaterial({ map: cv(256, 256, archWall('#cfae80', '#bf9b6a', '#a8875a'), 2, 2) }), plain = mat('#d6b98e'), mud = mat('#c4a272');
+    perimeter(R, [brick, plain, mud], 6, 11);
+    // Минораи Калон ва масжид
+    cyl(R, -22, 13, -20, 1.6, 2.3, 26, new T.MeshLambertMaterial({ map: cv(128, 256, archWall('#caa576', '#b88f5c', '#9f7a4a'), 2, 6) }), 18); cyl(R, -22, 26.8, -20, 2.0, 1.6, 1.6, mat('#b89060'), 18); dome(R, -22, 27.6, -20, 1.2, '#b89060');
+    R.cols.push({ minX: R.ox - 24.5, maxX: R.ox - 19.5, minZ: R.oz - 22.5, maxZ: R.oz - 17.5, tag: 'room' });
+    block(R, -8, -24, 22, 8, 9, brick); bx(R, -8, 6, -19.9, 7, 12, 0.6, mat('#c09a68')); plane(R, -8, 6, -19.55, 4.5, 8, mat('#1f5f8a')); dome(R, -8, 9, -25, 4, '#2a7fb0');
+    // Арк қалъаси
+    block(R, 24, -22, 24, 10, 10, mud); cyl(R, 18, 6, -16.5, 2.2, 2.6, 12, mud, 14); cyl(R, 24.5, 6, -16.5, 2.2, 2.6, 12, mud, 14); bx(R, 21.25, 8, -16.8, 4.4, 4, 2, mud);
+    bx(R, 21.25, 2.5, -15.9, 3, 5, 0.2, mat('#5b3a20')); R.cols.push({ minX: R.ox + 12, maxX: R.ox + 36, minZ: R.oz - 27, maxZ: R.oz - 14.5, tag: 'room' });
+    // Лаби Ҳовуз: ҳовуз, тут дарахтлари, Нодир Девонбеги мадрасаси
+    bx(R, -18, 0.15, 8, 13, 0.3, 9, mat('#bca27a'), true); plane(R, -18, 0.32, 8, 12, 8, mat('#3f8fa8', { emissive: '#0a2a38' }), 0, -Math.PI / 2);
+    [[-26, 3], [-26, 13], [-10, 3], [-10, 13], [-18, 14.5]].forEach(([x, z]) => tree(R, x, z, 1.3));
+    block(R, -18, 24, 18, 6, 10, brick); bx(R, -18, 6.5, 20.9, 7, 13, 0.4, mat('#c09a68')); plane(R, -18, 7, 20.6, 4.6, 8.5, new T.MeshLambertMaterial({ map: cv(128, 256, (g, w, h) => { g.fillStyle = '#1f5f8a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8c35a'; g.beginPath(); g.arc(w / 2, h * 0.3, 26, 0, 7); g.fill(); g.fillStyle = '#ffffff'; for (let i = 0; i < 12; i++) g.fillRect(8 + (i % 4) * 30, h * 0.55 + Math.floor(i / 4) * 30, 18, 18); }) }), Math.PI);
+    // ҳунармандлар растаси (сўри ва соябон)
+    for (let i = 0; i < 4; i++) { const x = 4 + i * 5; bx(R, x, 0.5, -4, 3.6, 1.0, 1.4, mat('#8a5a32'), true); bx(R, x, 2.6, -4, 4, 0.1, 2.2, mat(pick(['#b3202f', '#1f4f7a', '#c27a1a', '#2e6b3a']))); for (let k = 0; k < 4; k++) bx(R, x - 1.3 + k * 0.9, 1.1, -4, 0.5, 0.2, 0.5, mat(pick(['#2a7fb0', '#c84a2a', '#e8c35a', '#ffffff']))); }
+    // чойхона сўриси
+    bx(R, 16, 0.4, 10, 4, 0.8, 3, mat('#7a4a26'), true); bx(R, 16, 0.82, 10, 4, 0.05, 3, mat('#b3202f'));
+    for (let k = 0; k < 2; k++) { const p = npc(R, randPerson({ gender: 'm', hair: '#bdbdbd' }), 15.2 + k * 1.6, 10, Math.PI * k); p.m.position.y = 0.82; W.sitPerson(p.m, true, 0, 'floor'); }
+    for (let i = 0; i < 10; i++) tree(R, -34 + Math.random() * 68, (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 6) + 2, 1);
+    cityCrowd(R, G.isMobile ? 8 : 16, true);
+    cityCommon(R, G.DATA.cities.bukhara, { st: [0, 26], atm: [6, 24], inn: [28, 20], food: [16, 12.4], foodLabel: 'Чойхона: Бухоро оши ва чой', foodTitle: 'Лаби Ҳовуз чойхонаси', foodIntro: 'Чойхоначи: «Бухоро оши, шивит оши — марҳамат!»', menu: [{ n: 'Бухоро оши', p: 45000, h: 55 }, { n: 'Шивит оши (кўк ош)', p: 42000, h: 50 }, { n: 'Бухоро сомсаси', p: 10000, h: 18 }, { n: 'Кўк чой', p: 6000, h: 2, e: 6 }],
+      jobs: [[9, -1.5, 'hunar'], [-4, -10, 'gid']], sights: [[-22, -15, 'kalon'], [21, -13, 'ark'], [-18, 2, 'labihovuz']] });
+    R.welcome = 'Бухоро: Лаби Ҳовуз ва Калон атрофи'; R.amb = 0.1;
+  } },
+  city_tashkent: { w: 80, d: 64, h: 10, o: () => ({ open: true, floor: cv(256, 256, tiles('#c8c8c4', '#b8b8b2', 8), 16, 13), camMax: 6.5 }), build(R) {
+    const g1 = new T.MeshLambertMaterial({ map: winTex('#9aa7b4', '#28435c', 10, 6, true) }), g2 = new T.MeshLambertMaterial({ map: winTex('#e6e0d2', '#3a4a5a', 8, 6) }), g3 = new T.MeshLambertMaterial({ map: winTex('#4a6a8a', '#9fd0ee', 14, 5, true) });
+    perimeter(R, [g1, g2, g3], 14, 30);
+    // Амир Темур хиёбони: ҳайкал, гулзор, дарахтлар
+    cyl(R, 0, 0.15, -6, 9, 9, 0.3, mat('#5a8a4a'), 40); cyl(R, 0, 0.32, -6, 3, 3, 0.1, mat('#c0392b'), 30);
+    bx(R, 0, 1.6, -6, 3, 3.2, 2, mat('#5a4a3a'), true); bx(R, 0, 3.9, -6, 0.9, 1.4, 2.6, mat('#3a4a3a')); bx(R, 0, 3.5, -4.8, 0.35, 1.4, 0.35, mat('#3a4a3a')); bx(R, 0, 3.5, -7.2, 0.35, 1.4, 0.35, mat('#3a4a3a')); bx(R, 0, 5.0, -5.2, 0.5, 1.2, 0.6, mat('#3a4a3a')); cyl(R, 0, 5.4, -6.3, 0.28, 0.32, 1.2, mat('#3a4a3a'), 10); const hd = new T.Mesh(new T.SphereGeometry(0.22, 10, 8), mat('#3a4a3a')); hd.position.set(R.ox, 6.2, R.oz - 6.3); R.g.add(hd);
+    for (let a = 0; a < 12; a++) tree(R, Math.cos(a * 0.52) * 12, -6 + Math.sin(a * 0.52) * 12, 1.2);
+    // «Ўзбекистон» меҳмонхонаси (эгри фасад) орқада
+    block(R, 0, -36, 30, 6, 32, new T.MeshLambertMaterial({ map: winTex('#e8e2d4', '#c9b07a', 17, 10) }));
+    // Чорсу бозори гумбази
+    cyl(R, -26, 2.5, -16, 9, 9, 5, mat('#e6dccb'), 28); dome(R, -26, 5, -16, 9, '#1f6fae'); R.cols.push({ minX: R.ox - 35, maxX: R.ox - 17, minZ: R.oz - 25, maxZ: R.oz - 7, tag: 'room' });
+    plane(R, -26, 3.2, -6.95, 6, 1.0, new T.MeshLambertMaterial({ map: sign('ЧОРСУ БОЗОРИ', '#1f6fae', '#ffffff', 512, 96) }));
+    // Метро кириш жойи
+    bx(R, 22, 1.4, 6, 4, 2.8, 3, mat('#d8d4ca'), true); bx(R, 22, 2.9, 6, 4.4, 0.2, 3.4, mat('#1f4f9a')); const mt = plane(R, 22, 3.6, 7.6, 1.2, 1.2, new T.MeshLambertMaterial({ map: sign('М', '#1f4f9a', '#ffffff', 128, 128), emissive: '#102a50' }), 0);
+    // ресторан ва офис биноси
+    block(R, 30, -12, 12, 8, 7, g2); plane(R, 30, 4.5, -7.95, 8, 1.0, new T.MeshLambertMaterial({ map: sign('«БЕШ ҚОЗОН» ОШ МАРКАЗИ', '#7a3b2b', '#f6d28b', 1024, 128) })); R.cols.push({ minX: R.ox + 24, maxX: R.ox + 36, minZ: R.oz - 16, maxZ: R.oz - 8, tag: 'room' });
+    block(R, -30, 14, 10, 10, 18, g1); plane(R, -24.95, 4, 14, 6, 1.0, new T.MeshLambertMaterial({ map: sign('ТОШКЕНТ СИТИ · ОФИСЛАР', '#123766', '#ffffff', 1024, 128) }), Math.PI / 2); R.cols.push({ minX: R.ox - 35, maxX: R.ox - 25, minZ: R.oz + 9, maxZ: R.oz + 19, tag: 'room' });
+    for (let i = 0; i < 8; i++) tree(R, -36 + i * 10, 22, 1);
+    cityCrowd(R, G.isMobile ? 9 : 18, true);
+    cityCommon(R, G.DATA.cities.tashkent, { st: [0, 28], atm: [8, 26], inn: [30, 22], food: [30, -6.5], foodLabel: '«Беш қозон»: Тошкент оши', foodTitle: '«Беш қозон» ош маркази', foodIntro: 'Официант: «Тошкент оши, қази билан — марҳамат!»', menu: [{ n: 'Тошкент оши (қази билан)', p: 55000, h: 60 }, { n: 'Лағмон', p: 38000, h: 45 }, { n: 'Тандир сомса', p: 12000, h: 18 }, { n: 'Кўк чой', p: 7000, h: 2, e: 6 }, { n: 'Компот', p: 10000, h: 3 }],
+      jobs: [[-24.4, 18, 'ofis'], [30, -4, 'oshxona'], [-26, -5.5, 'chorsu']], sights: [[0, 3, 'temur'], [-26, -4, 'chorsu_s'], [22, 9.5, 'metro']] });
+    R.welcome = 'Тошкент: Амир Темур хиёбони атрофи'; R.amb = 0.12;
+  } }
+});
+IN.CITY = CITY;
 
 // ---------- Кириш ва чиқиш ----------
 const poiById = id => D.pois.find(p => p.id === id);
@@ -8162,7 +8494,7 @@ function loanQ() {
 const BOSSWARN = ['«Эҳтиёт бўлинг! Мижоз шикоят ёзса, ўзингиз жавоб берасиз.»', '«Бу хато яна такрорланмасин.»', '«Касса тўғри чиқмаса, кам пулни маошингиздан ушлаймиз.»'];
 function bossName(place) { const b = (STAFF[place] || []).find(x => x.boss); return b ? b.n : 'Бошлиқ'; }
 IN.workShift = function (j, done) {
-  const place = JOBROOM[j.task]; if (!place) return false;
+  const place = jroom(j); if (!place) return false;
   if (IN.shift) { G.toast('Смена давом этяпти'); return true; }
   IN.enter(place, R => startShift(R, j, done));
   return true;
@@ -8175,7 +8507,7 @@ function startShift(R, j, done) {
   G.placePlayer(R.ox + desk.x, R.oz + desk.z, lock ? 0 : Math.PI); G.lockMove = lock; if (lock) G.setCam(Math.PI, 3.2); G.playerSit = lock && !!desk.sit;
   const n = 4, per = Math.max(10, Math.round((j.to * 60 - s.min) / n));
   IN.shift = { R, j, done, n, i: 0, right: 0, per, cust: null, wait: 0.6, lock };
-  IN.shift.help = friendsAt(JOBROOM[j.task]).length > 0;
+  IN.shift.help = friendsAt(jroom(j)).length > 0;
   G.toast(lock ? 'Смена бошланди. Мижозлар навбати келяпти.' : 'Смена бошланди. Мижозлар столларга ўтиради, сариқ доирага бориб хизмат кўрсатинг.', 5000);
 }
 function spawnCustomer() {
@@ -8191,6 +8523,7 @@ function spawnCustomer() {
 function customerArrived(c) {
   const sh = IN.shift; if (!sh) return;
   c.m.rotation.y = sh.lock ? Math.PI : Math.PI / 2;
+  if (sh.lock && sh.R.custSit) W.sitPerson(c.m, true, 0.12);
   if (sh.lock) task(sh, c);
   else { // официант: столга бориб хизмат
     const R = sh.R, t = sh.table;
@@ -8226,11 +8559,11 @@ function task(sh, c) {
   }
 }
 function finishCustomer(sh, c, ok) {
-  const place = JOBROOM[sh.j.task];
+  const place = jroom(sh.j);
   if (ok) { sh.right++; G.toast(pick(['Мижоз: «Раҳмат!»', 'Мижоз мамнун кетди.', 'Мижоз: «Катта раҳмат, тез бўлди!»'])); }
   else { sh.bad = (sh.bad || 0) + 1; G.toast(bossName(place) + ': ' + pick(BOSSWARN), 5500); }
   G.advance(sh.per); sh.i++;
-  const R = sh.R; c.path = [{ x: c.m.position.x, z: R.oz + R.d / 2 - 3 }, { x: R.ox, z: R.oz + R.d / 2 - 0.8 }]; c.arrive = () => { R.g.remove(c.m); R.npcs.splice(R.npcs.indexOf(c), 1); };
+  const R = sh.R; W.sitPerson(c.m, false); c.path = [{ x: c.m.position.x, z: R.oz + R.d / 2 - 3 }, { x: R.ox, z: R.oz + R.d / 2 - 0.8 }]; c.arrive = () => { R.g.remove(c.m); R.npcs.splice(R.npcs.indexOf(c), 1); };
   sh.cust = null; sh.wait = 1.6;
   if (sh.i >= sh.n) {
     IN.shift = null; G.lockMove = false; G.playerSit = false;
@@ -8244,6 +8577,7 @@ IN.tick = function (dt) {
   const R = G.room; if (!R) return;
   pulse += dt; ringMat.opacity = 0.55 + 0.35 * Math.sin(pulse * 4);
   for (const sp of R.spots) sp.m.visible = !sp.show || sp.show();
+  if (R.tick) R.tick(dt);
   for (const n of R.npcs.slice()) {
     let v = 0;
     if (n.path && n.path.length) {
@@ -8265,6 +8599,7 @@ IN.tick = function (dt) {
     }
     if (n.bub && (n.bubT -= dt) <= 0) { n.m.remove(n.bub); n.bub = null; }
     W.animPerson(n.m, v, dt);
+    if (n.dance && !v) { n.dt0 = (n.dt0 == null ? Math.random() * 9 : n.dt0) + dt; W.dance(n.m, n.dt0, n.dance); n.m.rotation.y = n.ry0 + Math.sin(n.dt0 * 1.3) * 0.6; }
   }
   if (R.callers) { // сотувчилар чақиради
     R.callT = (R.callT || 1) - dt;
@@ -8325,7 +8660,7 @@ IN.hint = function () {
   if (IN.shift) return IN.shift.lock ? 'мижозга хизмат кўрсатинг' : 'мижоз ўтирган столга боринг (сариқ доира)';
   const j = s.job && G.jobById(s.job.id), h = G.hour();
   if (j && !j.free && s.workedDay !== s.day && s.job.since <= s.day && h >= j.from - 1 && h < j.to - 1 && !(j.poi === 'bank' && G.dow(s.day) >= 5)) {
-    const place = JOBROOM[j.task];
+    const place = jroom(j);
     return place ? `иш вақти — ${poiById(place).name} ичидаги иш жойингизга боринг` : `иш вақти — ${poiById(j.poi).name}га боринг`;
   }
   if (s.hunger < 30) return 'овқатланинг (кафе, супермаркет ёки уйдаги стол)';
@@ -8399,7 +8734,7 @@ function menu(title, intro, items, cls) { // items: [{t, sub, fn, dis}]
   return b;
 }
 G.say = say;
-G.ui = { menu: (...a) => menu(...a), countWidget: (...a) => countWidget(...a), quiz: (...a) => quiz(...a), bank: () => bank(), cafe: () => food('Лаби Ғор кафеси', D.cafe, 'waiter'), market: () => market(), souvenir: () => souvenir(), home: () => home(), sleep: () => sleep(), bag: () => bag(), shift: j => shift(j), runTasks: (j, d) => runTasks(j, d), haggle: (it, pl, o) => haggle(it, pl, o), hotel: () => hotel() };
+G.ui = { menu: (...a) => menu(...a), countWidget: (...a) => countWidget(...a), quiz: (...a) => quiz(...a), bank: () => bank(), cafe: () => food('Лаби Ғор кафеси', D.cafe, 'waiter'), market: () => market(), souvenir: () => souvenir(), home: () => home(), sleep: () => sleep(), bag: () => bag(), shift: j => shift(j), runTasks: (j, d) => runTasks(j, d), haggle: (it, pl, o) => haggle(it, pl, o), hotel: () => hotel(), atm: f => atm(f) };
 
 // ---------- Мурожаат ----------
 function addr() { const c = S().ch, a = c.age; return c.gender === 'f' ? (a < 25 ? 'синглим' : a <= 55 ? 'опа' : 'она') : (a < 25 ? 'ука' : a <= 55 ? 'ака' : 'ота'); }
@@ -8674,7 +9009,7 @@ function apply(j) {
       if (r >= n - (n > 2 ? 1 : 0)) {
         // ҳаммани ҳам олишмайди: тажриба, тил, кўриниш ва уринишлар сони таъсир қилади
         s.tries = s.tries || {}; const tr = s.tries[j.id] || 0;
-        let ch = 0.45 + (r === n ? 0.2 : 0) + (cert ? 0.15 : 0) + (s.groomDay != null && s.day - s.groomDay <= 3 ? 0.1 : 0) + Math.min(0.15, (s.workDays || 0) * 0.01) + (tr >= 2 ? 0.25 : 0);
+        let ch = 0.45 + (r === n ? 0.2 : 0) + (cert ? 0.15 : 0) + (s.groomDay != null && s.day - s.groomDay <= 3 ? 0.1 : 0) + Math.min(0.15, (s.workDays || 0) * 0.01) + (tr >= 2 ? 0.25 : 0) + Math.min(0.15, ((s.booksDone || []).length) * 0.05);
         if (s.ch && s.ch.age < 20 && !['waiter', 'seller', 'courier'].includes(j.id)) ch -= 0.1;
         if (Math.random() < Math.min(0.92, ch)) { delete s.tries[j.id]; hire(j); return; }
         s.tries[j.id] = tr + 1; s.fail[j.id] = s.day + 2;
@@ -8692,6 +9027,7 @@ function hire(j) {
   say('Табриклаймиз!', `Сиз «${j.name}» лавозимига қабул қилиндингиз.${j.free ? ' Ишни истаган пайтда бошлашингиз мумкин.' : ` Иш вақти ${j.from}:00–${j.to}:00. Эртадан ишга келинг (кечикманг).`}${j.toCard ? ' Маош картага тушади.' : ''}`);
 }
 function shift(j) {
+  if (S().city && S().city !== 'samarkand') { say('Смена', 'Ҳозир ' + D.cities[S().city].name + 'дасиз. Самарқандга вокзал орқали қайтасиз (телефондаги «Чипталар» ёки вокзал).'); return; }
   const s = S(), h = G.hour();
   if (j.poi === 'bank' && G.dow(s.day) >= 5) { say('Дам олиш куни', 'Банк шанба ва якшанба ишламайди.'); return; }
   if (s.workedDay === s.day && s.job.since <= s.day) { say('Смена', 'Бугунги сменангиз тугади. Эртага келинг.'); return; }
@@ -8700,10 +9036,10 @@ function shift(j) {
   let late = h > j.from + 1;
   if (late && G.IN && G.IN.coverLate(j)) late = false;
   const done = (right, n = 3) => {
-    let pay = j.pay / 22 * (0.7 + 0.3 * right / n) * (s.job.rank ? 1.3 : 1); if (late) pay *= 0.8; pay = Math.round(pay / 1000) * 1000;
-    if (right / n >= 0.75) s.job.good = (s.job.good || 0) + 1;
+    let pay = j.pay / 22 * (0.7 + 0.3 * right / n) * (G.rankMul ? G.rankMul(s.job) : (s.job.rank ? 1.3 : 1)); if (late) pay *= 0.8; pay = Math.round(pay / 1000) * 1000;
+    if (right / n >= 0.75) { s.job.good = (s.job.good || 0) + 1; s.rep = Math.min(100, (s.rep || 0) + 2); }
     let warn = '';
-    if (right / n < 0.5) { s.job.warn = (s.job.warn || 0) + 1; warn = s.job.warn >= 3 ? '<br><br><b>Бошлиқ: «Кўп хато қилдингиз. Учинчи огоҳлантириш — шартнома бекор қилинади.»</b>' : `<br><br><b>Бошлиқдан огоҳлантириш (${s.job.warn}/3).</b>`; }
+    if (right / n < 0.5) { s.job.warn = (s.job.warn || 0) + 1; s.rep = Math.max(0, (s.rep || 0) - 6); warn = s.job.warn >= 3 ? '<br><br><b>Бошлиқ: «Кўп хато қилдингиз. Учинчи огоҳлантириш — шартнома бекор қилинади.»</b>' : `<br><br><b>Бошлиқдан огоҳлантириш (${s.job.warn}/3).</b>`; }
     G.goal && G.goal('work');
     const endMin = j.to * 60; if (s.min < endMin) G.advance(endMin - s.min);
     s.energy = Math.max(5, s.energy - 25); s.workedDay = s.day; s.missed = 0; s.workDays = (s.workDays || 0) + 1;
@@ -8711,7 +9047,7 @@ function shift(j) {
     if (j.toCard) { s.card.bal += pay; G.cardTx(pay, 'Маош (кунлик)'); } else s.cash += pay;
     s.cash += tip;
     const fired = s.job.warn >= 3;
-    say('Смена тугади', `Тўғри бажарилган топшириқ: ${right}/${n}.${late ? ' Кечикканингиз учун 20% ушланди.' : ''}<br>Кунлик иш ҳақи: <b>${fmt(pay)}</b>${j.toCard ? ' (картага)' : ' (нақд)'}${tip ? `<br>Чойчақа: ${fmt(tip)}` : ''}${s.job.rank ? '<br><span class="muted">Катта мутахассис: маош +30%</span>' : ''}${warn}`);
+    say('Смена тугади', `Тўғри бажарилган топшириқ: ${right}/${n}.${late ? ' Кечикканингиз учун 20% ушланди.' : ''}<br>Кунлик иш ҳақи: <b>${fmt(pay)}</b>${j.toCard ? ' (картага)' : ' (нақд)'}${tip ? `<br>Чойчақа: ${fmt(tip)}` : ''}${s.job.rank ? '<br><span class="muted">' + (G.rankTitle ? G.rankTitle(s.job) : 'Катта мутахассис') + ': маош +' + Math.round(((G.rankMul ? G.rankMul(s.job) : 1.3) - 1) * 100) + '%</span>' : ''}${warn}`);
     if (fired) { s.job = null; G.sms(j.name, 'Кўп хатолар сабабли шартнома бекор қилинди.'); }
   };
   if (G.IN && G.IN.workShift(j, done)) return;
@@ -8894,7 +9230,7 @@ G.missionTick = function () {
 G.phone = function () {
   if (!G.isPlaying() || M.isOpen()) return;
   const s = S();
-  const apps = [['%', 'Ҳисоблагич', () => G.ext && G.ext.calc()], ['Л', 'Луғат', () => G.ext && G.ext.phrasebook()], ['Х', 'Хабарлар', smsApp], ['Қ', 'Қўнғироқ', calls], ['Б', 'Банк', bankApp], ['И', 'Ишлар', jobsApp], ['Ҳ', 'Харита', mapApp], ['С', 'Сумка', bag], ['М', 'Мақсадлар', () => G.IN.goalsApp()], ['Т', 'Такси', taxiCall], ['⚙', 'Созлама', settings]];
+  const apps = [['%', 'Ҳисоблагич', () => G.ext && G.ext.calc()], ['Л', 'Луғат', () => G.ext && G.ext.phrasebook()], ['Х', 'Хабарлар', smsApp], ['Қ', 'Қўнғироқ', calls], ['Б', 'Банк', bankApp], ['И', 'Ишлар', jobsApp], ['Ҳ', 'Харита', mapApp], ['С', 'Сумка', bag], ['М', 'Мақсадлар', () => G.IN.goalsApp()], ['Т', 'Такси', taxiCall], ['Ч', 'Чипталар', () => G.travel && G.travel.station(true)], ['К', 'Китоблар', () => G.books && G.books.app()], ['★', 'Касбим', () => G.career && G.career.app()], ['⚙', 'Созлама', settings]];
   const b = M.open({ title: G.clockStr() + (s.sim ? '' : ' · SIM йўқ'), cls: 'phone', html: `<p class="muted">${esc(s.ch.name)}, ${s.ch.age} ёш · ${esc(s.ch.cit)}</p><div class="apps" id="ap"></div>`, btns: [{ t: 'Ёпиш', cls: 'sec' }] });
   apps.forEach(([ic, nm, fn]) => { const e = document.createElement('button'); e.innerHTML = `<b>${ic}</b>${nm}`; e.onclick = fn; b.querySelector('#ap').appendChild(e); });
 };
@@ -8938,6 +9274,7 @@ function mapApp() {
   D.pois.filter(p => !p.small).forEach(p => { const e = document.createElement('button'); e.className = 'sec'; e.textContent = p.icon + ' · ' + p.name; e.onclick = () => { route(p); M.close(); }; l.appendChild(e); });
 }
 function taxiCall() {
+  if (S().city && S().city !== 'samarkand') { say('Такси', 'Ҳозир ' + D.cities[S().city].name + 'дасиз. Самарқандга вокзал орқали қайтасиз (телефондаги «Чипталар» ёки вокзал).'); return; }
   const s = S();
   if (!s.sim) { say('Такси', 'SIM карта йўқ. Супермаркетдан SIM карта олинг.'); return; }
   menu('Такси чақириш', 'Манзилни танланг. Машина 5 дақиқада келади.', D.pois.filter(p => !p.small).map(p => {
@@ -9290,6 +9627,437 @@ if (G.IN) G.IN.tick = function (dt) {
     homeMark.visible = !G.room;
   } catch (e) {}
 };
+})();
+
+</script>
+<script>
+// 7-тур: сафарлар (Бухоро, Тошкент), лавозим кўтарилиши, китоблар, дискотека ва рақс.
+// Янги шаҳар қўшиш: data.js даги G.DATA.cities ва G.DATA.routes га ёзув, interiors.js даги PLACES га 'city_<id>' саҳнаси.
+(function () {
+  const D = G.DATA, S = () => G.S, fmt = n => G.fmt(n), esc = s => G.esc(s), M = G.modal;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const say = (t, h) => G.say(t, h), menu = (t, i, l) => G.ui.menu(t, i, l);
+  const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const dur = m => (m >= 60 ? Math.floor(m / 60) + ' соат' : '') + (m % 60 ? (m >= 60 ? ' ' : '') + (m % 60) + ' дақиқа' : '');
+  const cityId = () => S().city || 'samarkand';
+  const cname = id => D.cities[id].name;
+
+  function payCard(sum, what, done) { // онлайн тўлов: фақат карта
+    const c = S().card;
+    if (!c) { say('Онлайн тўлов', 'Онлайн тўлаш учун банк картаси керак. Банкда карта очинг.'); return; }
+    if (c.blocked) { say('Онлайн тўлов', 'Картангиз блокланган.'); return; }
+    if (c.bal < sum) { say('Онлайн тўлов', `Картада маблағ етарли эмас. Керак: ${fmt(sum)}, бор: ${fmt(c.bal)}.`); return; }
+    M.open({ title: 'Онлайн тўлов', html: `<p>${esc(what)}</p><p>Сумма: <b>${fmt(sum)}</b></p><p class="muted">Картадан ечилади. Қолдиқ: ${fmt(c.bal)}</p>`, btns: [{ t: 'Тўлаш', cls: 'ok', fn: () => { c.bal -= sum; G.cardTx(-sum, what); done(); } }, { t: 'Бекор', cls: 'sec' }] });
+  }
+
+  // ---------- Сафар ----------
+  const TR = G.travel = {};
+  function vokzalOut() {
+    const p = D.pois.find(x => x.id === 'vokzal');
+    let dx = p.x - p.b[0], dz = p.z - p.b[1]; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+    return { x: p.x + dx * 1.5, z: p.z + dz * 1.5, ry: Math.atan2(dx, dz) };
+  }
+  TR.vokzalOut = vokzalOut;
+  function options(from) { return D.routes.map((r, i) => ({ r, i, to: r.a === from ? r.b : r.b === from ? r.a : null })).filter(o => o.to && D.cities[o.to]); }
+  function nextDep(r) {
+    const s = S(), m = D.modes[r.m], need = s.min + 15 + (m.tmin || 0);
+    for (const h of r.dep) if (h * 60 >= need) return { wait: h * 60 - s.min, at: h * 60, day: s.day };
+    return { wait: 1440 - s.min + r.dep[0] * 60, at: r.dep[0] * 60, day: s.day + 1 };
+  }
+  const price = r => r.p + (D.modes[r.m].transfer || 0);
+  function ticketState() {
+    const s = S(), t = s.ticket; if (!t) return null;
+    const now = s.day * 1440 + s.min, dep = t.day * 1440 + t.at;
+    if (now > dep + 2 || t.from !== cityId()) { delete s.ticket; G.toast('Эски чиптангиз муддати ўтиб кетди'); return null; }
+    return t;
+  }
+  TR.station = function (phone) {
+    const s = S(), from = cityId(), t = ticketState(), items = [];
+    if (t && !phone) items.push({ t: `Сафарга чиқиш: ${cname(t.to)} (${hm(t.at)})`, sub: D.modes[D.routes[t.i].m].n, bt: 'Жўнаш', fn: () => board() });
+    if (t && phone) items.push({ t: `Чиптангиз: ${cname(t.to)}, ${hm(t.at)}`, sub: 'Вокзалга бориб, сафарга чиқинг', bt: 'Хўп', fn: () => {} });
+    const dests = [...new Set(options(from).map(o => o.to))];
+    dests.forEach(to => items.push({ t: cname(from) + ' → ' + cname(to), sub: options(from).filter(o => o.to === to).map(o => D.modes[o.r.m].s + ' ' + fmt(price(o.r))).join(' · '), bt: 'Танлаш', fn: () => modes(to, phone) }));
+    const intro = phone ? 'Онлайн чипта: тўлов картадан. Чиптани олгач, вақтида вокзалга боринг.' : `${cname(from)} вокзали кассаси. Кассир: «Қаерга борасиз?»` + (s.job && !phone ? '<br><span class="muted">Ишингиз бор: келмаган ҳар куни учун огоҳлантириш оласиз.</span>' : '');
+    menu(phone ? 'Чипталар' : 'Вокзал кассаси', intro, items);
+  };
+  function modes(to, phone) {
+    const from = cityId();
+    const list = options(from).filter(o => o.to === to).map(o => {
+      const d = nextDep(o.r), m = D.modes[o.r.m];
+      return { t: m.n, sub: `${fmt(price(o.r))} · йўлда ${dur(o.r.min)} · жўнаш ${hm(d.at)}${d.day > S().day ? ' (эртага)' : ''}${m.transfer ? ' · аэропортга такси нархда' : ''}`, bt: 'Олиш', fn: () => buy(o, d, phone) };
+    });
+    menu(cname(from) + ' → ' + cname(to), 'Нархлар тахминий, 2026 йил охири ҳолатига яқин.', list);
+  }
+  function buy(o, d, phone) {
+    const s = S(), what = `Чипта: ${cname(cityId())} → ${cname(o.to)}, ${D.modes[o.r.m].s}, ${hm(d.at)}`;
+    const ok = () => {
+      s.ticket = { i: o.i, to: o.to, from: cityId(), day: d.day, at: d.at };
+      if (phone) { G.sms('Чипталар', what + '. Вокзалга вақтида келинг.'); G.toast('Чипта олинди'); }
+      else M.open({ title: 'Чипта олинди', html: `<p>${esc(what)}</p><p>Жўнашгача: <b>${dur(Math.max(1, d.wait)) || '1 дақиқа'}</b></p>`, btns: [{ t: 'Сафарга чиқиш', cls: 'ok', fn: () => board() }, { t: 'Кейинроқ', cls: 'sec' }] });
+    };
+    if (phone) payCard(price(o.r), what, ok); else G.pay(price(o.r), what, ok);
+  }
+  function board() {
+    const s = S(), t = ticketState(); if (!t) return;
+    if (s.inCar) { say('Вокзал', 'Аввал машинадан тушинг. Машина Самарқандда қолади.'); return; }
+    const r = D.routes[t.i], wait = Math.max(0, t.day * 1440 + t.at - (s.day * 1440 + s.min));
+    G.fade(`${D.modes[r.m].s}да: ${cname(t.from)} → ${cname(t.to)}…`, () => {
+      G.advance(wait + r.min); delete s.ticket; arrive(t.to);
+      G.toast(`${cname(t.to)}га етиб келдингиз. Соат ${G.clockStr()}`, 4500);
+    });
+  }
+  function arrive(to) {
+    const s = S(); s.city = to; s.visited = s.visited || {}; const first = !s.visited[to]; s.visited[to] = true;
+    G.IN.shift = null; G.lockMove = false; G.playerSit = false;
+    if (to === 'samarkand') {
+      if (G.room) G.room.g.visible = false;
+      G.room = null; G.W.roomBounds = null; delete s.room;
+      const o = vokzalOut(); G.placePlayer(o.x, o.z, o.ry); G.setCam(null, 7);
+      return;
+    }
+    G.IN.enter(D.cities[to].room, () => { if (S().room) S().room.out = vokzalOut(); if (first) G.sms('Йўлдош', `${cname(to)}га хуш келибсиз! Майдонда тарихий жойлар, чойхона, кунлик иш ва хостел бор. Қайтиш учун вокзалга боринг.`); });
+  }
+  TR.arrive = arrive;
+  // сақланган ўйин: бошқа шаҳарда сақланган бўлса, ўша шаҳарда давом этади
+  const fx = G.IN.fixState;
+  G.IN.fixState = function (s) {
+    const c = s.city; fx(s);
+    if (c && c !== 'samarkand' && D.cities[c]) {
+      const o = vokzalOut(); s.pos = { x: o.x, z: o.z }; s.ry = o.ry; s.inCar = false;
+      setTimeout(() => G.IN.enter(D.cities[c].room, () => { if (S().room) S().room.out = vokzalOut(); }), 250);
+    } else if (c && !D.cities[c]) s.city = 'samarkand';
+  };
+  const wh = G.IN.wakeHome;
+  G.IN.wakeHome = function () {
+    const c = cityId(); if (c === 'samarkand') return wh();
+    G.IN.shift = null; G.lockMove = false; G.playerSit = false;
+    const id = D.cities[c].room;
+    if (G.room && G.room.id === id) { const R = G.room; G.placePlayer(R.ox + R.start.x, R.oz + R.start.z, R.start.ry); return; }
+    G.IN.enter(id, () => { if (S().room) S().room.out = vokzalOut(); });
+  };
+  const ex = G.IN.exit;
+  G.IN.exit = function () { if (G.room && /^city_/.test(G.room.id)) { G.toast('Самарқандга вокзал орқали қайтасиз'); return; } return ex(); };
+
+  // ---------- Шаҳардаги турар жой ----------
+  function sleepTill7(energy, what) {
+    const s = S(), mins = ((7 * 60 - s.min) + 1440) % 1440 || 1440;
+    G.fade('Ухлаяпсиз…', () => { G.advance(mins); s.energy = energy; s.hunger = Math.max(5, s.hunger); G.toast((what ? what + '. ' : '') + 'Хайрли тонг! ' + G.clockStr()); });
+  }
+  TR.lodging = function () {
+    const s = S(), c = cityId(), C = D.cities[c]; s.cityRent = s.cityRent || {};
+    const rentLeft = (s.cityRent[c] || 0) - s.day, items = [];
+    if (rentLeft > 0) items.push({ t: 'Ижарадаги уйингизда ухлаш', sub: `Ижара яна ${rentLeft} кун`, bt: 'Ухлаш', fn: () => sleepTill7(100) });
+    items.push({ t: 'Хостел (1 кеча, умумий хона)', sub: fmt(C.hostel), bt: 'Олиш', fn: () => G.pay(C.hostel, 'Хостел (' + C.name + ')', () => sleepTill7(85, 'Хонадошлар хуррак отди, лекин дам олдингиз')) });
+    items.push({ t: 'Меҳмонхона (1 кеча, алоҳида хона)', sub: fmt(C.hotel), bt: 'Олиш', fn: () => G.pay(C.hotel, 'Меҳмонхона (' + C.name + ')', () => sleepTill7(100)) });
+    items.push({ t: 'Хонадон ижараси (30 кун)', sub: fmt(C.rent) + ' · шу шаҳарда яшаш учун', bt: 'Ижара', fn: () => G.pay(C.rent, 'Ижара 30 кун (' + C.name + ')', () => { s.cityRent[c] = Math.max(s.day, s.cityRent[c] || 0) + 30; say('Ижара', `${C.name}да 30 кунга хонадон ижарага олдингиз. Бу ерда текин ухлайсиз.`); }) });
+    menu(C.name + ': турар жой', 'Маъмур: «Хуш келибсиз! Қанча кунга қоласиз?»', items);
+  };
+
+  // ---------- Шаҳардаги кунлик ишлар ----------
+  const JOBS7 = {
+    hunar: { n: 'Ҳунармандлар растасида сотувчи', task: 'change', pay: 220000, from: 9, to: 18 },
+    gid: { n: 'Сайёҳларга гид ёрдамчиси', task: 'guide', pay: 320000, from: 9, to: 17, lang: 'en' },
+    ofis: { n: 'Офисда кассир ёрдамчиси', task: 'count', pay: 340000, from: 9, to: 18, lang: 'ru' },
+    oshxona: { n: '«Беш қозон»да официант', task: 'waiter', pay: 250000, from: 11, to: 22 },
+    chorsu: { n: 'Чорсуда сотувчи', task: 'change', pay: 210000, from: 7, to: 16 }
+  };
+  TR.jobName = k => JOBS7[k].n;
+  TR.dayJob = function (k) {
+    const s = S(), j = JOBS7[k], h = G.hour(); s.dayWork = s.dayWork || {};
+    const info = `Иш вақти ${j.from}:00–${j.to}:00 · кунлик ${fmt(j.pay)} гача (нақд)${j.lang ? ' · ' + (j.lang === 'en' ? 'инглиз' : 'рус') + ' тили фойда беради' : ''}`;
+    if (s.dayWork[k] === s.day) { say(j.n, 'Бугун бу ерда ишладингиз. Эртага келинг.'); return; }
+    if (h < j.from || h >= j.to - 2) { say(j.n, 'Ҳозир ишга олишмайди. ' + info); return; }
+    if (s.energy < 25) { say(j.n, 'Жуда чарчагансиз. Аввал дам олинг.'); return; }
+    menu(j.n, 'Хўжайин: «Бугунга одам керак. Ишлайсизми?»<br><span class="muted">' + info + '</span>', [{ t: 'Ишлайман', bt: 'Бошлаш', fn: () => G.ui.runTasks({ name: j.n, task: j.task, lang: j.lang }, right => {
+      const r = Math.max(0, Math.min(3, right)), pay = Math.round(j.pay * (0.5 + 0.5 * r / 3) / 1000) * 1000;
+      const tip = (j.task === 'waiter' || j.task === 'guide') ? Math.round((10 + Math.random() * 30) * r) * 1000 : 0;
+      s.dayWork[k] = s.day; s.cash += pay + tip; s.workDays = (s.workDays || 0) + 1;
+      const end = j.to * 60; G.advance(Math.max(120, Math.min(end - s.min, 6 * 60))); s.energy = Math.max(5, s.energy - 25);
+      say('Иш куни тугади', `Тўғри бажарилди: ${r}/3.<br>Иш ҳақи: <b>${fmt(pay)}</b> (нақд)${tip ? '<br>Чойчақа: ' + fmt(tip) : ''}`);
+    }) }]);
+  };
+
+  // ---------- Тарихий жойлар ----------
+  const SIGHTS = {
+    kalon: { n: 'Минораи Калон', t: '1127 йилда Арслонхон даврида қурилган, баландлиги 46 метрдан ортиқ. Бир пайтлар карвонлар учун маёқ вазифасини ўтаган. Ёнида Калон масжиди ва Мир Араб мадрасаси бор.' },
+    ark: { n: 'Арк қалъаси', t: 'Бухоро ҳукмдорларининг қароргоҳи бўлган қалъа. Сунъий тепалик устида, деворлари 16–20 метр. Ҳозир ичида музейлар ишлайди.' },
+    labihovuz: { n: 'Лаби Ҳовуз', t: '1620 йил атрофида қурилган ҳовуз ва майдон. Атрофида Кўкалдош ва Нодир Девонбеги мадрасалари, қари тут дарахтлари бор. Бухороликларнинг севимли чойхона жойи.' },
+    temur: { n: 'Амир Темур хиёбони', t: 'Тошкент марказидаги майдон. 1993 йилда Амир Темурнинг отлиқ ҳайкали ўрнатилган. Атрофида «Ўзбекистон» меҳмонхонаси ва Темурийлар тарихи давлат музейи бор.' },
+    chorsu_s: { n: 'Чорсу бозори', t: 'Эски шаҳардаги қадимий бозор. Кўк гумбазли биноси 1980 йилларда қурилган. Зираворлар, қуруқ мева, нон ва ҳунармандчилик буюмлари сотилади.' },
+    metro: { n: 'Тошкент метроси', t: '1977 йилда очилган, Марказий Осиёдаги биринчи метро. Бекатлари мармар ва нақшлар билан безатилган.' }
+  };
+  TR.sightName = k => SIGHTS[k].n;
+  TR.sight = function (k) {
+    const s = S(); s.seen = s.seen || {}; const first = !s.seen[k]; s.seen[k] = true;
+    if (first) { G.goal && G.goal('visit'); G.advance(20); }
+    say(SIGHTS[k].n, `<p>${SIGHTS[k].t}</p>${first ? '<p class="muted">Янги жой кўрдингиз. Сайёҳлар билан гаплашиб, тил ҳам машқ қилинг.</p>' : ''}`);
+  };
+
+  // ---------- Вокзал ва китоб дўкони (Самарқанд) ----------
+  const op = G.openPoi;
+  G.openPoi = function (id) {
+    if (id === 'vokzal') return TR.station(false);
+    if (id === 'kitob') return BK.shop();
+    return op(id);
+  };
+  // дискотека: кечқурун 20:00–03:00, 18 ёшдан, кириш пулли
+  const ep = G.IN.enterPoi;
+  G.IN.enterPoi = function (p) {
+    if (p.id !== 'disko') return ep(p);
+    const s = S(), h = G.hour(), key = h < 3 ? s.day - 1 : s.day;
+    if (!(h >= 20 || h < 3)) { say('Дискотека «Юлдуз»', 'Ҳозир ёпиқ. Дискотека ҳар куни 20:00 дан 03:00 гача ишлайди.'); return true; }
+    if (s.ch.age < 18) { say('Дискотека «Юлдуз»', 'Қўриқчи: «Кечирасиз, 18 ёшдан кичикларга кириш мумкин эмас.»'); return true; }
+    if (s.discoDay === key) { G.IN.enter('disko'); return true; }
+    menu('Дискотека «Юлдуз»', 'Қўриқчи: «Кириш билети 60 000 сўм. Ичкарида фақат безалкогол ичимликлар.»', [{ t: 'Билет олиб кириш', sub: fmt(60000), bt: 'Олиш', fn: () => G.pay(60000, 'Дискотека билети', () => { s.discoDay = key; G.IN.enter('disko'); }) }]);
+    return true;
+  };
+  G.dance = function () {
+    if (G.danceT > 0) return;
+    const s = S(); if (s.energy < 15) { G.toast('Рақс учун кучингиз қолмади'); return; }
+    G.lockMove = true; G.danceT = 9; G.danceTime = 0; G.toast('Рақс қиляпсиз!', 3000);
+    G.danceDone = () => { G.advance(30); s.energy = Math.max(5, s.energy - 10); s.fun = (s.fun || 0) + 1; G.toast(pick(['Зўр рақс бўлди!', 'Атрофдагилар қарсак чалди!', 'DJ сиз учун қўшиқни баландлатди!'])); };
+  };
+
+  // ---------- Лавозим кўтарилиши ----------
+  const RANKS = [
+    { t: '', m: 1 },
+    { t: 'Катта мутахассис', m: 1.3, good: 15, rel: 40, rep: 15, sk: 0 },
+    { t: 'Етакчи мутахассис', m: 1.6, good: 30, rel: 55, rep: 35, sk: 1 },
+    { t: 'Бўлим бошлиғи', m: 2.0, good: 50, rel: 70, rep: 60, sk: 2 }
+  ];
+  const CR = G.career = {};
+  G.rankMul = job => (RANKS[(job && job.rank) || 0] || RANKS[0]).m;
+  G.rankTitle = job => (RANKS[(job && job.rank) || 0] || RANKS[0]).t;
+  const skillCount = (s, j) => (s.booksDone || []).length + (j && j.lang && s.cert && s.cert[j.lang] ? 1 : 0);
+  CR.next = function (s, relv) {
+    const r = s.job.rank || 0; if (r >= RANKS.length - 1) return null;
+    const R = RANKS[r + 1], j = G.jobById(s.job.id), good = s.job.good || 0, rep = s.rep || 0, sk = skillCount(s, j);
+    const miss = good < R.good ? `Яна ${R.good - good} та яхши смена ишланг.` : rep < R.rep ? `Обрўингиз ${rep}, камида ${R.rep} керак: хатосиз ишланг, кечикманг.` : relv < R.rel ? 'Аввал жамоа ва раҳбар билан муносабатингизни яхшиланг.' : sk < R.sk ? `Билимингизни оширинг: яна ${R.sk - sk} та китоб ўқинг ёки тил сертификатини олинг.` : '';
+    return { ok: !miss, miss, title: R.t, pct: Math.round((R.m - 1) * 100), need: `${R.t}: ${R.good} яхши смена, обрў ${R.rep}${R.sk ? ', ' + R.sk + ' та билим (китоб ёки сертификат)' : ''}` };
+  };
+  CR.app = function () {
+    const s = S();
+    if (!s.job) { say('Касбим', 'Ҳозир ишингиз йўқ. Телефондаги «Ишлар» иловасидан иш топинг.'); return; }
+    const j = G.jobById(s.job.id), r = s.job.rank || 0, nx = RANKS[r + 1];
+    say('Касбим', `<p><b>${esc(j.name)}</b>${r ? ' · ' + RANKS[r].t : ''}</p><p>Ойлик: ${fmt(Math.round(j.pay * RANKS[r].m))}${r ? ' (+' + Math.round((RANKS[r].m - 1) * 100) + '%)' : ''}</p>
+      <p>Яхши сменалар: ${s.job.good || 0} · огоҳлантиришлар: ${s.job.warn || 0}/3 · обрў: ${s.rep || 0}/100</p>
+      <p>Ўқилган китоблар: ${(s.booksDone || []).length}${s.cert && (s.cert.en || s.cert.ru) ? ' · тил сертификати: ' + [s.cert.en ? 'инглиз' : '', s.cert.ru ? 'рус' : ''].filter(Boolean).join(', ') : ''}</p>
+      ${nx ? `<p class="muted">Кейинги лавозим — ${nx.t} (маош +${Math.round((nx.m - 1) * 100)}%): ${nx.good} яхши смена, обрў ${nx.rep}, раҳбар билан яхши муносабат${nx.sk ? ', ' + nx.sk + ' та билим (китоб ёки сертификат)' : ''}. Шартлар бажарилгач, раҳбарингиз билан гаплашинг.</p>` : '<p>Энг юқори лавозимдасиз!</p>'}`);
+  };
+
+  // ---------- Китоблар ----------
+  const BK = G.books = {};
+  const owned = id => (S().books || []).includes(id);
+  const SKN = { fin: 'молия', biz: 'бизнес', road: 'йўл қоидалари', en: 'инглиз тили', ru: 'рус тили' };
+  BK.shop = function () {
+    const s = S();
+    menu('«Илм» китоб дўкони', 'Сотувчи: «Ҳар бир китоб ишда ва ҳаётда асқотади. Ўқиган одам ишга осонроқ киради ва тезроқ кўтарилади.»', D.books.map(b => owned(b.id)
+      ? { t: b.n, sub: 'Сизда бор · ' + SKN[b.sk], bt: 'Ўқиш', fn: () => BK.read(b.id) }
+      : { t: b.n, sub: fmt(b.p) + ' · ' + SKN[b.sk], bt: 'Олиш', fn: () => G.pay(b.p, 'Китоб: ' + b.n, () => { s.books = s.books || []; s.books.push(b.id); G.toast('Китоб сумкангизда. Телефондаги «Китоблар»дан ўқинг.'); }) }));
+  };
+  BK.app = function () {
+    const s = S();
+    menu('Китоблар', 'Ўқиган китобингиз кўникма беради: ишга кириш ва лавозим кўтарилиши осонлашади. Электрон китоб 30% арзон, картадан тўланади.', D.books.map(b => {
+      const pg = (s.bookPg || {})[b.id] || 0, done = (s.booksDone || []).includes(b.id);
+      if (owned(b.id)) return { t: b.n, sub: done ? 'Ўқиб тугатилган · ' + SKN[b.sk] : `${pg}/${b.pages.length} саҳифа`, bt: 'Ўқиш', fn: () => BK.read(b.id) };
+      const p = Math.round(b.p * 0.7 / 1000) * 1000;
+      return { t: b.n, sub: 'Электрон: ' + fmt(p) + ' · ' + SKN[b.sk], bt: 'Олиш', fn: () => payCard(p, 'Электрон китоб: ' + b.n, () => { s.books = s.books || []; s.books.push(b.id); BK.read(b.id); }) };
+    }));
+  };
+  BK.read = function (id) {
+    const s = S(), b = D.books.find(x => x.id === id); s.bookPg = s.bookPg || {};
+    let pg = s.bookPg[id] || 0; if (pg >= b.pages.length) pg = 0;
+    M.open({ title: b.n + ` · ${pg + 1}/${b.pages.length}`, html: `<p>${esc(b.pages[pg])}</p>`, btns: [{ t: pg + 1 < b.pages.length ? 'Кейинги саҳифа' : 'Тугатиш', cls: 'ok', fn: () => {
+      G.advance(25); s.bookPg[id] = pg + 1;
+      if (pg + 1 >= b.pages.length) {
+        s.booksDone = s.booksDone || [];
+        if (!s.booksDone.includes(id)) {
+          s.booksDone.push(id); s.skills = s.skills || {}; s.skills[b.sk] = (s.skills[b.sk] || 0) + 1;
+          if (b.sk === 'en' || b.sk === 'ru') { s.langXp = s.langXp || { en: 0, ru: 0 }; s.langXp[b.sk] = (s.langXp[b.sk] || 0) + 3; }
+          say('Китоб ўқиб тугатилди', `«${esc(b.n)}» тугади. Янги билим: <b>${SKN[b.sk]}</b>.<br><span class="muted">Бу ишга киришда ва лавозим кўтарилишида ҳисобга олинади.</span>`);
+        } else G.toast('Китобни яна бир бор такрорладингиз');
+      } else BK.read(id);
+    } }, { t: 'Ёпиш', cls: 'sec' }] });
+  };
+})();
+
+</script>
+<script>
+// Самокат ва мопедлар: кўчада минган одамлар, тўхтаб турган ижара самокатлари
+(function () {
+  const W = G.W, T = THREE, S = () => G.S;
+  const M = c => new T.MeshLambertMaterial({ color: c });
+  const box = (g, x, y, z, sx, sy, sz, c) => { const m = new T.Mesh(new T.BoxGeometry(sx, sy, sz), M(c)); m.position.set(x, y, z); g.add(m); return m; };
+  const wheel = (g, z, r, w) => { const m = new T.Mesh(new T.CylinderGeometry(r, r, w, 14), M('#1b1b1d')); m.rotation.z = Math.PI / 2; m.position.set(0, r, z); g.add(m); return m; };
+
+  const KIND = {
+    scooter: { name: 'Электросамокат', sp: 5.5, price: 8000, sit: false, y: 0.14 },
+    moped: { name: 'Мопед', sp: 8, price: 25000, sit: true, y: 0 }
+  };
+  function makeScooter(col) {
+    const g = new T.Group();
+    box(g, 0, 0.11, 0, 0.18, 0.05, 0.85, '#2a2c30');
+    box(g, 0, 0.09, 0.0, 0.2, 0.02, 0.6, col);
+    const st = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, 1.0, 8), M('#3a3d42')); st.position.set(0, 0.6, 0.42); st.rotation.x = -0.12; g.add(st);
+    box(g, 0, 1.1, 0.48, 0.5, 0.04, 0.04, '#1b1b1d');
+    box(g, 0, 0.98, 0.47, 0.08, 0.1, 0.05, col);
+    wheel(g, 0.42, 0.1, 0.06); wheel(g, -0.4, 0.1, 0.06);
+    return g;
+  }
+  function makeMoped(col) {
+    const g = new T.Group();
+    box(g, 0, 0.38, -0.15, 0.36, 0.32, 0.8, col);
+    box(g, 0, 0.58, -0.25, 0.3, 0.1, 0.55, '#1d1d1f');
+    box(g, 0, 0.6, 0.45, 0.4, 0.55, 0.1, col);
+    box(g, 0, 0.25, 0.3, 0.28, 0.08, 0.4, '#2a2c30');
+    const st = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, 0.5, 8), M('#3a3d42')); st.position.set(0, 0.95, 0.5); g.add(st);
+    box(g, 0, 1.18, 0.5, 0.62, 0.05, 0.05, '#1b1b1d');
+    const hl = new T.Mesh(new T.SphereGeometry(0.08, 10, 8), new T.MeshBasicMaterial({ color: '#fff8d8' })); hl.position.set(0, 1.0, 0.57); g.add(hl);
+    box(g, 0, 0.5, -0.62, 0.12, 0.08, 0.05, '#b8241c');
+    wheel(g, 0.55, 0.22, 0.1); wheel(g, -0.55, 0.22, 0.1);
+    return g;
+  }
+  const make = (k, col) => k === 'moped' ? makeMoped(col) : makeScooter(col);
+  const COLS = { scooter: ['#e8432e', '#2f9e5a', '#f2c230', '#3b7dd8'], moped: ['#d9d9d6', '#1e5aa8', '#a3262a', '#2b2b2b'] };
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+
+  // ---------- Кўчадаги чавандозлар ----------
+  const riders = [];
+  let spawned = false;
+  function spawnRiders() {
+    spawned = true;
+    if (!W.loops || !W.loopPath) return;
+    const n = G.isMobile ? 4 : 8;
+    for (let i = 0; i < n; i++) {
+      const k = i % 3 === 2 ? 'moped' : 'scooter', lp = W.loops[i % 2], rev = i % 4 >= 2;
+      const path = W.loopPath(lp, rev, 5.4);
+      const veh = make(k, pick(COLS[k])); W.scene.add(veh);
+      const f = Math.random() < 0.35, m = W.makePerson({ gender: f ? 'f' : 'm', cap: !f && Math.random() < 0.4 });
+      W.scene.add(m);
+      if (KIND[k].sit) W.sitPerson(m, true, 0.05);
+      const v = k === 'moped' ? 7 + Math.random() * 2 : 4.5 + Math.random() * 1.5;
+      riders.push({ k, veh, m, path, s: path.total * i / n + Math.random() * 30, v, vmax: v });
+    }
+  }
+  function updRiders(dt) {
+    if (!spawned) spawnRiders();
+    const s = S(), inside = !!G.room;
+    for (const r of riders) {
+      r.veh.visible = r.m.visible = !inside;
+      if (inside) continue;
+      const p = W.pathPos(r.path, r.s), fx = Math.sin(p.ry), fz = Math.cos(p.ry);
+      let blocked = false;
+      const chk = (x, z, rad) => { const dx = x - p.x, dz = z - p.z, a = dx * fx + dz * fz, sd = Math.abs(dx * fz - dz * fx); if (a > 0 && a < 4 && sd < rad) blocked = true; };
+      if (s && s.pos && !s.inCar) chk(s.pos.x, s.pos.z, 1.0);
+      for (const q of riders) if (q !== r) chk(q.veh.position.x, q.veh.position.z, 0.9);
+      r.v += ((blocked ? 0 : r.vmax) - r.v) * Math.min(1, dt * (blocked ? 5 : 1));
+      r.s += r.v * dt;
+      const q = W.pathPos(r.path, r.s);
+      let dr = q.ry - r.veh.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
+      r.veh.rotation.y += dr * Math.min(1, dt * 6);
+      r.veh.position.set(q.x, 0, q.z);
+      r.m.position.set(q.x, KIND[r.k].y, q.z); r.m.rotation.y = r.veh.rotation.y;
+      W.animPerson(r.m, 0, dt);
+      // ўйинчини туртиб ўтади
+      if (s && s.pos && !s.inCar && !G.ride) {
+        const dx = s.pos.x - q.x, dz = s.pos.z - q.z, d = Math.hypot(dx, dz);
+        if (d < 0.9 && d > 0) { s.pos.x = q.x + dx / d * 0.9; s.pos.z = q.z + dz / d * 0.9; if (r.v > 2 && !r.cd) { r.cd = 1; G.toast((r.k === 'moped' ? 'Мопедчи' : 'Самокатчи') + ': «Эҳтиёт бўлинг!»', 1800); setTimeout(() => r.cd = 0, 3000); } }
+      }
+    }
+  }
+  const ut0 = W.updateTraffic;
+  W.updateTraffic = function (dt, obs) {
+    ut0.call(W, dt, obs);
+    try { updRiders(dt); updParked(); } catch (e) { console.warn(e); }
+  };
+
+  // ---------- Тўхтаб турган ижара транспорти ----------
+  const parked = [];
+  let parkedMade = false;
+  function makeParked() {
+    parkedMade = true;
+    const D = G.DATA, list = D.pois.filter(p => !p.gas).filter((p, i) => i % 3 === 0).slice(0, 12);
+    list.forEach((p, i) => {
+      const k = i % 3 === 1 ? 'moped' : 'scooter', pos = { x: p.x + 2.6, z: p.z + 1.6 };
+      W.collide && W.collide(pos, 0.6);
+      addParked(k, pos.x, pos.z, Math.random() * 6.28, pick(COLS[k]));
+    });
+  }
+  function addParked(k, x, z, ry, col, mesh) {
+    const veh = mesh || make(k, col); veh.position.set(x, 0, z); veh.rotation.y = ry;
+    if (!mesh) W.scene.add(veh);
+    veh.visible = true;
+    parked.push({ k, veh, x, z });
+  }
+  function updParked() {
+    if (!parkedMade && G.DATA && G.DATA.pois) makeParked();
+    const v = !G.room; for (const p of parked) p.veh.visible = v;
+  }
+
+  // ---------- Ўйинчи минади ----------
+  function rent(p) {
+    const s = S(), K = KIND[p.k];
+    if (s.ch.age < 16) { G.toast('Ижара 16 ёшдан бошлаб'); return; }
+    G.modal.open({
+      title: K.name + ' ижараси',
+      html: '<p>' + (p.k === 'moped' ? 'Мопед тез юради, шлем ичида бор. Тушганингизда қаерда бўлсангиз ўша ерда қолдирасиз.' : 'Иловадаги QR-кодни сканерлайсиз, самокат очилади. Тушганингизда йўлак четида қолдирасиз.') + '</p>' +
+        '<p><b>Нархи:</b> бир марта миниш ' + G.fmt(K.price) + '</p>',
+      btns: [
+        { t: 'Ижарага олиш', cls: 'ok', fn: () => G.pay(K.price, K.name + ' ижараси', () => mount(p)) },
+        { t: 'Бекор', cls: 'sec' }
+      ]
+    });
+  }
+  function mount(p) {
+    const s = S(); if (s.inCar || G.room) return;
+    const i = parked.indexOf(p); if (i < 0) return;
+    parked.splice(i, 1);
+    s.pos.x = p.veh.position.x; s.pos.z = p.veh.position.z; s.ry = p.veh.rotation.y;
+    G.ride = { k: p.k, veh: p.veh, sp: KIND[p.k].sp, sit: KIND[p.k].sit };
+    G.playerSit = false;
+    G.toast(KIND[p.k].name + ' сизда. Тушиш учун ' + (G.isMobile ? '«Амал»' : 'E') + ' тугмаси.', 3000);
+    G.sfx && G.sfx('click');
+  }
+  G.dismount = function (quiet) {
+    const r = G.ride; if (!r) return;
+    G.ride = null;
+    const pl = G.player || null;
+    if (r.sit && pl) W.sitPerson(pl, false);
+    if (pl && pl.userData.model) pl.userData.model.position.set(0, 0, 0);
+    const s = S();
+    addParked(r.k, s.pos.x + Math.cos(s.ry) * 0.8, s.pos.z - Math.sin(s.ry) * 0.8, s.ry, null, r.veh);
+    if (!quiet) G.toast(KIND[r.k].name + ' қолдирилди. Ижара тугади.', 2200);
+  };
+  G.rideTick = function (dt, moving) {
+    const r = G.ride, s = S();
+    if (!r) return;
+    if (G.room || s.inCar) { G.dismount(true); return; }
+    const pl = G.player;
+    r.veh.position.set(s.pos.x, 0, s.pos.z); r.veh.rotation.y = s.ry;
+    if (pl) {
+      pl.position.y = KIND[r.k].y;
+      if (r.sit) pl.userData.sit = true;
+    }
+  };
+
+  // ---------- Яқинлик ва амал ----------
+  const fn0 = G.findNear;
+  G.findNear = function () {
+    const s = S();
+    if (G.ride) {
+      const b = fn0(); if (b && b.kind === 'door') return b;
+      return { kind: 'spot', label: KIND[G.ride.k].name + 'дан тушиш', fn: () => G.dismount() };
+    }
+    const r = fn0(); if (r) return r;
+    if (G.room || s.inCar) return null;
+    let best = null, bd = 2.2;
+    for (const p of parked) { const d = Math.hypot(p.veh.position.x - s.pos.x, p.veh.position.z - s.pos.z); if (d < bd) { bd = d; best = p; } }
+    if (!best) return null;
+    return { kind: 'spot', label: KIND[best.k].name + ' ижараси (' + G.fmt(KIND[best.k].price) + ')', fn: () => rent(best) };
+  };
+  const tc0 = G.toggleCar;
+  G.toggleCar = function () { if (G.ride) G.dismount(true); return tc0.apply(this, arguments); };
+  if (G.IN && G.IN.enter) { const en0 = G.IN.enter; G.IN.enter = function () { if (G.ride) G.dismount(true); return en0.apply(this, arguments); }; }
 })();
 
 </script>
