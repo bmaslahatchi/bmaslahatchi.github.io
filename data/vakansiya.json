@@ -1,47 +1,47 @@
 {
- "date": "14-dekabr 2026",
+ "date": "21-dekabr 2026",
  "source": "hh.uz",
  "banks": [
   {
    "name": "Uzum (ekotizim)",
    "id": "9173883",
-   "total": 136,
-   "noexp": 54
+   "total": 125,
+   "noexp": 50
   },
   {
    "name": "Ipoteka bank",
    "id": "3702770",
-   "total": 75,
-   "noexp": 15
+   "total": 74,
+   "noexp": 16
   },
   {
    "name": "AVO bank",
    "id": "9060247",
-   "total": 37,
-   "noexp": 22
+   "total": 31,
+   "noexp": 18
   },
   {
    "name": "TBC bank",
    "id": "12707826",
-   "total": 32,
-   "noexp": 7
+   "total": 35,
+   "noexp": 5
   },
   {
    "name": "Xalq banki",
    "id": "4462936",
-   "total": 32,
+   "total": 31,
    "noexp": 8
   },
   {
    "name": "NBU",
    "id": "3831368",
-   "total": 23,
+   "total": 22,
    "noexp": 2
   },
   {
    "name": "Hayot bank",
    "id": "9730310",
-   "total": 22,
+   "total": 16,
    "noexp": 0
   },
   {
@@ -53,73 +53,73 @@
   {
    "name": "Anorbank",
    "id": "4898403",
-   "total": 19,
+   "total": 11,
    "noexp": 0
   },
   {
    "name": "Kapitalbank",
    "id": "2552465",
-   "total": 19,
+   "total": 24,
    "noexp": 0
   },
   {
    "name": "Tenge bank",
    "id": "4084893",
-   "total": 18,
+   "total": 17,
    "noexp": 0
   },
   {
    "name": "Ipak Yo‘li banki",
    "id": "3459496",
    "total": 17,
-   "noexp": 1
+   "noexp": 0
   },
   {
    "name": "SQB",
    "id": "3537093",
-   "total": 17,
+   "total": 4,
    "noexp": 0
   },
   {
    "name": "Open bank",
    "id": "11058872",
-   "total": 15,
+   "total": 17,
    "noexp": 0
   },
   {
    "name": "BRB",
    "id": "5543310",
-   "total": 12,
-   "noexp": 2
+   "total": 6,
+   "noexp": 0
   },
   {
    "name": "Tayanch bank",
    "id": "11871906",
-   "total": 12,
+   "total": 10,
    "noexp": 0
   },
   {
    "name": "Agrobank",
    "id": "3926783",
    "total": 10,
-   "noexp": 1
+   "noexp": 2
   },
   {
    "name": "Orient Finans bank",
    "id": "3180778",
-   "total": 10,
+   "total": 13,
    "noexp": 0
   },
   {
    "name": "Garant bank",
    "id": "6167349",
-   "total": 8,
+   "total": 9,
    "noexp": 0
   },
   {
    "name": "Octobank",
    "id": "4173004",
-   "total": 8,
+   "total": 5,
    "noexp": 0
   },
   {
@@ -131,7 +131,7 @@
   {
    "name": "Davr bank",
    "id": "3348343",
-   "total": 7,
+   "total": 5,
    "noexp": 0
   },
   {
@@ -149,19 +149,19 @@
   {
    "name": "Apex bank",
    "id": "10603172",
-   "total": 5,
+   "total": 6,
    "noexp": 0
   },
   {
    "name": "Infinbank",
    "id": "2648253",
-   "total": 5,
-   "noexp": 1
+   "total": 13,
+   "noexp": 2
   },
   {
    "name": "Mikrokreditbank",
    "id": "4553560",
-   "total": 3,
+   "total": 0,
    "noexp": 0
   },
   {
@@ -173,25 +173,25 @@
   {
    "name": "Turonbank",
    "id": "4348161",
-   "total": 2,
+   "total": 1,
    "noexp": 1
   },
   {
    "name": "Aloqabank",
    "id": "4102494",
-   "total": 1,
+   "total": 0,
    "noexp": 0
   },
   {
    "name": "Poytaxt bank",
    "id": "9115825",
-   "total": 1,
+   "total": 2,
    "noexp": 0
   },
   {
    "name": "Saderat bank",
    "id": "4245759",
-   "total": 1,
+   "total": 2,
    "noexp": 0
   }
  ],
