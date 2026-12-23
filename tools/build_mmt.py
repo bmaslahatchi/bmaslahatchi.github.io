@@ -166,7 +166,7 @@ def main():
   q.addEventListener('input', go); r.addEventListener('change', go);
 }})();
 </script>
-<script src="/assets/nav.js?v=4" defer></script>
+<script src="/assets/nav.js?v=5" defer></script>
 <script src="/assets/newyear.js?v=6" defer></script>
 <script src="/assets/stat.js" defer></script>
 </body>

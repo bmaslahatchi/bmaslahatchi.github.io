@@ -1,6 +1,8 @@
 /* Барча саҳифаларда бир хил бўлимлар менюси (сарлавҳа остида). Жорий бўлим белгиланади.
  * Бош саҳифада менюнинг ўзи HTML'да бор (Google учун) — бу скрипт у ерда ҳеч нарса қилмайди.
  */
+/* Майин фон мусиқаси (assets/ambient.js) — ҳамма саҳифаларга шу ердан уланади. */
+(function(){ if (window.__bmMusL) return; window.__bmMusL = 1; var s = document.createElement('script'); s.src = '/assets/ambient.js?v=1'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
 /* Telegram обуна блоклари (assets/tg.js) — ҳамма саҳифаларга шу ердан уланади. */
 (function(){ if (window.__bmTgL) return; window.__bmTgL = 1; var s = document.createElement('script'); s.src = '/assets/tg.js?v=2'; s.async = true; (document.head || document.documentElement).appendChild(s); })();
 (function(){
@@ -37,6 +39,6 @@
     var a = nav.querySelector('[aria-current]'); if (a && a.scrollIntoView) try { nav.firstChild.scrollLeft = a.offsetLeft - 40; } catch(e){}
   }
   document.addEventListener('click', function(ev){ var bt = ev.target.closest && ev.target.closest('[data-lang]'); if (!bt) return;
-    setTimeout(function(){ var l2 = ALL[curLang()] || ALL.cyr; nav.querySelectorAll('a').forEach(function(a, i){ a.textContent = l2[i]; }); nav.setAttribute('aria-label', l2[15]); }, 0); });
+    setTimeout(function(){ var l2 = ALL[curLang()] || ALL.cyr; nav.querySelectorAll('a').forEach(function(a, i){ a.textContent = l2[i]; }); nav.setAttribute('aria-label', l2[14]); }, 0); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', put); else put();
 })();

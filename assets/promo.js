@@ -12,14 +12,18 @@
     '@media (max-width:1300px) and (min-width:601px){.bm-pv{width:84px;bottom:160px}}'+
     '@media (min-width:1001px){html.sketch .bm-pv{left:14px;right:auto;bottom:150px}}'+
     '.bm-pv.in{position:absolute;right:18px;bottom:22px;left:auto;width:92px;z-index:3;border-radius:14px}.bm-pv.in video{border-radius:12px}'+
-    '@media (max-width:600px){.bm-pv{width:84px;bottom:214px;right:10px;border-radius:12px}.bm-pv video{border-radius:10px}}';
+    '@media (max-width:600px){.bm-pv{width:34vw;max-width:150px;bottom:140px;left:10px;right:auto;border-radius:12px}.bm-pv video{border-radius:10px}}'+
+    /* Кенг экранда — чап бўш майдонда катта, дарров кўринади */
+    '@media (min-width:1628px){.bm-pv,.bm-pv.in,html.sketch .bm-pv{--w:min(300px,calc((100vw - 1328px)/2 - 48px));position:fixed;width:var(--w);left:calc(((100vw - 1328px)/2 - var(--w))/2);right:auto;top:150px;bottom:auto;z-index:42;border-radius:18px}.bm-pv video{border-radius:16px}}';
   document.head.appendChild(css);
   var box=document.createElement('div'); box.className='bm-pv';
   box.innerHTML='<video src="/media/promo.mp4" poster="/media/promo.jpg" muted loop playsinline preload="none" aria-label="bmaslahatchi.uz"></video><button class="x" type="button" aria-label="close">×</button>';
   var host = document.querySelector('.hero-in > div:first-child');
   var v=box.querySelector('video');
   function play(){ var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); }
-  if (host && !document.documentElement.classList.contains('sketch') && window.matchMedia && matchMedia('(min-width:1001px)').matches){ box.className = 'bm-pv in'; host.style.position = 'relative'; host.appendChild(box); play(); }
+  var wide = window.matchMedia && matchMedia('(min-width:1628px)').matches;
+  if (wide){ document.body.appendChild(box); play(); }
+  else if (host && !document.documentElement.classList.contains('sketch') && window.matchMedia && matchMedia('(min-width:1001px)').matches){ box.className = 'bm-pv in'; host.style.position = 'relative'; host.appendChild(box); play(); }
   else {
     /* Сузиб юрувчи ойна дарров эмас: саҳифа ярмигача ўқилганда ёки 40 сониядан кейин чиқади. */
     var shown=false, tm=setTimeout(show, 40000);

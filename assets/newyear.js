@@ -45,6 +45,9 @@
     '}' +
     '@media (max-width:1100px) and (min-width:861px){.mascot.ny img{height:min(340px,34vw)}.mascot.ny .bubble{max-width:168px;right:-26px}.mascot.ny .bubble b{font-size:19px}.mascot.ny .bubble span{display:block;font-size:14px}}' +
     '@media (max-width:860px){.mascot.ny .bubble{right:auto;top:auto}.mascot.ny .bubble::before{font-size:16px;top:10px;right:10px}.mascot.ny .bubble b{padding-right:22px}}' +
+    '@media (max-width:640px){.bm-tree img{width:24vw;max-width:110px}}' +
+    /* Кенг экранда — ўнг бўш майдонда катта арча */
+    '@media (min-width:1628px){.bm-tree{--w:min(320px,calc((100vw - 1328px)/2 - 40px));width:var(--w);right:calc(((100vw - 1328px)/2 - var(--w))/2);bottom:24px}.bm-tree img{width:100%}.bm-tree span{font-size:16px;padding:6px 16px}}' +
     '@media print{.bm-snow,.bm-ny,.bm-tree{display:none}}';
   document.head.appendChild(css);
 
