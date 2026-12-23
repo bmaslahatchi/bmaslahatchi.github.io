@@ -288,7 +288,6 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
     <a href="/lugat/" data-i="nv11">Луғат</a>
     <a href="/vakansiyalar/" data-i="nv12">Иш ўринлари</a>
     <a href="/faktlar/" data-i="nv13">Фактлар</a>
-    <a href="/kvest/" data-i="nv14" style="color:#B8860B">🔑 Квест</a>
   </div></nav>
 </header>
 
@@ -329,33 +328,10 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 </div>
 
 <main class="wrap">
-  <section id="fakt" hidden style="margin-top:22px">
-    <a class="fakt-c" id="faktC" href="/faktlar/"><img id="faktI" alt="" hidden><div><span class="fakt-k" id="faktK">💡 Билармидингиз?</span><b id="faktT"></b><span id="faktS"></span><em id="faktM">Барча фактлар →</em></div></a>
+  <section id="fakt" aria-labelledby="t-fakt" hidden style="margin-top:22px">
+    <div class="sec-head"><div><h2 id="t-fakt">💡 Билармидингиз?</h2><p class="lead" id="faktL">Пул, банк ва тарих ҳақида қизиқарли фактлар.</p></div><a class="more" href="/faktlar/" id="faktM">Барча фактлар →</a></div>
+    <div id="faktGrid"></div>
   </section>
-  <style>
-  .fakt-c{ display:flex; gap:20px; align-items:center; text-decoration:none; background:linear-gradient(135deg,#0E2A5C,#1C3F7A); color:#fff; border-radius:20px; padding:22px 24px; }
-  .fakt-c img{ width:220px; height:auto; aspect-ratio:auto; border-radius:14px; flex:0 0 auto; } @media (max-width:600px){ .fakt-c{ flex-direction:column; align-items:stretch; } .fakt-c img{ width:100%; height:auto; } }
-  .fakt-k{ display:inline-block; font:800 12.5px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#E6C47A; margin-bottom:8px; }
-  .fakt-c b{ display:block; font-size:21px; line-height:1.3; margin-bottom:8px; } .fakt-c span#faktS{ display:block; color:#D5DEEE; line-height:1.55; }
-  .fakt-c em{ display:inline-block; margin-top:12px; font-style:normal; font-weight:700; color:#E6C47A; }
-  </style>
-  <a class="kv-c" href="/kvest/">
-    <img src="/kvest/img/bankchivoy-sarrof.webp" alt="" loading="lazy">
-    <div><span class="kv-k" data-i="kvK">Квест · 2-мавсум</span><b data-i="kvT">Саррофнинг уч муҳри</b><span class="kv-d" data-i="kvD">Ипак йўлидаги сарроф хазинасини уч муҳр билан қулфлаб кетди. Муҳрлар каналимиз, сайтимиз ва ҳисоблагичимиз ичида яширинган.</span><em data-i="kvB">Сафарни бошлаш →</em></div>
-  </a>
-  <style>
-  .kv-c{display:flex;gap:22px;align-items:center;text-decoration:none;color:#2b1b0e;border-radius:6px;padding:18px 26px;margin:22px 0 34px;position:relative;
-   background:radial-gradient(ellipse at 50% 50%,#f3e5c4 40%,#e3cd9c 100%);box-shadow:0 10px 26px #3b230f40,inset 0 0 60px #8a62385e;border:1px solid #b08a5a}
-  .kv-c::after{content:"";position:absolute;inset:6px;border:1.5px solid #8a623866;pointer-events:none;border-radius:3px}
-  .kv-c img{width:230px;height:auto;flex:0 0 auto;filter:drop-shadow(0 8px 10px #3b230f44)}
-  .kv-c b{display:block;font:700 clamp(26px,3.4vw,38px)/1.05 'Cormorant Garamond',Georgia,serif;color:#2b1b0e;margin:4px 0 8px}
-  .kv-k{font:600 13px Georgia,serif;font-style:italic;letter-spacing:.06em;color:#9e2a1e}
-  .kv-d{display:block;font:15px/1.6 Georgia,serif;color:#3a2612;max-width:560px}
-  .kv-c em{display:inline-block;margin-top:14px;font:700 15px Georgia,serif;font-style:normal;color:#f6e7c8;padding:10px 18px;border-radius:44% 56% 50% 50%/55% 45% 55% 45%;
-   background:radial-gradient(circle at 35% 30%,#c4402f,#a3271b 60%,#6e1610);box-shadow:inset -3px -4px 7px #0005,0 4px 8px #3b0f0a55}
-  .kv-c:hover em{transform:rotate(-2deg) scale(1.04)}
-  @media(max-width:640px){.kv-c{flex-direction:column;text-align:center}.kv-c img{width:220px}}
-  </style>
   <section id="arts" aria-labelledby="t-arts" hidden>
     <div class="sec-head"><div><h2 id="t-arts" data-i="arts">Мақолалар</h2><p class="lead" data-i="artsLead">Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.</p></div><a class="more" href="/maqolalar/" data-i="allArts">Барча мақолалар →</a></div>
     <div id="artGrid"></div>
@@ -366,13 +342,14 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
   </section>
   <script>
   (function(){
-    var L = { cyr:['💡 Билармидингиз?','Батафсил →'], ru:['💡 А вы знали?','Подробнее →'], en:['💡 Did you know?','Read more →'] }, it = null;
-    function draw(){ if (!it || !window.BM) return; var l = BM.lang(), w = L[l === 'lat' ? 'cyr' : l] || L.cyr, f = l === 'lat' ? BM.toLat : function(x){ return x; };
-      document.getElementById('faktK').textContent = f(w[0]); document.getElementById('faktM').textContent = f(w[1]);
-      document.getElementById('faktT').textContent = BM.title(it); document.getElementById('faktS').textContent = BM.summary(it);
-      document.getElementById('faktC').href = '/faktlar/#f' + it.id; var im = document.getElementById('faktI'); if (it.image){ im.src = it.image; im.hidden = false; } document.getElementById('fakt').hidden = false; }
+    var L = { cyr:['💡 Билармидингиз?','Пул, банк ва тарих ҳақида қизиқарли фактлар.','Барча фактлар →'], ru:['💡 А вы знали?','Интересные факты о деньгах, банках и истории.','Все факты →'], en:['💡 Did you know?','Fun facts about money, banks and history.','All facts →'] }, items = [];
+    function draw(){ if (!items.length || !window.BM) return; var l = BM.lang(), w = L[l === 'lat' ? 'cyr' : l] || L.cyr, f = l === 'lat' ? BM.toLat : function(x){ return x; };
+      document.getElementById('t-fakt').textContent = f(w[0]); document.getElementById('faktL').textContent = f(w[1]); document.getElementById('faktM').textContent = f(w[2]);
+      function c(a){ return BM.card(a).replace(/href="\/maqola\/\?id=\d+"/, 'href="/faktlar/#f' + a.id + '"'); }
+      document.getElementById('faktGrid').innerHTML = '<div class="arts-big">' + c(items[0]).replace('class="ncard"', 'class="ncard nbig"') + (items.length > 1 ? '<div class="ngrid">' + items.slice(1, 4).map(c).join('') + '</div>' : '') + '</div>';
+      document.getElementById('fakt').hidden = false; }
     function go(){ if (!window.BM) return setTimeout(go, 300);
-      BM.get('/api/news?type=fakt&limit=1').then(function(j){ it = (j.items || [])[0]; draw(); }).catch(function(){});
+      BM.get('/api/news?type=fakt&limit=4').then(function(j){ items = j.items || []; draw(); }).catch(function(){});
       document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('[data-lang]')) setTimeout(draw, 0); }); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
@@ -647,6 +624,6 @@ setLang(saved && HTML_LANG[saved] ? saved : nav.indexOf('ru') === 0 ? 'ru' : nav
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=6" defer></script>
 <script src="/assets/promo.js?v=6" defer></script>
-<script src="/assets/nav.js?v=3" defer></script>
+<script src="/assets/nav.js?v=4" defer></script>
 </body>
 </html>

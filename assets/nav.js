@@ -9,13 +9,13 @@
     if (!l){ var n = (navigator.language || '').toLowerCase(); l = n.indexOf('ru') === 0 ? 'ru' : n.indexOf('en') === 0 ? 'en' : 'cyr'; } return l; }
   var lang = curLang();
   var ALL = {
-    cyr: ['Янгиликлар','Мақолалар','Ставкалар','Рейтинг','Банклар','Валюта','Омонат','Кредит','Ипотека','Факторинг','Бизнес','Луғат','Иш ўринлари','Фактлар','🔑 Квест','Бўлимлар'],
-    lat: ['Yangiliklar','Maqolalar','Stavkalar','Reyting','Banklar','Valyuta','Omonat','Kredit','Ipoteka','Faktoring','Biznes','Luğat','İş örinlari','Faktlar','🔑 Kvest','Bölimlar'],
-    ru:  ['Новости','Статьи','Ставки','Рейтинг','Банки','Валюта','Вклады','Кредит','Ипотека','Факторинг','Бизнес','Словарь','Вакансии','Факты','🔑 Квест','Разделы'],
-    en:  ['News','Articles','Rates','Top rates','Banks','Currency','Deposits','Loans','Mortgage','Factoring','Business','Glossary','Jobs','Fun facts','🔑 Quest','Sections']
+    cyr: ['Янгиликлар','Мақолалар','Ставкалар','Рейтинг','Банклар','Валюта','Омонат','Кредит','Ипотека','Факторинг','Бизнес','Луғат','Иш ўринлари','Фактлар','Бўлимлар'],
+    lat: ['Yangiliklar','Maqolalar','Stavkalar','Reyting','Banklar','Valyuta','Omonat','Kredit','Ipoteka','Faktoring','Biznes','Luğat','İş örinlari','Faktlar','Bölimlar'],
+    ru:  ['Новости','Статьи','Ставки','Рейтинг','Банки','Валюта','Вклады','Кредит','Ипотека','Факторинг','Бизнес','Словарь','Вакансии','Факты','Разделы'],
+    en:  ['News','Articles','Rates','Top rates','Banks','Currency','Deposits','Loans','Mortgage','Factoring','Business','Glossary','Jobs','Fun facts','Sections']
   };
   var L = ALL[lang] || ALL.cyr;
-  var U = ['/yangiliklar/','/maqolalar/','/stavkalar/','/reyting/','/banklar/','/valyuta/','/omonat-hisoblagich/','/hisoblagich/','/ipoteka/','/faktoring/','/biznes/','/lugat/','/vakansiyalar/','/faktlar/','/kvest/'];
+  var U = ['/yangiliklar/','/maqolalar/','/stavkalar/','/reyting/','/banklar/','/valyuta/','/omonat-hisoblagich/','/hisoblagich/','/ipoteka/','/faktoring/','/biznes/','/lugat/','/vakansiyalar/','/faktlar/'];
   var path = location.pathname, active = -1;
   for (var i = 0; i < U.length; i++) if (path.indexOf(U[i]) === 0) active = i;
   if (active < 0 && /^\/(maqola|m)\//.test(path)) active = 1;
@@ -29,7 +29,7 @@
     '.bm-sub a[aria-current="page"]{background:#0E2A5C;color:#fff}' +
     '@media (max-width:1100px){.bm-sub .in{justify-content:flex-start}}';
   document.head.appendChild(css);
-  var nav = document.createElement('nav'); nav.className = 'bm-sub'; nav.setAttribute('aria-label', L[15]);
+  var nav = document.createElement('nav'); nav.className = 'bm-sub'; nav.setAttribute('aria-label', L[14]);
   nav.innerHTML = '<div class="in">' + U.map(function(u, i){ return '<a href="' + u + '"' + (i === active ? ' aria-current="page"' : '') + '>' + L[i] + '</a>'; }).join('') + '</div>';
   function put(){
     var h = document.querySelector('header.top'); if (h && h.parentNode !== document.body) h = null;
