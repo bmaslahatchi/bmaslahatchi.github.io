@@ -96,7 +96,7 @@
     if (!ctx) build();
     if (ctx.state === 'suspended') ctx.resume();
     nextChord = Math.max(nextChord, ctx.currentTime + .1); nextNote = nextChord;
-    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(1.7, ctx.currentTime + 3);
+    master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(.85, ctx.currentTime + 3);
     tick(); timer = setInterval(tick, 250); playing = true; ui();
   }
   function stop(){
