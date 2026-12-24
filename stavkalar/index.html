@@ -55,17 +55,17 @@
 var R = {
   cyr:{ title:'Банк ставкалари', lead:'Омонат ва кредитлар бўйича барча таклифлар бир жойда. Рақамлар банкларнинг расмий сайтлари ва Марказий банк маълумотларидан олинган.',
     dep:'Сўмда омонатлар', val:'Валютада омонатлар', cr:'Кредитлар', fiz:'Жисмоний шахслар', yur:'Юридик шахслар', all:'Ҳаммаси', t1:'12 ойгача', t2:'13–18 ой', t3:'19 ой ва кўп',
-    usd:'АҚШ доллари', eur:'Евро', type:'Кредит тури:', min:'Минимал', topup:'Тўлдириш', part:'Қисман ечиш', site:'Банк сайти →', closed:'Ҳамма учун эмас',
+    usd:'АҚШ доллари', eur:'Евро', type:'Кредит тури:', mbAvg:'Марказий банк, банклар бўйича ўртача', min:'Минимал', topup:'Тўлдириш', part:'Қисман ечиш', site:'Банк сайти →', closed:'Ҳамма учун эмас',
     noteDep:'Фоиз энг юқорисидан бошлаб. Омонат очишдан олдин шартларни банкдан аниқлаштиринг.', noteMb:'Бу Марказий банк эълон қилган, амалда берилган кредитлар бўйича ўртача фоиз. Аниқ таклифни банкдан сўранг.',
     noteBank:'Банкларнинг расмий сайтларидан. «…дан» — энг паст фоиз; кредитнинг тўлиқ қийматини (суғурта ва комиссия билан) банкдан сўранг.', at:'{d} ҳолатига', empty:'Бу бўлимда ҳали маълумот йўқ.', bot:'Telegram ботда солиштириш →', cmp:'Солиштириш', cmpOn:'Танланди', cmpT:'Ёнма-ён солиштириш', cmpHint:'Солиштириш учун яна битта таклифни белгиланг (3 тагача).', clear:'Тозалаш', rate:'Ставка', term:'Муддат', note:'Изоҳ', date:'Сана', prod:'Кредит тури', cond:'Шартлар', best:'энг яхши', name:'Номи' },
   ru:{ title:'Ставки банков', lead:'Все предложения по вкладам и кредитам в одном месте. Данные — с официальных сайтов банков и Центрального банка.',
     dep:'Вклады в сумах', val:'Вклады в валюте', cr:'Кредиты', fiz:'Физлица', yur:'Юрлица', all:'Все', t1:'До 12 мес.', t2:'13–18 мес.', t3:'От 19 мес.',
-    usd:'Доллар США', eur:'Евро', type:'Вид кредита:', min:'Минимум', topup:'Пополнение', part:'Частичное снятие', site:'Сайт банка →', closed:'Не для всех',
+    usd:'Доллар США', eur:'Евро', type:'Вид кредита:', mbAvg:'ЦБ, средние ставки банков', min:'Минимум', topup:'Пополнение', part:'Частичное снятие', site:'Сайт банка →', closed:'Не для всех',
     noteDep:'Сначала самые высокие ставки. Перед открытием вклада уточните условия в банке.', noteMb:'Средняя ставка по фактически выданным кредитам по данным ЦБ. Точное предложение уточняйте в банке.',
     noteBank:'С официальных сайтов банков. «от» — минимальная ставка; узнайте полную стоимость кредита (со страховкой и комиссиями).', at:'на {d}', empty:'В этом разделе пока нет данных.', bot:'Сравнить в Telegram-боте →', cmp:'Сравнить', cmpOn:'Выбрано', cmpT:'Сравнение', cmpHint:'Отметьте ещё одно предложение (до 3).', clear:'Очистить', rate:'Ставка', term:'Срок', note:'Примечание', date:'Дата', prod:'Вид кредита', cond:'Условия', best:'лучшее', name:'Название' },
   en:{ title:'Bank rates', lead:'All deposit and loan offers in one place, from banks’ official websites and Central Bank data.',
     dep:'UZS deposits', val:'FX deposits', cr:'Loans', fiz:'Individuals', yur:'Businesses', all:'All', t1:'Up to 12 mo', t2:'13–18 mo', t3:'19+ mo',
-    usd:'US dollar', eur:'Euro', type:'Loan type:', min:'Minimum', topup:'Top-up', part:'Partial withdrawal', site:'Bank website →', closed:'Not open to all',
+    usd:'US dollar', eur:'Euro', type:'Loan type:', mbAvg:'Central Bank, bank averages', min:'Minimum', topup:'Top-up', part:'Partial withdrawal', site:'Bank website →', closed:'Not open to all',
     noteDep:'Highest rates first. Check the terms with the bank before opening a deposit.', noteMb:'Average rate on loans actually issued, per the Central Bank. Ask the bank for an exact offer.',
     noteBank:'From banks’ official websites. “from” means the lowest rate; ask for the full cost of the loan (insurance and fees included).', at:'as of {d}', empty:'No data in this section yet.', bot:'Compare in the Telegram bot →', cmp:'Compare', cmpOn:'Selected', cmpT:'Side-by-side', cmpHint:'Tick one more offer to compare (up to 3).', clear:'Clear', rate:'Rate', term:'Term', note:'Note', date:'Date', prod:'Loan type', cond:'Conditions', best:'best', name:'Name' }
 };
@@ -131,10 +131,10 @@ function render(){
   } else {
     var mine = data.credits.filter(function(x){ return x.kind === st.kind; }), prods = [];
     mine.forEach(function(x){ if (prods.indexOf(x.product) < 0) prods.push(x.product); });
-    prods.sort(function(a, b){ function mn(p){ return Math.min.apply(null, mine.filter(function(x){ return x.product === p; }).map(function(x){ return x.rate; })); } return mn(a) - mn(b); });
+    function isMb(p){ return mine.some(function(x){ return x.product === p && x.mb; }); } prods.sort(function(a, b){ function mn(p){ return Math.min.apply(null, mine.filter(function(x){ return x.product === p; }).map(function(x){ return x.rate; })); } return (isMb(b) - isMb(a)) || (mn(a) - mn(b)); });
     if (prods.indexOf(st.prod) < 0) st.prod = prods[0] || '';
     bar = chips([['jismoniy', r('fiz')], ['yuridik', r('yur')]], st.kind, 'data-kind') +
-      (prods.length ? '<label class="rsel">' + e(r('type')) + '<select id="prod">' + prods.map(function(p){ return '<option' + (p === st.prod ? ' selected' : '') + '>' + e(p) + '</option>'; }).join('') + '</select></label>' : '');
+      (prods.length ? '<label class="rsel">' + e(r('type')) + '<select id="prod">' + prods.map(function(p){ return '<option value="' + e(p) + '"' + (p === st.prod ? ' selected' : '') + '>' + e(p) + (isMb(p) ? ' — ' + e(r('mbAvg')) : '') + '</option>'; }).join('') + '</select></label>' : '');
     items = mine.filter(function(x){ return x.product === st.prod; }).sort(function(a, b){ return a.rate - b.rate; });
     shown = items; html = items.map(crCard).join(''); note = items.length && items[0].mb ? r('noteMb') : r('noteBank');
   }
