@@ -328,13 +328,17 @@ footer .wrap{ display:flex; gap:10px 20px; flex-wrap:wrap; justify-content:space
 </div>
 
 <main class="wrap">
-  <section id="fakt" aria-labelledby="t-fakt" hidden style="margin-top:22px">
-    <div class="sec-head"><div><h2 id="t-fakt">💡 Билармидингиз?</h2><p class="lead" id="faktL">Пул, банк ва тарих ҳақида қизиқарли фактлар.</p></div><a class="more" href="/faktlar/" id="faktM">Барча фактлар →</a></div>
-    <div id="faktGrid"></div>
+  <section id="newsSec" aria-labelledby="t-news" hidden style="margin-top:22px">
+    <div class="sec-head"><div><h2 id="t-news" data-i="lastNews">Сўнгги янгиликлар</h2><p class="lead" data-i="newsLead">Банк ва молия бўйича энг сўнгги янгиликлар.</p></div><a class="more" href="/yangiliklar/" data-i="allNews">Барча янгиликлар →</a></div>
+    <div id="newsGrid"></div>
   </section>
   <section id="arts" aria-labelledby="t-arts" hidden>
     <div class="sec-head"><div><h2 id="t-arts" data-i="arts">Мақолалар</h2><p class="lead" data-i="artsLead">Батафсил маслаҳатлар, таҳлиллар ва таржима мақолалар.</p></div><a class="more" href="/maqolalar/" data-i="allArts">Барча мақолалар →</a></div>
     <div id="artGrid"></div>
+  </section>
+  <section id="fakt" aria-labelledby="t-fakt" hidden>
+    <div class="sec-head"><div><h2 id="t-fakt">💡 Билармидингиз?</h2><p class="lead" id="faktL">Пул, банк ва тарих ҳақида қизиқарли фактлар.</p></div><a class="more" href="/faktlar/" id="faktM">Барча фактлар →</a></div>
+    <div id="faktGrid"></div>
   </section>
   <section id="market" aria-labelledby="t-market" hidden>
     <div class="sec-head"><div><h2 id="t-market" data-i="mkt">Бугун</h2><p class="lead" data-i="mktLead">Валюта курслари ва банклардаги энг яхши ставкалар.</p></div><a class="more" href="/stavkalar/" data-i="mktMore">Барча ставкалар →</a></div>
@@ -606,6 +610,10 @@ function renderNews(){
   if (newsItems.length){
     document.getElementById('sideList').innerHTML = newsItems.map(function(a){ return '<li><a href="/maqola/?id=' + a.id + '"><time>' + BM.when(a.created) + '</time>' + BM.esc(BM.title(a)) + '</a></li>'; }).join('');
     document.getElementById('side').hidden = false;
+  }
+  if (newsItems.length){
+    document.getElementById('newsGrid').innerHTML = '<div class="arts-big">' + BM.card(newsItems[0]).replace('class="ncard"', 'class="ncard nbig"') + (newsItems.length > 1 ? '<div class="ngrid">' + newsItems.slice(1, 4).map(BM.card).join('') + '</div>' : '') + '</div>';
+    document.getElementById('newsSec').hidden = false;
   }
   if (artItems.length){
     document.getElementById('artGrid').innerHTML = '<div class="arts-big">' + BM.card(artItems[0]).replace('class="ncard"', 'class="ncard nbig"') + (artItems.length > 1 ? '<div class="ngrid">' + artItems.slice(1, 4).map(BM.card).join('') + '</div>' : '') + '</div>';
