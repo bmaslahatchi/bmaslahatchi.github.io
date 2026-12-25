@@ -109,7 +109,7 @@ for i, a in arts.items():
 <div class="meta"><span>{e(human_date(a.get('created')))}</span></div>
 {f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
 <div class="txt">{body}</div>
-<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(can)}&text={urllib.parse.quote(title)}" target="_blank" rel="noopener">Telegram'да улашиш</a>
+<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(can)}&text={urllib.parse.quote(title)}" target="_blank" rel="noopener">Telegram'да улашиш</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(can)}" target="_blank" rel="noopener">LinkedIn</a>
 <a href="{e(live)}">Бошқа тилларда ўқиш</a></div>
 <div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div>
 </article></main>

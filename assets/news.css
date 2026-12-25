@@ -172,7 +172,7 @@
 .art .txt th{ background:#F6F1E6; }
 .art .share{ align-items:center; }
 .art .share .sl{ font-weight:700; color:#2E4462; margin-right:4px; }
-.art .share a.fb{ background:#1877F2; } .art .share a.wa{ background:#25A244; }
+.art .share a.fb{ background:#1877F2; } .art .share a.wa{ background:#25A244; } .art .share a.li{ background:#0A66C2; }
 .art .share button{ min-height:46px; padding:0 18px; border-radius:13px; border:1.5px solid #E2D8C3; background:#fff; color:#2E4462; font:700 15px inherit; font-family:inherit; cursor:pointer; }
 @media (max-width:560px){ .art .txt{ font-size:17.5px; } .art .alead{ font-size:17.5px; } .art .share a, .art .share button{ flex:1 1 calc(50% - 10px); justify-content:center; } }
 

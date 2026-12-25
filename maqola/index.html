@@ -81,6 +81,7 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
     '<a href="https://t.me/share/url?url=' + eu + '&text=' + et + '" target="_blank" rel="noopener">Telegram</a>' +
     '<a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + eu + '" target="_blank" rel="noopener">Facebook</a>' +
     '<a class="wa" href="https://wa.me/?text=' + et + '%20' + eu + '" target="_blank" rel="noopener">WhatsApp</a>' +
+    '<a class="li" href="https://www.linkedin.com/sharing/share-offsite/?url=' + eu + '" target="_blank" rel="noopener">LinkedIn</a>' +
     '<button type="button" id="cpy">' + BM.esc(xt('copy')) + '</button></div>' +
     '<div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">' + BM.esc(BM.t('channel')) + '</a></div>';
   var cp = document.getElementById('cpy'); cp.onclick = function(){ var done = function(){ cp.textContent = xt('copied'); setTimeout(function(){ cp.textContent = xt('copy'); }, 2000); };
