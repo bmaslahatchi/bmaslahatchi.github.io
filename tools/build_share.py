@@ -71,6 +71,7 @@ HEADER = ('<header class="top"><div class="wrap bar"><a class="brand" href="/"><
 shutil.rmtree(OUT, ignore_errors=True)
 for i, a in arts.items():
     can = f'{SITE}/m/{i}/'
+    shr = can + '?v=' + (lambda n: ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[n//36**k%36] for k in range(6,-1,-1)).lstrip('0') or '0')(int(a.get('updated') or a.get('created') or 0)//1000)
     live = f'{SITE}/maqola/?id={i}'
     title = a.get('title') or 'bmaslahatchi.uz'
     desc = (a.get('summary') or '')[:300]
@@ -117,7 +118,7 @@ for i, a in arts.items():
 <div class="meta">{f'<span><b>Муаллиф:</b> {e(author)}</span>' if author else ''}<span>{e(human_date(a.get('created')))}</span></div>
 {f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
 <div class="txt">{body}</div>
-<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(can)}&text={urllib.parse.quote(stxt)}" target="_blank" rel="noopener">Telegram'да улашиш</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(can)}" target="_blank" rel="noopener">LinkedIn</a>
+<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(shr)}&text={urllib.parse.quote(stxt)}" target="_blank" rel="noopener">Telegram'да улашиш</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(shr)}" target="_blank" rel="noopener">LinkedIn</a>
 <a href="{e(live)}">Бошқа тилларда ўқиш</a></div>
 <div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div>
 </article></main>

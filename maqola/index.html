@@ -52,7 +52,7 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
   var sec = isNews ? '/yangiliklar/' : '/maqolalar/', SEP = '<span aria-hidden="true">›</span>';
   document.getElementById('crumbs').innerHTML = '<a href="/">' + BM.esc(xt('home')) + '</a>' + SEP + '<a href="' + sec + '">' + BM.esc(xt(isNews ? 'news' : 'arts')) + '</a>' +
     (a.rubric ? SEP + '<a href="' + sec + '?r=' + encodeURIComponent(a.rubric) + '">' + BM.esc(BM.rub(a.rubric)) + '</a>' : '');
-  var sum = BM.summary(a), shareUrl = 'https://bmaslahatchi.uz/m/' + a.id + '/', eu = encodeURIComponent(shareUrl), et = encodeURIComponent(title);
+  var sum = BM.summary(a), shareUrl = 'https://bmaslahatchi.uz/m/' + a.id + '/?v=' + Math.floor((a.updated || a.created || 0) / 1000).toString(36), eu = encodeURIComponent(shareUrl), et = encodeURIComponent(title);
   var lg = BM.lang(), langQ = (lg === 'ru' || lg === 'en') ? '?lang=' + lg : '';
   var stxt = (isNews ? '📰 ' : '📘 ') + title + '\n\n' + (!isNews && a.author ? '✍️ ' + xt('by') + ': ' + a.author + '\n\n' : '') + (sum ? sum + '\n\n' : '') +
     '👉 ' + xt(isNews ? 'readN' : 'read') + ': ' + shareUrl + '\n\n📚 ' + xt(isNews ? 'moreN' : 'more') + ' → bmaslahatchi.uz' + sec + langQ + '\n📲 Telegram: @bankchimaslahati';
