@@ -68,36 +68,68 @@ HEADER = ('<header class="top"><div class="wrap bar"><a class="brand" href="/"><
           '<rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg><span><b>bmaslahatchi.uz</b><small>Шахсий молия ва банк маслаҳатлари</small></span></a>'
           '<a class="tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div></header>')
 
+LANG = {
+  'uz': dict(sub='', html='uz-Cyrl', loc='uz_UZ', back_n='Янгиликлар', back_a='Мақолалар', by='Муаллиф', read='Мақолани ўқинг', readN='Батафсил',
+             more_a='Яна кўплаб мақолалар', more_n='Барча янгиликлар', q='', tg="Telegram'да улашиш", other='Бошқа тилларда ўқиш', sub_btn='Каналга обуна бўлинг'),
+  'ru': dict(sub='ru/', html='ru', loc='ru_RU', back_n='Новости', back_a='Статьи', by='Автор', read='Читать статью', readN='Подробнее',
+             more_a='Больше статей', more_n='Все новости', q='?lang=ru', tg='Поделиться в Telegram', other='Другие языки', sub_btn='Подписаться на канал'),
+  'en': dict(sub='en/', html='en', loc='en_US', back_n='News', back_a='Articles', by='Author', read='Read the article', readN='Read more',
+             more_a='More articles', more_n='All news', q='?lang=en', tg='Share on Telegram', other='Other languages', sub_btn='Join the channel'),
+}
+
+def b36(n):
+    return ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[n // 36 ** k % 36] for k in range(6, -1, -1)).lstrip('0') or '0'
+
+def versions(i, a):
+    out = {'uz': (a.get('title') or 'bmaslahatchi.uz', a.get('summary') or '', body_of(i, a))}
+    tr = a.get('tr')
+    if tr is None:
+        try: tr = get(f'/api/news/{i}').get('tr') or {}
+        except BaseException: tr = {}
+    for l in ('ru', 'en'):
+        t = (tr or {}).get(l) or {}
+        if t.get('title') and t.get('html'):
+            h = re.sub(r'(?is)<(script|style|iframe|object|embed)\b.*?</\1\s*>', '', t['html'])
+            h = re.sub(r'(?i)\son\w+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)', '', h)
+            out[l] = (t['title'], t.get('summary') or '', h)
+    return out
+
 shutil.rmtree(OUT, ignore_errors=True)
 for i, a in arts.items():
-    can = f'{SITE}/m/{i}/'
-    shr = can + '?v=' + (lambda n: ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[n//36**k%36] for k in range(6,-1,-1)).lstrip('0') or '0')(int(a.get('updated') or a.get('created') or 0)//1000) + (re.sub(r'[^A-Za-z0-9]', '', str(a.get('image')).split('/')[-1])[-6:] if a.get('image') else '')
-    live = f'{SITE}/maqola/?id={i}'
-    title = a.get('title') or 'bmaslahatchi.uz'
-    desc = (a.get('summary') or '')[:300]
-    author = '' if a.get('type') == 'news' else (a.get('author') or '').strip()
-    ogdesc = (('✍️ ' + author + '. ') if author else '') + desc
-    stxt = ('📰 ' if a.get('type') == 'news' else '📘 ') + title + '\n\n' + (('✍️ Муаллиф: ' + author + '\n\n') if author else '') + \
-        ((desc + '\n\n') if desc else '') + ('📚 Барча янгиликлар → bmaslahatchi.uz/yangiliklar/' if a.get('type') == 'news' else '📚 Яна кўплаб мақолалар → bmaslahatchi.uz/maqolalar/') + \
-        '\n📲 Telegram: @bankchimaslahati'
+    is_news = a.get('type') == 'news'
+    ver = '?v=' + b36(int(a.get('updated') or a.get('created') or 0) // 1000) + (re.sub(r'[^A-Za-z0-9]', '', str(a.get('image')).split('/')[-1])[-6:] if a.get('image') else '')
     src = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else None
     img, iw, ih = local(src, (SITE + '/og-site.jpg', 1200, 630))
-    is_news = a.get('type') == 'news'
-    body = body_of(i, a)
+    author = '' if is_news else (a.get('author') or '').strip()
     pub = iso(a.get('created')); mod = iso(a.get('updated') or a.get('created'))
-    sec_url, sec_name = ('/yangiliklar/', 'Янгиликлар') if is_news else ('/maqolalar/', 'Мақолалар')
-    ld = {'@context': 'https://schema.org', '@type': 'NewsArticle' if is_news else 'Article', 'headline': title[:110],
-          'description': desc or None, 'image': [img], 'datePublished': pub, 'dateModified': mod, 'inLanguage': 'uz-Cyrl',
-          'mainEntityOfPage': can, 'author': {'@type': 'Organization' if is_news else 'Person', 'name': 'Банкчи маслаҳатчи' if is_news else (a.get('author') or 'Банкчивой')},
-          'publisher': {'@type': 'Organization', 'name': 'Банкчи маслаҳатчи', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}}
-    ld = {k: v for k, v in ld.items() if v}
-    page = f'''<!doctype html><html lang="uz-Cyrl"><head><meta charset="utf-8">
+    vs = versions(i, a)
+    urls = {l: f'{SITE}/m/{i}/{LANG[l]["sub"]}' for l in vs}
+    for lang, (title, summary, body) in vs.items():
+        c = LANG[lang]; can = urls[lang]; shr = can + ver
+        desc = summary[:300]
+        au = author if lang == 'uz' else ''
+        ogdesc = (('✍️ ' + au + '. ') if au else '') + desc
+        sec = '/yangiliklar/' if is_news else '/maqolalar/'
+        stxt = ('📰 ' if is_news else '📘 ') + title + '\n\n' + (('✍️ ' + c['by'] + ': ' + au + '\n\n') if au else '') + \
+            ((desc + '\n\n') if desc else '') + '👉 ' + c['readN' if is_news else 'read'] + ': ' + shr + '\n\n📚 ' + \
+            c['more_n' if is_news else 'more_a'] + ' → bmaslahatchi.uz' + sec + c['q'] + '\n📲 Telegram: @bankchimaslahati'
+        Q = urllib.parse.quote
+        live = f'{SITE}/maqola/?id={i}' + ('&lang=' + lang if lang != 'uz' else '')
+        alts = ''.join(f'<link rel="alternate" hreflang="{LANG[l]["html"]}" href="{e(u)}">' for l, u in urls.items())
+        others = ' '.join(f'<a href="{e(u)}">{ {"uz": "Ўзбекча", "ru": "Русский", "en": "English"}[l] }</a>' for l, u in urls.items() if l != lang)
+        ld = {'@context': 'https://schema.org', '@type': 'NewsArticle' if is_news else 'Article', 'headline': title[:110],
+              'description': desc or None, 'image': [img], 'datePublished': pub, 'dateModified': mod, 'inLanguage': c['html'],
+              'mainEntityOfPage': can, 'author': {'@type': 'Organization' if is_news else 'Person', 'name': 'Банкчи маслаҳатчи' if is_news else (author or 'Банкчивой')},
+              'publisher': {'@type': 'Organization', 'name': 'Банкчи маслаҳатчи', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}}
+        ld = {k: v for k, v in ld.items() if v}
+        page = f"""<!doctype html><html lang="{c['html']}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} — bmaslahatchi.uz</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{e(can)}">
+<link rel="canonical" href="{e(can)}">{alts}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="bmaslahatchi.uz">
+<meta property="og:locale" content="{c['loc']}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(ogdesc[:300])}">
 {meta(e(img), iw, ih)}
@@ -112,23 +144,25 @@ for i, a in arts.items():
 </head><body class="pg">
 {HEADER}
 <main class="wrap"><article class="art">
-<p><a class="back" href="{sec_url}">← {sec_name}</a></p>
+<p><a class="back" href="{sec}{c['q']}">← {c['back_n'] if is_news else c['back_a']}</a></p>
 <h1 class="pt">{e(title)}</h1>
 {f'<p class="alead">{e(desc)}</p>' if desc else ''}
-<div class="meta">{f'<span><b>Муаллиф:</b> {e(author)}</span>' if author else ''}<span>{e(human_date(a.get('created')))}</span></div>
+<div class="meta">{f'<span><b>{c["by"]}:</b> {e(author)}</span>' if author and lang == 'uz' else ''}<span>{e(human_date(a.get('created')))}</span></div>
 {f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
 <div class="txt">{body}</div>
-<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(shr)}&text={urllib.parse.quote(stxt)}" target="_blank" rel="noopener">Telegram'да улашиш</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(shr)}" target="_blank" rel="noopener">LinkedIn</a>
-<a href="{e(live)}">Бошқа тилларда ўқиш</a></div>
-<div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div>
+<div class="share"><a href="https://t.me/share/url?url={Q(stxt)}" target="_blank" rel="noopener">{c['tg']}</a> <a href="https://www.linkedin.com/feed/?shareActive=true&text={Q(stxt)}" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text={Q(stxt)}" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="share">{c['other']}: {others or f'<a href="{e(live)}">bmaslahatchi.uz</a>'}</div>
+<div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">{c['sub_btn']}</a></div>
 </article></main>
 <footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz</span><a href="/privacy.html">Махфийлик сиёсати</a></div></footer>
 <script src="/assets/nav.js?v=5" defer></script>
 <script src="/assets/newyear.js?v=6" defer></script>
 </body></html>
-'''
-    os.makedirs(f'{OUT}/{i}', exist_ok=True)
-    with open(f'{OUT}/{i}/index.html', 'w', encoding='utf-8') as f: f.write(page)
+"""
+        d = f'{OUT}/{i}/{c["sub"]}'.rstrip('/')
+        os.makedirs(d, exist_ok=True)
+        with open(f'{d}/index.html', 'w', encoding='utf-8') as f: f.write(page)
 
 static = [('/', '1.0', 'daily'), ('/yangiliklar/', '0.9', 'hourly'), ('/maqolalar/', '0.9', 'daily'), ('/stavkalar/', '0.8', 'daily'), ('/banklar/', '0.8', 'weekly'), ('/faktoring/', '0.7', 'monthly'), ('/haqida/', '0.6', 'monthly'), ('/ipoteka/', '0.7', 'monthly'), ('/biznes/', '0.7', 'monthly'),
           ('/hisoblagich/', '0.7', 'monthly'), ('/omonat-hisoblagich/', '0.8', 'monthly'), ('/valyuta/', '0.8', 'daily'), ('/reyting/', '0.9', 'daily'), ('/nobank/', '0.7', 'monthly'), ('/biznes-reja/', '0.8', 'monthly'), ('/nobank/mmt/', '0.7', 'monthly'), ('/skoring/', '0.7', 'monthly'), ('/privacy.html', '0.2', 'yearly')]
