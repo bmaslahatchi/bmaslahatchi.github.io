@@ -15,26 +15,52 @@ OY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sen
 OYC = ['январ', 'феврал', 'март', 'апрел', 'май', 'июн', 'июл', 'август', 'сентябр', 'октябр', 'ноябр', 'декабр']
 
 
-def found(emp, extra=''):
+UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
+
+
+def found_api(emp, extra=''):
     url = f'https://api.hh.ru/vacancies?employer_id={emp}&area=97&per_page=0&host=hh.uz{extra}'
     req = urllib.request.Request(url, headers={'User-Agent': 'bmaslahatchi-site/1.0 (bankchivoy@bmaslahatchi.uz)'})
     with urllib.request.urlopen(req, timeout=20) as r:
         return int(json.load(r)['found'])
 
 
+def found_html(emp, extra=''):
+    # API ёпиқ бўлса — hh.uz'нинг оддий қидирув саҳифасидаги «Найдено N вакансий» сони
+    url = f'https://hh.uz/search/vacancy?area=97&items_on_page=1&employer_id={emp}{extra}'
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ru-RU,ru;q=0.9'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        h = r.read().decode('utf-8', 'replace')
+    m = re.search(r'Найден[оа]?\s*([\d\s\u00a0\u202f]+)\s*ваканс', h)
+    if m:
+        return int(re.sub(r'\D', '', m.group(1)))
+    if re.search(r'ничего не найдено|не найдено ни одной', h, re.I):
+        return 0
+    raise ValueError('hh.uz саҳифасидан сон топилмади')
+
+
 def refresh(d):
-    try:
-        new = []
-        for b in d['banks']:
-            new.append(dict(b, total=found(b['id']), noexp=found(b['id'], '&experience=noExperience')))
-            time.sleep(0.3)
-    except Exception as ex:
-        print('hh.uz API ишламади, эски сонлар қолди:', ex)
-        return False
     t = date.today()
-    d['banks'] = new
-    d['date'] = f'{t.day}-{OY[t.month - 1]} {t.year}'
-    return True
+    today = f'{t.day}-{OY[t.month - 1]} {t.year}'
+    if d.get('date') == today:
+        return False  # кунига бир марта янгилаймиз
+    for found in (found_api, found_html):
+        try:
+            new = []
+            for b in d['banks']:
+                tot = found(b['id'])
+                nx = found(b['id'], '&experience=noExperience') if tot else 0
+                new.append(dict(b, total=tot, noexp=nx))
+                time.sleep(0.5 if found is found_api else 1.5)
+        except Exception as ex:
+            print(found.__name__, 'ишламади:', ex)
+            continue
+        d['banks'] = new
+        d['date'] = today
+        print('Вакансиялар янгиланди:', found.__name__)
+        return True
+    print('hh.uz ишламади, эски сонлар қолди')
+    return False
 
 
 def cyr_date(s):
