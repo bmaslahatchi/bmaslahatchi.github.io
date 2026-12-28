@@ -83,7 +83,7 @@ def b36(n):
 def versions(i, a):
     out = {'uz': (a.get('title') or 'bmaslahatchi.uz', a.get('summary') or '', body_of(i, a))}
     tr = a.get('tr')
-    if tr is None:
+    if tr is None or any(isinstance(v, dict) and v.get('title') and not v.get('html') for v in tr.values()):
         try: tr = get(f'/api/news/{i}').get('tr') or {}
         except BaseException: tr = {}
     for l in ('ru', 'en'):
