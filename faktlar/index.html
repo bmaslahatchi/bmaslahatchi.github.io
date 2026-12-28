@@ -81,6 +81,9 @@ var A = {
   en:{ title:'Fun facts', lead:'Short, surprising stories about money, banking and finance.', more:'Show more', read:'Read more', less:'Show less', empty:'No facts yet.' }
 };
 function a(k){ var l = BM.lang(), v = (A[l === 'lat' ? 'cyr' : l] || A.cyr)[k]; return l === 'lat' ? BM.toLat(v) : v; }
+var seen = {};
+function count(id){ if (seen[id]) return; seen[id] = 1; try { BM.get('/api/news/' + id).catch(function(){}); } catch(e){} }
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ count(e.target.id.slice(1)); io.unobserve(e.target); } }); }, { threshold:0.6 }) : null;
 var items = [], off = 0, box = document.getElementById('fk'), mb = document.getElementById('more');
 function draw(){
   if (!items.length){ box.innerHTML = '<p>' + BM.esc(a('empty')) + '</p>'; return; }
@@ -90,9 +93,10 @@ function draw(){
   box.querySelectorAll('article').forEach(function(ar){
     var b = ar.querySelector('.b'), bt = ar.querySelector('button');
     if (b.scrollHeight > 220){ b.classList.add('cut'); bt.hidden = false;
-      bt.onclick = function(){ var c = b.classList.toggle('cut'); bt.textContent = a(c ? 'read' : 'less'); }; }
+      bt.onclick = function(){ var c = b.classList.toggle('cut'); bt.textContent = a(c ? 'read' : 'less'); if (!c) count(ar.id.slice(1)); }; }
+    else if (io) io.observe(ar);
   });
-  if (location.hash){ var t = document.querySelector(location.hash); if (t){ var b2 = t.querySelector('.b'); b2.classList.remove('cut'); t.scrollIntoView(); } }
+  if (location.hash){ var t = document.querySelector(location.hash); if (t){ var b2 = t.querySelector('.b'); b2.classList.remove('cut'); t.scrollIntoView(); count(t.id.slice(1)); } }
 }
 function load(){
   BM.get('/api/news?type=fakt&limit=12&offset=' + off).then(function(j){
