@@ -118,7 +118,7 @@ for i, a in facts.items():
 <div class="fmore"><a href="{e(c['faktlar'])}">{e(c['more'])} →</a><p>🌐 <a href="/">bmaslahatchi.uz</a> · 📲 <a href="{TG}" target="_blank" rel="noopener">@bankchimaslahati</a></p></div>
 <div class="share"><span class="sl">{e(c['share'])}</span>
 <a href="https://t.me/share/url?url={q(url)}&text={q(txt.replace(url + chr(10) + chr(10), ''))}" target="_blank" rel="noopener">Telegram</a>
-<a class="li" href="https://www.linkedin.com/feed/?shareActive=true&text={q(c["tease"] + chr(10) + title + chr(10) + chr(10) + url + chr(10) + chr(10) + "📲 Telegram: @bankchimaslahati")}" target="_blank" rel="noopener">LinkedIn</a>
+<a class="li" data-li="{e(c["tease"] + chr(10) + title + chr(10) + chr(10) + url + chr(10) + chr(10) + "📲 Telegram: @bankchimaslahati")}" href="https://www.linkedin.com/sharing/share-offsite/?url={q(url)}" target="_blank" rel="noopener">LinkedIn</a>
 <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u={q(url)}" target="_blank" rel="noopener">Facebook</a>
 <a class="wa" href="https://wa.me/?text={q(txt)}" target="_blank" rel="noopener">WhatsApp</a>
 <button type="button" id="cp">{e(c['copy'])}</button></div>
@@ -127,6 +127,7 @@ for i, a in facts.items():
 <footer><div class="wrap"><span>© {datetime.date.today().year} bmaslahatchi.uz</span><a href="/privacy.html">Privacy</a></div></footer>
 <script>document.getElementById('cp').onclick=function(){{var t={json.dumps(txt, ensure_ascii=False)},b=this,ok=function(){{b.textContent={json.dumps(c['copied'], ensure_ascii=False)};}};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){{}});}};</script>
 <script src="/assets/newyear.js?v=6" defer></script>
+<script src="/assets/lishare.js?v=1" defer></script>
 </body></html>
 '''
         d = f"{OUT}/{i}/{c['path']}"

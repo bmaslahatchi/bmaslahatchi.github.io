@@ -98,7 +98,7 @@ function shareRow(x){
   var full = head + '\n\n' + url + '\n\n' + tail, E = encodeURIComponent;
   return '<div class="share fsh"><span class="sl">' + BM.esc(a('shareL')) + '</span>' +
     '<a href="https://t.me/share/url?url=' + E(url) + '&text=' + E(head + '\n\n' + tail) + '" target="_blank" rel="noopener">Telegram</a>' +
-    '<a class="li" href="https://www.linkedin.com/feed/?shareActive=true&text=' + E(head + '\n\n' + url + '\n\n📲 Telegram: @bankchimaslahati') + '" target="_blank" rel="noopener">LinkedIn</a>' +
+    '<a class="li" data-li="' + BM.esc(head + '\n\n' + url + '\n\n📲 Telegram: @bankchimaslahati') + '" href="https://www.linkedin.com/sharing/share-offsite/?url=' + E(url) + '" target="_blank" rel="noopener">LinkedIn</a>' +
     '<a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + E(url) + '" target="_blank" rel="noopener">Facebook</a>' +
     '<a class="wa" href="https://wa.me/?text=' + E(full) + '" target="_blank" rel="noopener">WhatsApp</a>' +
     '<button type="button" data-cp="' + BM.esc(full) + '">' + BM.esc(a('copy')) + '</button></div>';
@@ -138,5 +138,6 @@ render(); load();
 <script src="/assets/stat.js" defer></script>
 <script src="/assets/newyear.js?v=6" defer></script>
 <script src="/assets/nav.js?v=5" defer></script>
+<script src="/assets/lishare.js?v=1" defer></script>
 </body>
 </html>
