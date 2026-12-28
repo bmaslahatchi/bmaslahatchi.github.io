@@ -74,6 +74,11 @@ for i, a in arts.items():
     live = f'{SITE}/maqola/?id={i}'
     title = a.get('title') or 'bmaslahatchi.uz'
     desc = (a.get('summary') or '')[:300]
+    author = '' if a.get('type') == 'news' else (a.get('author') or '').strip()
+    ogdesc = (('✍️ ' + author + '. ') if author else '') + desc
+    stxt = ('📰 ' if a.get('type') == 'news' else '📘 ') + title + '\n\n' + (('✍️ Муаллиф: ' + author + '\n\n') if author else '') + \
+        ((desc + '\n\n') if desc else '') + ('📚 Барча янгиликлар → bmaslahatchi.uz/yangiliklar/' if a.get('type') == 'news' else '📚 Яна кўплаб мақолалар → bmaslahatchi.uz/maqolalar/') + \
+        '\n📲 Telegram: @bankchimaslahati'
     src = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else None
     img, iw, ih = local(src, (SITE + '/og-site.jpg', 1200, 630))
     is_news = a.get('type') == 'news'
@@ -93,7 +98,7 @@ for i, a in arts.items():
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="bmaslahatchi.uz">
 <meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
+<meta property="og:description" content="{e(ogdesc[:300])}">
 {meta(e(img), iw, ih)}
 <meta property="og:url" content="{e(can)}">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,10 +114,10 @@ for i, a in arts.items():
 <p><a class="back" href="{sec_url}">← {sec_name}</a></p>
 <h1 class="pt">{e(title)}</h1>
 {f'<p class="alead">{e(desc)}</p>' if desc else ''}
-<div class="meta"><span>{e(human_date(a.get('created')))}</span></div>
+<div class="meta">{f'<span><b>Муаллиф:</b> {e(author)}</span>' if author else ''}<span>{e(human_date(a.get('created')))}</span></div>
 {f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
 <div class="txt">{body}</div>
-<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(can)}&text={urllib.parse.quote(title)}" target="_blank" rel="noopener">Telegram'да улашиш</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(can)}" target="_blank" rel="noopener">LinkedIn</a>
+<div class="share"><a href="https://t.me/share/url?url={urllib.parse.quote(can)}&text={urllib.parse.quote(stxt)}" target="_blank" rel="noopener">Telegram'да улашиш</a> <a href="https://www.linkedin.com/sharing/share-offsite/?url={urllib.parse.quote(can)}" target="_blank" rel="noopener">LinkedIn</a>
 <a href="{e(live)}">Бошқа тилларда ўқиш</a></div>
 <div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Каналга обуна бўлинг</a></div>
 </article></main>
