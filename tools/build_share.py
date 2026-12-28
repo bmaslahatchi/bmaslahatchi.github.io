@@ -49,7 +49,9 @@ def body_of(i, a):
     h = a.get('html')
     if not h:
         try:
-            h = get(f'/api/news/{i}').get('html') or ''
+            dd = get(f'/api/news/{i}')
+            h = dd.get('html') or ''
+            if dd.get('tr'): a['tr'] = dd['tr']
         except Exception:
             h = ''
     h = re.sub(r'(?is)<(script|style|iframe|object|embed)\b.*?</\1\s*>', '', h)
