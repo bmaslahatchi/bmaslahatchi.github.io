@@ -71,7 +71,7 @@ HEADER = ('<header class="top"><div class="wrap bar"><a class="brand" href="/"><
 shutil.rmtree(OUT, ignore_errors=True)
 for i, a in arts.items():
     can = f'{SITE}/m/{i}/'
-    shr = can + '?v=' + (lambda n: ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[n//36**k%36] for k in range(6,-1,-1)).lstrip('0') or '0')(int(a.get('updated') or a.get('created') or 0)//1000)
+    shr = can + '?v=' + (lambda n: ''.join('0123456789abcdefghijklmnopqrstuvwxyz'[n//36**k%36] for k in range(6,-1,-1)).lstrip('0') or '0')(int(a.get('updated') or a.get('created') or 0)//1000) + (re.sub(r'[^A-Za-z0-9]', '', str(a.get('image')).split('/')[-1])[-6:] if a.get('image') else '')
     live = f'{SITE}/maqola/?id={i}'
     title = a.get('title') or 'bmaslahatchi.uz'
     desc = (a.get('summary') or '')[:300]
