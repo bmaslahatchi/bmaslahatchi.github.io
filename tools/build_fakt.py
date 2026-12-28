@@ -118,7 +118,7 @@ for i, a in facts.items():
 <div class="fmore"><a href="{e(c['faktlar'])}">{e(c['more'])} →</a><p>🌐 <a href="/">bmaslahatchi.uz</a> · 📲 <a href="{TG}" target="_blank" rel="noopener">@bankchimaslahati</a></p></div>
 <div class="share"><span class="sl">{e(c['share'])}</span>
 <a href="https://t.me/share/url?url={q(url)}&text={q(txt.replace(url + chr(10) + chr(10), ''))}" target="_blank" rel="noopener">Telegram</a>
-<a class="li" href="https://www.linkedin.com/feed/?shareActive=true&text={q(txt)}" target="_blank" rel="noopener">LinkedIn</a>
+<a class="li" href="https://www.linkedin.com/feed/?shareActive=true&text={q(c["tease"] + chr(10) + title + chr(10) + chr(10) + url + chr(10) + chr(10) + "📲 Telegram: @bankchimaslahati")}" target="_blank" rel="noopener">LinkedIn</a>
 <a class="fb" href="https://www.facebook.com/sharer/sharer.php?u={q(url)}" target="_blank" rel="noopener">Facebook</a>
 <a class="wa" href="https://wa.me/?text={q(txt)}" target="_blank" rel="noopener">WhatsApp</a>
 <button type="button" id="cp">{e(c['copy'])}</button></div>

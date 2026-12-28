@@ -153,7 +153,7 @@ for i, a in arts.items():
 <div class="meta">{f'<span><b>{c["by"]}:</b> {e(author)}</span>' if author and lang == 'uz' else ''}<span>{e(human_date(a.get('created')))}</span></div>
 {f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
 <div class="txt">{body}</div>
-<div class="share"><a href="https://t.me/share/url?url={Q(stxt)}" target="_blank" rel="noopener">{c['tg']}</a> <a href="https://www.linkedin.com/feed/?shareActive=true&text={Q(stxt)}" target="_blank" rel="noopener">LinkedIn</a>
+<div class="share"><a href="https://t.me/share/url?url={Q(stxt)}" target="_blank" rel="noopener">{c['tg']}</a> <a href="https://www.linkedin.com/feed/?shareActive=true&text={Q(re.sub(chr(10) + "📚[^" + chr(10) + "]*", "", stxt))}" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://wa.me/?text={Q(stxt)}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="share">{c['other']}: {others or f'<a href="{e(live)}">bmaslahatchi.uz</a>'}</div>
 <div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">{c['sub_btn']}</a></div>
