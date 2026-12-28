@@ -55,6 +55,11 @@
 .fk h2{ margin:0 0 4px; font-size:20px; color:#0E2A5C; line-height:1.3; } .fk h2:before{ content:'💡 '; }
 .fk .d{ font-size:12.5px; color:#8A94A6; margin-bottom:10px; } .fk .b{ line-height:1.65; color:#1F2F48; } .fk .b p{ margin:0 0 10px; }
 .fk .b.cut{ max-height:9.5em; overflow:hidden; -webkit-mask-image:linear-gradient(#000 60%,transparent); mask-image:linear-gradient(#000 60%,transparent); }
+.fk .fsh{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0 0; padding-top:12px; border-top:1px solid #F0EADC; }
+.fk .fsh .sl{ font-weight:700; color:#2E4462; font-size:13.5px; margin-right:2px; }
+.fk .fsh a{ display:inline-flex; align-items:center; min-height:36px; padding:0 13px; border-radius:10px; background:#2AABEE; color:#fff; font-weight:700; font-size:13.5px; text-decoration:none; }
+.fk .fsh a.li{ background:#0A66C2; } .fk .fsh a.fb{ background:#1877F2; } .fk .fsh a.wa{ background:#25A244; }
+.fk .fsh button{ margin-top:0; min-height:36px; }
 .fk button{ margin-top:8px; border:0; background:#F3ECDC; color:#0E2A5C; font:700 13.5px Inter,system-ui,sans-serif; padding:8px 14px; border-radius:10px; cursor:pointer; }
 .more{ display:block; margin:18px auto 0; }
 </style>
@@ -76,22 +81,37 @@
 <script>
 (function(){
 var A = {
-  cyr:{ title:'Қизиқарли фактлар', lead:'Пул, банк ва молия тарихидан қисқа ва қизиқарли ҳикоялар.', more:'Яна кўрсатиш', read:'Тўлиқ ўқиш', less:'Қисқартириш', empty:'Ҳали фактлар йўқ.' },
-  ru:{ title:'Интересные факты', lead:'Короткие и интересные истории о деньгах, банках и финансах.', more:'Показать ещё', read:'Читать полностью', less:'Свернуть', empty:'Фактов пока нет.' },
-  en:{ title:'Fun facts', lead:'Short, surprising stories about money, banking and finance.', more:'Show more', read:'Read more', less:'Show less', empty:'No facts yet.' }
+  cyr:{ tease:'💡 Билармидингиз?', fmore:'Яна кўплаб қизиқарли фактлар', shareL:'Улашиш:', copy:'Матнни нусхалаш', copied:'Нусхаланди ✓', title:'Қизиқарли фактлар', lead:'Пул, банк ва молия тарихидан қисқа ва қизиқарли ҳикоялар.', more:'Яна кўрсатиш', read:'Тўлиқ ўқиш', less:'Қисқартириш', empty:'Ҳали фактлар йўқ.' },
+  ru:{ tease:'💡 А вы знали?', fmore:'Ещё больше интересных фактов', shareL:'Поделиться:', copy:'Скопировать текст', copied:'Скопировано ✓', title:'Интересные факты', lead:'Короткие и интересные истории о деньгах, банках и финансах.', more:'Показать ещё', read:'Читать полностью', less:'Свернуть', empty:'Фактов пока нет.' },
+  en:{ tease:'💡 Did you know?', fmore:'Many more fun facts', shareL:'Share:', copy:'Copy text', copied:'Copied ✓', title:'Fun facts', lead:'Short, surprising stories about money, banking and finance.', more:'Show more', read:'Read more', less:'Show less', empty:'No facts yet.' }
 };
 function a(k){ var l = BM.lang(), v = (A[l === 'lat' ? 'cyr' : l] || A.cyr)[k]; return l === 'lat' ? BM.toLat(v) : v; }
 var seen = {};
 function count(id){ if (seen[id]) return; seen[id] = 1; try { BM.get('/api/news/' + id).catch(function(){}); } catch(e){} }
 var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ count(e.target.id.slice(1)); io.unobserve(e.target); } }); }, { threshold:0.6 }) : null;
 var items = [], off = 0, box = document.getElementById('fk'), mb = document.getElementById('more');
+function shareRow(x){
+  var l = BM.lang(), sub = l === 'en' ? 'en/' : (l === 'ru' ? 'ru/' : '');
+  if (sub && !(x.tr && x.tr[l] && x.tr[l].title)) sub = '';
+  var url = 'https://bmaslahatchi.uz/f/' + x.id + '/' + sub, more = 'https://bmaslahatchi.uz/faktlar/' + (l === 'en' || l === 'ru' ? '?lang=' + l : (l === 'lat' ? '?lang=lat' : ''));
+  var head = a('tease') + '\n' + BM.title(x), tail = a('fmore') + ' → ' + more + '\n🌐 bmaslahatchi.uz\n📲 Telegram: @bankchimaslahati';
+  var full = head + '\n\n' + url + '\n\n' + tail, E = encodeURIComponent;
+  return '<div class="share fsh"><span class="sl">' + BM.esc(a('shareL')) + '</span>' +
+    '<a href="https://t.me/share/url?url=' + E(url) + '&text=' + E(head + '\n\n' + tail) + '" target="_blank" rel="noopener">Telegram</a>' +
+    '<a class="li" href="https://www.linkedin.com/feed/?shareActive=true&text=' + E(full) + '" target="_blank" rel="noopener">LinkedIn</a>' +
+    '<a class="fb" href="https://www.facebook.com/sharer/sharer.php?u=' + E(url) + '" target="_blank" rel="noopener">Facebook</a>' +
+    '<a class="wa" href="https://wa.me/?text=' + E(full) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+    '<button type="button" data-cp="' + BM.esc(full) + '">' + BM.esc(a('copy')) + '</button></div>';
+}
+box.addEventListener('click', function(ev){ var b = ev.target.closest('button[data-cp]'); if (!b) return; var t = b.getAttribute('data-cp');
+  var ok = function(){ b.textContent = a('copied'); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function(){}); });
 function draw(){
   if (!items.length){ box.innerHTML = '<p>' + BM.esc(a('empty')) + '</p>'; return; }
   box.innerHTML = items.map(function(x){
-    return '<article id="f' + x.id + '">' + (x.image ? '<img class="im" src="' + BM.esc(x.image) + '" alt="" loading="lazy">' : '') + '<h2>' + BM.esc(BM.title(x)) + '</h2><div class="d">' + BM.date(x.created) + '</div><div class="b">' + BM.body(x) + '</div><button type="button" hidden>' + BM.esc(a('read')) + '</button></article>';
+    return '<article id="f' + x.id + '">' + (x.image ? '<img class="im" src="' + BM.esc(x.image) + '" alt="" loading="lazy">' : '') + '<h2>' + BM.esc(BM.title(x)) + '</h2><div class="d">' + BM.date(x.created) + '</div><div class="b">' + BM.body(x) + '</div><button type="button" hidden>' + BM.esc(a('read')) + '</button>' + shareRow(x) + '</article>';
   }).join('');
   box.querySelectorAll('article').forEach(function(ar){
-    var b = ar.querySelector('.b'), bt = ar.querySelector('button');
+    var b = ar.querySelector('.b'), bt = ar.querySelector(':scope > button');
     if (b.scrollHeight > 220){ b.classList.add('cut'); bt.hidden = false;
       bt.onclick = function(){ var c = b.classList.toggle('cut'); bt.textContent = a(c ? 'read' : 'less'); if (!c) count(ar.id.slice(1)); }; }
     else if (io) io.observe(ar);
