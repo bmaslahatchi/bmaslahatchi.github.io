@@ -1,6 +1,8 @@
 # Ҳар бир мақола учун /m/<id>/ улашиш саҳифаси ва sitemap.xml ни яратади.
 # GitHub Actions ҳар соатда ишга туширади. Қўлда ўзгартириш шарт эмас.
-import json, os, re, html, urllib.request, urllib.parse, datetime, shutil
+import json, os, re, html, urllib.request, urllib.parse, datetime, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ogimg import local, meta
 
 API = 'https://bankchi.pythonanywhere.com'
 SITE = 'https://bmaslahatchi.uz'
@@ -72,7 +74,8 @@ for i, a in arts.items():
     live = f'{SITE}/maqola/?id={i}'
     title = a.get('title') or 'bmaslahatchi.uz'
     desc = (a.get('summary') or '')[:300]
-    img = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else SITE + '/bankchivoy.webp'
+    src = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else None
+    img, iw, ih = local(src, (SITE + '/og-site.jpg', 1200, 630))
     is_news = a.get('type') == 'news'
     body = body_of(i, a)
     pub = iso(a.get('created')); mod = iso(a.get('updated') or a.get('created'))
@@ -91,7 +94,7 @@ for i, a in arts.items():
 <meta property="og:site_name" content="bmaslahatchi.uz">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{e(img)}">
+{meta(e(img), iw, ih)}
 <meta property="og:url" content="{e(can)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">

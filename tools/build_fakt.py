@@ -2,7 +2,9 @@
 # Ҳар бир тилнинг ўз сарлавҳаси, тавсифи ва расми бор — LinkedIn/Telegram/Facebook
 # инглизча ҳаволани олса, превью ҳам инглизча чиқади.
 # GitHub Actions ҳар 15 дақиқада ишга туширади.
-import json, os, re, html, urllib.request, urllib.parse, shutil, time, datetime
+import json, os, re, html, urllib.request, urllib.parse, shutil, time, datetime, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ogimg import local, meta
 
 API = 'https://bankchi.pythonanywhere.com'
 SITE = 'https://bmaslahatchi.uz'
@@ -80,7 +82,8 @@ for i, a in facts.items():
         title = title or 'bmaslahatchi.uz'
         body = clean(body)
         desc = (summary or plain(body))[:280]
-        img = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else f"{SITE}/{c['og']}"
+        src = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else None
+        img, iw, ih = local(src, (f"{SITE}/{c['og']}", 1200, 630))
         txt = share_text(lang, title, url)
         alts = ''.join(f'<link rel="alternate" hreflang="{L[l]["html"]}" href="{e(u)}">' for l, u in urls.items())
         others = ' '.join(f'<a href="{e(u)}">{NAMES[l]}</a>' for l, u in urls.items() if l != lang)
@@ -94,7 +97,7 @@ for i, a in facts.items():
 <meta property="og:locale" content="{ {'uz':'uz_UZ','ru':'ru_RU','en':'en_US'}[lang] }">
 <meta property="og:title" content="{e(c['tease'])} {e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{e(img)}">
+{meta(e(img), iw, ih)}
 <meta property="og:image:alt" content="{e(title)}">
 <meta property="og:url" content="{e(url)}">
 <meta name="twitter:card" content="summary_large_image">
