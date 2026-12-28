@@ -110,8 +110,9 @@ for i, a in arts.items():
         au = author if lang == 'uz' else ''
         ogdesc = (('✍️ ' + au + '. ') if au else '') + desc
         sec = '/yangiliklar/' if is_news else '/maqolalar/'
-        stxt = ('📰 ' if is_news else '📘 ') + title + '\n\n' + (('✍️ ' + c['by'] + ': ' + au + '\n\n') if au else '') + \
-            ((desc + '\n\n') if desc else '') + '👉 ' + c['readN' if is_news else 'read'] + ': ' + shr + '\n\n📚 ' + \
+        stxt = ('📰 ' if is_news else '📘 ') + title + '\n\n' + \
+            ((desc + '\n\n') if desc else '') + '👉 ' + c['readN' if is_news else 'read'] + ': ' + shr + '\n\n' + \
+            (('✍️ ' + c['by'] + ': ' + au + '\n\n') if au else '') + '📚 ' + \
             c['more_n' if is_news else 'more_a'] + ' → bmaslahatchi.uz' + sec + c['q'] + '\n📲 Telegram: @bankchimaslahati'
         Q = urllib.parse.quote
         live = f'{SITE}/maqola/?id={i}' + ('&lang=' + lang if lang != 'uz' else '')

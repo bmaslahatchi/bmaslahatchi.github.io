@@ -54,8 +54,8 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
     (a.rubric ? SEP + '<a href="' + sec + '?r=' + encodeURIComponent(a.rubric) + '">' + BM.esc(BM.rub(a.rubric)) + '</a>' : '');
   var sum = BM.summary(a), shareUrl = 'https://bmaslahatchi.uz/m/' + a.id + '/' + ((BM.lang() === 'ru' || BM.lang() === 'en') && a.tr && a.tr[BM.lang()] && a.tr[BM.lang()].title ? BM.lang() + '/' : '') + '?v=' + Math.floor((a.updated || a.created || 0) / 1000).toString(36) + (a.image ? String(a.image).split('/').pop().replace(/[^A-Za-z0-9]/g, '').slice(-6) : ''), eu = encodeURIComponent(shareUrl), et = encodeURIComponent(title);
   var lg = BM.lang(), langQ = (lg === 'ru' || lg === 'en') ? '?lang=' + lg : '';
-  var stxt = (isNews ? '📰 ' : '📘 ') + title + '\n\n' + (!isNews && a.author && lg !== 'ru' && lg !== 'en' ? '✍️ ' + xt('by') + ': ' + a.author + '\n\n' : '') + (sum ? sum + '\n\n' : '') +
-    '👉 ' + xt(isNews ? 'readN' : 'read') + ': ' + shareUrl + '\n\n📚 ' + xt(isNews ? 'moreN' : 'more') + ' → bmaslahatchi.uz' + sec + langQ + '\n📲 Telegram: @bankchimaslahati';
+  var stxt = (isNews ? '📰 ' : '📘 ') + title + '\n\n' + (sum ? sum + '\n\n' : '') +
+    '👉 ' + xt(isNews ? 'readN' : 'read') + ': ' + shareUrl + '\n\n' + (!isNews && a.author && lg !== 'ru' && lg !== 'en' ? '✍️ ' + xt('by') + ': ' + a.author + '\n\n' : '') + '📚 ' + xt(isNews ? 'moreN' : 'more') + ' → bmaslahatchi.uz' + sec + langQ + '\n📲 Telegram: @bankchimaslahati';
   var es = encodeURIComponent(stxt);
   var by = isNews ? '' : '<span><b>' + BM.esc(BM.t('author')) + ':</b> ' + BM.esc(a.author || BM.t('bv')) + '</span>';
   var src = (a.source || a.source_url || a.translated) ? '<p class="src">' + (a.translated ? '<span class="npill">' + BM.esc(BM.t('translated')) + '</span> ' : '') +
