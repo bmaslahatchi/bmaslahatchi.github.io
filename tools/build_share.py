@@ -112,10 +112,11 @@ for i, a in arts.items():
         au = author if lang == 'uz' else ''
         ogdesc = (('✍️ ' + au + '. ') if au else '') + desc
         sec = '/yangiliklar/' if is_news else '/maqolalar/'
-        stxt = ('📰 ' if is_news else '📘 ') + title + '\n\n' + \
+        mk = lambda w: ('📰 ' if is_news else '📘 ') + w + title + w + '\n\n' + \
             ((desc + '\n\n') if desc else '') + '👉 ' + c['readN' if is_news else 'read'] + ': ' + shr + '\n\n' + \
             (('✍️ ' + c['by'] + ': ' + au + '\n\n') if au else '') + '📚 ' + \
             c['more_n' if is_news else 'more_a'] + ' → bmaslahatchi.uz' + sec + c['q'] + '\n📲 Telegram: @bankchimaslahati'
+        stxt = mk('')
         Q = urllib.parse.quote
         live = f'{SITE}/maqola/?id={i}' + ('&lang=' + lang if lang != 'uz' else '')
         alts = ''.join(f'<link rel="alternate" hreflang="{LANG[l]["html"]}" href="{e(u)}">' for l, u in urls.items())
@@ -153,8 +154,8 @@ for i, a in arts.items():
 <div class="meta">{f'<span><b>{c["by"]}:</b> {e(author)}</span>' if author and lang == 'uz' else ''}<span>{e(human_date(a.get('created')))}</span></div>
 {f'<figure class="hero-img" style="margin:0 0 20px"><img src="{e(img)}" alt="{e(title)}"></figure>' if a.get('image') else ''}
 <div class="txt">{body}</div>
-<div class="share"><a href="https://t.me/share/url?url={Q(stxt)}" target="_blank" rel="noopener">{c['tg']}</a> <a data-li="{e(re.sub(chr(10) + "📚[^" + chr(10) + "]*", "", stxt))}" href="https://www.linkedin.com/sharing/share-offsite/?url={Q(shr)}" target="_blank" rel="noopener">LinkedIn</a>
-<a href="https://wa.me/?text={Q(stxt)}" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="share"><a href="https://t.me/share/url?url={Q(mk('**'))}" target="_blank" rel="noopener">{c['tg']}</a> <a data-li="{e(re.sub(chr(10) + "📚[^" + chr(10) + "]*", "", stxt))}" href="https://www.linkedin.com/sharing/share-offsite/?url={Q(shr)}" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://wa.me/?text={Q(mk('*'))}" target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="share">{c['other']}: {others or f'<a href="{e(live)}">bmaslahatchi.uz</a>'}</div>
 <div class="share"><a class="sub" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">{c['sub_btn']}</a></div>
 </article></main>
