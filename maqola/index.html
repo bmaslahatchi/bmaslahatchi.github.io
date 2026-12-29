@@ -48,14 +48,14 @@ var X = {
   en:{ home:'Home', news:'News', arts:'Articles', shareL:'Share:', copy:'Copy text', copied:'Copied ✓', by:'Author', read:'Read the article', readN:'Read more', more:'More articles', moreN:'All news' } };
 function xt(k){ var l = BM.lang(), v = (X[l === 'lat' ? 'cyr' : l] || X.cyr)[k]; return l === 'lat' ? BM.toLat(v) : v; }
 var EYE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
-function render(){ if (!a) return; var title = BM.title(a), url = location.href, isNews = a.kind === 'news';
+function render(){ if (!a) return; var sv = Math.floor((a.updated || a.created || 0) / 1000).toString(36) + (a.image ? String(a.image).split('/').pop().replace(/[^A-Za-z0-9]/g, '').slice(-6) : ''); var title = BM.title(a), url = location.href, isNews = a.kind === 'news';
   var sec = isNews ? '/yangiliklar/' : '/maqolalar/', SEP = '<span aria-hidden="true">›</span>';
   document.getElementById('crumbs').innerHTML = '<a href="/">' + BM.esc(xt('home')) + '</a>' + SEP + '<a href="' + sec + '">' + BM.esc(xt(isNews ? 'news' : 'arts')) + '</a>' +
     (a.rubric ? SEP + '<a href="' + sec + '?r=' + encodeURIComponent(a.rubric) + '">' + BM.esc(BM.rub(a.rubric)) + '</a>' : '');
-  var sum = BM.summary(a), shareUrl = 'https://bmaslahatchi.uz/m/' + a.id + '/' + ((BM.lang() === 'ru' || BM.lang() === 'en') && a.tr && a.tr[BM.lang()] && a.tr[BM.lang()].title ? BM.lang() + '/' : '') + '?v=' + Math.floor((a.updated || a.created || 0) / 1000).toString(36) + (a.image ? String(a.image).split('/').pop().replace(/[^A-Za-z0-9]/g, '').slice(-6) : ''), eu = encodeURIComponent(shareUrl), et = encodeURIComponent(title);
+  var sum = BM.summary(a), shareUrl = 'https://bmaslahatchi.uz/m/' + a.id + '/' + ((BM.lang() === 'ru' || BM.lang() === 'en') && a.tr && a.tr[BM.lang()] && a.tr[BM.lang()].title ? BM.lang() + '/' : '') + '?v=' + sv + (MV[a.id] === sv ? 'b' : ''), eu = encodeURIComponent(shareUrl), et = encodeURIComponent(title);
   var lg = BM.lang(), langQ = (lg === 'ru' || lg === 'en') ? '?lang=' + lg : '';
   var mk = function(w){ return (isNews ? '📰 ' : '📘 ') + w + title + w + '\n\n' + (sum ? sum + '\n\n' : '') +
-    '👉 ' + xt(isNews ? 'readN' : 'read') + ': ' + shareUrl + '\n\n' + (!isNews && a.author && lg !== 'ru' && lg !== 'en' ? '✍️ ' + xt('by') + ': ' + a.author + '\n\n' : '') + '📚 ' + xt(isNews ? 'moreN' : 'more') + ' → bmaslahatchi.uz' + sec + langQ + '\n📲 Telegram: @bankchimaslahati'; };
+    '👉 ' + xt(isNews ? 'readN' : 'read') + ': ' + shareUrl + (isNews ? '' : '\n\n' + (a.author && lg !== 'ru' && lg !== 'en' ? '✍️ ' + xt('by') + ': ' + a.author + '\n\n' : '') + '📚 ' + xt('more') + ' → bmaslahatchi.uz' + sec + langQ + '\n📲 Telegram: @bankchimaslahati'); };
   var stxt = mk(''), es = encodeURIComponent(mk('**'));
   var by = isNews ? '' : '<span><b>' + BM.esc(BM.t('author')) + ':</b> ' + BM.esc(a.author || BM.t('bv')) + '</span>';
   var src = (a.source || a.source_url || a.translated) ? '<p class="src">' + (a.translated ? '<span class="npill">' + BM.esc(BM.t('translated')) + '</span> ' : '') +
@@ -92,9 +92,11 @@ function render(){ if (!a) return; var title = BM.title(a), url = location.href,
     if (navigator.clipboard) navigator.clipboard.writeText(stxt).then(done, function(){}); else { var t = document.createElement('textarea'); t.value = stxt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch(e){} t.remove(); } };
   document.getElementById('relWrap').hidden = !a.related.length;
   document.getElementById('rel').innerHTML = a.related.map(isNews ? BM.row : BM.card).join(''); document.getElementById('rel').className = isNews ? 'nlist' : 'ngrid'; document.getElementById('relT').textContent = BM.t(isNews ? 'relNews' : 'related'); }
+var MV = {};
 function load(){ var m = document.getElementById('msg');
   if (!id){ m.textContent = BM.t('notfound'); return; }
-  BM.get('/api/news/' + id).then(function(j){ a = j; render(); })
+  var mv = fetch('/m/v.json?t=' + Date.now()).then(function(r){ return r.ok ? r.json() : {}; }).then(function(j){ MV = j || {}; }, function(){});
+  BM.get('/api/news/' + id).then(function(j){ a = j; return mv; }).then(function(){ render(); })
   .catch(function(s){ m.textContent = s === 404 ? BM.t('notfound') : BM.t('err'); }); }
 ui(); load();
 })();

@@ -97,9 +97,11 @@ def versions(i, a):
     return out
 
 shutil.rmtree(OUT, ignore_errors=True)
+MV = {}
 for i, a in arts.items():
     is_news = (a.get('kind') or a.get('type')) == 'news'
-    ver = '?v=' + b36(int(a.get('updated') or a.get('created') or 0) // 1000) + (re.sub(r'[^A-Za-z0-9]', '', str(a.get('image')).split('/')[-1])[-6:] if a.get('image') else '')
+    sv = b36(int(a.get('updated') or a.get('created') or 0) // 1000) + (re.sub(r'[^A-Za-z0-9]', '', str(a.get('image')).split('/')[-1])[-6:] if a.get('image') else '')
+    MV[i] = sv; ver = '?v=' + sv + 'b'
     src = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else None
     img, iw, ih = local(src, (SITE + '/og-site.jpg', 1200, 630))
     author = '' if is_news else (a.get('author') or '').strip()
@@ -113,9 +115,9 @@ for i, a in arts.items():
         ogdesc = (('✍️ ' + au + '. ') if au else '') + desc
         sec = '/yangiliklar/' if is_news else '/maqolalar/'
         mk = lambda w: ('📰 ' if is_news else '📘 ') + w + title + w + '\n\n' + \
-            ((desc + '\n\n') if desc else '') + '👉 ' + c['readN' if is_news else 'read'] + ': ' + shr + '\n\n' + \
-            (('✍️ ' + c['by'] + ': ' + au + '\n\n') if au else '') + '📚 ' + \
-            c['more_n' if is_news else 'more_a'] + ' → bmaslahatchi.uz' + sec + c['q'] + '\n📲 Telegram: @bankchimaslahati'
+            ((desc + '\n\n') if desc else '') + '👉 ' + c['readN' if is_news else 'read'] + ': ' + shr + \
+            ('' if is_news else '\n\n' + (('✍️ ' + c['by'] + ': ' + au + '\n\n') if au else '') + '📚 ' + \
+            c['more_a'] + ' → bmaslahatchi.uz' + sec + c['q'] + '\n📲 Telegram: @bankchimaslahati')
         stxt = mk('')
         Q = urllib.parse.quote
         live = f'{SITE}/maqola/?id={i}' + ('&lang=' + lang if lang != 'uz' else '')
@@ -168,6 +170,8 @@ for i, a in arts.items():
         d = f'{OUT}/{i}/{c["sub"]}'.rstrip('/')
         os.makedirs(d, exist_ok=True)
         with open(f'{d}/index.html', 'w', encoding='utf-8') as f: f.write(page)
+
+with open(f'{OUT}/v.json', 'w') as f: json.dump(MV, f, separators=(',', ':'))
 
 static = [('/', '1.0', 'daily'), ('/yangiliklar/', '0.9', 'hourly'), ('/maqolalar/', '0.9', 'daily'), ('/stavkalar/', '0.8', 'daily'), ('/banklar/', '0.8', 'weekly'), ('/faktoring/', '0.7', 'monthly'), ('/haqida/', '0.6', 'monthly'), ('/ipoteka/', '0.7', 'monthly'), ('/biznes/', '0.7', 'monthly'),
           ('/hisoblagich/', '0.7', 'monthly'), ('/omonat-hisoblagich/', '0.8', 'monthly'), ('/valyuta/', '0.8', 'daily'), ('/reyting/', '0.9', 'daily'), ('/nobank/', '0.7', 'monthly'), ('/biznes-reja/', '0.8', 'monthly'), ('/nobank/mmt/', '0.7', 'monthly'), ('/skoring/', '0.7', 'monthly'), ('/privacy.html', '0.2', 'yearly')]
