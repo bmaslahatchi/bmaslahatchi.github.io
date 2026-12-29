@@ -98,7 +98,7 @@ def versions(i, a):
 
 shutil.rmtree(OUT, ignore_errors=True)
 for i, a in arts.items():
-    is_news = a.get('type') == 'news'
+    is_news = (a.get('kind') or a.get('type')) == 'news'
     ver = '?v=' + b36(int(a.get('updated') or a.get('created') or 0) // 1000) + (re.sub(r'[^A-Za-z0-9]', '', str(a.get('image')).split('/')[-1])[-6:] if a.get('image') else '')
     src = urllib.parse.urljoin(SITE + '/', a['image']) if a.get('image') else None
     img, iw, ih = local(src, (SITE + '/og-site.jpg', 1200, 630))
