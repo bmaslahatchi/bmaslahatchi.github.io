@@ -175,6 +175,7 @@ details.acc[open] > summary .chev{ transform: rotate(180deg); }
 .sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
 </style>
+<style>.pick{ background:#EAF4EC; border:1px solid #CFE6D4; color:#1E5E2E; border-radius:14px; padding:10px 14px; font-size:14px; margin:0 0 12px } .pick a{ color:#0E2A5C; font-weight:700 }</style>
 </head>
 <body>
 <div class="app">
@@ -764,6 +765,17 @@ function saveInputs(){ var o = { st:{method:st.method, early:st.early, asset:st.
   if (o.st){ ['method','early','asset'].forEach(function(k){ if (o.st[k]){ st[k] = o.st[k]; document.querySelectorAll('[data-' + k + ']').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset[k] === o.st[k])); }); } }); }
 })();
 
+(function fromUrl(){
+  var Q = new URLSearchParams(location.search); if (!Q.get('r')) return;
+  var rt = String(Q.get('r')).replace('.', ','); $('k-rate').value = rt; $('q-rate').value = rt;
+  if (+Q.get('m') > 0){ $('k-term').value = Q.get('m'); $('q-term').value = Q.get('m'); }
+  if (+Q.get('s') > 0){ var v = Number(Q.get('s')).toLocaleString('ru-RU').replace(/\u00a0/g, ' '); $('k-sum').value = v; $('q-sum').value = v; }
+  var b = Q.get('b'); if (!b) return;
+  var p = document.createElement('p'); p.className = 'pick';
+  p.textContent = b + ' — йиллик ' + rt + '% қўйилди. Сумма ва муддатни ўзингизга мослаб ўзгартиринг. ';
+  var a = document.createElement('a'); a.href = '/stavkalar/?t=cr'; a.textContent = 'Бошқа кредитлар →'; p.appendChild(a);
+  var c = $('v-kredit').querySelector('.card'); c.parentNode.insertBefore(p, c);
+})();
 var TABS = { kredit:renderKredit, qarz:renderQarz, uy:renderUy, eslatma:renderEslatma };
 function route(){
   var t = (location.hash || '').replace('#','');

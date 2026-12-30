@@ -173,6 +173,7 @@ function render(){
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.addEventListener('click', function(){ BM.setLang(b.getAttribute('data-lang')); render(); }); });
 ['ip', 'id', 'iy', 'ir'].forEach(function(id){ $(id).addEventListener('input', calc); });
 document.querySelectorAll('[data-m]').forEach(function(b){ b.addEventListener('click', function(){ mode = b.dataset.m; document.querySelectorAll('[data-m]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); calc(); }); });
+(function(){ var Q = new URLSearchParams(location.search), v = parseFloat(Q.get('r')); if (v >= 5 && v <= 35) $('ir').value = v; var y = +Q.get('y'); if (y >= 1 && y <= 25) $('iy').value = y; })();
 render();
 })();
 </script>
