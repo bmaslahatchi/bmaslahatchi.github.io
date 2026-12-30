@@ -21,7 +21,7 @@
 .pg *{ box-sizing:border-box; }
 .pg img{ max-width:100%; height:auto; display:block; }
 .pg .wrap{ max-width:1160px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left)); padding-right:max(16px, env(safe-area-inset-right)); }
-.pg .top{ position:sticky; top:0; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid #ECE6D8; padding-top:env(safe-area-inset-top); }
+.pg .top{ position:sticky; top:0; z-index:30; background:#fff; border-bottom:1px solid #ECE6D8; padding-top:env(safe-area-inset-top); }
 .pg .bar{ display:flex; align-items:center; gap:12px; min-height:64px; }
 .pg .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; color:#0A1F45; min-width:0; }
 .pg .brand b{ font-size:18px; font-weight:800; }
@@ -210,3 +210,6 @@
   .rcard .r{ grid-column:2; text-align:left; white-space:normal; font-size:18px; }
   .rcard .d, .rcard .x{ grid-column:2; }
 }
+/* Chrome'да айланганда «изи қолиш» (ghosting) олдини олиш */
+.rcard{ contain:layout paint; transform:translateZ(0); }
+.bm-snow{ will-change:transform; contain:strict; }
