@@ -176,8 +176,15 @@ details.acc[open] > summary .chev{ transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
 </style>
 <style>.pick{ background:#EAF4EC; border:1px solid #CFE6D4; color:#1E5E2E; border-radius:14px; padding:10px 14px; font-size:14px; margin:0 0 12px } .pick a{ color:#0E2A5C; font-weight:700 }</style>
+<style>
+.bm-site{ background:#fff; border-bottom:1px solid #ECE6D8; }
+.bm-site .in{ max-width:1160px; margin:0 auto; padding:8px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.bm-home{ display:flex; align-items:center; gap:8px; text-decoration:none; color:#0E2A5C; font:800 16px Inter,system-ui,sans-serif; }
+.bm-tg{ text-decoration:none; background:#8A6420; color:#fff; font:700 13px Inter,system-ui,sans-serif; padding:9px 14px; border-radius:11px; }
+</style>
 </head>
 <body>
+<div class="bm-site"><div class="in"><a href="/" class="bm-home"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="22" width="9" height="15" rx="3" fill="#1C3F7A"/><rect x="15.5" y="13" width="9" height="24" rx="3" fill="#8A6420"/><rect x="28" y="4" width="9" height="33" rx="3" fill="#E6C47A"/></svg><b>bmaslahatchi.uz</b></a><a class="bm-tg" href="https://t.me/bankchimaslahati" target="_blank" rel="noopener">Telegram</a></div></div>
 <div class="app">
   <header class="top">
     <div class="top-row">
@@ -835,5 +842,6 @@ route();
 setScript();
 })();
 </script>
+<script src="/assets/nav.js?v=5" defer></script>
 </body>
 </html>
