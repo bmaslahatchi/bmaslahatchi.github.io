@@ -62,7 +62,7 @@ def card(x, i, kind):
             details.append(x['cur'])
     extra = x.get('cond') if kind == 'cr' else x.get('note')
     date = x.get('date')
-    out = [f'<div class="rcard{" top" if i < 3 else ""}"><span class="n">{i + 1}</span>',
+    out = [f'<div class="rcard{" tp" if i < 3 else ""}"><span class="n">{i + 1}</span>',
            f'<span class="t"><b>{e(title)}</b>' + (f'<span>{e(sub)}</span>' if sub else '') + '</span>',
            f'<span class="r {color}{lng}">{e(pct(x))}</span>']
     if details:

@@ -90,7 +90,7 @@ def card(x, i, kind, cur='UZS'):
         if x.get('topup') and x['topup'] != '—':
             details.append('Тўлдириш: ' + x['topup'])
         extra = x.get('note')
-    out = f'<div class="rcard{"" if i else " top"}"><span class="n">{i + 1}</span><span class="t"><b>{e(title)}</b>'
+    out = f'<div class="rcard{"" if i else " tp"}"><span class="n">{i + 1}</span><span class="t"><b>{e(title)}</b>'
     out += (f'<span>{e(sub)}</span>' if sub else '') + f'</span><span class="r {color}{lng}">{e(pct(x))}</span>'
     if details:
         out += '<div class="d">' + ''.join(f'<span>{e(d)}</span>' for d in details) + '</div>'

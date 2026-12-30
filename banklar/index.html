@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/news.css">
+<link rel="stylesheet" href="/assets/news.css?v=tp1">
 <style>
 .bsrch{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:0 0 14px; }
 .bsrch input{ flex:1 1 260px; min-height:46px; font:16px Inter, sans-serif; padding:0 14px; border:1.5px solid #E2D8C3; border-radius:13px; background:#fff; color:#0F2346; }
@@ -152,10 +152,10 @@ function profile(b){
     if (x.months) d.push(k('term') + ': ' + x.months + (BM.lang() === 'en' ? ' mo' : BM.lang() === 'ru' ? ' мес.' : BM.lang() === 'lat' ? ' oy' : ' ой'));
     if (x.min != null && x.min !== '') d.push(k('min') + ': ' + money(x.min, cur));
     if (x.topup && x.topup !== '—') d.push(k('topup') + ': ' + x.topup);
-    return '<div class="rcard' + (i ? '' : ' top') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>«' + e(x.name || '') + '»</b>' + (cur && cur !== 'UZS' ? '<span>' + e(cur) + '</span>' : '') + '</span><span class="r g' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
+    return '<div class="rcard' + (i ? '' : ' tp') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>«' + e(x.name || '') + '»</b>' + (cur && cur !== 'UZS' ? '<span>' + e(cur) + '</span>' : '') + '</span><span class="r g' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
       (d.length ? '<div class="d">' + d.map(function(s){ return '<span>' + e(s) + '</span>'; }).join('') + '</div>' : '') +
       (x.date ? '<p class="x">' + e(k('at').replace('{d}', x.date)) + '</p>' : '') + '</div>'; }
-  function ccard(x, i){ return '<div class="rcard' + (i ? '' : ' top') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.product || x.name || '') + '</b><span>' + e(x.kind === 'yuridik' ? k('yur') : k('fiz')) + (x.name && x.product ? ' · «' + e(x.name) + '»' : '') + '</span></span><span class="r b' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
+  function ccard(x, i){ return '<div class="rcard' + (i ? '' : ' tp') + '"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + e(x.product || x.name || '') + '</b><span>' + e(x.kind === 'yuridik' ? k('yur') : k('fiz')) + (x.name && x.product ? ' · «' + e(x.name) + '»' : '') + '</span></span><span class="r b' + (pct(x).length > 10 ? ' lng' : '') + '">' + e(pct(x)) + '</span>' +
       (x.cond ? '<p class="x">' + e(x.cond) + '</p>' : '') + (x.date ? '<p class="x">' + e(k('at').replace('{d}', x.date)) + '</p>' : '') + '</div>'; }
   if (o.dep.length) sec += '<section class="bsec"><h2>' + e(k('sDep')) + '</h2><div class="rlist">' + o.dep.map(function(x, i){ return dcard(x, i, 'UZS'); }).join('') + '</div></section>';
   if (o.val.length) sec += '<section class="bsec"><h2>' + e(k('sVal')) + '</h2><div class="rlist">' + o.val.map(function(x, i){ return dcard(x, i, x.cur); }).join('') + '</div></section>';
